@@ -26,6 +26,8 @@ Try `node example.mjs 500` to halve the drink. The argument sets the total volum
 
 ## Reproduce the evidence
 
+[Explore the sensitivity analyses](analysis/sensitivity/README.md) for the four-hour meal and water comparison, the renal signal and the withdrawal experiments. This supplement accompanies the unchanged [v1.0.0 engine distribution](https://github.com/KC-Informatics/InSimulo/tree/v1.0.0).
+
 Run from a clean extraction of this version. The full simulation needs several GB of RAM and uses up to 24 simultaneous jobs. It takes a few minutes on the reference machine. No npm installation is necessary.
 
 | Command | What it checks |
