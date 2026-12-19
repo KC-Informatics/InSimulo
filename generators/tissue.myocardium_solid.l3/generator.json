@@ -1,0 +1,594 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.myocardium_solid.l3",
+ "version": 2,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "label": "Myocardium: septum and papillary muscles",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.myocardium_solid",
+   "UBERON:0002094"
+  ],
+  "structure_ids": [
+   "interventricular_septum",
+   "papillary_muscle_of_heart_ant",
+   "papillary_muscle_of_heart_anterior",
+   "papillary_muscle_of_heart_anterolateral",
+   "papillary_muscle_of_heart_antlat",
+   "papillary_muscle_of_heart_med",
+   "papillary_muscle_of_heart_medial",
+   "papillary_muscle_of_heart_pos",
+   "papillary_muscle_of_heart_posmed",
+   "papillary_muscle_of_heart_posterior",
+   "papillary_muscle_of_heart_posteromedial"
+  ]
+ },
+ "band": {
+  "w_show_m": 0.00012,
+  "w_hide_m": 0.012
+ },
+ "interior": {
+  "fill_rgb": [
+   0.7,
+   0.25,
+   0.28
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)"
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 4000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  },
+  "squame": {
+   "file": "templates/squame.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.myocardium_solid",
+  "motifs": [
+   {
+    "name": "endothelial_cell",
+    "kind": "sheet",
+    "levels": [
+     4
+    ],
+    "at_m": 0.0,
+    "facing": "out",
+    "protrude": false,
+    "pitch_m": 1.5e-05,
+    "size_m": [
+     4e-05,
+     1.3e-05,
+     3e-06
+    ],
+    "template": "squame",
+    "rgb": [
+     0.95,
+     0.6,
+     0.58
+    ],
+    "cell_type": "endothelial_cell",
+    "orient": "axis",
+    "tilt": 0.04,
+    "jitter": 0.45,
+    "pack": true,
+    "nucleus": {
+     "template": "ball",
+     "size_m": [
+      7e-06,
+      7e-06,
+      2e-06
+     ],
+     "pos": 0.5,
+     "rgb": [
+      0.36,
+      0.26,
+      0.58
+     ]
+    },
+    "dome": 0.3
+   },
+   {
+    "name": "cardiomyocyte",
+    "kind": "fibre",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     2e-05,
+     0.06
+    ],
+    "pitch_m": 2.2e-05,
+    "radius_m": 8e-06,
+    "seg_m": 0.00012,
+    "rgb": [
+     0.72,
+     0.22,
+     0.26
+    ],
+    "cell_type": "cardiomyocyte",
+    "prob": 1.0,
+    "sarcomere_m": 2e-06
+   },
+   {
+    "name": "myocardial_capillary",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     2e-05,
+     0.06
+    ],
+    "pitch_m": 2.2e-05,
+    "radius_m": 3e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "axis",
+    "along": 4.0,
+    "cross": 0.35,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.001227,
+      "male": 0.001062
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "heart_muscle"
+    }
+   },
+   {
+    "name": "myocyte_bundle",
+    "kind": "fibre",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     2e-05,
+     0.06
+    ],
+    "pitch_m": 0.000235,
+    "radius_m": 9.8e-05,
+    "seg_m": 0.00074,
+    "rgb": [
+     0.68,
+     0.2,
+     0.24
+    ],
+    "cell_type": "myocardial_bundle",
+    "prob": 1.0,
+    "wall_charts": {
+     "interventricular_septum": {
+      "female_ref": {
+       "origin": [
+        0.04688980526253824,
+        1.2171112634136068,
+        -0.044597197549158966
+       ],
+       "normal": [
+        0.542346958121984,
+        0.43005431493460605,
+        -0.7217430728603895
+       ],
+       "axis": [
+        -0.8350589020725124,
+        0.37040187722566675,
+        -0.40679119879509695
+       ],
+       "span": [
+        -0.010099415826505684,
+        0.010529867174990902
+       ],
+       "angles_deg": [
+        -60.0,
+        60.0
+       ]
+      },
+      "male_ref": {
+       "origin": [
+        0.03380448915420022,
+        1.3742894220343855,
+        0.052314935943970395
+       ],
+       "normal": [
+        0.7610816940296936,
+        -0.03664832427731577,
+        -0.6476199157998125
+       ],
+       "axis": [
+        -0.4503344340370182,
+        0.6887236339684356,
+        -0.5682065236635985
+       ],
+       "span": [
+        -0.0061462127241684724,
+        0.006648796451125649
+       ],
+       "angles_deg": [
+        -60.0,
+        60.0
+       ]
+      }
+     },
+     "papillary_muscle_of_heart_ant": {
+      "female_ref": {
+       "origin": [
+        0.04202355297875026,
+        1.21352725665836,
+        -0.01851340625874188
+       ],
+       "normal": [
+        0.09494428927480832,
+        0.05281447578393579,
+        -0.9940805868146552
+       ],
+       "axis": [
+        -0.9151076335278506,
+        0.39772628410782324,
+        -0.06627082305842175
+       ],
+       "span": [
+        -0.0015069363811699838,
+        0.0015724003200059855
+       ],
+       "angles_deg": [
+        -60.0,
+        60.0
+       ]
+      }
+     },
+     "papillary_muscle_of_heart_antlat": {
+      "female_ref": {
+       "origin": [
+        0.06634721879990599,
+        1.2341783846178336,
+        -0.06315880537029543
+       ],
+       "normal": [
+        0.5680567569051211,
+        0.7277974553174159,
+        -0.38421658601357955
+       ],
+       "axis": [
+        -0.822818777143454,
+        0.5117531658368406,
+        -0.24713955012527236
+       ],
+       "span": [
+        -0.005215746547933375,
+        0.005344887904102808
+       ],
+       "angles_deg": [
+        -60.0,
+        60.0
+       ]
+      }
+     },
+     "papillary_muscle_of_heart_med": {
+      "female_ref": {
+       "origin": [
+        0.03299393565101283,
+        1.2140564951215471,
+        -0.03796201112014907
+       ],
+       "normal": [
+        0.6348492235221304,
+        0.30165072126177156,
+        -0.7113180060673293
+       ],
+       "axis": [
+        0.6977481849684899,
+        0.17156568327525518,
+        0.695494562664204
+       ],
+       "span": [
+        -0.0008652045355049188,
+        0.0006430183051021143
+       ],
+       "angles_deg": [
+        -60.0,
+        60.0
+       ]
+      }
+     },
+     "papillary_muscle_of_heart_pos": {
+      "female_ref": {
+       "origin": [
+        0.024223561835289006,
+        1.2002472602420382,
+        -0.032792245011859476
+       ],
+       "normal": [
+        0.6849852973468213,
+        -0.701133462750665,
+        -0.19800760043480364
+       ],
+       "axis": [
+        0.5442083136674052,
+        0.3117062420854815,
+        0.7788944280069195
+       ],
+       "span": [
+        -0.0012969570472223927,
+        0.0009271225470159413
+       ],
+       "angles_deg": [
+        -60.0,
+        60.0
+       ]
+      }
+     },
+     "papillary_muscle_of_heart_posmed": {
+      "female_ref": {
+       "origin": [
+        0.06336305832100404,
+        1.2172895426496404,
+        -0.056186352459211206
+       ],
+       "normal": [
+        0.5808248838155562,
+        0.7156024025979043,
+        -0.38801501998859733
+       ],
+       "axis": [
+        -0.8084832639576621,
+        0.4515753241909824,
+        -0.37740500590502785
+       ],
+       "span": [
+        -0.004049284278402107,
+        0.0044913984234833445
+       ],
+       "angles_deg": [
+        -60.0,
+        60.0
+       ]
+      }
+     },
+     "papillary_muscle_of_heart_anterior": {
+      "male_ref": {
+       "origin": [
+        0.01898728301929137,
+        1.3670677226913521,
+        0.07474864800188784
+       ],
+       "normal": [
+        0.43483052013890244,
+        -0.12756973023494486,
+        -0.8914305259993708
+       ],
+       "axis": [
+        -0.8460267843393374,
+        0.2812353801384855,
+        -0.45292973090624317
+       ],
+       "span": [
+        -0.0023122477929022416,
+        0.002349985443320505
+       ],
+       "angles_deg": [
+        -60.0,
+        60.0
+       ]
+      }
+     },
+     "papillary_muscle_of_heart_anterolateral": {
+      "male_ref": {
+       "origin": [
+        0.04672549246231789,
+        1.3821698634638055,
+        0.03724987464645555
+       ],
+       "normal": [
+        0.7996588239440393,
+        0.5688001715140251,
+        -0.19238536891887414
+       ],
+       "axis": [
+        -0.5137274460364988,
+        0.4822224287089598,
+        -0.7096094985545558
+       ],
+       "span": [
+        -0.0019100957213792973,
+        0.0017876996470593087
+       ],
+       "angles_deg": [
+        -60.0,
+        60.0
+       ]
+      }
+     },
+     "papillary_muscle_of_heart_medial": {
+      "male_ref": {
+       "origin": [
+        0.024157802784963264,
+        1.357083049077836,
+        0.05456991168903925
+       ],
+       "normal": [
+        0.7755684350147464,
+        -0.5580397286360675,
+        -0.29510212447991835
+       ],
+       "axis": [
+        0.48786980753159936,
+        0.23320959234064984,
+        0.8411874564800572
+       ],
+       "span": [
+        -0.0012992589447017161,
+        0.001173324987242256
+       ],
+       "angles_deg": [
+        -60.0,
+        60.0
+       ]
+      }
+     },
+     "papillary_muscle_of_heart_posterior": {
+      "male_ref": {
+       "origin": [
+        0.011381578740342102,
+        1.3475411503531713,
+        0.05882559812502426
+       ],
+       "normal": [
+        0.5046479813977544,
+        -0.533228142682953,
+        0.6789684548799458
+       ],
+       "axis": [
+        0.8273046757725037,
+        0.07388636168933398,
+        -0.5568732162721292
+       ],
+       "span": [
+        -0.0018359838770188944,
+        0.0014109644306921744
+       ],
+       "angles_deg": [
+        -60.0,
+        60.0
+       ]
+      }
+     },
+     "papillary_muscle_of_heart_posteromedial": {
+      "male_ref": {
+       "origin": [
+        0.045465024784155414,
+        1.3705005148279543,
+        0.03790026582024653
+       ],
+       "normal": [
+        0.3488205713877336,
+        -0.8528600797994196,
+        -0.38852785390659295
+       ],
+       "axis": [
+        -0.581977914274006,
+        0.12782749882359998,
+        -0.8030951611370719
+       ],
+       "span": [
+        -0.002941638950415004,
+        0.002089738679933297
+       ],
+       "angles_deg": [
+        -60.0,
+        60.0
+       ]
+      }
+     }
+    }
+   },
+   {
+    "name": "arteriole_20um",
+    "kind": "scatter",
+    "levels": [],
+    "d_m": [
+     2e-05,
+     0.06
+    ],
+    "pitch_m": 0.0004,
+    "size_m": [
+     0.0016,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.8,
+     0.12,
+     0.14
+    ],
+    "cell_type": "arteriole",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "venule_20um",
+    "kind": "scatter",
+    "levels": [],
+    "d_m": [
+     2e-05,
+     0.06
+    ],
+    "pitch_m": 0.0004,
+    "size_m": [
+     0.0016,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.42,
+     0.22,
+     0.52
+    ],
+    "cell_type": "venule",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   }
+  ]
+ },
+ "children": [
+  "tissue.myocardium_solid.l4"
+ ],
+ "source_ids": [
+  "Streeter et al. 1969, doi:10.1161/01.RES.24.3.339 (canine LV)"
+ ],
+ "parameters": {},
+ "notes": "L3 illustrative branching bundles and sampled capillary rails. Idealized -60 to +60 degree helix across a local thickness proxy, not a measured human septal field. Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

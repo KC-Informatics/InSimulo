@@ -1,0 +1,529 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.prostate_acini.l3",
+ "version": 4,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "label": "Prostatic acini and fibromuscular stroma",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.prostate_acini",
+   "UBERON:8410025",
+   "UBERON:8410026",
+   "UBERON:8410027"
+  ],
+  "structure_ids": [
+   "central_zone_of_prostate_l",
+   "central_zone_of_prostate_r",
+   "peripheral_zone_of_prostate_l",
+   "peripheral_zone_of_prostate_r",
+   "transition_zone_of_prostate_l",
+   "transition_zone_of_prostate_r"
+  ]
+ },
+ "band": {
+  "w_show_m": 0.00012,
+  "w_hide_m": 0.012
+ },
+ "interior": {
+  "fill_rgb": [
+   0.8,
+   0.6,
+   0.55
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)"
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 4000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "capsule": {
+   "file": "templates/capsule.glb",
+   "tier": "illustrative"
+  },
+  "cell_box": {
+   "file": "templates/cell_box.glb",
+   "tier": "illustrative"
+  },
+  "fibro": {
+   "file": "templates/fibro.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  },
+  "spindle": {
+   "file": "templates/spindle.glb",
+   "tier": "illustrative"
+  },
+  "squame": {
+   "file": "templates/squame.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.prostate_acini",
+  "motifs": [
+   {
+    "name": "acinus",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.00011999999999999999,
+     0.03
+    ],
+    "pitch_m": 0.00031999999999999997,
+    "size_m": [
+     0.000195,
+     0.000195,
+     0.000195
+    ],
+    "template": "ball",
+    "rgb": [
+     0.87,
+     0.72,
+     0.55
+    ],
+    "cell_type": "prostatic_gland",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.12,
+    "lattice": "acinus",
+    "jitter": 0.075
+   },
+   {
+    "name": "secretory",
+    "kind": "cover",
+    "levels": [
+     4
+    ],
+    "parent": "acinus",
+    "cell_m": [
+     1.4999999999999999e-05,
+     1.4999999999999999e-05,
+     1.9999999999999998e-05
+    ],
+    "template": "cell_box",
+    "rgb": [
+     0.89,
+     0.49,
+     0.52
+    ],
+    "cell_type": "prostatic_secretory_cell",
+    "shape": "ball",
+    "facing": "in"
+   },
+   {
+    "name": "basal_surface",
+    "kind": "scatter",
+    "levels": [],
+    "d_m": [
+     0.00011999999999999999,
+     0.03
+    ],
+    "pitch_m": 0.00031999999999999997,
+    "size_m": [
+     0.00023899999999999998,
+     0.00023899999999999998,
+     0.00023899999999999998
+    ],
+    "template": "ball",
+    "rgb": [
+     0.87,
+     0.72,
+     0.55
+    ],
+    "cell_type": "prostatic_gland",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.12,
+    "lattice": "acinus",
+    "jitter": 0.075
+   },
+   {
+    "name": "basal",
+    "kind": "cover",
+    "levels": [
+     4
+    ],
+    "parent": "basal_surface",
+    "cell_m": [
+     1.8999999999999998e-05,
+     1.8999999999999998e-05,
+     6e-06
+    ],
+    "template": "squame",
+    "rgb": [
+     0.62,
+     0.44,
+     0.74
+    ],
+    "cell_type": "prostatic_basal_cell",
+    "shape": "ball",
+    "facing": "in"
+   },
+   {
+    "name": "fibromuscular_bundle",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.00011999999999999999,
+     0.03
+    ],
+    "pitch_m": 0.0005,
+    "size_m": [
+     0.003,
+     0.00035,
+     0.00035
+    ],
+    "rgb": [
+     0.8,
+     0.42,
+     0.4
+    ],
+    "cell_type": "smooth_muscle_tissue",
+    "orient": "circ",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "fibromuscular_cell",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00011999999999999999,
+     0.03
+    ],
+    "pitch_m": 1.8999999999999998e-05,
+    "size_m": [
+     0.00015,
+     6e-06,
+     6e-06
+    ],
+    "template": "spindle",
+    "rgb": [
+     0.8,
+     0.42,
+     0.4
+    ],
+    "cell_type": "smooth_muscle_cell",
+    "orient": "circ",
+    "prob": 1.0,
+    "tilt": 0.4,
+    "size_jitter": 0.15,
+    "lattice": "fibromuscular_smc",
+    "avoid": {
+     "motifs": [
+      "acinus"
+     ],
+     "margin_m": 3.9999999999999996e-05
+    }
+   },
+   {
+    "name": "fibromuscular_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00011999999999999999,
+     0.03
+    ],
+    "pitch_m": 1.8999999999999998e-05,
+    "size_m": [
+     1.5e-05,
+     3e-06,
+     3e-06
+    ],
+    "template": "capsule",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "smooth_muscle_cell_nucleus",
+    "orient": "circ",
+    "prob": 1.0,
+    "tilt": 0.4,
+    "size_jitter": 0.1,
+    "lattice": "fibromuscular_smc",
+    "avoid": {
+     "motifs": [
+      "acinus"
+     ],
+     "margin_m": 3.9999999999999996e-05
+    }
+   },
+   {
+    "name": "fibroblast",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00011999999999999999,
+     0.03
+    ],
+    "pitch_m": 3.2e-05,
+    "size_m": [
+     5e-05,
+     1e-05,
+     2.4999999999999998e-06
+    ],
+    "template": "fibro",
+    "rgb": [
+     0.92,
+     0.88,
+     0.8
+    ],
+    "cell_type": "fibroblast",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.3,
+    "lattice": "fibroblast_fb",
+    "avoid": {
+     "motifs": [
+      "acinus"
+     ],
+     "margin_m": 3.9999999999999996e-05
+    }
+   },
+   {
+    "name": "fibroblast_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00011999999999999999,
+     0.03
+    ],
+    "pitch_m": 3.2e-05,
+    "size_m": [
+     1.2e-05,
+     4e-06,
+     3.3999999999999996e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "fibroblast_nucleus",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.1,
+    "lattice": "fibroblast_fb",
+    "avoid": {
+     "motifs": [
+      "acinus"
+     ],
+     "margin_m": 3.9999999999999996e-05
+    }
+   },
+   {
+    "name": "capillary_120um",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00011999999999999999,
+     0.03
+    ],
+    "pitch_m": 9.999999999999999e-05,
+    "radius_m": 3.5e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.0002867,
+      "male": 0.00045
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "visceral_smooth_muscle"
+    }
+   },
+   {
+    "name": "arteriole_120um",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.00011999999999999999,
+     0.03
+    ],
+    "pitch_m": 0.0007999999999999999,
+    "size_m": [
+     0.0016,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.8,
+     0.12,
+     0.14
+    ],
+    "cell_type": "arteriole",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "venule_120um",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.00011999999999999999,
+     0.03
+    ],
+    "pitch_m": 0.0007999999999999999,
+    "size_m": [
+     0.0016,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.42,
+     0.22,
+     0.52
+    ],
+    "cell_type": "venule",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "outer_coat_fibroblast",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.00011999999999999999
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     5e-05,
+     1e-05,
+     2.4999999999999998e-06
+    ],
+    "template": "fibro",
+    "rgb": [
+     0.92,
+     0.88,
+     0.8
+    ],
+    "cell_type": "fibroblast",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.3,
+    "lattice": "outer_coat_fibroblast_fb"
+   },
+   {
+    "name": "outer_coat_fibroblast_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.00011999999999999999
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     1.2e-05,
+     4e-06,
+     3.3999999999999996e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "fibroblast_nucleus",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.1,
+    "lattice": "outer_coat_fibroblast_fb"
+   }
+  ]
+ },
+ "children": [
+  "tissue.prostate_acini.l4"
+ ],
+ "source_ids": [
+  "https://histology.siu.edu/erg/RE038b.htm"
+ ],
+ "parameters": {},
+ "notes": "Acinar cross sections. Excludes the ducts and anterior fibromuscular stroma. Illustrative geometry and cell spacing. Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

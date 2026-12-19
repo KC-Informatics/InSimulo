@@ -1,0 +1,340 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.urethra_columnar.l3",
+ "version": 1,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "label": "Urethral wall",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.urethra_columnar",
+   "UBERON:0001336",
+   "UBERON:0001337"
+  ],
+  "structure_ids": [
+   "membranous_urethra",
+   "spongy_urethra"
+  ]
+ },
+ "band": {
+  "w_show_m": 0.00012,
+  "w_hide_m": 0.012
+ },
+ "interior": {
+  "fill_rgb": [
+   0.82,
+   0.58,
+   0.55
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)",
+  "lumen_depth_m": 0.0009
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 4000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "capsule": {
+   "file": "templates/capsule.glb",
+   "tier": "illustrative"
+  },
+  "cell_box": {
+   "file": "templates/cell_box.glb",
+   "tier": "illustrative"
+  },
+  "fibro": {
+   "file": "templates/fibro.glb",
+   "tier": "illustrative"
+  },
+  "plate": {
+   "file": "templates/plate.glb",
+   "tier": "illustrative"
+  },
+  "spindle": {
+   "file": "templates/spindle.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.urethra_columnar",
+  "motifs": [
+   {
+    "name": "mucosa",
+    "kind": "sheet",
+    "levels": [
+     3
+    ],
+    "at_m": 0.0009,
+    "facing": "in",
+    "protrude": false,
+    "pitch_m": 0.00016,
+    "size_m": [
+     0.00017,
+     0.00017,
+     8e-05
+    ],
+    "template": "plate",
+    "rgb": [
+     0.86,
+     0.62,
+     0.62
+    ],
+    "cell_type": "pseudostratified_columnar_epithelium",
+    "orient": "random",
+    "tilt": 0.15,
+    "jitter": 0.45
+   },
+   {
+    "name": "urethral_columnar_cell",
+    "kind": "sheet",
+    "levels": [
+     4
+    ],
+    "at_m": 0.0009,
+    "facing": "in",
+    "protrude": false,
+    "pitch_m": 7e-06,
+    "size_m": [
+     7e-06,
+     7e-06,
+     2.6e-05
+    ],
+    "template": "cell_box",
+    "rgb": [
+     0.86,
+     0.62,
+     0.62
+    ],
+    "cell_type": "urethral_columnar_cell",
+    "orient": "random",
+    "tilt": 0.05,
+    "jitter": 0.45,
+    "pack": true,
+    "nucleus": {
+     "template": "ball",
+     "size_m": [
+      4e-06,
+      4e-06,
+      9e-06
+     ],
+     "pos": 0.28,
+     "rgb": [
+      0.36,
+      0.26,
+      0.58
+     ]
+    },
+    "dome": 0.18
+   },
+   {
+    "name": "basal_cell",
+    "kind": "sheet",
+    "levels": [
+     4
+    ],
+    "at_m": 0.00087,
+    "facing": "in",
+    "protrude": false,
+    "pitch_m": 1e-05,
+    "size_m": [
+     1e-05,
+     1e-05,
+     1.2e-05
+    ],
+    "template": "cell_box",
+    "rgb": [
+     0.55,
+     0.35,
+     0.55
+    ],
+    "cell_type": "basal_cell",
+    "orient": "random",
+    "tilt": 0.15,
+    "jitter": 0.45,
+    "pack": true,
+    "nucleus": {
+     "template": "ball",
+     "size_m": [
+      6e-06,
+      6e-06,
+      6e-06
+     ],
+     "pos": 0.45,
+     "rgb": [
+      0.36,
+      0.26,
+      0.58
+     ]
+    },
+    "dome": 0.1
+   },
+   {
+    "name": "lamina_propria",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00054,
+     0.00082
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     5e-05,
+     1e-05,
+     2.4999999999999998e-06
+    ],
+    "template": "fibro",
+    "rgb": [
+     0.92,
+     0.88,
+     0.8
+    ],
+    "cell_type": "fibroblast",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.3,
+    "lattice": "lamina_propria_fb"
+   },
+   {
+    "name": "lamina_propria_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00054,
+     0.00082
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     1.2e-05,
+     4e-06,
+     3.3999999999999996e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "fibroblast_nucleus",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.1,
+    "lattice": "lamina_propria_fb"
+   },
+   {
+    "name": "smooth_muscle_bundle",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.00054
+    ],
+    "pitch_m": 0.0005,
+    "size_m": [
+     0.003,
+     0.00035,
+     0.00035
+    ],
+    "rgb": [
+     0.8,
+     0.42,
+     0.4
+    ],
+    "cell_type": "smooth_muscle_tissue",
+    "orient": "circ",
+    "prob": 1.0,
+    "tilt": 0.1,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "smooth_muscle_cell",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.00054
+    ],
+    "pitch_m": 1.2e-05,
+    "size_m": [
+     0.00015,
+     6e-06,
+     6e-06
+    ],
+    "template": "spindle",
+    "rgb": [
+     0.8,
+     0.42,
+     0.4
+    ],
+    "cell_type": "smooth_muscle_cell",
+    "orient": "circ",
+    "prob": 1.0,
+    "tilt": 0.05,
+    "size_jitter": 0.15,
+    "lattice": "smooth_muscle_smc"
+   },
+   {
+    "name": "smooth_muscle_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.00054
+    ],
+    "pitch_m": 1.2e-05,
+    "size_m": [
+     1.5e-05,
+     3e-06,
+     3e-06
+    ],
+    "template": "capsule",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "smooth_muscle_cell_nucleus",
+    "orient": "circ",
+    "prob": 1.0,
+    "tilt": 0.05,
+    "size_jitter": 0.1,
+    "lattice": "smooth_muscle_smc"
+   }
+  ]
+ },
+ "children": [
+  "tissue.urethra_columnar.l4"
+ ],
+ "source_ids": [
+  "https://www.ncbi.nlm.nih.gov/books/NBK542238/",
+  "https://pubmed.ncbi.nlm.nih.gov/3656531/"
+ ],
+ "parameters": {},
+ "notes": "Illustrative columnar lining with basal cells. Distal squamous transition unresolved. Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

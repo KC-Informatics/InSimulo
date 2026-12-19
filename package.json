@@ -1,0 +1,17 @@
+{
+  "name": "insimulo",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "example": "node example.mjs",
+    "reproduce": "node reproduce.mjs",
+    "benchmarks": "python benchmarks.py",
+    "figures": "python analysis/figures/run_all.py --out output/figures",
+    "test": "node scripts/verify.mjs && node example.mjs && python benchmarks.py"
+  }
+}

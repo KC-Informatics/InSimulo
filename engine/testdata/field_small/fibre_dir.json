@@ -1,0 +1,25 @@
+{
+ "format": "kc-body-field",
+ "format_version": 1,
+ "name": "fibre_dir",
+ "structure_id": "ventricle_l",
+ "subject": "synthetic",
+ "dtype": "float32",
+ "endianness": "little",
+ "shape": [
+  13,
+  11,
+  12
+ ],
+ "components": 3,
+ "origin_m": [
+  -0.0123,
+  1.0456,
+  0.0789
+ ],
+ "spacing_m": 0.001,
+ "file": "fibre_dir.bin",
+ "bytes": 20592,
+ "sha256": "fixture",
+ "tier": "illustrative"
+}

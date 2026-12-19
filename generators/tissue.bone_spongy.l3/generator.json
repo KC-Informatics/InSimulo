@@ -1,0 +1,628 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.bone_spongy.l3",
+ "version": 1,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "label": "Trabecular bone",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.bone_spongy",
+   "UBERON:0002483"
+  ],
+  "structure_ids": [
+   "ilium_spongy_bone_l",
+   "ilium_spongy_bone_r",
+   "ischium_spongy_bone_l",
+   "ischium_spongy_bone_r",
+   "pubis_spongy_bone_l",
+   "pubis_spongy_bone_r"
+  ]
+ },
+ "band": {
+  "w_show_m": 0.00012,
+  "w_hide_m": 0.012
+ },
+ "interior": {
+  "fill_rgb": [
+   0.72,
+   0.38,
+   0.3
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)"
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 4000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "nuc_eccentric": {
+   "file": "templates/nuc_eccentric.glb",
+   "tier": "illustrative"
+  },
+  "nuc_kidney": {
+   "file": "templates/nuc_kidney.glb",
+   "tier": "illustrative"
+  },
+  "nuc_megakaryocyte": {
+   "file": "templates/nuc_megakaryocyte.glb",
+   "tier": "illustrative"
+  },
+  "nuc_round_l": {
+   "file": "templates/nuc_round_l.glb",
+   "tier": "illustrative"
+  },
+  "nuc_round_m": {
+   "file": "templates/nuc_round_m.glb",
+   "tier": "illustrative"
+  },
+  "nuc_segmented": {
+   "file": "templates/nuc_segmented.glb",
+   "tier": "illustrative"
+  },
+  "osteocyte": {
+   "file": "templates/osteocyte.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.bone_spongy",
+  "motifs": [
+   {
+    "name": "trabecula",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.06
+    ],
+    "pitch_m": 0.00072,
+    "size_m": [
+     0.0011,
+     0.0002,
+     0.0002
+    ],
+    "template": "ball",
+    "rgb": [
+     0.93,
+     0.9,
+     0.8
+    ],
+    "cell_type": "trabecula",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "trabecular_osteocyte",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.06
+    ],
+    "pitch_m": 3.2e-05,
+    "size_m": [
+     2.5e-05,
+     1.67e-05,
+     9.999999999999999e-06
+    ],
+    "template": "osteocyte",
+    "rgb": [
+     0.66,
+     0.5,
+     0.42
+    ],
+    "cell_type": "osteocyte",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.2,
+    "size_jitter": 0.1,
+    "lattice": "trabecular_osteocyte",
+    "inside_of": {
+     "motifs": [
+      "trabecula"
+     ],
+     "inset_m": 5e-06
+    }
+   },
+   {
+    "name": "trabecular_osteocyte_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.06
+    ],
+    "pitch_m": 3.2e-05,
+    "size_m": [
+     8e-06,
+     5.4e-06,
+     4.9999999999999996e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "osteocyte_nucleus",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.2,
+    "size_jitter": 0.1,
+    "lattice": "trabecular_osteocyte",
+    "inside_of": {
+     "motifs": [
+      "trabecula"
+     ],
+     "inset_m": 5e-06
+    }
+   },
+   {
+    "name": "marrow_adipocyte",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.06
+    ],
+    "pitch_m": 7e-05,
+    "size_m": [
+     7e-05,
+     7e-05,
+     7e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.98,
+     0.88,
+     0.55
+    ],
+    "cell_type": "adipocyte",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.15,
+    "size_jitter": 0.2,
+    "lattice": "marrow_adipocyte",
+    "avoid": {
+     "motifs": [
+      "trabecula"
+     ],
+     "margin_m": 3e-05
+    }
+   },
+   {
+    "name": "marrow_megakaryocyte",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.06
+    ],
+    "pitch_m": 0.00016,
+    "size_m": [
+     5e-05,
+     4.4e-05,
+     4e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.84,
+     0.66,
+     0.84
+    ],
+    "cell_type": "megakaryocyte",
+    "orient": "random",
+    "prob": 0.35,
+    "tilt": 0.15,
+    "size_jitter": 0.15,
+    "lattice": "marrow_megakaryocyte",
+    "inside": true,
+    "avoid": {
+     "motifs": [
+      "marrow_adipocyte",
+      "trabecula"
+     ],
+     "margin_m": 2.2e-05
+    }
+   },
+   {
+    "name": "marrow_megakaryocyte_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.06
+    ],
+    "pitch_m": 0.00016,
+    "size_m": [
+     5e-05,
+     4.4e-05,
+     4e-05
+    ],
+    "template": "nuc_megakaryocyte",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "megakaryocyte_nucleus",
+    "orient": "random",
+    "prob": 0.35,
+    "tilt": 0.15,
+    "size_jitter": 0.15,
+    "lattice": "marrow_megakaryocyte",
+    "avoid": {
+     "motifs": [
+      "marrow_adipocyte",
+      "trabecula"
+     ],
+     "margin_m": 2.2e-05
+    }
+   },
+   {
+    "name": "marrow_cell",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.06
+    ],
+    "pitch_m": 1.5e-05,
+    "size_m": [
+     1.2e-05,
+     1.2e-05,
+     1.2e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.88,
+     0.64,
+     0.66
+    ],
+    "cell_type": "myelocyte",
+    "orient": "random",
+    "prob": 0.7,
+    "tilt": 0.15,
+    "size_jitter": 0.12,
+    "mix": [
+     {
+      "frac": 0.27,
+      "template": "ball",
+      "rgb": [
+       0.7,
+       0.44,
+       0.52
+      ],
+      "cell_type": "erythroblast",
+      "size_mul": [
+       0.85,
+       0.85,
+       0.85
+      ]
+     },
+     {
+      "frac": 0.14,
+      "template": "ball",
+      "rgb": [
+       0.9,
+       0.76,
+       0.78
+      ],
+      "cell_type": "neutrophil",
+      "size_mul": [
+       1.15,
+       1.15,
+       1.15
+      ]
+     },
+     {
+      "frac": 0.12,
+      "template": "ball",
+      "rgb": [
+       0.66,
+       0.68,
+       0.9
+      ],
+      "cell_type": "lymphocyte",
+      "size_mul": [
+       0.75,
+       0.75,
+       0.75
+      ]
+     },
+     {
+      "frac": 0.02,
+      "template": "ball",
+      "rgb": [
+       0.56,
+       0.46,
+       0.8
+      ],
+      "cell_type": "plasma_cell",
+      "size_mul": [
+       1.3,
+       1.0,
+       1.0
+      ]
+     }
+    ],
+    "lattice": "marrow_cell",
+    "inside": true,
+    "avoid": {
+     "motifs": [
+      "marrow_adipocyte",
+      "marrow_megakaryocyte",
+      "trabecula"
+     ],
+     "margin_m": 6e-06
+    }
+   },
+   {
+    "name": "marrow_cell_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.06
+    ],
+    "pitch_m": 1.5e-05,
+    "size_m": [
+     1.2e-05,
+     1.2e-05,
+     1.2e-05
+    ],
+    "template": "nuc_kidney",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "myelocyte_nucleus",
+    "orient": "random",
+    "prob": 0.7,
+    "tilt": 0.15,
+    "size_jitter": 0.12,
+    "mix": [
+     {
+      "frac": 0.27,
+      "template": "nuc_round_m",
+      "rgb": [
+       0.36,
+       0.26,
+       0.58
+      ],
+      "cell_type": "erythroblast_nucleus",
+      "size_mul": [
+       0.85,
+       0.85,
+       0.85
+      ]
+     },
+     {
+      "frac": 0.14,
+      "template": "nuc_segmented",
+      "rgb": [
+       0.36,
+       0.26,
+       0.58
+      ],
+      "cell_type": "neutrophil_nucleus",
+      "size_mul": [
+       1.15,
+       1.15,
+       1.15
+      ]
+     },
+     {
+      "frac": 0.12,
+      "template": "nuc_round_l",
+      "rgb": [
+       0.36,
+       0.26,
+       0.58
+      ],
+      "cell_type": "lymphocyte_nucleus",
+      "size_mul": [
+       0.75,
+       0.75,
+       0.75
+      ]
+     },
+     {
+      "frac": 0.02,
+      "template": "nuc_eccentric",
+      "rgb": [
+       0.36,
+       0.26,
+       0.58
+      ],
+      "cell_type": "plasma_cell_nucleus",
+      "size_mul": [
+       1.3,
+       1.0,
+       1.0
+      ]
+     }
+    ],
+    "lattice": "marrow_cell",
+    "avoid": {
+     "motifs": [
+      "marrow_adipocyte",
+      "marrow_megakaryocyte",
+      "trabecula"
+     ],
+     "margin_m": 6e-06
+    }
+   },
+   {
+    "name": "marrow_sinusoid",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.06
+    ],
+    "pitch_m": 5e-05,
+    "radius_m": 6e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "sinusoid",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.0001513,
+      "male": 0.0001469
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "bone_marrow"
+    },
+    "avoid": {
+     "motifs": [
+      "marrow_adipocyte",
+      "marrow_megakaryocyte",
+      "trabecula"
+     ],
+     "margin_m": 6e-06
+    }
+   },
+   {
+    "name": "arteriole",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.06
+    ],
+    "pitch_m": 0.00048,
+    "size_m": [
+     0.0016,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.8,
+     0.12,
+     0.14
+    ],
+    "cell_type": "arteriole",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "venule",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.06
+    ],
+    "pitch_m": 0.00048,
+    "size_m": [
+     0.0016,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.42,
+     0.22,
+     0.52
+    ],
+    "cell_type": "venule",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   }
+  ]
+ },
+ "children": [
+  "tissue.bone_spongy.l4"
+ ],
+ "source_ids": [
+  "data/routes/bone records: trabecular thickness 0.2 mm, separation 0.717 mm"
+ ],
+ "parameters": {
+  "trabecular_thickness_mm": {
+   "value": 0.2
+  },
+  "trabecular_separation_mm": {
+   "value": 0.717
+  }
+ },
+ "notes": "Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

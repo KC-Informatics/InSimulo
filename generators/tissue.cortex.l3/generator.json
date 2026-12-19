@@ -1,0 +1,1087 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.cortex.l3",
+ "version": 3,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "label": "Cerebral cortex: layers I-VI and penetrating vessels",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.cortex",
+   "UBERON:0002564",
+   "UBERON:0002570",
+   "UBERON:0002576",
+   "UBERON:0002581",
+   "UBERON:0002629",
+   "UBERON:0002644",
+   "UBERON:0002657",
+   "UBERON:0002661",
+   "UBERON:0002702",
+   "UBERON:0002703",
+   "UBERON:0002738",
+   "UBERON:0002740",
+   "UBERON:0002751",
+   "UBERON:0002756",
+   "UBERON:0002769",
+   "UBERON:0002771",
+   "UBERON:0002902",
+   "UBERON:0002911",
+   "UBERON:0002943",
+   "UBERON:0002947",
+   "UBERON:0002948",
+   "UBERON:0002980",
+   "UBERON:0003020",
+   "UBERON:0004671",
+   "UBERON:0004725",
+   "UBERON:0006092",
+   "UBERON:0006093",
+   "UBERON:0014608",
+   "UBERON:0022268",
+   "UBERON:0022364",
+   "UBERON:0022383",
+   "UBERON:0023861",
+   "UBERON:0035932"
+  ],
+  "structure_ids": [
+   "allen_angular_gyrus_l",
+   "allen_angular_gyrus_r",
+   "allen_anterior_intermediate_orbital_gyrus_l",
+   "allen_anterior_intermediate_orbital_gyrus_r",
+   "allen_anterior_parahippocampal_gyrus_l",
+   "allen_anterior_parahippocampal_gyrus_r",
+   "allen_cingulate_gyrus_caudal_posterior_part_l",
+   "allen_cingulate_gyrus_caudal_posterior_part_r",
+   "allen_cingulate_gyrus_rostral_anterior_part_l",
+   "allen_cingulate_gyrus_rostral_anterior_part_r",
+   "allen_cuneus_l",
+   "allen_cuneus_r",
+   "allen_frontal_agranular_insular_cortex_area_fl_l",
+   "allen_frontal_agranular_insular_cortex_area_fl_r",
+   "allen_frontal_operculum_l",
+   "allen_frontal_operculum_r",
+   "allen_frontal_pole_l",
+   "allen_frontal_pole_r",
+   "allen_frontomarginal_gyrus_l",
+   "allen_frontomarginal_gyrus_r",
+   "allen_gyrus_ambiens_l",
+   "allen_gyrus_ambiens_r",
+   "allen_gyrus_rectus_straight_gyrus_l",
+   "allen_gyrus_rectus_straight_gyrus_r",
+   "allen_inferior_frontal_gyrus_opercular_part_l",
+   "allen_inferior_frontal_gyrus_opercular_part_r",
+   "allen_inferior_frontal_gyrus_triangular_part_l",
+   "allen_inferior_frontal_gyrus_triangular_part_r",
+   "allen_inferior_occipital_gyrus_l",
+   "allen_inferior_occipital_gyrus_r",
+   "allen_inferior_temporal_gyrus_l",
+   "allen_inferior_temporal_gyrus_r",
+   "allen_ingulo_parahippocampal_isthmus_l",
+   "allen_ingulo_parahippocampal_isthmus_r",
+   "allen_lateral_occipitotemporal_fusiform_gyrus_occipital_part_l",
+   "allen_lateral_occipitotemporal_fusiform_gyrus_occipital_part_r",
+   "allen_lateral_olfactory_gyrus_l",
+   "allen_lateral_olfactory_gyrus_r",
+   "allen_lateral_orbital_gyrus_l",
+   "allen_lateral_orbital_gyrus_r",
+   "allen_limen_insula_l",
+   "allen_limen_insula_r",
+   "allen_lingual_gyrus_medial_occipitotemporal_gyrus_l",
+   "allen_lingual_gyrus_medial_occipitotemporal_gyrus_r",
+   "allen_long_insular_gyri_l",
+   "allen_long_insular_gyri_r",
+   "allen_medial_orbital_gyrus_l",
+   "allen_medial_orbital_gyrus_r",
+   "allen_middle_frontal_gyrus_l",
+   "allen_middle_frontal_gyrus_r",
+   "allen_middle_temporal_gyrus_l",
+   "allen_middle_temporal_gyrus_r",
+   "allen_occipital_pole_l",
+   "allen_occipital_pole_r",
+   "allen_occipitotemporal_fusiform_gyrus_temporal_part_l",
+   "allen_occipitotemporal_fusiform_gyrus_temporal_part_r",
+   "allen_paracentral_lobule_caudal_part_l",
+   "allen_paracentral_lobule_caudal_part_r",
+   "allen_paracentral_lobule_rostral_part_l",
+   "allen_paracentral_lobule_rostral_part_r",
+   "allen_paracingulate_gyrus_l",
+   "allen_paracingulate_gyrus_r",
+   "allen_parietal_operculum_l",
+   "allen_parietal_operculum_r",
+   "allen_perirhinal_gyrus_rostral_part_of_fugt_l",
+   "allen_perirhinal_gyrus_rostral_part_of_fugt_r",
+   "allen_piriform_region_l",
+   "allen_piriform_region_r",
+   "allen_planum_polare_l",
+   "allen_planum_polare_r",
+   "allen_planum_temporale_l",
+   "allen_planum_temporale_r",
+   "allen_postcentral_gyrus_l",
+   "allen_postcentral_gyrus_r",
+   "allen_posterior_intermediate_orbital_gyrus_l",
+   "allen_posterior_intermediate_orbital_gyrus_r",
+   "allen_posterior_parahippocampal_gyrus_l",
+   "allen_posterior_parahippocampal_gyrus_r",
+   "allen_precuneus_l",
+   "allen_precuneus_r",
+   "allen_primary_motor_cortex_l",
+   "allen_primary_motor_cortex_r",
+   "allen_rostral_gyrus_l",
+   "allen_rostral_gyrus_r",
+   "allen_short_insular_gyri_l",
+   "allen_short_insular_gyri_r",
+   "allen_subcallosal_gyrus_parolfactory_gyrus_l",
+   "allen_subcallosal_gyrus_parolfactory_gyrus_r",
+   "allen_superior_frontal_gyrus_l",
+   "allen_superior_frontal_gyrus_r",
+   "allen_superior_occipital_gyrus_l",
+   "allen_superior_occipital_gyrus_r",
+   "allen_superior_temporal_gyrus_l",
+   "allen_superior_temporal_gyrus_r",
+   "allen_supramarginal_gyrus_l",
+   "allen_supramarginal_gyrus_r",
+   "allen_supraparietal_lobule_l",
+   "allen_supraparietal_lobule_r",
+   "allen_temporal_agranular_insular_cortex_area_tl_l",
+   "allen_temporal_agranular_insular_cortex_area_tl_r",
+   "allen_temporal_pole_l",
+   "allen_temporal_pole_r",
+   "allen_transverse_temporal_gyrus_heschls_gyrus_l",
+   "allen_transverse_temporal_gyrus_heschls_gyrus_r",
+   "angular_gyrus_l",
+   "angular_gyrus_r",
+   "anterior_intermediate_orbital_gyrus_l",
+   "anterior_intermediate_orbital_gyrus_r",
+   "anterior_parahippocampal_gyrus_l",
+   "anterior_parahippocampal_gyrus_r",
+   "cingulate_gyrus_caudal_posterior_part_l",
+   "cingulate_gyrus_caudal_posterior_part_r",
+   "cingulate_gyrus_rostral_anterior_part_l",
+   "cingulate_gyrus_rostral_anterior_part_r",
+   "cuneus_l",
+   "cuneus_r",
+   "frontal_agranular_insular_cortex_area_fl_l",
+   "frontal_agranular_insular_cortex_area_fl_r",
+   "frontal_operculum_l",
+   "frontal_operculum_r",
+   "frontal_pole_l",
+   "frontal_pole_r",
+   "frontomarginal_gyrus_l",
+   "frontomarginal_gyrus_r",
+   "gyrus_ambiens_l",
+   "gyrus_ambiens_r",
+   "gyrus_rectus_straight_gyrus_l",
+   "gyrus_rectus_straight_gyrus_r",
+   "inferior_frontal_gyrus_opercular_part_l",
+   "inferior_frontal_gyrus_opercular_part_r",
+   "inferior_frontal_gyrus_triangular_part_l",
+   "inferior_frontal_gyrus_triangular_part_r",
+   "inferior_occipital_gyrus_l",
+   "inferior_occipital_gyrus_r",
+   "inferior_temporal_gyrus_l",
+   "inferior_temporal_gyrus_r",
+   "ingulo_parahippocampal_isthmus_l",
+   "ingulo_parahippocampal_isthmus_r",
+   "lateral_occipitotemporal_fusiform_gyrus_occipital_part_l",
+   "lateral_occipitotemporal_fusiform_gyrus_occipital_part_r",
+   "lateral_olfactory_gyrus_l",
+   "lateral_olfactory_gyrus_r",
+   "lateral_orbital_gyrus_l",
+   "lateral_orbital_gyrus_r",
+   "limen_insula_l",
+   "limen_insula_r",
+   "lingual_gyrus_medial_occipitotemporal_gyrus_l",
+   "lingual_gyrus_medial_occipitotemporal_gyrus_r",
+   "long_insular_gyri_l",
+   "long_insular_gyri_r",
+   "medial_orbital_gyrus_l",
+   "medial_orbital_gyrus_r",
+   "middle_frontal_gyrus_l",
+   "middle_frontal_gyrus_r",
+   "middle_temporal_gyrus_l",
+   "middle_temporal_gyrus_r",
+   "occipital_pole_l",
+   "occipital_pole_r",
+   "occipitotemporal_fusiform_gyrus_temporal_part_l",
+   "occipitotemporal_fusiform_gyrus_temporal_part_r",
+   "paracentral_lobule_caudal_part_l",
+   "paracentral_lobule_caudal_part_r",
+   "paracentral_lobule_rostral_part_l",
+   "paracentral_lobule_rostral_part_r",
+   "paracingulate_gyrus_l",
+   "paracingulate_gyrus_r",
+   "parietal_operculum_l",
+   "parietal_operculum_r",
+   "perirhinal_gyrus_rostral_part_of_fugt_l",
+   "perirhinal_gyrus_rostral_part_of_fugt_r",
+   "piriform_region_l",
+   "piriform_region_r",
+   "planum_polare_l",
+   "planum_polare_r",
+   "planum_temporale_l",
+   "planum_temporale_r",
+   "postcentral_gyrus_l",
+   "postcentral_gyrus_r",
+   "posterior_intermediate_orbital_gyrus_l",
+   "posterior_intermediate_orbital_gyrus_r",
+   "posterior_parahippocampal_gyrus_l",
+   "posterior_parahippocampal_gyrus_r",
+   "precuneus_l",
+   "precuneus_r",
+   "primary_motor_cortex_l",
+   "primary_motor_cortex_r",
+   "rostral_gyrus_l",
+   "rostral_gyrus_r",
+   "short_insular_gyri_l",
+   "short_insular_gyri_r",
+   "subcallosal_gyrus_parolfactory_gyrus_l",
+   "subcallosal_gyrus_parolfactory_gyrus_r",
+   "superior_frontal_gyrus_l",
+   "superior_frontal_gyrus_r",
+   "superior_occipital_gyrus_l",
+   "superior_occipital_gyrus_r",
+   "superior_temporal_gyrus_l",
+   "superior_temporal_gyrus_r",
+   "supramarginal_gyrus_l",
+   "supramarginal_gyrus_r",
+   "supraparietal_lobule_l",
+   "supraparietal_lobule_r",
+   "temporal_agranular_insular_cortex_area_tl_l",
+   "temporal_agranular_insular_cortex_area_tl_r",
+   "temporal_pole_l",
+   "temporal_pole_r",
+   "transverse_temporal_gyrus_heschls_gyrus_l",
+   "transverse_temporal_gyrus_heschls_gyrus_r"
+  ]
+ },
+ "band": {
+  "w_show_m": 0.00012,
+  "w_hide_m": 0.012
+ },
+ "interior": {
+  "fill_rgb": [
+   0.78,
+   0.66,
+   0.7
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)"
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 4000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "fibro": {
+   "file": "templates/fibro.glb",
+   "tier": "illustrative"
+  },
+  "plate": {
+   "file": "templates/plate.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  },
+  "soma_pyr": {
+   "file": "templates/soma_pyr.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.cortex",
+  "motifs": [
+   {
+    "name": "penetrating_vessel",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.0026
+    ],
+    "pitch_m": 0.0004,
+    "size_m": [
+     0.0026,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "penetrating_arteriole",
+    "orient": "normal",
+    "prob": 1.0,
+    "tilt": 0.05,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "layer_iv_band",
+    "kind": "sheet",
+    "levels": [
+     3
+    ],
+    "at_m": 0.00125,
+    "facing": "out",
+    "protrude": false,
+    "pitch_m": 0.00015,
+    "size_m": [
+     0.00016,
+     0.00016,
+     0.00015
+    ],
+    "template": "plate",
+    "rgb": [
+     0.62,
+     0.52,
+     0.8
+    ],
+    "cell_type": "cortical_layer_iv",
+    "orient": "random",
+    "tilt": 0.15,
+    "jitter": 0.45
+   },
+   {
+    "name": "pia",
+    "kind": "sheet",
+    "levels": [
+     3
+    ],
+    "at_m": 0.0,
+    "facing": "out",
+    "protrude": false,
+    "pitch_m": 0.00015,
+    "size_m": [
+     0.00016,
+     0.00016,
+     2e-05
+    ],
+    "template": "plate",
+    "rgb": [
+     0.92,
+     0.8,
+     0.8
+    ],
+    "cell_type": "pia_mater",
+    "orient": "random",
+    "tilt": 0.15,
+    "jitter": 0.45
+   },
+   {
+    "name": "pyramidal_neuron_ii_iii",
+    "kind": "neuron",
+    "levels": [
+     4
+    ],
+    "pitch_m": 4.6e-05,
+    "rgb": [
+     0.84,
+     0.74,
+     0.96
+    ],
+    "cell_type": "pyramidal_neuron",
+    "prob": 0.72,
+    "tilt": 0.06,
+    "jitter": 0.42,
+    "size_jitter": 0.15,
+    "neuron": {
+     "form": "pyramidal",
+     "soma_m": [
+      1.3e-05,
+      1.3e-05,
+      1.8e-05
+     ],
+     "soma_template": "soma_pyr",
+     "nucleus_d_m": 7.8e-06,
+     "apical_len_m": 0.00028,
+     "apical_r_m": [
+      1.6e-06,
+      4.2e-07
+     ],
+     "tuft_depth_m": 0.00016,
+     "tuft_branches": 4,
+     "oblique_branches": 2,
+     "basal_n": 5,
+     "basal_len_m": 7.2e-05,
+     "basal_r_m": [
+      1.05e-06,
+      2.8e-07
+     ],
+     "axon_len_m": 0.00017,
+     "axon_r_m": 4.2e-07,
+     "rgb": {
+      "dendrite": [
+       0.86,
+       0.78,
+       0.98
+      ],
+      "axon": [
+       0.72,
+       0.64,
+       0.86
+      ],
+      "nucleus": [
+       0.66,
+       0.58,
+       0.88
+      ]
+     }
+    },
+    "d_m": [
+     0.00025,
+     0.00115
+    ]
+   },
+   {
+    "name": "stellate_neuron_iv",
+    "kind": "neuron",
+    "levels": [
+     4
+    ],
+    "pitch_m": 3.8e-05,
+    "rgb": [
+     0.72,
+     0.6,
+     0.92
+    ],
+    "cell_type": "spiny_stellate_neuron",
+    "prob": 0.72,
+    "tilt": 0.08,
+    "jitter": 0.42,
+    "size_jitter": 0.15,
+    "neuron": {
+     "form": "interneuron",
+     "soma_m": [
+      1.1e-05,
+      1.1e-05,
+      1.1e-05
+     ],
+     "soma_template": "ball",
+     "nucleus_d_m": 6.5e-06,
+     "basal_n": 6,
+     "basal_len_m": 4.6e-05,
+     "basal_r_m": [
+      8.2e-07,
+      2.4e-07
+     ],
+     "axon_len_m": 7.5e-05,
+     "axon_r_m": 3.5e-07,
+     "rgb": {
+      "dendrite": [
+       0.76,
+       0.66,
+       0.94
+      ],
+      "axon": [
+       0.66,
+       0.58,
+       0.84
+      ],
+      "nucleus": [
+       0.62,
+       0.54,
+       0.84
+      ]
+     }
+    },
+    "d_m": [
+     0.00115,
+     0.0014
+    ]
+   },
+   {
+    "name": "pyramidal_neuron_v",
+    "kind": "neuron",
+    "levels": [
+     4
+    ],
+    "pitch_m": 6.2e-05,
+    "rgb": [
+     0.78,
+     0.66,
+     0.96
+    ],
+    "cell_type": "betz_like_pyramidal_neuron",
+    "prob": 0.68,
+    "tilt": 0.06,
+    "jitter": 0.4,
+    "size_jitter": 0.15,
+    "neuron": {
+     "form": "pyramidal",
+     "soma_m": [
+      2.2e-05,
+      2.2e-05,
+      2.9e-05
+     ],
+     "soma_template": "soma_pyr",
+     "nucleus_d_m": 1.3e-05,
+     "apical_len_m": 0.00054,
+     "apical_r_m": [
+      2.3e-06,
+      5.2e-07
+     ],
+     "tuft_depth_m": 0.00018,
+     "tuft_branches": 4,
+     "oblique_branches": 3,
+     "basal_n": 6,
+     "basal_len_m": 0.000105,
+     "basal_r_m": [
+      1.35e-06,
+      3.5e-07
+     ],
+     "axon_len_m": 0.00024,
+     "axon_r_m": 5.5e-07,
+     "rgb": {
+      "dendrite": [
+       0.82,
+       0.72,
+       0.97
+      ],
+      "axon": [
+       0.68,
+       0.6,
+       0.84
+      ],
+      "nucleus": [
+       0.64,
+       0.56,
+       0.86
+      ]
+     }
+    },
+    "d_m": [
+     0.0014,
+     0.002
+    ]
+   },
+   {
+    "name": "pyramidal_neuron_vi",
+    "kind": "neuron",
+    "levels": [
+     4
+    ],
+    "pitch_m": 4.8e-05,
+    "rgb": [
+     0.8,
+     0.7,
+     0.94
+    ],
+    "cell_type": "pyramidal_neuron",
+    "prob": 0.65,
+    "tilt": 0.1,
+    "jitter": 0.42,
+    "size_jitter": 0.15,
+    "neuron": {
+     "form": "pyramidal",
+     "soma_m": [
+      1.4e-05,
+      1.4e-05,
+      1.9e-05
+     ],
+     "soma_template": "soma_pyr",
+     "nucleus_d_m": 8.4e-06,
+     "apical_len_m": 0.00024,
+     "apical_r_m": [
+      1.5e-06,
+      4e-07
+     ],
+     "tuft_depth_m": 0.0012,
+     "tuft_branches": 4,
+     "oblique_branches": 2,
+     "basal_n": 4,
+     "basal_len_m": 6.5e-05,
+     "basal_r_m": [
+      9.5e-07,
+      2.6e-07
+     ],
+     "axon_len_m": 0.0002,
+     "axon_r_m": 4.2e-07,
+     "rgb": {
+      "dendrite": [
+       0.84,
+       0.74,
+       0.96
+      ],
+      "axon": [
+       0.7,
+       0.62,
+       0.84
+      ],
+      "nucleus": [
+       0.65,
+       0.57,
+       0.86
+      ]
+     }
+    },
+    "d_m": [
+     0.002,
+     0.0025
+    ]
+   },
+   {
+    "name": "interneuron",
+    "kind": "neuron",
+    "levels": [
+     4
+    ],
+    "pitch_m": 6.4e-05,
+    "rgb": [
+     0.74,
+     0.56,
+     0.9
+    ],
+    "cell_type": "cortical_interneuron",
+    "prob": 0.68,
+    "tilt": 0.08,
+    "jitter": 0.44,
+    "size_jitter": 0.15,
+    "neuron": {
+     "form": "interneuron",
+     "soma_m": [
+      1.05e-05,
+      1.05e-05,
+      1.05e-05
+     ],
+     "soma_template": "ball",
+     "nucleus_d_m": 6.2e-06,
+     "basal_n": 6,
+     "basal_len_m": 4.6e-05,
+     "basal_r_m": [
+      8e-07,
+      2.4e-07
+     ],
+     "axon_len_m": 8e-05,
+     "axon_r_m": 3.5e-07,
+     "rgb": {
+      "dendrite": [
+       0.78,
+       0.62,
+       0.92
+      ],
+      "axon": [
+       0.68,
+       0.54,
+       0.82
+      ],
+      "nucleus": [
+       0.6,
+       0.5,
+       0.82
+      ]
+     }
+    },
+    "d_m": [
+     0.00018,
+     0.0025
+    ]
+   },
+   {
+    "name": "astrocyte",
+    "kind": "neuron",
+    "levels": [
+     4
+    ],
+    "pitch_m": 6.2e-05,
+    "rgb": [
+     0.46,
+     0.78,
+     0.68
+    ],
+    "cell_type": "astrocyte",
+    "prob": 0.75,
+    "tilt": 0.08,
+    "jitter": 0.44,
+    "size_jitter": 0.15,
+    "neuron": {
+     "form": "astrocyte",
+     "soma_m": [
+      1e-05,
+      1e-05,
+      1e-05
+     ],
+     "soma_template": "ball",
+     "nucleus_d_m": 5.8e-06,
+     "basal_n": 7,
+     "basal_len_m": 4.6e-05,
+     "basal_r_m": [
+      9e-07,
+      2.6e-07
+     ],
+     "cap_lattice": "capillary",
+     "cap_pitch_m": 8.2e-05,
+     "cap_jitter": 0.35,
+     "cap_r_m": 3.5e-06,
+     "rgb": {
+      "dendrite": [
+       0.5,
+       0.82,
+       0.72
+      ],
+      "endfoot": [
+       0.42,
+       0.76,
+       0.64
+      ],
+      "nucleus": [
+       0.36,
+       0.62,
+       0.56
+      ]
+     }
+    },
+    "d_m": [
+     5e-05,
+     0.03
+    ]
+   },
+   {
+    "name": "oligodendrocyte",
+    "kind": "neuron",
+    "levels": [
+     4
+    ],
+    "pitch_m": 4.4e-05,
+    "rgb": [
+     0.48,
+     0.76,
+     0.84
+    ],
+    "cell_type": "oligodendrocyte",
+    "prob": 0.65,
+    "tilt": 0.08,
+    "jitter": 0.44,
+    "size_jitter": 0.15,
+    "neuron": {
+     "form": "oligodendrocyte",
+     "soma_m": [
+      8e-06,
+      8e-06,
+      8e-06
+     ],
+     "soma_template": "ball",
+     "nucleus_d_m": 5e-06,
+     "basal_n": 4,
+     "basal_len_m": 3.2e-05,
+     "basal_r_m": [
+      5.2e-07,
+      2e-07
+     ],
+     "rgb": {
+      "dendrite": [
+       0.54,
+       0.8,
+       0.88
+      ],
+      "nucleus": [
+       0.38,
+       0.6,
+       0.7
+      ]
+     }
+    },
+    "d_m": [
+     0.0004,
+     0.03
+    ]
+   },
+   {
+    "name": "microglia",
+    "kind": "neuron",
+    "levels": [
+     4
+    ],
+    "pitch_m": 8.4e-05,
+    "rgb": [
+     0.88,
+     0.74,
+     0.42
+    ],
+    "cell_type": "microglia",
+    "prob": 0.7,
+    "tilt": 0.08,
+    "jitter": 0.44,
+    "size_jitter": 0.15,
+    "neuron": {
+     "form": "microglia",
+     "soma_m": [
+      6.5e-06,
+      5.2e-06,
+      9.5e-06
+     ],
+     "soma_template": "ball",
+     "nucleus_d_m": 4e-06,
+     "basal_n": 4,
+     "basal_len_m": 4e-05,
+     "basal_r_m": [
+      4.2e-07,
+      1.5e-07
+     ],
+     "rgb": {
+      "dendrite": [
+       0.92,
+       0.78,
+       0.48
+      ],
+      "nucleus": [
+       0.7,
+       0.58,
+       0.34
+      ]
+     }
+    },
+    "d_m": [
+     8e-05,
+     0.03
+    ]
+   },
+   {
+    "name": "white_matter_axon",
+    "kind": "fibre",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0026,
+     0.03
+    ],
+    "pitch_m": 1.6e-05,
+    "radius_m": 2.4999999999999998e-06,
+    "seg_m": 0.001,
+    "rgb": [
+     0.96,
+     0.95,
+     0.9
+    ],
+    "cell_type": "myelinated_axon",
+    "prob": 1.0
+   },
+   {
+    "name": "capillary",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.03
+    ],
+    "pitch_m": 8.2e-05,
+    "radius_m": 3.5e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.0006077,
+      "male": 0.0006996
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "brain_grey_matter"
+    }
+   },
+   {
+    "name": "arteriole",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.03
+    ],
+    "pitch_m": 0.000656,
+    "size_m": [
+     0.0016,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.8,
+     0.12,
+     0.14
+    ],
+    "cell_type": "arteriole",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "venule",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.03
+    ],
+    "pitch_m": 0.000656,
+    "size_m": [
+     0.0016,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.42,
+     0.22,
+     0.52
+    ],
+    "cell_type": "venule",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "outer_coat_fibroblast",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     5e-05
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     5e-05,
+     1e-05,
+     2.4999999999999998e-06
+    ],
+    "template": "fibro",
+    "rgb": [
+     0.92,
+     0.88,
+     0.8
+    ],
+    "cell_type": "fibroblast",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.3,
+    "lattice": "outer_coat_fibroblast_fb"
+   },
+   {
+    "name": "outer_coat_fibroblast_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     5e-05
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     1.2e-05,
+     4e-06,
+     3.3999999999999996e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "fibroblast_nucleus",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.1,
+    "lattice": "outer_coat_fibroblast_fb"
+   }
+  ]
+ },
+ "children": [
+  "tissue.cortex.l4"
+ ],
+ "source_ids": [
+  "Lauwers et al. 2008 NeuroImage 39:936-948 (human cortical microvasculature ~500 mm/mm^3; illustrative lattice)",
+  "Fischl & Dale 2000 PNAS 97:11050 (cortical thickness ~2.5 mm)",
+  "Wagstyl et al. 2020 PLoS Biol 18:e3000678 (BigBrain human cortical layer thicknesses)",
+  "von Bartheld et al. 2016 J Comp Neurol 524:3865 Tables 2-3 (human GM neuron/glia densities, Pelvig 2008 oligo 75.1% / astro 18.8% / micro 5.8%)",
+  "Spruston 2008 Nat Rev Neurosci 9:206 & Mohan et al. 2015 Cereb Cortex 25:4839 (human pyramidal dendrite morphology)",
+  "DeFelipe & Farinas 1992 Prog Neurobiol 39:563 & Markram et al. 2004 Nat Rev Neurosci 5:793 (~80% excitatory / ~20% GABAergic interneurons)",
+  "Torres-Platas et al. 2014 J Neuroinflammation 11:12 (human cortical microglia ramified morphology)"
+ ],
+ "parameters": {
+  "cortical_thickness_mm": {
+   "value": 2.5
+  },
+  "pyramidal_l23_soma_um": {
+   "value": 13
+  },
+  "pyramidal_l5_soma_um": {
+   "value": 22
+  },
+  "neuron_density_per_mm3": {
+   "value": "20000-40000"
+  },
+  "gm_glia_neuron_ratio": {
+   "value": 1.4
+  },
+  "gm_glia_pct_oligo_astro_micro": {
+   "value": [
+    75.1,
+    18.8,
+    5.8
+   ]
+  },
+  "excitatory_inhibitory_pct": {
+   "value": [
+    80,
+    20
+   ]
+  }
+ },
+ "notes": "Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

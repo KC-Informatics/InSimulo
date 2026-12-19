@@ -1,0 +1,390 @@
+{
+  "source": "engine/crates/body-core/src/conservation_bus.rs",
+  "sourceSHA256": "d224059a9acf5ce97f7e25603bae3dad95956a6e9b71ba0a4b9c5f7dee31609f",
+  "stocks": {
+    "urea_tbw_delta_mmol": {
+      "transfer": "d_urea_mmol",
+      "unit": "mmol urea relative to reference",
+      "owners": [
+        "Hepatic",
+        "Renal"
+      ],
+      "omittedZero": true
+    },
+    "amino_acid_ecf_delta_mmol": {
+      "transfer": "d_amino_acid_ecf_mmol",
+      "unit": "mmol alpha-amino N relative to reference",
+      "owners": [
+        "Metabolism",
+        "Hepatic"
+      ],
+      "omittedZero": true
+    },
+    "muscle_protein_delta_kg": {
+      "transfer": "d_muscle_protein_kg",
+      "unit": "kg dry protein relative to reference",
+      "owners": [
+        "Metabolism"
+      ],
+      "omittedZero": true
+    },
+    "adipose_tg_delta_kg": {
+      "transfer": "d_adipose_tg_kg",
+      "unit": "kg anhydrous triglyceride relative to reference",
+      "owners": [
+        "Metabolism"
+      ],
+      "omittedZero": true
+    },
+    "po4_ecf_delta_mmol": {
+      "transfer": "d_po4_ecf_mmol",
+      "unit": "mmol po4_ecf relative to reference",
+      "owners": [
+        "AcidBase",
+        "Fluid",
+        "Renal"
+      ],
+      "omittedZero": true
+    },
+    "po4_icf_delta_mmol": {
+      "transfer": "d_po4_icf_mmol",
+      "unit": "mmol po4_icf relative to reference",
+      "owners": [
+        "AcidBase"
+      ],
+      "omittedZero": true
+    },
+    "mg_ecf_delta_mmol": {
+      "transfer": "d_mg_ecf_mmol",
+      "unit": "mmol mg_ecf relative to reference",
+      "owners": [
+        "AcidBase",
+        "Fluid",
+        "Renal"
+      ],
+      "omittedZero": true
+    },
+    "mg_icf_delta_mmol": {
+      "transfer": "d_mg_icf_mmol",
+      "unit": "mmol mg_icf relative to reference",
+      "owners": [
+        "AcidBase"
+      ],
+      "omittedZero": true
+    },
+    "ca_ecf_delta_mmol": {
+      "transfer": "d_ca_ecf_mmol",
+      "unit": "mmol ca_ecf relative to reference",
+      "owners": [
+        "Fluid",
+        "Renal"
+      ],
+      "omittedZero": true
+    },
+    "plasma_volume_l": {
+      "transfer": "d_water_plasma_l",
+      "unit": "L of intravascular plasma",
+      "owners": [
+        "Fluid",
+        "Renal",
+        "Pulmonary",
+        "Haemostasis"
+      ],
+      "omittedZero": false
+    },
+    "interstitial_volume_l": {
+      "transfer": "d_water_isf_l",
+      "unit": "L of non-pulmonary interstitial fluid",
+      "owners": [
+        "Fluid",
+        "Pulmonary"
+      ],
+      "omittedZero": false
+    },
+    "intracellular_volume_l": {
+      "transfer": "d_water_icf_l",
+      "unit": "L of cellular water (excludes separately tracked erythrocytes)",
+      "owners": [
+        "Fluid",
+        "Renal"
+      ],
+      "omittedZero": false
+    },
+    "rbc_volume_l": {
+      "transfer": "d_rbc_l",
+      "unit": "L of packed erythrocytes",
+      "owners": [
+        "Haemostasis"
+      ],
+      "omittedZero": false
+    },
+    "extravascular_lung_water_l": {
+      "transfer": "d_evlw_l",
+      "unit": "L of lung water, excluded from the other ISF stock",
+      "owners": [
+        "Fluid",
+        "Pulmonary"
+      ],
+      "omittedZero": false
+    },
+    "sodium_ecf_mmol": {
+      "transfer": "d_na_ecf_mmol",
+      "unit": "mmol extracellular sodium",
+      "owners": [
+        "Fluid",
+        "Renal",
+        "Haemostasis"
+      ],
+      "omittedZero": false
+    },
+    "potassium_ecf_mmol": {
+      "transfer": "d_k_ecf_mmol",
+      "unit": "mmol extracellular potassium",
+      "owners": [
+        "AcidBase",
+        "Fluid",
+        "Renal",
+        "Haemostasis"
+      ],
+      "omittedZero": false
+    },
+    "potassium_icf_mmol": {
+      "transfer": "d_k_icf_mmol",
+      "unit": "mmol intracellular potassium",
+      "owners": [
+        "AcidBase"
+      ],
+      "omittedZero": false
+    },
+    "chloride_ecf_mmol": {
+      "transfer": "d_cl_ecf_mmol",
+      "unit": "mmol extracellular chloride",
+      "owners": [
+        "Fluid",
+        "Renal",
+        "AcidBase",
+        "Haemostasis"
+      ],
+      "omittedZero": false
+    },
+    "albumin_plasma_g": {
+      "transfer": "d_albumin_g",
+      "unit": "g plasma albumin",
+      "owners": [
+        "Fluid",
+        "Renal",
+        "Hepatic",
+        "Haemostasis"
+      ],
+      "omittedZero": false
+    },
+    "albumin_isf_delta_g": {
+      "transfer": "d_albumin_isf_g",
+      "unit": "g interstitial albumin relative to the reference inventory",
+      "owners": [
+        "Fluid"
+      ],
+      "omittedZero": true
+    },
+    "chylomicron_tg_plasma_delta_mmol": {
+      "transfer": "d_cm_tg_mmol",
+      "unit": "mmol dietary chylomicron triglyceride in plasma",
+      "owners": [
+        "Metabolism"
+      ],
+      "omittedZero": true
+    },
+    "scfa_portal_delta_mmol": {
+      "transfer": "d_scfa_mmol",
+      "unit": "mmol portal acetate, propionate and residual butyrate",
+      "owners": [
+        "Metabolism",
+        "Hepatic"
+      ],
+      "omittedZero": true
+    },
+    "glucose_ecf_mmol": {
+      "transfer": "d_glucose_mmol",
+      "unit": "mmol extracellular glucose",
+      "owners": [
+        "Metabolism",
+        "Renal",
+        "Hepatic"
+      ],
+      "omittedZero": false
+    },
+    "glucose_tissue_delta_mmol": {
+      "transfer": "d_glucose_tissue_mmol",
+      "unit": "mmol slow tissue glucose relative to basal, separate from glycogen",
+      "owners": [
+        "Metabolism"
+      ],
+      "omittedZero": true
+    },
+    "liver_glycogen_mmol": {
+      "transfer": "d_liver_glycogen_mmol",
+      "unit": "mmol glucose equivalents in liver",
+      "owners": [
+        "Metabolism",
+        "Hepatic"
+      ],
+      "omittedZero": false
+    },
+    "muscle_glycogen_mmol": {
+      "transfer": "d_muscle_glycogen_mmol",
+      "unit": "mmol glucose equivalents in muscle",
+      "owners": [
+        "Metabolism"
+      ],
+      "omittedZero": false
+    },
+    "ketone_ecf_mmol": {
+      "transfer": "d_ketone_mmol",
+      "unit": "mmol extracellular ketone equivalents",
+      "owners": [
+        "Metabolism",
+        "Hepatic",
+        "Renal"
+      ],
+      "omittedZero": false
+    },
+    "lactate_ecf_mmol": {
+      "transfer": "d_lactate_mmol",
+      "unit": "mmol extracellular lactate",
+      "owners": [
+        "Metabolism",
+        "Hepatic"
+      ],
+      "omittedZero": false
+    },
+    "nefa_ecf_mmol": {
+      "transfer": "d_nefa_mmol",
+      "unit": "mmol extracellular nonesterified fatty acids",
+      "owners": [
+        "Metabolism",
+        "Hepatic"
+      ],
+      "omittedZero": false
+    },
+    "insulin_plasma_pmol": {
+      "transfer": "d_insulin_pmol",
+      "unit": "pmol circulating insulin",
+      "owners": [
+        "Metabolism"
+      ],
+      "omittedZero": false
+    },
+    "glucagon_plasma_pmol": {
+      "transfer": "d_glucagon_pmol",
+      "unit": "pmol circulating glucagon",
+      "owners": [
+        "Metabolism"
+      ],
+      "omittedZero": false
+    },
+    "hco3_ecf_mmol": {
+      "transfer": "d_hco3_ecf_mmol",
+      "unit": "mmol extracellular bicarbonate",
+      "owners": [
+        "AcidBase",
+        "Renal",
+        "Haemostasis"
+      ],
+      "omittedZero": false
+    },
+    "ammonia_plasma_umol": {
+      "transfer": "d_ammonia_umol",
+      "unit": "umol plasma ammonia",
+      "owners": [
+        "Hepatic",
+        "Renal"
+      ],
+      "omittedZero": false
+    },
+    "bilirubin_plasma_umol": {
+      "transfer": "d_bilirubin_umol",
+      "unit": "umol plasma bilirubin",
+      "owners": [
+        "Hepatic"
+      ],
+      "omittedZero": false
+    },
+    "clotting_factors_2_7_9_10_frac": {
+      "transfer": "d_clotting_factor_frac",
+      "unit": "fraction of reference factor activity, not a mass",
+      "owners": [
+        "Haemostasis"
+      ],
+      "omittedZero": false
+    },
+    "hepatic_synthetic_reserve": {
+      "transfer": "d_hepatic_reserve",
+      "unit": "fraction of synthetic capacity, not a mass",
+      "owners": [
+        "Hepatic"
+      ],
+      "omittedZero": false
+    },
+    "paco2_mmhg": {
+      "transfer": "d_paco2_mmhg",
+      "unit": "mmHg respiratory boundary, not a conserved stock",
+      "owners": [
+        "Pulmonary"
+      ],
+      "omittedZero": false
+    },
+    "pao2_mmhg": {
+      "transfer": "d_pao2_mmhg",
+      "unit": "mmHg respiratory boundary, not a conserved stock",
+      "owners": [
+        "Pulmonary"
+      ],
+      "omittedZero": false
+    },
+    "svr_log": {
+      "transfer": "svr_log_delta",
+      "unit": "ln systemic resistance relative to reference",
+      "owners": [
+        "Circulation",
+        "Fluid",
+        "Metabolism",
+        "Hepatic"
+      ],
+      "omittedZero": false
+    },
+    "pvr_log": {
+      "transfer": "pvr_log_delta",
+      "unit": "ln pulmonary resistance relative to reference",
+      "owners": [
+        "Pulmonary",
+        "Circulation"
+      ],
+      "omittedZero": false
+    },
+    "contractility_log": {
+      "transfer": "contractility_log_delta",
+      "unit": "ln pump drive relative to reference",
+      "owners": [
+        "Circulation",
+        "Metabolism"
+      ],
+      "omittedZero": false
+    },
+    "r_aff_log": {
+      "transfer": "r_aff_log_delta",
+      "unit": "ln afferent resistance relative to reference",
+      "owners": [
+        "Renal"
+      ],
+      "omittedZero": false
+    },
+    "r_eff_log": {
+      "transfer": "r_eff_log_delta",
+      "unit": "ln efferent resistance relative to reference",
+      "owners": [
+        "Renal"
+      ],
+      "omittedZero": false
+    }
+  }
+}

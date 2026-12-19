@@ -1,0 +1,266 @@
+{
+ "contract": "0.3.2",
+ "id": "heart.l5.organelles_and_capillary_lumen",
+ "version": 3,
+ "level": 5,
+ "mode": "tile",
+ "label": "Inside the heart muscle cell",
+ "tile_edge_m": 1.2e-05,
+ "applies_to": {
+  "ontology": [
+   "UBERON:0002084"
+  ],
+  "structure_ids": [
+   "ventricle_l",
+   "heart_ventricle_l"
+  ]
+ },
+ "band": {
+  "w_show_m": 1e-06,
+  "w_hide_m": 6e-05
+ },
+ "interior": {
+  "fill_rgb": [
+   0.2,
+   0.08,
+   0.09
+  ],
+  "fog_frac": 0.5,
+  "note": "sarcoplasm / myocardial interior (linear RGB)"
+ },
+ "overlay": true,
+ "overhang_m": 1.2e-06,
+ "lattices": [
+  {
+   "id": 0,
+   "spacing_m": 1.2e-05,
+   "margin_cells": 0,
+   "note": "tile grid"
+  },
+  {
+   "id": 1,
+   "spacing_m": 0.00192,
+   "margin_cells": 0,
+   "seed_generator_id": "heart.l4.cardiomyocyte_and_capillary",
+   "note": "SHARED tissue blocks of the L4 generator: the cells (position, frame, length, seed) whose inside this generator fills; not drawn here"
+  },
+  {
+   "id": 2,
+   "spacing_m": 0.00192,
+   "margin_cells": 0,
+   "seed_generator_id": "heart.l4.cardiomyocyte_and_capillary",
+   "note": "SHARED (cell columns of L4)"
+  },
+  {
+   "id": 3,
+   "spacing_m": 0.00192,
+   "margin_cells": 0,
+   "seed_generator_id": "heart.l4.cardiomyocyte_and_capillary",
+   "note": "SHARED (rows of L4)"
+  },
+  {
+   "id": 4,
+   "spacing_m": null,
+   "margin_cells": 0,
+   "note": "per cell: the sarcomere lattice in cell coordinates (Z-lines every sarcomere length along the fibre, lanes across, rows along the sheet normal), phase from the cell seed (streams 9, 10, 11); element seed = sub_seed^4(cell seed, kind, lane, row, Z-line)"
+  }
+ ],
+ "needs": {
+  "fields": [
+   "wall_depth",
+   "fibre_dir",
+   "signed_distance"
+  ],
+  "tissue": true
+ },
+ "uses_state": [],
+ "budget": {
+  "max_instances": 6000,
+  "max_bytes": 600000,
+  "max_generate_ms": 8,
+  "note": "max_generate_ms is the target of the production (Rust/WASM) port; the Python reference is checked against reference_generate_ms",
+  "reference_generate_ms": 4000
+ },
+ "reference_generate_ms": 4000,
+ "parameters": {
+  "sarcomere_length_um": {
+   "value": 2.1,
+   "range": [
+    1.9,
+    2.3
+   ],
+   "unit": "um",
+   "record": "data/routes/heart/records.json#l5.sarcomere.length_operating_range"
+  },
+  "myofibril_diameter_um": {
+   "value": 1.0,
+   "range": [
+    0.8,
+    1.5
+   ],
+   "unit": "um",
+   "record": "data/routes/heart/records.json#l5.myofibril.diameter",
+   "note": "height of a myofibril row (along the sheet normal); its width is solved (structural.myofibril_width_um)"
+  },
+  "myofibril_volume_fraction_pct": {
+   "value": 59,
+   "range": [
+    57,
+    61
+   ],
+   "unit": "%",
+   "record": "data/routes/heart/records.json#l5.cardiomyocyte.vol_frac_myofibrils"
+  },
+  "mitochondria_volume_fraction_pct": {
+   "value": 23,
+   "range": [
+    22,
+    25
+   ],
+   "unit": "%",
+   "record": "data/routes/heart/records.json#l5.cardiomyocyte.vol_frac_mitochondria"
+  },
+  "ttubule_diameter_um": {
+   "value": 0.38,
+   "range": [
+    0.36,
+    0.4
+   ],
+   "unit": "um",
+   "record": "data/routes/heart/records.json#l5.ttubule.diameter_human"
+  },
+  "ttubule_volume_fraction_pct": {
+   "value": 1.5,
+   "range": [
+    1.0,
+    3.6
+   ],
+   "unit": "%",
+   "record": "data/routes/heart/records.json#l5.cardiomyocyte.vol_frac_ttubules"
+  },
+  "mitochondria_per_cell": {
+   "value": 6000,
+   "range": [
+    5000,
+    10000
+   ],
+   "unit": "mitochondria/cell",
+   "record": "data/routes/heart/records.json#l5.mitochondrion.count_per_cardiomyocyte",
+   "note": "not an input: the test reports the count the packing gives against it"
+  }
+ },
+ "structural": {
+  "myofibrils_per_mito_lane": {
+   "value": 2,
+   "unit": "count",
+   "reason": "across the sheet direction the lanes repeat as 2 myofibrils then 1 mitochondrion column. With 1 the mitochondria come out about 0.55 um wide and number about 3 x the per-cell record; with 2 they are about 1.1 um wide and about 9000 per cell (record 5000 to 10000)"
+  },
+  "element_gap_um": {
+   "value": 0.03,
+   "unit": "um",
+   "reason": "gap between neighbouring myofibrils / mitochondria (cytosol, SR not modelled); artist's choice"
+  },
+  "mito_length_fraction": {
+   "value": 0.8,
+   "unit": "of the sarcomere length",
+   "reason": "an interfibrillar mitochondrion spans one sarcomere between Z-lines; 0.8 leaves 0.42 um at the Z-line for the T-tubule (0.38 um)"
+  },
+  "subsarcolemmal_margin_um": {
+   "value": 0.1,
+   "unit": "um",
+   "reason": "no element closer than this to the cell surface (the sarcolemma is about 10 nm; the rest is room for the shading); illustrative"
+  },
+  "nucleus_clearance_um": {
+   "value": 0.3,
+   "unit": "um",
+   "reason": "no element closer than this to a nucleus; illustrative"
+  },
+  "myofibril_width_um": {
+   "value": 1.0,
+   "unit": "um",
+   "calibrated_to": "data/routes/heart/records.json#l5.myofibril.diameter",
+   "reason": "= the myofibril diameter record (written by templates/make_templates.py): a myofibril is a 1 x 1 um rounded-square rod"
+  },
+  "mito_width_um": {
+   "value": 1.100106,
+   "unit": "um",
+   "calibrated_to": "data/routes/heart/records.json#l5.cardiomyocyte.vol_frac_mitochondria",
+   "reason": "solved by templates/make_templates.py so that mitochondria : myofibrils in the lattice = 23 : 59 (the two records). Both shares at once are not reachable with rounded shapes and clear Z-lines; the lattice gives about 56 % and 22 % (the test reports them)"
+  },
+  "lane_period_um": {
+   "value": 3.190106,
+   "unit": "um",
+   "reason": "solved by templates/make_templates.py: myofibrils_per_mito_lane x (myofibril width + gap) + mito width + gap"
+  },
+  "ttubule_keep_probability": {
+   "value": 0.886051,
+   "unit": "probability",
+   "calibrated_to": "data/routes/heart/records.json#l5.cardiomyocyte.vol_frac_ttubules",
+   "reason": "solved by templates/make_templates.py: a T-tubule piece sits at every Z-line of every mitochondrion lane with this probability, so the T-tubule share of the lattice volume equals the record"
+  },
+  "a_band_um": {
+   "value": 1.6,
+   "unit": "um",
+   "reason": "A-band width (thick filament length) drawn on the sarcomere by the shader; textbook vertebrate value, illustrative until the muscle route records (data/routes/muscle) are reviewed"
+  },
+  "z_disc_um": {
+   "value": 0.1,
+   "unit": "um",
+   "reason": "Z-disc thickness drawn by the shader (cardiac about 100 nm, muscle route draft value, illustrative)"
+  },
+  "cristae_spacing_um": {
+   "value": 0.1,
+   "unit": "um",
+   "reason": "stripes across a mitochondrion drawn by the shader; illustrative, no record"
+  }
+ },
+ "templates": {
+  "sarcomere_prism": {
+   "file": "templates/sarcomere_prism.glb",
+   "made_by": "templates/make_templates.py (rounded superellipse, unit length Z-disc to Z-disc)",
+   "tier": "illustrative"
+  },
+  "mitochondrion": {
+   "file": "templates/mitochondrion.glb",
+   "made_by": "templates/make_templates.py (rounded interfibrillar ellipsoid)",
+   "tier": "illustrative"
+  },
+  "nucleus_spheroid": {
+   "file": "templates/nucleus_spheroid.glb",
+   "made_by": "templates/make_templates.py (the same spheroid as the L4 generator; not drawn here, its volume sizes the nucleus the organelles keep out of)",
+   "tier": "illustrative"
+  }
+ },
+ "batches": [
+  {
+   "name": "sarcomere_prism",
+   "primitive": "mesh",
+   "child": null,
+   "note": "one sarcomere of one myofibril (Z-line to Z-line); params: class 32, A-band / sarcomere, Z-disc / sarcomere, depth u"
+  },
+  {
+   "name": "mitochondrion",
+   "primitive": "mesh",
+   "child": null,
+   "note": "interfibrillar mitochondrion; params: class 33, cristae count, 0, depth u"
+  },
+  {
+   "name": "ttubule",
+   "primitive": "tube",
+   "child": null,
+   "note": "T-tubule piece across one row at a Z-line; params: class 35, 0, depth u, length"
+  }
+ ],
+ "children": [],
+ "source_ids": [
+  "l5.sarcomere.length_operating_range",
+  "l5.myofibril.diameter",
+  "l5.cardiomyocyte.vol_frac_myofibrils",
+  "l5.cardiomyocyte.vol_frac_mitochondria",
+  "l5.ttubule.diameter_human",
+  "l5.cardiomyocyte.vol_frac_ttubules",
+  "l5.mitochondrion.count_per_cardiomyocyte",
+  "l5.cardiomyocyte.vol_frac_nucleus",
+  "l5.cardiomyocyte.nuclearity_mononucleated"
+ ]
+}

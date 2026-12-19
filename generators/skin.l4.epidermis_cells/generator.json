@@ -1,0 +1,373 @@
+{
+ "contract": "0.3.2",
+ "id": "skin.l4.epidermis_cells",
+ "version": 1,
+ "level": 4,
+ "tile_edge_m": 0.00016,
+ "applies_to": {
+  "structure_ids": [
+   "skin"
+  ],
+  "uberon": [
+   "UBERON:0002097"
+  ],
+  "note": "Cellular-scale (160 um tiles) epidermis and papillary dermis: stratified keratinocytes (basal, spinous, granular, corneocyte), melanocytes (count invariant with melanin_level; melanin_level drives pigment and melanosome packaging), Langerhans cells (site-specific densities), undulating basement membrane sheet, and shared dermal papillary capillary loops with single-file RBCs."
+ },
+ "uses_fields": [
+  {
+   "name": "signed_distance",
+   "of": "skin",
+   "role": "outer skin surface (signed_distance = 0), skin depth = -signed_distance, outward normal"
+  },
+  {
+   "name": "skin_site",
+   "of": "skin",
+   "role": "anatomical body-site class (1..20, nearest-node lookup) governing layer thicknesses, rete ridges, melanocyte/Langerhans/capillary densities"
+  }
+ ],
+ "uses_state": [
+  "skin"
+ ],
+ "lattices": [
+  {
+   "id": 1,
+   "spacing_m": 8e-05,
+   "role": "Basement membrane sheet patches (80 um x 80 um, undulating with DEJ rete ridges)."
+  },
+  {
+   "id": 2,
+   "spacing_m": 0.0001,
+   "seed_generator_id": "skin.l4.epidermis_cells",
+   "role": "SHARED dermal papilla / capillary loop surface lattice (100 loops/mm^2 capacity), identical to skin.l3.layers_and_appendages."
+  },
+  {
+   "id": 3,
+   "spacing_m": 1e-05,
+   "role": "Basal keratinocyte surface lattice (10 um pitch on basement membrane)."
+  },
+  {
+   "id": 4,
+   "spacing_m": 2.5e-05,
+   "role": "Melanocyte surface lattice (25 um pitch -> 1600/mm^2 capacity; existence strictly independent of melanin_level)."
+  },
+  {
+   "id": 5,
+   "spacing_m": 1.8e-05,
+   "role": "Spinous keratinocyte surface lattice (18 um pitch, stacked tiers spanning viable spinous compartment)."
+  },
+  {
+   "id": 6,
+   "spacing_m": 4e-05,
+   "role": "Langerhans cell surface lattice (40 um pitch -> 625/mm^2 capacity; Berman 1983 densities)."
+  },
+  {
+   "id": 7,
+   "spacing_m": 2.6e-05,
+   "role": "Granular keratinocyte surface lattice (26 um pitch, 2 tiers beneath stratum corneum)."
+  },
+  {
+   "id": 8,
+   "spacing_m": 3.2e-05,
+   "role": "Corneocyte squame surface lattice (32 um pitch, stacked layers across stratum corneum)."
+  }
+ ],
+ "parameters": {
+  "basal_keratinocyte_diameter_um": {
+   "value": 10.0,
+   "unit": "um",
+   "record": "data/routes/skin/records.json#l4.keratinocyte.basal_diameter",
+   "tier": "illustrative",
+   "verified": false,
+   "source_note": "Sauermann et al. (2002), Skin Res Technol (PMID:12005120); Liao/Sun HGM (PMC7894538, PMID:31747129); unverified secondary/textbook value"
+  },
+  "spinous_keratinocyte_diameter_um": {
+   "value": 18.0,
+   "unit": "um",
+   "record": "data/routes/skin/records.json#l4.keratinocyte.spinous_diameter",
+   "tier": "illustrative",
+   "verified": false,
+   "source_note": "Lagarrigue et al. (2012), Exp Dermatol (PMID:22417304); in vivo RCM morphometry; unverified secondary/textbook value"
+  },
+  "granular_keratinocyte_diameter_um": {
+   "value": 28.0,
+   "unit": "um",
+   "record": "data/routes/skin/records.json#l4.keratinocyte.granular_diameter",
+   "tier": "illustrative",
+   "verified": false,
+   "source_note": "Sauermann et al. (2002), Skin Res Technol (PMID:12005120); PMC7894538 (PMID:31747129); unverified secondary/textbook value"
+  },
+  "corneocyte_diameter_um": {
+   "value": 35.0,
+   "unit": "um",
+   "record": "data/routes/skin/records.json#l4.keratinocyte.corneocyte_diameter",
+   "tier": "illustrative",
+   "verified": false,
+   "source_note": "Kashibuchi et al. / Plewig (1970) corneocyte morphometry; Lagarrigue et al. (2012, PMID:22417304); unverified secondary/textbook value"
+  },
+  "sc_layers_face": {
+   "value": 9,
+   "unit": "layers",
+   "record": "data/routes/skin/records.json#l4.epidermis.sc_layers_face",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Ya-Xian et al. (1999), Arch Dermatol Res 291(10):555-559 (PMID:10552214, doi:10.1007/s004030050453)"
+  },
+  "sc_layers_scalp": {
+   "value": 12,
+   "unit": "layers",
+   "record": "data/routes/skin/records.json#l4.epidermis.sc_layers_scalp",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Ya-Xian et al. (1999), Arch Dermatol Res 291(10):555-559 (PMID:10552214, doi:10.1007/s004030050453)"
+  },
+  "sc_layers_extremities": {
+   "value": 15,
+   "unit": "layers",
+   "record": "data/routes/skin/records.json#l4.epidermis.sc_layers_extremities",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Ya-Xian et al. (1999), Arch Dermatol Res 291(10):555-559 (PMID:10552214, doi:10.1007/s004030050453)"
+  },
+  "sc_layers_palm_sole": {
+   "value": 47,
+   "unit": "layers",
+   "record": "data/routes/skin/records.json#l4.epidermis.sc_layers_palm_sole",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Ya-Xian et al. (1999), Arch Dermatol Res 291(10):555-559 (PMID:10552214, doi:10.1007/s004030050453)"
+  },
+  "melanocyte_density_forearm_mm2": {
+   "value": 1100.0,
+   "unit": "cells/mm2",
+   "record": "data/routes/skin/records.json#l4.melanocyte.density_by_site",
+   "tier": "illustrative",
+   "verified": false,
+   "source_note": "Szabo (1954, 1967); Staricco & Pinkus (1957); Del Bino et al. (2018, PMC6163216); unverified secondary/textbook value"
+  },
+  "melanin_level_default": {
+   "value": 0.5,
+   "unit": "melanin_level_0_to_1",
+   "record": "data/routes/skin/records.json#l4.pigmentation.melanin_and_packaging",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Alaluf et al. (2002), Pigment Cell Res 15(2):112-118 (PMID:11936269); Del Bino et al. (2018, PMC6163216)"
+  },
+  "langerhans_density_head_neck_mm2": {
+   "value": 489.0,
+   "unit": "cells/mm2",
+   "record": "data/routes/skin/records.json#l4.langerhans.density_head_neck",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Berman et al. (1983), Br J Dermatol 109(5):553-558 (PMID:6639878, doi:10.1111/j.1365-2133.1983.tb07678.x)"
+  },
+  "langerhans_density_trunk_limbs_mm2": {
+   "value": 458.0,
+   "unit": "cells/mm2",
+   "record": "data/routes/skin/records.json#l4.langerhans.density_trunk_limbs",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Berman et al. (1983), Br J Dermatol 109(5):553-558 (PMID:6639878)"
+  },
+  "langerhans_density_sole_palm_mm2": {
+   "value": 58.0,
+   "unit": "cells/mm2",
+   "record": "data/routes/skin/records.json#l4.langerhans.density_sole_palm",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Berman et al. (1983), Br J Dermatol 109(5):553-558 (PMID:6639878)"
+  },
+  "capillary_loop_density_mm2": {
+   "value": 70.0,
+   "unit": "loops/mm2",
+   "record": "data/routes/skin/records.json#l3.vascular.capillary_loop_density",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "He, Marciniak, Antonios et al. (2010), Hypertension (PMID:20585106, doi:10.1161/HYPERTENSIONAHA.110.155747)"
+  },
+  "capillary_lumen_diameter_um": {
+   "value": 7.0,
+   "unit": "um",
+   "record": "data/routes/skin/records.json#l4.vascular.capillary_lumen_diameter",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Cross-referenced with data/routes/heart/records.json#l4.capillary.lumen_diameter (verified) & Braverman (1997, PMID:9329"
+  },
+  "rbc_volume_um3": {
+   "value": 94.0,
+   "unit": "um3",
+   "record": "data/routes/skin/records.json#l4.blood.rbc_volume",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Cross-referenced with data/routes/heart/records.json#l4.rbc.volume (Evans & Fung 1972, verified)"
+  },
+  "rbc_speed_m_s": {
+   "value": [
+    0.000603,
+    0.000531
+   ],
+   "unit": "m/s",
+   "record": "data/routes/tissue/capillary_speeds.json#skin_papillary",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "[female_ref, male_ref] resting dermal papillary capillary RBC speed scaled from L1 skin perfusion (Fagrell et al. 1977 Am J Physiol 233:H318; Bollinger et al. 1974 Microvasc Res 7:61)"
+  }
+ },
+ "structural": {
+  "bm_patch_grid_n": {
+   "value": 5,
+   "reason": "5x5 grid per 80 um basement membrane patch resolves undulating dermal papillae smoothly"
+  },
+  "max_drawn_corneocyte_tiers": {
+   "value": 18,
+   "reason": "caps drawn squame tiers per column at 18 on very thick palmar/plantar stratum corneum (47 biological layers) so 160 um tiles stay fast and within byte budget; true biological sc_layers is carried in params[:, 3]",
+   "calibrated_to": "data/routes/skin/records.json#l4.epidermis.sc_layers_palm_sole"
+  },
+  "rbc_template_volume_unit": {
+   "value": 0.7864,
+   "reason": "exact unit-diameter rbc_bullet.glb mesh volume (0.7864) used to scale RBCs to 94 um^3 (l4.blood.rbc_volume)",
+   "calibrated_to": "data/routes/skin/records.json#l4.blood.rbc_volume"
+  },
+  "capillary_loop_points": {
+   "value": 7,
+   "reason": "7 points resolve the ascending arterial limb, papilla hairpin bend, and descending venular limb at cellular scale"
+  }
+ },
+ "batches": [
+  {
+   "name": "basement_membrane",
+   "primitive": "sheet",
+   "template": null,
+   "kind": "data/routes/cells/cell_types.json#dermal_fibroblast",
+   "sides": [
+    "dermis",
+    "epidermis"
+   ],
+   "tier": "measured",
+   "params": [
+    "site_id",
+    "rete_amp_um",
+    "first_vertex",
+    "vertex_count"
+   ],
+   "note": "Undulating epidermal basement membrane separating dermis and epidermis."
+  },
+  {
+   "name": "papillary_capillary",
+   "primitive": "tube",
+   "template": null,
+   "kind": "data/routes/cells/cell_types.json#vascular_endothelial_cell",
+   "tier": "measured",
+   "params": [
+    "site_id",
+    "lumen_diam_um",
+    "apex_depth_um",
+    "0"
+   ],
+   "note": "Dermal papillary capillary hairpin loop shared with skin.l3.layers_and_appendages (lattice 2)."
+  },
+  {
+   "name": "melanocyte",
+   "primitive": "mesh",
+   "template": "templates/melanocyte_dendritic.glb",
+   "kind": "data/routes/cells/cell_types.json#melanocyte",
+   "tier": "measured",
+   "params": [
+    "site_id",
+    "melanin_level (0..1)",
+    "melanosome_packaging (0=clustered .. 1=single-dispersed)",
+    "0"
+   ],
+   "note": "Basal dendritic melanocyte; cell count and position are STRICTLY INVARIANT with melanin_level."
+  },
+  {
+   "name": "langerhans_cell",
+   "primitive": "mesh",
+   "template": "templates/langerhans_dendritic.glb",
+   "kind": "data/routes/cells/cell_types.json#langerhans_cell",
+   "tier": "measured",
+   "params": [
+    "site_id",
+    "depth_um",
+    "0",
+    "0"
+   ],
+   "note": "Suprabasal dendritic Langerhans cell at Berman 1983 site-specific densities."
+  },
+  {
+   "name": "keratinocyte_basal",
+   "primitive": "mesh",
+   "template": "templates/keratinocyte_cuboidal.glb",
+   "kind": "data/routes/cells/cell_types.json#basal_keratinocyte",
+   "tier": "measured",
+   "params": [
+    "site_id",
+    "melanin_cap_load",
+    "melanosome_packaging",
+    "0"
+   ],
+   "note": "Stratum basale cuboidal keratinocytes anchored on the basement membrane."
+  },
+  {
+   "name": "keratinocyte_spinous",
+   "primitive": "mesh",
+   "template": "templates/keratinocyte_polyhedral.glb",
+   "kind": "data/routes/cells/cell_types.json#epidermal_keratinocyte",
+   "tier": "measured",
+   "params": [
+    "site_id",
+    "melanin_load",
+    "melanosome_packaging",
+    "tier_index"
+   ],
+   "note": "Stratum spinosum polyhedral keratinocytes (CL:0000649 in skin/cell_types.json)."
+  },
+  {
+   "name": "keratinocyte_granular",
+   "primitive": "mesh",
+   "template": "templates/keratinocyte_squame.glb",
+   "kind": "data/routes/cells/cell_types.json#epidermal_keratinocyte",
+   "tier": "measured",
+   "params": [
+    "site_id",
+    "melanin_load",
+    "tier_index",
+    "0"
+   ],
+   "note": "Stratum granulosum flattened keratinocytes (CL:0002154 in skin/cell_types.json)."
+  },
+  {
+   "name": "corneocyte",
+   "primitive": "mesh",
+   "template": "templates/keratinocyte_squame.glb",
+   "kind": "data/routes/cells/cell_types.json#epidermal_keratinocyte",
+   "tier": "measured",
+   "params": [
+    "site_id",
+    "melanin_dust",
+    "tier_index",
+    "biological_sc_layers"
+   ],
+   "note": "Stratum corneum anucleate hexagonal squames (CL:0002153 in skin/cell_types.json)."
+  },
+  {
+   "name": "rbc_bullet",
+   "primitive": "mesh",
+   "template": "templates/rbc_bullet.glb",
+   "kind": "data/routes/cells/cell_types.json#erythrocyte",
+   "tier": "measured",
+   "params": [
+    "site_id",
+    "haematocrit",
+    "0",
+    "0"
+   ],
+   "note": "Single-file capillary erythrocytes (94 um^3 volume) spaced along papillary_capillary; thinned first if budget exceeded."
+  }
+ ],
+ "budget": {
+  "max_instances": 2500,
+  "max_bytes": 524288,
+  "reference_generate_ms": 76.0,
+  "thinning_rule": "kcgen.enforce_budget drops highest-rank instances from last batch (rbc_bullet, corneocyte, ...) to first until limits are met."
+ }
+}

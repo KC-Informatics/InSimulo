@@ -1,0 +1,46 @@
+[
+  {
+    "count": 641,
+    "sha256": "8d13f33f4aa8900823b5e918c9c19cfd700bfcc0e7d4cf3f1b876bee65db9712",
+    "subject": "female_ref",
+    "sid": "kidney_capsule_l",
+    "key": [
+      -378,
+      1651,
+      1212
+    ]
+  },
+  {
+    "count": 653,
+    "sha256": "6318156aa25fd06c1f6effcd9dff958f3ccd535ec534ecc366594c0e94203d3c",
+    "subject": "female_ref",
+    "sid": "kidney_capsule_r",
+    "key": [
+      -921,
+      -1402,
+      1261
+    ]
+  },
+  {
+    "count": 611,
+    "sha256": "e25f2cbb2f7e105fe4f183b0150e71620ac8b851910143961400712c7279c459",
+    "subject": "male_ref",
+    "sid": "kidney_capsule_l",
+    "key": [
+      -572,
+      1843,
+      1504
+    ]
+  },
+  {
+    "count": 589,
+    "sha256": "13bfeea7a7c89e17a057ab3d311c70c363f871c2d20ba82e18e61bcf2dc368b3",
+    "subject": "male_ref",
+    "sid": "kidney_capsule_r",
+    "key": [
+      -981,
+      -1502,
+      1606
+    ]
+  }
+]

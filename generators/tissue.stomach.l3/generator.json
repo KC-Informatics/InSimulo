@@ -1,0 +1,1230 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.stomach.l3",
+ "version": 1,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "label": "Stomach wall: gastric glands, muscle layers",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.stomach",
+   "UBERON:0000945"
+  ],
+  "structure_ids": [
+   "stomach"
+  ]
+ },
+ "band": {
+  "w_show_m": 0.00012,
+  "w_hide_m": 0.012
+ },
+ "interior": {
+  "fill_rgb": [
+   0.8,
+   0.5,
+   0.5
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)",
+  "lumen_depth_m": 0.00516
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 4000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "capsule": {
+   "file": "templates/capsule.glb",
+   "tier": "illustrative"
+  },
+  "cell_box": {
+   "file": "templates/cell_box.glb",
+   "tier": "illustrative"
+  },
+  "fibro": {
+   "file": "templates/fibro.glb",
+   "tier": "illustrative"
+  },
+  "nuc_bilobed": {
+   "file": "templates/nuc_bilobed.glb",
+   "tier": "illustrative"
+  },
+  "nuc_eccentric": {
+   "file": "templates/nuc_eccentric.glb",
+   "tier": "illustrative"
+  },
+  "nuc_kidney": {
+   "file": "templates/nuc_kidney.glb",
+   "tier": "illustrative"
+  },
+  "plate": {
+   "file": "templates/plate.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  },
+  "spindle": {
+   "file": "templates/spindle.glb",
+   "tier": "illustrative"
+  },
+  "squame": {
+   "file": "templates/squame.glb",
+   "tier": "illustrative"
+  },
+  "wedge": {
+   "file": "templates/wedge.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.stomach",
+  "motifs": [
+   {
+    "name": "mucosa",
+    "kind": "sheet",
+    "levels": [
+     3
+    ],
+    "at_m": 0.004,
+    "facing": "in",
+    "protrude": false,
+    "pitch_m": 0.00016,
+    "size_m": [
+     0.00017,
+     0.00017,
+     8e-05
+    ],
+    "template": "plate",
+    "rgb": [
+     0.92,
+     0.75,
+     0.75
+    ],
+    "cell_type": "simple_columnar_epithelium",
+    "orient": "random",
+    "tilt": 0.15,
+    "jitter": 0.45
+   },
+   {
+    "name": "surface_mucous_cell",
+    "kind": "sheet",
+    "levels": [
+     4
+    ],
+    "at_m": 0.004,
+    "facing": "in",
+    "protrude": false,
+    "pitch_m": 7e-06,
+    "size_m": [
+     7e-06,
+     7e-06,
+     2.6e-05
+    ],
+    "template": "cell_box",
+    "rgb": [
+     0.92,
+     0.75,
+     0.75
+    ],
+    "cell_type": "surface_mucous_cell",
+    "orient": "random",
+    "tilt": 0.05,
+    "jitter": 0.45,
+    "pack": true,
+    "nucleus": {
+     "template": "ball",
+     "size_m": [
+      4e-06,
+      4e-06,
+      9e-06
+     ],
+     "pos": 0.28,
+     "rgb": [
+      0.36,
+      0.26,
+      0.58
+     ]
+    },
+    "dome": 0.18
+   },
+   {
+    "name": "gastric_gland",
+    "kind": "sheet",
+    "levels": [
+     3
+    ],
+    "at_m": 0.004,
+    "facing": "in",
+    "protrude": false,
+    "pitch_m": 7e-05,
+    "size_m": [
+     5.5e-05,
+     5.5e-05,
+     0.0006
+    ],
+    "template": "capsule",
+    "rgb": [
+     0.85,
+     0.55,
+     0.6
+    ],
+    "cell_type": "gastric_gland",
+    "orient": "random",
+    "tilt": 0.05,
+    "jitter": 0.45
+   },
+   {
+    "name": "parietal_cell",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00345,
+     0.00385
+    ],
+    "pitch_m": 2.2e-05,
+    "size_m": [
+     2.2e-05,
+     2e-05,
+     2e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.95,
+     0.45,
+     0.55
+    ],
+    "cell_type": "parietal_cell",
+    "orient": "random",
+    "prob": 0.55,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "chief_cell",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0034,
+     0.0036
+    ],
+    "pitch_m": 2e-05,
+    "size_m": [
+     1.6e-05,
+     1.4e-05,
+     1.4e-05
+    ],
+    "template": "wedge",
+    "rgb": [
+     0.55,
+     0.45,
+     0.85
+    ],
+    "cell_type": "chief_cell",
+    "orient": "random",
+    "prob": 0.5,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "longitudinal_muscle_bundle",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0001,
+     0.0009
+    ],
+    "pitch_m": 0.0005,
+    "size_m": [
+     0.003,
+     0.00035,
+     0.00035
+    ],
+    "rgb": [
+     0.8,
+     0.42,
+     0.4
+    ],
+    "cell_type": "smooth_muscle_tissue",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.1,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "longitudinal_muscle_cell",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0001,
+     0.0009
+    ],
+    "pitch_m": 1.2e-05,
+    "size_m": [
+     0.00015,
+     6e-06,
+     6e-06
+    ],
+    "template": "spindle",
+    "rgb": [
+     0.8,
+     0.42,
+     0.4
+    ],
+    "cell_type": "smooth_muscle_cell",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.05,
+    "size_jitter": 0.15,
+    "lattice": "longitudinal_muscle_smc"
+   },
+   {
+    "name": "longitudinal_muscle_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0001,
+     0.0009
+    ],
+    "pitch_m": 1.2e-05,
+    "size_m": [
+     1.5e-05,
+     3e-06,
+     3e-06
+    ],
+    "template": "capsule",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "smooth_muscle_cell_nucleus",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.05,
+    "size_jitter": 0.1,
+    "lattice": "longitudinal_muscle_smc"
+   },
+   {
+    "name": "circular_muscle_bundle",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0009,
+     0.002
+    ],
+    "pitch_m": 0.0005,
+    "size_m": [
+     0.003,
+     0.00035,
+     0.00035
+    ],
+    "rgb": [
+     0.8,
+     0.42,
+     0.4
+    ],
+    "cell_type": "smooth_muscle_tissue",
+    "orient": "circ",
+    "prob": 1.0,
+    "tilt": 0.1,
+    "size_jitter": 0.15,
+    "contract": {
+     "hz": 0.05,
+     "peak": 0.2
+    }
+   },
+   {
+    "name": "circular_muscle_cell",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0009,
+     0.002
+    ],
+    "pitch_m": 1.2e-05,
+    "size_m": [
+     0.00015,
+     6e-06,
+     6e-06
+    ],
+    "template": "spindle",
+    "rgb": [
+     0.8,
+     0.42,
+     0.4
+    ],
+    "cell_type": "smooth_muscle_cell",
+    "orient": "circ",
+    "prob": 1.0,
+    "tilt": 0.05,
+    "size_jitter": 0.15,
+    "lattice": "circular_muscle_smc",
+    "contract": {
+     "hz": 0.05,
+     "peak": 0.2
+    }
+   },
+   {
+    "name": "circular_muscle_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0009,
+     0.002
+    ],
+    "pitch_m": 1.2e-05,
+    "size_m": [
+     1.5e-05,
+     3e-06,
+     3e-06
+    ],
+    "template": "capsule",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "smooth_muscle_cell_nucleus",
+    "orient": "circ",
+    "prob": 1.0,
+    "tilt": 0.05,
+    "size_jitter": 0.1,
+    "lattice": "circular_muscle_smc",
+    "contract": {
+     "hz": 0.05,
+     "peak": 0.2
+    }
+   },
+   {
+    "name": "oblique_muscle_cell",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.002,
+     0.0025
+    ],
+    "pitch_m": 1.2e-05,
+    "size_m": [
+     0.00015,
+     6e-06,
+     6e-06
+    ],
+    "template": "spindle",
+    "rgb": [
+     0.8,
+     0.42,
+     0.4
+    ],
+    "cell_type": "smooth_muscle_cell",
+    "orient": "circ",
+    "prob": 1.0,
+    "tilt": 0.4,
+    "size_jitter": 0.15,
+    "lattice": "oblique_muscle_smc"
+   },
+   {
+    "name": "oblique_muscle_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.002,
+     0.0025
+    ],
+    "pitch_m": 1.2e-05,
+    "size_m": [
+     1.5e-05,
+     3e-06,
+     3e-06
+    ],
+    "template": "capsule",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "smooth_muscle_cell_nucleus",
+    "orient": "circ",
+    "prob": 1.0,
+    "tilt": 0.4,
+    "size_jitter": 0.1,
+    "lattice": "oblique_muscle_smc"
+   },
+   {
+    "name": "fibroblast",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0025,
+     0.0033
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     5e-05,
+     1e-05,
+     2.4999999999999998e-06
+    ],
+    "template": "fibro",
+    "rgb": [
+     0.92,
+     0.88,
+     0.8
+    ],
+    "cell_type": "fibroblast",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.3,
+    "lattice": "fibroblast_fb"
+   },
+   {
+    "name": "fibroblast_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0025,
+     0.0033
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     1.2e-05,
+     4e-06,
+     3.3999999999999996e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "fibroblast_nucleus",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.1,
+    "lattice": "fibroblast_fb"
+   },
+   {
+    "name": "capillary_3350um",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00335,
+     0.00395
+    ],
+    "pitch_m": 5e-05,
+    "radius_m": 3.5e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.0006939,
+      "male": 0.0007457
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "gut_mucosa"
+    }
+   },
+   {
+    "name": "arteriole_3350um",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.00335,
+     0.00395
+    ],
+    "pitch_m": 0.0004,
+    "size_m": [
+     0.0016,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.8,
+     0.12,
+     0.14
+    ],
+    "cell_type": "arteriole",
+    "orient": "axis",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "venule_3350um",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.00335,
+     0.00395
+    ],
+    "pitch_m": 0.0004,
+    "size_m": [
+     0.0016,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.42,
+     0.22,
+     0.52
+    ],
+    "cell_type": "venule",
+    "orient": "axis",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "capillary_2500um",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0025,
+     0.0033
+    ],
+    "pitch_m": 0.0001,
+    "radius_m": 3.5e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.0002867,
+      "male": 0.00045
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "visceral_smooth_muscle"
+    }
+   },
+   {
+    "name": "arteriole_2500um",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0025,
+     0.0033
+    ],
+    "pitch_m": 0.0008,
+    "size_m": [
+     0.0016,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.8,
+     0.12,
+     0.14
+    ],
+    "cell_type": "arteriole",
+    "orient": "axis",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "venule_2500um",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0025,
+     0.0033
+    ],
+    "pitch_m": 0.0008,
+    "size_m": [
+     0.0016,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.42,
+     0.22,
+     0.52
+    ],
+    "cell_type": "venule",
+    "orient": "axis",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "immune_cell",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0033,
+     0.00342
+    ],
+    "pitch_m": 2.2e-05,
+    "size_m": [
+     7e-06,
+     7e-06,
+     7e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.7,
+     0.72,
+     0.92
+    ],
+    "cell_type": "lymphocyte",
+    "orient": "random",
+    "prob": 0.5,
+    "tilt": 0.15,
+    "size_jitter": 0.12,
+    "mix": [
+     {
+      "frac": 0.3,
+      "template": "ball",
+      "rgb": [
+       0.56,
+       0.46,
+       0.8
+      ],
+      "cell_type": "plasma_cell",
+      "size_mul": [
+       1.6,
+       1.2,
+       1.2
+      ]
+     },
+     {
+      "frac": 0.12,
+      "template": "ball",
+      "rgb": [
+       0.88,
+       0.72,
+       0.64
+      ],
+      "cell_type": "macrophage",
+      "size_mul": [
+       2.4,
+       2.0,
+       1.6
+      ]
+     },
+     {
+      "frac": 0.06,
+      "template": "ball",
+      "rgb": [
+       0.52,
+       0.24,
+       0.58
+      ],
+      "cell_type": "mast_cell",
+      "size_mul": [
+       1.7,
+       1.4,
+       1.4
+      ]
+     },
+     {
+      "frac": 0.03,
+      "template": "ball",
+      "rgb": [
+       0.98,
+       0.5,
+       0.3
+      ],
+      "cell_type": "eosinophil",
+      "size_mul": [
+       1.7,
+       1.7,
+       1.7
+      ]
+     }
+    ],
+    "lattice": "immune_cell_im",
+    "inside": true
+   },
+   {
+    "name": "immune_cell_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0033,
+     0.00342
+    ],
+    "pitch_m": 2.2e-05,
+    "size_m": [
+     5.6e-06,
+     5.6e-06,
+     5.6e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "lymphocyte_nucleus",
+    "orient": "random",
+    "prob": 0.5,
+    "tilt": 0.15,
+    "size_jitter": 0.12,
+    "mix": [
+     {
+      "frac": 0.3,
+      "template": "nuc_eccentric",
+      "rgb": [
+       0.36,
+       0.26,
+       0.58
+      ],
+      "cell_type": "plasma_cell_nucleus",
+      "size_mul": [
+       2.0,
+       1.5,
+       1.5
+      ]
+     },
+     {
+      "frac": 0.12,
+      "template": "nuc_kidney",
+      "rgb": [
+       0.36,
+       0.26,
+       0.58
+      ],
+      "cell_type": "macrophage_nucleus",
+      "size_mul": [
+       3.0,
+       2.5,
+       2.0
+      ]
+     },
+     {
+      "frac": 0.06,
+      "template": "ball",
+      "rgb": [
+       0.36,
+       0.26,
+       0.58
+      ],
+      "cell_type": "mast_cell_nucleus",
+      "size_mul": [
+       0.9,
+       0.9,
+       0.9
+      ]
+     },
+     {
+      "frac": 0.03,
+      "template": "nuc_bilobed",
+      "rgb": [
+       0.36,
+       0.26,
+       0.58
+      ],
+      "cell_type": "eosinophil_nucleus",
+      "size_mul": [
+       2.125,
+       2.125,
+       2.125
+      ]
+     }
+    ],
+    "lattice": "immune_cell_im"
+   },
+   {
+    "name": "immune_cell_top",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00386,
+     0.00397
+    ],
+    "pitch_m": 2.2e-05,
+    "size_m": [
+     7e-06,
+     7e-06,
+     7e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.7,
+     0.72,
+     0.92
+    ],
+    "cell_type": "lymphocyte",
+    "orient": "random",
+    "prob": 0.5,
+    "tilt": 0.15,
+    "size_jitter": 0.12,
+    "mix": [
+     {
+      "frac": 0.3,
+      "template": "ball",
+      "rgb": [
+       0.56,
+       0.46,
+       0.8
+      ],
+      "cell_type": "plasma_cell",
+      "size_mul": [
+       1.6,
+       1.2,
+       1.2
+      ]
+     },
+     {
+      "frac": 0.12,
+      "template": "ball",
+      "rgb": [
+       0.88,
+       0.72,
+       0.64
+      ],
+      "cell_type": "macrophage",
+      "size_mul": [
+       2.4,
+       2.0,
+       1.6
+      ]
+     },
+     {
+      "frac": 0.06,
+      "template": "ball",
+      "rgb": [
+       0.52,
+       0.24,
+       0.58
+      ],
+      "cell_type": "mast_cell",
+      "size_mul": [
+       1.7,
+       1.4,
+       1.4
+      ]
+     },
+     {
+      "frac": 0.03,
+      "template": "ball",
+      "rgb": [
+       0.98,
+       0.5,
+       0.3
+      ],
+      "cell_type": "eosinophil",
+      "size_mul": [
+       1.7,
+       1.7,
+       1.7
+      ]
+     }
+    ],
+    "lattice": "immune_cell_top_im",
+    "inside": true
+   },
+   {
+    "name": "immune_cell_top_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00386,
+     0.00397
+    ],
+    "pitch_m": 2.2e-05,
+    "size_m": [
+     5.6e-06,
+     5.6e-06,
+     5.6e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "lymphocyte_nucleus",
+    "orient": "random",
+    "prob": 0.5,
+    "tilt": 0.15,
+    "size_jitter": 0.12,
+    "mix": [
+     {
+      "frac": 0.3,
+      "template": "nuc_eccentric",
+      "rgb": [
+       0.36,
+       0.26,
+       0.58
+      ],
+      "cell_type": "plasma_cell_nucleus",
+      "size_mul": [
+       2.0,
+       1.5,
+       1.5
+      ]
+     },
+     {
+      "frac": 0.12,
+      "template": "nuc_kidney",
+      "rgb": [
+       0.36,
+       0.26,
+       0.58
+      ],
+      "cell_type": "macrophage_nucleus",
+      "size_mul": [
+       3.0,
+       2.5,
+       2.0
+      ]
+     },
+     {
+      "frac": 0.06,
+      "template": "ball",
+      "rgb": [
+       0.36,
+       0.26,
+       0.58
+      ],
+      "cell_type": "mast_cell_nucleus",
+      "size_mul": [
+       0.9,
+       0.9,
+       0.9
+      ]
+     },
+     {
+      "frac": 0.03,
+      "template": "nuc_bilobed",
+      "rgb": [
+       0.36,
+       0.26,
+       0.58
+      ],
+      "cell_type": "eosinophil_nucleus",
+      "size_mul": [
+       2.125,
+       2.125,
+       2.125
+      ]
+     }
+    ],
+    "lattice": "immune_cell_top_im"
+   },
+   {
+    "name": "mesothelial_cell",
+    "kind": "sheet",
+    "levels": [
+     4
+    ],
+    "at_m": 0.0,
+    "facing": "out",
+    "protrude": false,
+    "pitch_m": 2.5e-05,
+    "size_m": [
+     2.5e-05,
+     2.5e-05,
+     3e-06
+    ],
+    "template": "squame",
+    "rgb": [
+     0.96,
+     0.9,
+     0.86
+    ],
+    "cell_type": "mesothelial_cell",
+    "orient": "random",
+    "tilt": 0.05,
+    "jitter": 0.45
+   },
+   {
+    "name": "outer_coat_fibroblast",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.0001
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     5e-05,
+     1e-05,
+     2.4999999999999998e-06
+    ],
+    "template": "fibro",
+    "rgb": [
+     0.92,
+     0.88,
+     0.8
+    ],
+    "cell_type": "fibroblast",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.3,
+    "lattice": "outer_coat_fibroblast_fb"
+   },
+   {
+    "name": "outer_coat_fibroblast_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.0001
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     1.2e-05,
+     4e-06,
+     3.3999999999999996e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "fibroblast_nucleus",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.1,
+    "lattice": "outer_coat_fibroblast_fb"
+   }
+  ]
+ },
+ "children": [
+  "tissue.stomach.l4"
+ ],
+ "source_ids": [
+  "Huh et al. 2003 (gastric wall thickness on CT)",
+  "Choi et al. 2014 Cell Mol Gastroenterol Hepatol (gastric gland lineages)"
+ ],
+ "parameters": {
+  "wall_thickness_mm": {
+   "value": 4.0
+  },
+  "gland_depth_um": {
+   "value": 600
+  }
+ },
+ "notes": "Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

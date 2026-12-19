@@ -1,0 +1,303 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.white_matter.l3",
+ "version": 2,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "label": "White matter tract",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.white_matter",
+   "UBERON:0000052",
+   "UBERON:0000935",
+   "UBERON:0001908",
+   "UBERON:0002336",
+   "UBERON:0002623",
+   "UBERON:0022264"
+  ],
+  "structure_ids": [
+   "allen_anterior_commissure_l",
+   "allen_anterior_commissure_r",
+   "allen_cerebral_peduncle_crus_cerebri_l",
+   "allen_cerebral_peduncle_crus_cerebri_r",
+   "allen_corpus_callosum_l",
+   "allen_corpus_callosum_r",
+   "allen_fornix_l",
+   "allen_fornix_r",
+   "allen_inferior_cerebellar_peduncle_l",
+   "allen_inferior_cerebellar_peduncle_r",
+   "allen_mammillothalamic_tract_l",
+   "allen_mammillothalamic_tract_r",
+   "allen_middle_cerebellar_peduncle_l",
+   "allen_middle_cerebellar_peduncle_r",
+   "allen_olfactory_tract_l",
+   "allen_olfactory_tract_r",
+   "allen_optic_radiation_l",
+   "allen_optic_radiation_r",
+   "allen_optic_tract_l",
+   "allen_optic_tract_r",
+   "allen_superior_cerebellar_peduncle_brachium_conjunctivum_l",
+   "allen_superior_cerebellar_peduncle_brachium_conjunctivum_r",
+   "allen_white_matter_of_forebrain_l",
+   "allen_white_matter_of_forebrain_r",
+   "allen_white_matter_of_hindbrain_l",
+   "allen_white_matter_of_hindbrain_r",
+   "anterior_commissure_l",
+   "anterior_commissure_r",
+   "cerebral_peduncle_crus_cerebri_l",
+   "cerebral_peduncle_crus_cerebri_r",
+   "corpus_callosum_l",
+   "corpus_callosum_r",
+   "fornix_l",
+   "fornix_r",
+   "inferior_cerebellar_peduncle_l",
+   "inferior_cerebellar_peduncle_r",
+   "mammillothalamic_tract_l",
+   "mammillothalamic_tract_r",
+   "middle_cerebellar_peduncle_l",
+   "middle_cerebellar_peduncle_r",
+   "olfactory_tract_l",
+   "olfactory_tract_r",
+   "optic_radiation_l",
+   "optic_radiation_r",
+   "optic_tract_l",
+   "optic_tract_r",
+   "superior_cerebellar_peduncle_brachium_conjunctivum_l",
+   "superior_cerebellar_peduncle_brachium_conjunctivum_r",
+   "white_matter_of_forebrain_l",
+   "white_matter_of_forebrain_r",
+   "white_matter_of_hindbrain_l",
+   "white_matter_of_hindbrain_r"
+  ]
+ },
+ "band": {
+  "w_show_m": 0.00012,
+  "w_hide_m": 0.012
+ },
+ "interior": {
+  "fill_rgb": [
+   0.92,
+   0.9,
+   0.85
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)"
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 4000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "multipolar": {
+   "file": "templates/multipolar.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.white_matter",
+  "motifs": [
+   {
+    "name": "fascicle",
+    "kind": "fibre",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.03
+    ],
+    "pitch_m": 0.0005,
+    "radius_m": 0.0002,
+    "seg_m": 0.001,
+    "rgb": [
+     0.96,
+     0.95,
+     0.9
+    ],
+    "cell_type": "axon_fascicle",
+    "prob": 1.0
+   },
+   {
+    "name": "myelinated_axon",
+    "kind": "fibre",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.03
+    ],
+    "pitch_m": 1.4e-05,
+    "radius_m": 3e-06,
+    "seg_m": 0.001,
+    "rgb": [
+     0.96,
+     0.95,
+     0.9
+    ],
+    "cell_type": "myelinated_axon",
+    "prob": 1.0
+   },
+   {
+    "name": "oligodendrocyte",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.03
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     1.2e-05,
+     1.2e-05,
+     1.2e-05
+    ],
+    "template": "multipolar",
+    "rgb": [
+     0.55,
+     0.85,
+     0.85
+    ],
+    "cell_type": "oligodendrocyte",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "capillary",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.03
+    ],
+    "pitch_m": 8e-05,
+    "radius_m": 3.5e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.0003315,
+      "male": 0.0003816
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "brain_white_matter"
+    }
+   },
+   {
+    "name": "arteriole",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.03
+    ],
+    "pitch_m": 0.00064,
+    "size_m": [
+     0.0016,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.8,
+     0.12,
+     0.14
+    ],
+    "cell_type": "arteriole",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "venule",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.03
+    ],
+    "pitch_m": 0.00064,
+    "size_m": [
+     0.0016,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.42,
+     0.22,
+     0.52
+    ],
+    "cell_type": "venule",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   }
+  ]
+ },
+ "children": [
+  "tissue.white_matter.l4"
+ ],
+ "source_ids": [],
+ "parameters": {},
+ "notes": "Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

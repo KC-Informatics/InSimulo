@@ -1,0 +1,371 @@
+{
+ "contract": "0.3.2",
+ "id": "skin.l3.layers_and_appendages",
+ "version": 1,
+ "level": 3,
+ "tile_edge_m": 0.002,
+ "applies_to": {
+  "structure_ids": [
+   "skin"
+  ],
+  "uberon": [
+   "UBERON:0002097"
+  ],
+  "note": "Millimetre-scale skin layers (epidermis with undulating DEJ rete ridges, papillary & reticular dermis, subcutis adipose lobules) and appendages (hair follicles with sebaceous glands & arrector pili, eccrine/apocrine sweat glands, deep & superficial vascular plexuses with capillary loops, and tactile mechanoreceptors) driven by skin_site, sex, and plain biological variation parameters."
+ },
+ "uses_fields": [
+  {
+   "name": "signed_distance",
+   "of": "skin",
+   "role": "skin depth = -signed_distance, outer surface at 0, outward skin normal via central difference"
+  },
+  {
+   "name": "skin_site",
+   "of": "skin",
+   "role": "anatomical body-site class (1..20, nearest-node lookup) governing layer thicknesses and appendage densities"
+  }
+ ],
+ "uses_state": [
+  "skin"
+ ],
+ "lattices": [
+  {
+   "id": 1,
+   "spacing_m": 0.001,
+   "seed_generator_id": "skin.l3.layers_and_appendages",
+   "role": "SHARED follicle surface lattice (3 candidates/cell -> 300/cm^2 capacity). Also drives sebaceous_gland, arrector_pili, and hair.l2.shafts with bit-identical roots."
+  },
+  {
+   "id": 2,
+   "spacing_m": 0.0001,
+   "seed_generator_id": "skin.l4.epidermis_cells",
+   "role": "SHARED dermal papilla / capillary loop surface lattice (100/mm^2 capacity), identical to skin.l4.epidermis_cells."
+  },
+  {
+   "id": 3,
+   "spacing_m": 0.001,
+   "role": "DEJ undulating sheet patches (1 mm x 1 mm patches anchored at surface lattice)."
+  },
+  {
+   "id": 4,
+   "spacing_m": 0.001,
+   "role": "Eccrine & apocrine sweat gland surface lattice (5 candidates/cell -> 500/cm^2 capacity)."
+  },
+  {
+   "id": 5,
+   "spacing_m": 0.001,
+   "role": "Deep and superficial horizontal dermal vascular plexus segments and ascending connecting vessels."
+  },
+  {
+   "id": 6,
+   "spacing_m": 0.002,
+   "role": "3D hypodermal adipose lobule lattice (placed strictly within subcutis depth band)."
+  },
+  {
+   "id": 7,
+   "spacing_m": 0.001,
+   "role": "Encapsulated mechanoreceptor (Meissner/Pacinian) surface lattice (100/cm^2 capacity)."
+  }
+ ],
+ "parameters": {
+  "epidermis_forearm_cellular_um": {
+   "value": 56.6,
+   "unit": "um",
+   "record": "data/routes/skin/records.json#l3.epidermis.thickness_forearm_cellular",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Sandby-Moller et al. (2003), Acta Derm Venereol 83(6):410-413 (PMID:14690333, doi:10.1080/00015550310015419)"
+  },
+  "epidermis_forearm_sc_um": {
+   "value": 18.3,
+   "unit": "um",
+   "record": "data/routes/skin/records.json#l3.epidermis.thickness_forearm_sc",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Sandby-Moller et al. (2003), Acta Derm Venereol 83(6):410-413 (PMID:14690333, doi:10.1080/00015550310015419)"
+  },
+  "epidermis_palm_um": {
+   "value": 480.0,
+   "unit": "um",
+   "record": "data/routes/skin/records.json#l3.epidermis.thickness_palm",
+   "tier": "illustrative",
+   "verified": false,
+   "source_note": "Lintzeri et al. (2022), JEADV (PMID:35366353) full table paywalled; Ya-Xian et al. (1999) 47+/-24 SC layers; unverified secondary/textbook value"
+  },
+  "epidermis_sole_um": {
+   "value": 596.6,
+   "unit": "um",
+   "record": "data/routes/skin/records.json#l3.epidermis.thickness_sole",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Lintzeri et al. (2022), J Eur Acad Dermatol Venereol (PMID:35366353, doi:10.1111/jdv.18123)"
+  },
+  "dermis_eyelid_um": {
+   "value": 758.9,
+   "unit": "um",
+   "record": "data/routes/skin/records.json#l3.dermis.thickness_eyelid",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Chopra et al. (2015), Aesthet Surg J 35(8):1007-1013 (PMID:26508650, doi:10.1093/asj/sjv079)"
+  },
+  "dermis_forearm_um": {
+   "value": 1250.0,
+   "unit": "um",
+   "record": "data/routes/skin/records.json#l3.dermis.thickness_forearm",
+   "tier": "illustrative",
+   "verified": false,
+   "source_note": "Shuster et al. (1975), Br J Dermatol 93(6):639-643 (PMID:1220811); Laurent et al. (2007); unverified secondary/textbook value"
+  },
+  "dermis_scalp_um": {
+   "value": 2100.0,
+   "unit": "um",
+   "record": "data/routes/skin/records.json#l3.dermis.thickness_scalp",
+   "tier": "illustrative",
+   "verified": false,
+   "source_note": "Lee & Hwang (2002), Ann Plast Surg 49(2):180-185 (full text paywalled); unverified secondary/textbook value"
+  },
+  "rete_ridge_height_young_um": {
+   "value": 55.0,
+   "unit": "um",
+   "record": "data/routes/skin/records.json#l3.dej.rete_ridge_height_young",
+   "tier": "illustrative",
+   "verified": false,
+   "source_note": "Neerken et al. (2004), J Biomed Opt (PMID:15065891); Sauermann et al. (2002, PMID:12005120); PMC7894538 (PMID:31747129); unverified secondary/textbook value"
+  },
+  "rete_ridge_spacing_um": {
+   "value": 110.0,
+   "unit": "um",
+   "record": "data/routes/skin/records.json#l3.dej.rete_ridge_spacing",
+   "tier": "illustrative",
+   "verified": false,
+   "source_note": "Sauermann et al. (2002, PMID:12005120); Lagarrigue et al. (2012, PMID:22417304); eLife 2025 (PMC12677895); unverified secondary/textbook value"
+  },
+  "dermal_thinning_per_decade": {
+   "value": 0.06,
+   "unit": "fraction_per_decade",
+   "record": "data/routes/skin/records.json#l3.aging.dermal_thinning_rate",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Shuster et al. (1975), Br J Dermatol 93(6):639-643 (PMID:1220811); Neerken et al. (2004, PMID:15065891)"
+  },
+  "rete_flattening_20_to_80yr": {
+   "value": 0.45,
+   "unit": "fractional_reduction_20_to_80yr",
+   "record": "data/routes/skin/records.json#l3.aging.rete_flattening_effect",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "PMC7894538 (PMID:31747129, doi:10.1002/jbio.201960063); Lagarrigue et al. (2012, PMID:22417304)"
+  },
+  "follicle_depth_terminal_mm": {
+   "value": 3.8,
+   "unit": "mm",
+   "record": "data/routes/skin/records.json#l3.hair.follicle_depth_terminal",
+   "tier": "illustrative",
+   "verified": false,
+   "source_note": "Vogt et al. (2007) / Jimenez et al. (2011) follicular unit anatomy (paywalled); unverified secondary/textbook value"
+  },
+  "eccrine_density_palm_cm2": {
+   "value": 380.0,
+   "unit": "glands/cm2",
+   "record": "data/routes/skin/records.json#l3.sweat.eccrine_density_palm",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Taylor & Machado-Moreira (2013), Extrem Physiol Med 2:4 (PMC3710196, doi:10.1186/2046-7648-2-4), Tables 1-2"
+  },
+  "eccrine_density_forearm_cm2": {
+   "value": 104.0,
+   "unit": "glands/cm2",
+   "record": "data/routes/skin/records.json#l3.sweat.eccrine_density_forearm",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Taylor & Machado-Moreira (2013), Extrem Physiol Med 2:4 (PMC3710196), Tables 1-2"
+  },
+  "eccrine_coil_diameter_um": {
+   "value": 40.0,
+   "unit": "um",
+   "record": "data/routes/skin/records.json#l3.sweat.eccrine_geometry",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Taylor & Machado-Moreira (2013), Extrem Physiol Med 2:4 (PMC3710196)"
+  },
+  "superficial_plexus_depth_mm": {
+   "value": 1.1,
+   "unit": "mm",
+   "record": "data/routes/skin/records.json#l3.vascular.superficial_plexus_depth",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Braverman (2000), J Investig Dermatol Symp Proc 5(1):3-9 (PMID:11147672, doi:10.1046/j.1087-0024.2000.00010.x)"
+  },
+  "capillary_loop_density_mm2": {
+   "value": 70.0,
+   "unit": "loops/mm2",
+   "record": "data/routes/skin/records.json#l3.vascular.capillary_loop_density",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "He, Marciniak, Antonios et al. (2010), Hypertension (PMID:20585106, doi:10.1161/HYPERTENSIONAHA.110.155747)"
+  },
+  "subcutis_lobule_diameter_mm": {
+   "value": 2.5,
+   "unit": "mm",
+   "record": "data/routes/skin/records.json#l3.subcutis.lobule_diameter",
+   "tier": "illustrative",
+   "verified": false,
+   "source_note": "Standard human dermatopathology (Bolognia / Rook dermatology); secondary textbook value; unverified secondary/textbook value"
+  },
+  "mechanoreceptor_palm_cm2": {
+   "value": 58.0,
+   "unit": "units/cm2",
+   "record": "data/routes/skin/records.json#l3.nerve.mechanoreceptor_density_palm_fingertip",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Johansson & Vallbo (1979), J Physiol 286:283-300 (PMID:439026, PMC1281571, doi:10.1113/jphysiol.1979.sp012619)"
+  }
+ },
+ "structural": {
+  "dej_patch_grid_n": {
+   "value": 5,
+   "reason": "5x5 vertex grid per 1 mm^2 DEJ patch (25 vertices, 32 triangles) resolves rete ridge undulations smoothly inside the tile byte budget"
+  },
+  "follicle_polyline_points": {
+   "value": 6,
+   "reason": "6 vertices capture the pore exit, infundibulum, isthmus, shaft descent, and enlarged dermal papilla hair bulb"
+  },
+  "eccrine_polyline_points": {
+   "value": 10,
+   "reason": "10 vertices represent the epidermal acrosyringium helix (3 pts), straight dermal duct (3 pts), and deep secretory coil (4 pts)"
+  },
+  "eccrine_candidates_per_cell": {
+   "value": 5,
+   "reason": "5 candidates per 1 mm^3 surface cell provides 500/cm^2 capacity to cover palmar/plantar eccrine densities (380-395/cm^2)",
+   "calibrated_to": "data/routes/skin/records.json#l3.sweat.eccrine_density_sole"
+  },
+  "papillary_capillary_points": {
+   "value": 5,
+   "reason": "5 vertices capture the ascending limb, hairpin apex inside the dermal papilla, and descending venular limb"
+  }
+ },
+ "batches": [
+  {
+   "name": "dej_sheet",
+   "primitive": "sheet",
+   "template": null,
+   "kind": "data/routes/cells/cell_types.json#dermal_fibroblast",
+   "sides": [
+    "dermis",
+    "epidermis"
+   ],
+   "tier": "measured",
+   "params": [
+    "site_id (1..20)",
+    "epidermis_thickness_mm",
+    "first_vertex",
+    "vertex_count"
+   ],
+   "note": "Undulating dermal-epidermal junction (rete ridge surface); amplitude flattens with age_years."
+  },
+  {
+   "name": "hair_follicle",
+   "primitive": "tube",
+   "template": null,
+   "kind": "data/routes/cells/cell_types.json#epidermal_keratinocyte",
+   "tier": "measured",
+   "params": [
+    "site_id",
+    "hair_melanin",
+    "is_terminal (0/1)",
+    "bulb_depth_mm"
+   ],
+   "note": "Subsurface hair follicle from exact outer pore (bit-identical to hair.l2.shafts root) to deep hair bulb."
+  },
+  {
+   "name": "sebaceous_gland",
+   "primitive": "mesh",
+   "template": "templates/sebaceous_lobe.glb",
+   "kind": "data/routes/cells/cell_types.json#epidermal_keratinocyte",
+   "tier": "illustrative",
+   "params": [
+    "site_id",
+    "sebaceous_scale",
+    "is_terminal",
+    "0"
+   ],
+   "note": "Bilobed holocrine sebaceous gland attached to upper follicle (CL:0000317 sebocyte in skin/cell_types.json); absent on glabrous sites."
+  },
+  {
+   "name": "arrector_pili",
+   "primitive": "tube",
+   "template": null,
+   "kind": "data/routes/cells/cell_types.json#vascular_smooth_muscle_cell",
+   "tier": "illustrative",
+   "params": [
+    "site_id",
+    "is_terminal",
+    "0",
+    "0"
+   ],
+   "note": "Arrector pili smooth muscle bundle from follicle bulge to papillary dermis on obtuse tilt side."
+  },
+  {
+   "name": "eccrine_gland",
+   "primitive": "tube",
+   "template": null,
+   "kind": "data/routes/cells/cell_types.json#epidermal_keratinocyte",
+   "tier": "measured",
+   "params": [
+    "site_id",
+    "is_apocrine (0 eccrine, 1 apocrine)",
+    "coil_depth_mm",
+    "0"
+   ],
+   "note": "Eccrine sweat gland (CL:0002146/0002142 in skin/cell_types.json): surface pore, helical acrosyringium, straight dermal duct, and deep secretory coil."
+  },
+  {
+   "name": "vascular_plexus",
+   "primitive": "tube",
+   "template": null,
+   "kind": "data/routes/cells/cell_types.json#vascular_endothelial_cell",
+   "tier": "measured",
+   "params": [
+    "site_id",
+    "segment_kind (0=deep plexus, 1=connector, 2=superficial plexus, 3=papillary loop)",
+    "depth_mm",
+    "0"
+   ],
+   "note": "Deep dermal-subcutaneous plexus, ascending connectors, superficial subpapillary plexus, and shared papillary capillary loops."
+  },
+  {
+   "name": "subcutis_lobule",
+   "primitive": "mesh",
+   "template": "templates/adipocyte_lobule.glb",
+   "kind": "data/routes/cells/cell_types.json#white_adipocyte",
+   "tier": "measured",
+   "params": [
+    "site_id",
+    "depth_mm",
+    "subcutis_thickness_mm",
+    "0"
+   ],
+   "note": "Subcutaneous adipose tissue lobules strictly below epi + dermis depth."
+  },
+  {
+   "name": "mechanoreceptor",
+   "primitive": "mesh",
+   "template": "templates/mechanoreceptor.glb",
+   "kind": "data/routes/cells/cell_types.json#merkel_cell",
+   "tier": "measured",
+   "params": [
+    "site_id",
+    "receptor_kind (0=Meissner/papillary, 1=Pacinian/deep)",
+    "depth_mm",
+    "0"
+   ],
+   "note": "Encapsulated tactile mechanoreceptors concentrated in glabrous palm and sole."
+  }
+ ],
+ "budget": {
+  "max_instances": 1500,
+  "max_bytes": 524288,
+  "reference_generate_ms": 33.0,
+  "thinning_rule": "kcgen.enforce_budget drops highest-rank instances from last batch (mechanoreceptor, subcutis_lobule, ...) to first until limits are met."
+ }
+}

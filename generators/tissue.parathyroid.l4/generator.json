@@ -1,0 +1,372 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.parathyroid.l4",
+ "version": 1,
+ "level": 4,
+ "mode": "tile",
+ "tile_edge_m": 0.00016,
+ "label": "Chief cells and oxyphil clusters",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.parathyroid",
+   "UBERON:0001132"
+  ],
+  "structure_ids": [
+   "inferior_parathyroid_gland_l",
+   "inferior_parathyroid_gland_r",
+   "superior_parathyroid_gland_l",
+   "superior_parathyroid_gland_r"
+  ]
+ },
+ "band": {
+  "w_show_m": 1.2e-05,
+  "w_hide_m": 0.0006
+ },
+ "interior": {
+  "fill_rgb": [
+   0.77,
+   0.51,
+   0.6
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)"
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 6000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.parathyroid",
+  "motifs": [
+   {
+    "name": "cell_cord",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.01
+    ],
+    "pitch_m": 0.000165,
+    "size_m": [
+     0.000155,
+     5.2e-05,
+     4.4e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.84,
+     0.51,
+     0.59
+    ],
+    "cell_type": "parathyroid_cord",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.67,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "oxyphil_island",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.01
+    ],
+    "pitch_m": 0.000125,
+    "size_m": [
+     6.599999999999999e-05,
+     6.599999999999999e-05,
+     6.599999999999999e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.91,
+     0.42,
+     0.36
+    ],
+    "cell_type": "oxyphil_island",
+    "orient": "random",
+    "prob": 0.72,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "fat_space",
+    "kind": "scatter",
+    "levels": [
+     3,
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.01
+    ],
+    "pitch_m": 0.000157,
+    "size_m": [
+     8.599999999999999e-05,
+     8.599999999999999e-05,
+     8.599999999999999e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.98,
+     0.87,
+     0.68
+    ],
+    "cell_type": "adipocyte",
+    "orient": "random",
+    "prob": 0.73,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "chief",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.01
+    ],
+    "pitch_m": 1.29e-05,
+    "size_m": [
+     1.2e-05,
+     1.2e-05,
+     1.2e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.78,
+     0.53,
+     0.64
+    ],
+    "cell_type": "parathyroid_chief_cell",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.15,
+    "avoid": {
+     "motifs": [
+      "oxyphil_island",
+      "fat_space"
+     ],
+     "margin_m": 0.0
+    }
+   },
+   {
+    "name": "chief_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.01
+    ],
+    "pitch_m": 1.29e-05,
+    "size_m": [
+     4.4e-06,
+     4.4e-06,
+     4.4e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "parathyroid_chief_cell_nucleus",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.15,
+    "lattice": "chief",
+    "avoid": {
+     "motifs": [
+      "oxyphil_island",
+      "fat_space"
+     ],
+     "margin_m": 0.0
+    }
+   },
+   {
+    "name": "oxyphil",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.01
+    ],
+    "pitch_m": 1.4999999999999999e-05,
+    "size_m": [
+     1.4e-05,
+     1.4e-05,
+     1.4e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.95,
+     0.39,
+     0.3
+    ],
+    "cell_type": "oxyphil_cell",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.15,
+    "inside_of": {
+     "motifs": [
+      "oxyphil_island"
+     ],
+     "inset_m": 0.0
+    },
+    "avoid": {
+     "motifs": [
+      "fat_space"
+     ],
+     "margin_m": 0.0
+    }
+   },
+   {
+    "name": "capillary",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.01
+    ],
+    "pitch_m": 4.9e-05,
+    "radius_m": 3.5e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.0006246,
+      "male": 0.0006949
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "endocrine_gland"
+    }
+   },
+   {
+    "name": "arteriole",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.01
+    ],
+    "pitch_m": 0.0004,
+    "size_m": [
+     0.0016,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.8,
+     0.12,
+     0.14
+    ],
+    "cell_type": "arteriole",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "venule",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.01
+    ],
+    "pitch_m": 0.0004,
+    "size_m": [
+     0.0016,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.42,
+     0.22,
+     0.52
+    ],
+    "cell_type": "venule",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   }
+  ]
+ },
+ "children": [],
+ "source_ids": [
+  "https://www.ncbi.nlm.nih.gov/books/NBK546596/"
+ ],
+ "parameters": {},
+ "notes": "Illustrative packing and cluster frequency. Thyroid capillary speed proxy. Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

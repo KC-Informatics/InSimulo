@@ -1,0 +1,682 @@
+{
+ "meta": {
+  "format": "kc-body tissue microcirculation parameters v1",
+  "description": "Sourced per-organ, per-subject L4 capillary-bed haemodynamics and tissue oxygen transport parameters for liver (hepatic sinusoids) and kidney cortex (peritubular capillaries) on male_ref and female_ref. Coupled directly to the Level-1 whole-body circulation outputs (./circ/l1/summary.json for male_ref; ./circ/female_v2/summary.json for female_ref) and ICRP Publication 89 organ masses (data/reference/reference_values.json).",
+  "engine": "engine/crates/body-core/src/gen/microflow.rs",
+  "python_reference": "sim/micro/microflow_ref.py",
+  "tiers": {
+   "measured": "Direct human or mammalian microvascular / blood-gas measurement from primary literature",
+   "statistical": "ICRP Publication 89 reference population value or standard physiological constant derived from measured quantities",
+   "derived_from_L1": "Computed directly from kc-body Level-1 circulation outputs (summary.json) combined with ICRP 89 organ masses/densities and ORGAN_O2.md metabolic rates",
+   "model": "Modelling / geometric discretisation choice for the L4 procedural lattice (documented with justification)"
+  }
+ },
+ "constants": {
+  "plasma_viscosity_Pa_s": {
+   "value": 0.0012,
+   "unit": "Pa*s",
+   "source": "Pries AR, Secomb TW, Gessner T, Sperandio MB, Gross JF, Gaehtgens P (1994) Circ Res 75:904-915 (PMID 7989563); Harkness J (1971) Biorheology 8:171-193 (normal human plasma viscosity 1.16-1.35 mPa*s at 37 C)",
+   "tier": "measured"
+  },
+  "viscosity_law": {
+   "value": "pries_in_vivo_1994",
+   "alternatives": [
+    "pries_in_vitro_1992"
+   ],
+   "source": "Pries AR et al. (1994) Circ Res 75:904-915 (PMID 7989563, matches sim/circulation/rheology.py); Pries & Secomb (2005) Am J Physiol Heart Circ Physiol 289:H2657 (PMID 16040719); in-vitro option: Pries, Neuhaus & Gaehtgens (1992) Am J Physiol 263:H1770",
+   "tier": "measured"
+  },
+  "fahraeus_law": {
+   "value": "pries_1990",
+   "formula": "Ht/Hd = Hd + (1 - Hd) * (1 + 1.7 * exp(-0.415 * D_um) - 0.6 * exp(-0.011 * D_um))",
+   "source": "Pries AR, Secomb TW, Gaehtgens P, Gross JF (1990) Circ Res 67:826-834 (PMID 2208609)",
+   "tier": "measured"
+  },
+  "phase_separation_law": {
+   "value": "pries_secomb_2005",
+   "formula": "logit(FQe) = A + B * logit((FQb - X0) / (1 - 2*X0)), X0 = 0.964*(1-Hd)/Dp, B = 1 + 6.98*(1-Hd)/Dp, A = -13.29*((D1^2/D2^2 - 1)/(D1^2/D2^2 + 1))*(1-Hd)/Dp",
+   "source": "Pries AR, Secomb TW, Gaehtgens P, Gross JF (1990) Circ Res 67:826-834 (PMID 2208609); updated coefficients Pries AR & Secomb TW (2005) Am J Physiol Heart Circ Physiol 289:H2657 (PMID 16040719)",
+   "tier": "measured"
+  },
+  "hill_P50_mmHg": {
+   "value": 26.8,
+   "unit": "mmHg",
+   "source": "Severinghaus JW (1979) J Appl Physiol 46:599-602 (PMID 35496): standard human blood P50 = 26.8 mmHg at pH 7.40, 37 C, PCO2 40 mmHg",
+   "tier": "measured"
+  },
+  "hill_n": {
+   "value": 2.7,
+   "unit": "dimensionless",
+   "source": "Severinghaus JW (1979) J Appl Physiol 46:599-602 (PMID 35496); Dash RK & Bassingthwaighte JB (2010) Ann Biomed Eng 38:1683-1701 (normal human Hill exponent ~2.7)",
+   "tier": "measured"
+  },
+  "o2_solubility_blood_mL_per_mL_mmHg": {
+   "value": 3e-05,
+   "unit": "mL_O2/(mL_blood*mmHg)",
+   "source": "Standard Henry's law O2 solubility in blood/plasma at 37 C (0.003 mL/dL/mmHg; matches sim/circulation/blood_gas.py O2_SOL and data/routes/circulation/l1_lungs.json)",
+   "tier": "measured"
+  },
+  "o2_binding_per_mL_rbc": {
+   "value": 0.46744186,
+   "unit": "mL_O2/mL_RBC",
+   "derivation": "15.0 g/dL male Hb * 1.34 mL O2/g Hb / 0.43 male Hct = 0.46744 mL O2/mL RBC (equivalent to MCHC 34.88 g/dL * 1.34). Yields Hb-bound capacity 0.2010 mL/mL (male, CaO2 = 19.75 mL/dL at PaO2 95 mmHg, matching ORGAN_O2.md 19.8 mL/dL) and 0.1776 mL/mL (female, CaO2 = 17.48 mL/dL, matching female_ref_params.json 17.67 mL/dL).",
+   "source": "ICRP Publication 89 (2002) Sec. 7.3 p. 138; sim/circulation/female_ref_params.json; docs/ORGAN_O2.md",
+   "tier": "statistical"
+  },
+  "krogh_K_m2_per_s_mmHg": {
+   "value": 7.23e-14,
+   "unit": "m2/(s*mmHg)",
+   "derivation": "K = D_O2 * alpha_tis = (2.41e-9 m2/s) * (3.0e-5 mL O2 / mL tissue / mmHg) = 7.23e-14 m2/(s*mmHg) = 7.23e-10 cm2/(s*mmHg) (equivalent to 4.34e-8 cm2/(min*mmHg)).",
+   "source": "Bentley TB, Meng H, Pittman RN (1993) Am J Physiol 264:H1825-H1830 (PMID 8322939, D_O2 = 2.41e-5 cm2/s at 37 C); Secomb TW, Hsu R, Park EYH, Dewhirst MW (2004) Ann Biomed Eng 32:1519-1529 (PMID 15636112); l1_lungs.json O2_solubility = 3e-5",
+   "tier": "measured"
+  },
+  "intravascular_nusselt_nu": {
+   "value": 1.8,
+   "unit": "dimensionless",
+   "derivation": "Particulate RBC-to-capillary-wall mass-transfer Nusselt number Nu ~ 1.5-2.0 for 8-10 um capillaries (adds intravascular PO2 drop dP_iv = q_O2_per_len / (2*pi*K*Nu) at the capillary wall).",
+   "source": "Hellums JD (1977) Microvasc Res 13:131-136; Federspiel WJ & Popel AS (1986) Microvasc Res 32:164-189; Secomb TW et al. (2004) Ann Biomed Eng 32:1519-1529 (PMID 15636112)",
+   "tier": "measured"
+  },
+  "michaelis_menten_Km_mmHg": {
+   "value": 1.0,
+   "unit": "mmHg",
+   "source": "Secomb TW et al. (2004) Ann Biomed Eng 32:1519-1529 (PMID 15636112, P0 = 1.0 mmHg); apparent mitochondrial cytochrome c oxidase Km 0.5-3 mmHg",
+   "tier": "measured"
+  },
+  "hypoxia_threshold_mmHg": {
+   "value": 10.0,
+   "unit": "mmHg",
+   "source": "Carreau A, El Hafny-Rahbi B, Matejuk A, Grillon C, Kieda C (2011) J Cell Mol Med 15:1239-1253 (PMID 21251211): cellular hypoxia / HIF-1alpha stabilisation below ~8-10 mmHg (~1-1.3% O2); Hockel M & Vaupel P (2001) J Natl Cancer Inst 93:266-276 (PMID 11181773)",
+   "tier": "measured"
+  },
+  "severe_hypoxia_threshold_mmHg": {
+   "value": 5.0,
+   "unit": "mmHg",
+   "source": "Carreau A et al. (2011) J Cell Mol Med 15:1239-1253 (PMID 21251211): severe cellular hypoxia / onset of oxidative phosphorylation impairment below ~5 mmHg",
+   "tier": "measured"
+  },
+  "rbc_volume_m3": {
+   "value": 9e-17,
+   "unit": "m3",
+   "source": "Mean corpuscular volume (MCV) = 90 fL = 9.0e-17 m3 (normal adult range 80-100 fL, standard haematology; used for single-file RBC spacing helper)",
+   "tier": "measured"
+  }
+ },
+ "subjects": {
+  "male_ref": {
+   "sex": "male",
+   "l1_summary_path": "./circ/l1/summary.json",
+   "haematocrit": {
+    "value": 0.43,
+    "unit": "fraction",
+    "source": "ICRP Publication 89 (2002) Sec. 7.3 p. 138 (2300/5300 = 43.4%; matches female_ref_params.json male_reference)",
+    "tier": "statistical"
+   },
+   "CaO2_mL_per_mL": {
+    "value": 0.1975,
+    "unit": "mL_O2/mL_blood",
+    "derivation": "At PaO2 = 95 mmHg (SaO2 = 0.9682 with Hill P50=26.8, n=2.7): 0.43 * 0.46744 * 0.9682 + 3e-5 * 95 = 0.1975 mL/mL (19.75 mL/dL; matches ORGAN_O2.md 19.8 mL/dL).",
+    "source": "docs/ORGAN_O2.md; sim/circulation/female_ref_params.json",
+    "tier": "statistical"
+   },
+   "arterial_PO2_mmHg": {
+    "value": 95.0,
+    "unit": "mmHg",
+    "source": "Normal resting adult systemic arterial PO2 (matches sim/circulation/blood_gas.py and gas_transport.py)",
+    "tier": "measured"
+   },
+   "arterial_SO2": {
+    "value": 0.9682,
+    "unit": "fraction",
+    "source": "Hill curve at PaO2 = 95 mmHg (P50 = 26.8 mmHg, n = 2.7)",
+    "tier": "statistical"
+   },
+   "organ_masses_g": {
+    "liver": {
+     "value": 1800.0,
+     "source": "ICRP Publication 89 (2002) Table 2.8 p. 18 (data/reference/reference_values.json)",
+     "tier": "statistical"
+    },
+    "kidneys": {
+     "value": 310.0,
+     "source": "ICRP Publication 89 (2002) Table 2.8 p. 18 (data/reference/reference_values.json)",
+     "tier": "statistical"
+    },
+    "gut_portal_draining": {
+     "value": 1460.0,
+     "derivation": "stomach_wall 150 + small_intestine_wall 650 + large_intestine_wall 370 + pancreas 140 + spleen 150 = 1460 g",
+     "source": "ICRP Publication 89 (2002) Table 2.8 p. 18 (matches docs/ORGAN_O2.md 1.46 kg)",
+     "tier": "statistical"
+    }
+   },
+   "l1_flows_mL_s": {
+    "portal_vein": {
+     "value": 16.313059,
+     "source": "./circ/l1/summary.json#liver.portal_flow_mL_s",
+     "tier": "derived_from_L1"
+    },
+    "hepatic_artery": {
+     "value": 5.763182,
+     "source": "./circ/l1/summary.json#liver.hepatic_artery_flow_mL_s",
+     "tier": "derived_from_L1"
+    },
+    "liver_total": {
+     "value": 22.076241,
+     "source": "portal_vein + hepatic_artery from ./circ/l1/summary.json",
+     "tier": "derived_from_L1"
+    },
+    "kidneys_total": {
+     "value": 17.3068,
+     "source": "./circ/l1/summary.json#organ_flow_mL_s.kidneys",
+     "tier": "derived_from_L1"
+    }
+   }
+  },
+  "female_ref": {
+   "sex": "female",
+   "l1_summary_path": "./circ/female_v2/summary.json",
+   "haematocrit": {
+    "value": 0.38,
+    "unit": "fraction",
+    "source": "ICRP Publication 89 (2002) Sec. 7.3 p. 138 (1500/3900 = 38.5%; matches sim/circulation/female_ref_params.json)",
+    "tier": "statistical"
+   },
+   "CaO2_mL_per_mL": {
+    "value": 0.1748,
+    "unit": "mL_O2/mL_blood",
+    "derivation": "At PaO2 = 95 mmHg (SaO2 = 0.9682): 0.38 * 0.46744 * 0.9682 + 3e-5 * 95 = 0.1748 mL/mL (17.48 mL/dL; matches female_ref_params.json 17.67 mL/dL within 1.1%).",
+    "source": "ICRP Publication 89 (2002) Sec. 7.3; sim/circulation/female_ref_params.json",
+    "tier": "statistical"
+   },
+   "arterial_PO2_mmHg": {
+    "value": 95.0,
+    "unit": "mmHg",
+    "source": "Normal resting adult systemic arterial PO2 (sex-independent)",
+    "tier": "measured"
+   },
+   "arterial_SO2": {
+    "value": 0.9682,
+    "unit": "fraction",
+    "source": "Hill curve at PaO2 = 95 mmHg (P50 = 26.8 mmHg, n = 2.7)",
+    "tier": "statistical"
+   },
+   "organ_masses_g": {
+    "liver": {
+     "value": 1400.0,
+     "source": "ICRP Publication 89 (2002) Table 2.8 p. 18 (data/reference/reference_values.json)",
+     "tier": "statistical"
+    },
+    "kidneys": {
+     "value": 275.0,
+     "source": "ICRP Publication 89 (2002) Table 2.8 p. 18 (data/reference/reference_values.json)",
+     "tier": "statistical"
+    },
+    "gut_portal_draining": {
+     "value": 1350.0,
+     "derivation": "stomach_wall 140 + small_intestine_wall 600 + large_intestine_wall 360 + pancreas 120 + spleen 130 = 1350 g",
+     "source": "ICRP Publication 89 (2002) Table 2.8 p. 18 (data/reference/reference_values.json)",
+     "tier": "statistical"
+    }
+   },
+   "l1_flows_mL_s": {
+    "portal_vein": {
+     "value": 13.909676,
+     "source": "./circ/female_v2/summary.json#liver.portal_flow_mL_s",
+     "tier": "derived_from_L1"
+    },
+    "hepatic_artery": {
+     "value": 4.547963,
+     "source": "./circ/female_v2/summary.json#liver.hepatic_artery_flow_mL_s",
+     "tier": "derived_from_L1"
+    },
+    "liver_total": {
+     "value": 18.45764,
+     "source": "portal_vein + hepatic_artery from ./circ/female_v2/summary.json",
+     "tier": "derived_from_L1"
+    },
+    "kidneys_total": {
+     "value": 12.4096,
+     "source": "./circ/female_v2/summary.json#organ_flow_mL_s.kidneys",
+     "tier": "derived_from_L1"
+    }
+   }
+  }
+ },
+ "organs": {
+  "liver_sinusoids": {
+   "description": "Hepatic sinusoidal plexus draining radially from hexagonal-lobule portal triads (zone 1) to central terminal hepatic venules (zone 3).",
+   "tissue_density_kg_m3": {
+    "value": 1050.0,
+    "source": "ICRP Publication 89 / data/reference/reference_values.json#tissue_density.liver",
+    "tier": "statistical"
+   },
+   "capillary_radius_m": {
+    "value": 4.4e-06,
+    "diameter_um": 8.8,
+    "unit": "m",
+    "source": "Puhl G et al. (2003) Transplantation 75:756-761 (PMID 12660497, human in-vivo OPS imaging: 8.8 +/- 0.9 um); Vollmar B & Menger MD (2009) Physiol Rev 89:1269-1339 (PMID 19789382: 7-15 um)",
+    "tier": "measured"
+   },
+   "lattice": {
+    "pitch_m": {
+     "value": 3.6e-05,
+     "unit": "m",
+     "note": "Yields sinusoidal volume fraction ~13.2% (human stereology 10-15%, PMC3375768 / PMC4519177) and Krogh radius ~13 um (~half a 25 um hepatocyte).",
+     "tier": "model"
+    },
+    "along": 1.0,
+    "prob": 0.9,
+    "cross": 0.9,
+    "orient": "random",
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "bend": 0.18
+   },
+   "background_field": {
+    "kind": "hex_lobule",
+    "lobule_spacing_m": {
+     "value": 0.000866,
+     "lobule_radius_m": 0.0005,
+     "unit": "m",
+     "source": "Gray's Anatomy 42nd ed. (hepatic lobule diameter ~1.0 mm, portal-to-central radial length ~500 um); matches data/routes/tissue/recipes.json liver lobule_diameter_mm = 1.0",
+     "tier": "measured"
+    },
+    "central_vein_radius_m": {
+     "value": 4e-05,
+     "unit": "m",
+     "source": "data/routes/tissue/recipes.json liver central_vein radius 35 um; terminal hepatic venule diameter 60-90 um (Vollmar & Menger 2009)",
+     "tier": "measured"
+    },
+    "portal_triad_radius_m": {
+     "value": 3e-05,
+     "unit": "m",
+     "source": "Terminal portal venule diameter 50-70 um (Vollmar & Menger 2009; recipes.json portal_vein_branch 70 um)",
+     "tier": "measured"
+    },
+    "regularisation_sigma_m": {
+     "value": 4.5e-05,
+     "unit": "m",
+     "note": "Gaussian core width for the C-infinity periodic hexagonal Fourier Green's function (matches central-vein scale).",
+     "tier": "model"
+    }
+   },
+   "vo2_per_volume_s_inv": {
+    "value": 0.0005032,
+    "vo2_mL_per_100g_min": 2.876,
+    "unit": "mL_O2/(mL_tissue*s)",
+    "derivation": "Elia (1992) / Wang et al. (2010) 200 kcal/kg/day / 4.83 kcal/L O2 (Weir 1949) = 2.876 mL O2/(100 g * min) = 4.793e-4 mL O2/(g * s) * 1.05 g/mL = 5.032e-4 s^-1 (matches docs/ORGAN_O2.md 2.9 mL/100g/min and l1_lungs.json).",
+    "source": "Elia M (1992) Organ and tissue contribution to metabolic rate; Wang Z et al. (2010) Am J Clin Nutr 92:1369-1377; docs/ORGAN_O2.md",
+    "tier": "statistical"
+   },
+   "target_rbc_speed_mm_s": {
+    "range": [
+     0.2,
+     0.97
+    ],
+    "typical": 0.35,
+    "unit": "mm/s",
+    "source": "Vollmar B & Menger MD (2009) Physiol Rev 89:1269-1339 (PMID 19789382, typical 0.2-0.5 mm/s, lower than systemic capillaries due to ~3 mmHg HVPG); Puhl G et al. (2003) Transplantation 75:756-761 (PMID 12660497, human OPS 0.97 +/- 0.43 mm/s, 1-SD lower bound 0.54 mm/s)",
+    "tier": "measured"
+   },
+   "per_subject": {
+    "male_ref": {
+     "bed_flow_per_volume_s_inv": {
+      "value": 0.012878,
+      "mL_per_100g_min": 73.59,
+      "unit": "1/s",
+      "derivation": "L1 liver total flow 22.0762 mL/s / (1800 g / 1.05 g/mL = 1714.29 mL) = 0.012878 s^-1",
+      "source": "./circ/l1/summary.json & ICRP 89 Table 2.8",
+      "tier": "derived_from_L1"
+     },
+     "raw_l1_pressure_drop_mmHg": {
+      "value": 2.981,
+      "unit": "mmHg",
+      "source": "./circ/l1/summary.json#liver.HVPG_mmHg (sinusoid 8.088 - hepatic vein 5.108 = 2.981 mmHg, raw unfitted L1 HVPG)",
+      "tier": "derived_from_L1"
+     },
+     "pressure_drop_mmHg": {
+      "value": 3.397,
+      "unit": "mmHg",
+      "derivation": "Reproducible Darcy calibration at Puhl (2003, PMID 12660497) sinusoidal radius r=4.40 um: raw_l1_pressure_drop_mmHg (2.981 mmHg) gives qV_raw = 0.011302 s^-1 vs L1 target 0.012878 s^-1; scaling by qV_L1/qV_raw with phase-separation fixed point yields 3.397 mmHg (qV = 0.012879 s^-1, +0.01% vs L1). Raw unfitted 2.981 mmHg still passes Zone 3 (sinusoidal blood 37.610 mmHg / parenchymal tissue 36.263 mmHg) but slows male RBC speed to 0.182 mm/s and transit to 3.87 s.",
+      "source": "Darcy calibration of raw L1 HVPG (2.981 mmHg) to match L1 male liver specific perfusion 0.012878 s^-1",
+      "tier": "calibrated_to_L1_flow"
+     },
+     "portal_share": {
+      "value": 0.73894,
+      "source": "./circ/l1/summary.json#liver.portal_share_of_liver_inflow",
+      "tier": "derived_from_L1"
+     },
+     "portal_PO2_mmHg": {
+      "value": 64.2,
+      "portal_SO2": 0.913,
+      "unit": "mmHg",
+      "derivation": "Arterial CaO2 (0.1975 mL/mL) minus gut VO2 (0.80 mL/100g/min * 1460 g / 60 = 0.1947 mL/s) / Q_portal (16.313 mL/s) -> C_portal = 0.1856 mL/mL -> PO2 = 64.2 mmHg, SO2 = 91.3% (within ORGAN_O2.md gut venous 87-93%).",
+      "source": "docs/ORGAN_O2.md (Myers 1947 derived gut VO2) & ./circ/l1/summary.json",
+      "tier": "derived_from_L1"
+     },
+     "inlet_PO2_mmHg": {
+      "value": 69.2,
+      "unit": "mmHg",
+      "derivation": "Flow-weighted mix of portal blood (73.89%, C=0.1856 mL/mL) and hepatic arterial blood (26.11%, PaO2=95 mmHg, C=0.1975 mL/mL) -> C_in = 0.1887 mL/mL -> PO2 = 69.2 mmHg (yields periportal hepatocyte PO2 ~60-65 mmHg after radial diffusion drop).",
+      "source": "L1 portal/HA mix; periportal target 60-65 mmHg Jungermann & Kietzmann (2000) Hepatology 31:255 (PMID 10655244)",
+      "tier": "derived_from_L1"
+     },
+     "inlet_SO2": {
+      "value": 0.928,
+      "unit": "fraction",
+      "source": "Hill saturation at inlet PO2 = 69.2 mmHg",
+      "tier": "derived_from_L1"
+     },
+     "haematocrit": {
+      "value": 0.43,
+      "source": "ICRP 89 Sec. 7.3",
+      "tier": "statistical"
+     }
+    },
+    "female_ref": {
+     "bed_flow_per_volume_s_inv": {
+      "value": 0.013843,
+      "mL_per_100g_min": 79.1,
+      "unit": "1/s",
+      "derivation": "L1 liver total flow 18.4576 mL/s / (1400 g / 1.05 g/mL = 1333.33 mL) = 0.013843 s^-1 (+7.5% higher per tissue volume than male_ref)",
+      "source": "./circ/female_v2/summary.json & ICRP 89 Table 2.8",
+      "tier": "derived_from_L1"
+     },
+     "raw_l1_pressure_drop_mmHg": {
+      "value": 3.024,
+      "unit": "mmHg",
+      "source": "./circ/female_v2/summary.json#liver.HVPG_mmHg (sinusoid 8.142 - hepatic vein 5.118 = 3.024 mmHg, raw unfitted L1 HVPG)",
+      "tier": "derived_from_L1"
+     },
+     "pressure_drop_mmHg": {
+      "value": 3.147,
+      "unit": "mmHg",
+      "derivation": "Reproducible Darcy calibration at Puhl (2003, PMID 12660497) sinusoidal radius r=4.40 um: raw_l1_pressure_drop_mmHg (3.024 mmHg) gives qV_raw = 0.013336 s^-1 vs L1 target 0.013843 s^-1; scaling by qV_L1/qV_raw with phase-separation fixed point yields 3.147 mmHg (qV = 0.013879 s^-1, +0.26% vs L1). Raw unfitted 3.024 mmHg still passes Zone 3 (sinusoidal blood 37.459 mmHg / parenchymal tissue 35.972 mmHg).",
+      "source": "Darcy calibration of raw L1 HVPG (3.024 mmHg) to match L1 female liver specific perfusion 0.013843 s^-1",
+      "tier": "calibrated_to_L1_flow"
+     },
+     "portal_share": {
+      "value": 0.7536,
+      "source": "./circ/female_v2/summary.json#liver.portal_share_of_liver_inflow",
+      "tier": "derived_from_L1"
+     },
+     "portal_PO2_mmHg": {
+      "value": 60.8,
+      "portal_SO2": 0.901,
+      "unit": "mmHg",
+      "derivation": "Arterial CaO2 (0.1748 mL/mL) minus gut VO2 (0.80 mL/100g/min * 1350 g / 60 = 0.1800 mL/s) / Q_portal (13.910 mL/s) -> C_portal = 0.1619 mL/mL -> PO2 = 60.8 mmHg, SO2 = 90.1%.",
+      "source": "docs/ORGAN_O2.md & ./circ/female_v2/summary.json",
+      "tier": "derived_from_L1"
+     },
+     "inlet_PO2_mmHg": {
+      "value": 65.7,
+      "unit": "mmHg",
+      "derivation": "Flow-weighted mix of portal blood (75.36%, C=0.1619 mL/mL) and hepatic arterial blood (24.64%, PaO2=95 mmHg, C=0.1748 mL/mL) -> C_in = 0.1651 mL/mL -> PO2 = 65.7 mmHg.",
+      "source": "L1 portal/HA mix; Jungermann & Kietzmann (2000) PMID 10655244",
+      "tier": "derived_from_L1"
+     },
+     "inlet_SO2": {
+      "value": 0.918,
+      "unit": "fraction",
+      "source": "Hill saturation at inlet PO2 = 65.7 mmHg",
+      "tier": "derived_from_L1"
+     },
+     "haematocrit": {
+      "value": 0.38,
+      "source": "ICRP 89 Sec. 7.3",
+      "tier": "statistical"
+     }
+    }
+   },
+   "validation_targets": {
+    "rbc_speed_mm_s": {
+     "range": [
+      0.2,
+      1.0
+     ],
+     "source": "Vollmar & Menger (2009) Physiol Rev 89:1269 (PMID 19789382, 0.2-0.5 mm/s); Puhl et al. (2003) PMID 12660497 (0.97 +/- 0.43 mm/s human OPS)",
+     "tier": "measured"
+    },
+    "transit_time_s": {
+     "range": [
+      1.0,
+      3.5
+     ],
+     "source": "Human sinusoidal transit time ~1.9 s (range 1-3 s; Vollmar & Menger 2009; lobule radius 500 um / 0.2-0.4 mm/s)",
+     "tier": "measured"
+    },
+    "periportal_PO2_mmHg": {
+     "range": [
+      55.0,
+      68.0
+     ],
+     "source": "Jungermann K & Kietzmann T (2000) Hepatology 31:255-260 (PMID 10655244): zone 1 periportal ~60-65 mmHg; Kietzmann (2017) Redox Biol 11:622 (PMID 28126520)",
+     "tier": "measured"
+    },
+    "pericentral_PO2_mmHg": {
+     "range": [
+      28.0,
+      40.0
+     ],
+     "source": "Jungermann K & Kietzmann T (2000) Hepatology 31:255-260 (PMID 10655244): zone 3 pericentral ~30-35 mmHg",
+     "tier": "measured"
+    },
+    "venous_SO2_pct": {
+     "range": [
+      68.0,
+      78.0
+     ],
+     "source": "docs/ORGAN_O2.md hepatic vein ~74%; Myers JD (1947) J Clin Invest 26:1130 splanchnic a-v O2 4.9 (4.0-5.8) mL/dL",
+     "tier": "measured"
+    }
+   }
+  },
+  "kidney_cortex": {
+   "description": "Renal cortical peritubular capillary plexus from efferent arteriole exit to cortical interlobular/stellate venule.",
+   "tissue_density_kg_m3": {
+    "value": 1050.0,
+    "source": "ICRP Publication 89 / data/reference/reference_values.json#tissue_density.kidney",
+    "tier": "statistical"
+   },
+   "cortex_volume_fraction": {
+    "value": 0.7,
+    "source": "ICRP Publication 89 (2002) Sec. 10.2.1 (cortex 70%, medulla 25%, pelvis/calyces 5%)",
+    "tier": "statistical"
+   },
+   "cortex_flow_fraction": {
+    "value": 0.9,
+    "source": "Evans RG et al. (2008) Am J Physiol Renal Physiol 295:F1259 (PMID 18550645); Pallone TL, Edwards A, Mattson DL (2012) Compr Physiol 2:97 (PMID 23729246): 85-90% of RBF perfuses the cortex",
+    "tier": "measured"
+   },
+   "cortex_vo2_fraction": {
+    "value": 0.85,
+    "source": "Evans RG et al. (2008) PMID 18550645: ~80-85% of whole-kidney O2 consumption occurs in the cortex (proximal/distal tubular Na+ transport)",
+    "tier": "statistical"
+   },
+   "capillary_radius_m": {
+    "value": 4e-06,
+    "diameter_um": 8.0,
+    "unit": "m",
+    "source": "Cortical peritubular capillary lumen diameter 7-12 um (Yamamoto T et al. 2002 Am J Physiol Renal Physiol 282:F1150, PMID 11997332; Evans RG et al. 2008 PMID 18550645)",
+    "tier": "measured"
+   },
+   "lattice": {
+    "pitch_m": {
+     "value": 3.2e-05,
+     "unit": "m",
+     "note": "Dense peritubular plexus around ~40 um proximal tubules (Krogh radius ~12 um, exact Darcy perfusion match to L1 cortical RBF).",
+     "tier": "model"
+    },
+    "along": 1.0,
+    "prob": 0.9,
+    "cross": 0.75,
+    "orient": "axis",
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "bend": 0.18
+   },
+   "background_field": {
+    "kind": "linear_gradient",
+    "path_length_m": {
+     "value": 0.00035,
+     "unit": "m",
+     "source": "Cortical efferent-arteriole to interlobular-venule peritubular capillary path length ~300-400 um (Lee CJ et al. 2017 PMID 28404629; matches kidney_tissue.rs cortical nephron cell pitch)",
+     "tier": "statistical"
+    }
+   },
+   "vo2_per_volume_s_inv": {
+    "value": 0.001344,
+    "whole_kidney_vo2_mL_per_100g_min": 6.327,
+    "unit": "mL_O2/(mL_tissue*s)",
+    "derivation": "Whole-kidney Elia (1992) / Wang (2010) 440 kcal/kg/day / 4.83 kcal/L O2 = 6.327 mL O2/(100 g * min) * 1.05 g/mL = 1.107e-3 s^-1; cortical share 0.85 VO2 / 0.70 volume = 1.344e-3 s^-1 (matches docs/ORGAN_O2.md 6.33 mL/100g/min).",
+    "source": "Elia M (1992); Wang Z et al. (2010) Am J Clin Nutr 92:1369; docs/ORGAN_O2.md; Evans RG et al. (2008) PMID 18550645",
+    "tier": "statistical"
+   },
+   "target_rbc_speed_mm_s": {
+    "range": [
+     0.4,
+     1.0
+    ],
+    "typical": 0.7,
+    "unit": "mm/s",
+    "source": "Intravital microscopy of superficial cortical peritubular capillaries: 0.4-1.0 mm/s (Yamamoto T et al. 2002 PMID 11997332; PMC2908759)",
+    "tier": "measured"
+   },
+   "per_subject": {
+    "male_ref": {
+     "bed_flow_per_volume_s_inv": {
+      "value": 0.07537,
+      "whole_kidney_mL_per_100g_min": 335.0,
+      "cortex_mL_per_100mL_min": 452.2,
+      "unit": "1/s",
+      "derivation": "L1 kidneys flow 17.3068 mL/s * 0.90 cortical share / (0.70 * 310 g / 1.05 g/mL = 206.67 mL cortex) = 0.07537 s^-1",
+      "source": "./circ/l1/summary.json, ICRP 89 Table 2.8 & Evans et al. (2008)",
+      "tier": "derived_from_L1"
+     },
+     "pressure_drop_mmHg": {
+      "value": 7.5,
+      "inlet_pressure_mmHg": 13.5,
+      "outlet_pressure_mmHg": 6.0,
+      "unit": "mmHg",
+      "source": "Peritubular capillary pressure ~13-15 mmHg downstream of efferent arteriole draining to cortical venules ~5-7 mmHg (Brenner BM et al. 1971 J Clin Invest 50:1776 PMID 5097578; Deen et al. micropuncture); yields exact L1 cortical perfusion 0.075 s^-1",
+      "tier": "measured"
+     },
+     "inlet_PO2_mmHg": {
+      "value": 62.0,
+      "unit": "mmHg",
+      "source": "Peritubular capillary / efferent-arteriole inlet PO2 (~60-65 mmHg) after pre-glomerular arterial-to-venous diffusional O2 shunting (Gardiner BS et al. 2012 Am J Physiol Renal Physiol 303:F605-F618, PMID 22674022; Evans RG et al. 2008 Am J Physiol Renal Physiol 295:F1259-F1270, PMID 18550645; Evans RG et al. 2008 Clin Exp Pharmacol Physiol 35:1405-1412, PMID 18983577)",
+      "tier": "measured"
+     },
+     "inlet_SO2": {
+      "value": 0.9024,
+      "unit": "fraction",
+      "source": "Hill saturation at peritubular inlet PO2 = 62.0 mmHg (P50 = 26.8 mmHg, n = 2.7)",
+      "tier": "statistical"
+     },
+     "haematocrit": {
+      "value": 0.43,
+      "source": "ICRP 89 Sec. 7.3",
+      "tier": "statistical"
+     },
+     "arterial_PO2_mmHg": {
+      "value": 95.0,
+      "unit": "mmHg",
+      "source": "Systemic arterial PO2 entering the renal artery before pre-glomerular A-V diffusional O2 shunting",
+      "tier": "measured"
+     }
+    },
+    "female_ref": {
+     "bed_flow_per_volume_s_inv": {
+      "value": 0.06092,
+      "whole_kidney_mL_per_100g_min": 270.8,
+      "cortex_mL_per_100mL_min": 365.5,
+      "unit": "1/s",
+      "derivation": "L1 kidneys flow 12.4096 mL/s * 0.90 cortical share / (0.70 * 275 g / 1.05 g/mL = 183.33 mL cortex) = 0.06092 s^-1 (-19.2% per volume vs male_ref)",
+      "source": "./circ/female_v2/summary.json, ICRP 89 Table 2.8 & Evans et al. (2008)",
+      "tier": "derived_from_L1"
+     },
+     "pressure_drop_mmHg": {
+      "value": 5.34,
+      "inlet_pressure_mmHg": 11.34,
+      "outlet_pressure_mmHg": 6.0,
+      "unit": "mmHg",
+      "derivation": "Darcy scaling from male_ref to match L1 female cortical perfusion with Pries in-vivo viscosity at Hct 0.38 vs 0.43: 7.50 * (0.06092 / 0.07537) * (6.125 / 6.955) = 5.34 mmHg.",
+      "source": "Derived from L1 female_v2 kidney flow and Pries (1994) viscosity ratio",
+      "tier": "derived_from_L1"
+     },
+     "inlet_PO2_mmHg": {
+      "value": 62.0,
+      "unit": "mmHg",
+      "source": "Peritubular capillary / efferent-arteriole inlet PO2 (~60-65 mmHg) after pre-glomerular arterial-to-venous diffusional O2 shunting (Gardiner BS et al. 2012 Am J Physiol Renal Physiol 303:F605-F618, PMID 22674022; Evans RG et al. 2008 Am J Physiol Renal Physiol 295:F1259-F1270, PMID 18550645; Evans RG et al. 2008 Clin Exp Pharmacol Physiol 35:1405-1412, PMID 18983577)",
+      "tier": "measured"
+     },
+     "inlet_SO2": {
+      "value": 0.9024,
+      "unit": "fraction",
+      "source": "Hill saturation at peritubular inlet PO2 = 62.0 mmHg (P50 = 26.8 mmHg, n = 2.7)",
+      "tier": "statistical"
+     },
+     "haematocrit": {
+      "value": 0.38,
+      "source": "ICRP 89 Sec. 7.3",
+      "tier": "statistical"
+     },
+     "arterial_PO2_mmHg": {
+      "value": 95.0,
+      "unit": "mmHg",
+      "source": "Systemic arterial PO2 entering the renal artery before pre-glomerular A-V diffusional O2 shunting",
+      "tier": "measured"
+     },
+     "vo2_per_volume_s_inv": {
+      "value": 0.0011379,
+      "unit": "mL_O2/(mL_tissue*s)",
+      "derivation": "Cortical tubular Na+ transport accounts for ~80% of renal O2 demand and scales with GFR/RBF, while ~20% is basal cellular metabolism (Evans RG et al. 2008 PMID 18550645): 1.344e-3 * (0.20 + 0.80 * 0.06092 / 0.07537) = 1.1379e-3 s^-1.",
+      "source": "Evans RG et al. (2008) Am J Physiol Renal Physiol 295:F1259-F1270 (PMID 18550645) & L1 female_v2/male cortical RBF ratio",
+      "tier": "derived_from_L1"
+     }
+    }
+   },
+   "validation_targets": {
+    "rbc_speed_mm_s": {
+     "range": [
+      0.4,
+      1.0
+     ],
+     "source": "Yamamoto et al. (2002) PMID 11997332; cortical peritubular capillary intravital microscopy",
+     "tier": "measured"
+    },
+    "transit_time_s": {
+     "range": [
+      0.35,
+      1.2
+     ],
+     "source": "Cortical peritubular transit over ~350 um at 0.35-1.0 mm/s",
+     "tier": "statistical"
+    },
+    "cortical_tissue_PO2_mmHg": {
+     "range": [
+      25.0,
+      60.0
+     ],
+     "source": "Evans RG et al. (2008) PMID 18550645 (cortical PO2 20-60 mmHg, typical 35-50 mmHg); Carreau et al. (2011) PMID 21251211 (15-50 mmHg)",
+     "tier": "measured"
+    },
+    "venous_SO2_pct": {
+     "range": [
+      84.0,
+      92.0
+     ],
+     "source": "docs/ORGAN_O2.md renal vein ~88% (model) / ~91% (MRI, PMC10950521); catheter a-v O2 1.9-2.8 mL/dL -> ~84-91%",
+     "tier": "measured"
+    }
+   }
+  }
+ },
+ "known_gaps": [
+  "Pre-glomerular arterial-to-venous diffusional O2 shunting (Gardiner et al. 2012 PMID 22674022; Evans et al. 2008 PMID 18550645) is represented as a lumped pre-capillary PO2 drop (95 -> 62 mmHg) with mass-conserved shunted O2 flux re-entering the renal venous outflow, rather than solving an explicit 3D interlobular artery-vein countercurrent pair.",
+  "Post-glomerular haemoconcentration in renal peritubular capillaries (filtration fraction FF ~ 0.20 raises efferent Hct from 0.43 -> 0.485 male, 0.38 -> 0.434 female, then progressive reabsorption restores it along the capillary) is not modelled; systemic discharge Hct is used at the inlet.",
+  "Liver sinusoids are fenestrated and lack a continuous basement membrane, so their true in-vivo endothelial surface layer resistance may lie slightly below Pries (1994) mesenteric in-vivo viscosity (PriesInVitro1992 is also exposed as a switchable viscosity law in microflow.rs).",
+  "Bohr/Haldane PCO2-pH shifts on P50 are omitted in the fast L4 Hill curve (fixed P50 = 26.8 mmHg, n = 2.7), whereas L1 gas_transport.py uses the full Spencer (1979) coupled O2-CO2 curves.",
+  "Steady-state microflow: pulsatile capillary flow (negligible in hepatic sinusoids, mild in cortical capillaries) and dynamic myogenic/metabolic autoregulation are not modelled at L4."
+ ]
+}

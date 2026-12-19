@@ -1,0 +1,743 @@
+{
+  "cases": [
+    {
+      "after_1h": {
+        "audit": {
+          "boundary": {
+            "albumin_g": 0.02,
+            "ammonia_umol": -0.05,
+            "bicarbonate_mmol": -0.05,
+            "bilirubin_umol": 0.0,
+            "chloride_mmol": 0.0,
+            "glucagon_pmol": 0.0,
+            "glucose_equiv_mmol": 0.0,
+            "insulin_pmol": 0.0,
+            "ketone_mmol": 0.0,
+            "lactate_mmol": 0.0,
+            "nefa_mmol": 0.0,
+            "potassium_mmol": 0.0,
+            "rbc_l": 0.0,
+            "sodium_mmol": -0.1,
+            "water_l": -0.001
+          },
+          "iterations": 3,
+          "max_ion_balance_residual": 9.095502129241595e-14,
+          "max_mass_balance_residual": 3.9794556538907955e-15,
+          "max_volume_balance_residual": 6.670011765130823e-16
+        },
+        "probe": true,
+        "snapshot": {
+          "derived": {
+            "arterial_ph": 7.400879422179035,
+            "co_l_min": 4.596439036940477,
+            "cvp_mmhg": 4.827790945240743,
+            "gfr_ml_min": 104.6302022396123,
+            "glucose_mg_dl": 92.72724516117512,
+            "hematocrit_frac": 0.40036944886883746,
+            "hepatic_blood_flow_l_min": 1.4465067608123976,
+            "hr_bpm": 72.0,
+            "ketone_mmol_l": 0.10000892936869364,
+            "la_pcwp_mmhg": 10.157328466219361,
+            "lactate_mmol_l": 1.0000892936869366,
+            "map_mmhg": 90.56644335001036,
+            "pa_mean_mmhg": 22.233595649056284,
+            "plasma_albumin_g_dl": 4.307393786191071,
+            "plasma_osmolality_mosm_kg": 290.0608316144696,
+            "pvr_mmhg_min_l": 2.6273093335477453,
+            "renal_blood_flow_l_min": 0.9189200555205993,
+            "serum_k_mmol_l": 4.2003750444284655,
+            "serum_na_mmol_l": 140.00357174747748,
+            "strong_ion_diff_meq_l": 39.194570954777625,
+            "svr_mmhg_min_l": 18.65327739924508,
+            "urine_flow_ml_min": 0.9617668570200735
+          },
+          "dt_h": 0.0,
+          "pk": {
+            "albumin_g_dl": 4.307393786191071,
+            "cl_hepatic_scale": 0.999,
+            "gfr_ml_min": 104.6302022396123,
+            "plasma_volume_l": 2.596001330514057,
+            "q_hepatic_l_min": 1.4465067608123976
+          },
+          "stocks": {
+            "albumin_plasma_g": 111.82,
+            "ammonia_plasma_umol": 77.95,
+            "bilirubin_plasma_umol": 10.935532233883057,
+            "chloride_ecf_mmol": 1164.8,
+            "clotting_factors_2_7_9_10_frac": 0.999,
+            "contractility_log": -0.0003,
+            "extravascular_lung_water_l": 0.421,
+            "glucagon_plasma_pmol": 69.38307030129126,
+            "glucose_ecf_mmol": 57.640564973357016,
+            "hco3_ecf_mmol": 268.74999999999994,
+            "hepatic_synthetic_reserve": 0.999,
+            "insulin_plasma_pmol": 66.274,
+            "interstitial_volume_l": 8.181998669485942,
+            "intracellular_volume_l": 20.8,
+            "ketone_ecf_mmol": 1.1199999999999999,
+            "lactate_ecf_mmol": 11.2,
+            "liver_glycogen_mmol": 297.48384,
+            "muscle_glycogen_mmol": 1999.2,
+            "nefa_ecf_mmol": 5.712,
+            "paco2_mmhg": 40.01,
+            "pao2_mmhg": 95.0,
+            "plasma_volume_l": 2.596001330514057,
+            "potassium_ecf_mmol": 47.04000012255438,
+            "potassium_icf_mmol": 2911.9999998774456,
+            "pvr_log": 0.0005,
+            "r_aff_log": 0.001,
+            "r_eff_log": 0.0,
+            "rbc_volume_l": 1.7333333333333334,
+            "sodium_ecf_mmol": 1567.9,
+            "svr_log": 0.0013
+          },
+          "subject": "female_ref",
+          "time_h": 1.0
+        }
+      },
+      "after_24h": {
+        "audit": {
+          "boundary": {
+            "albumin_g": 0.48000000000000015,
+            "ammonia_umol": -1.2000000000000004,
+            "bicarbonate_mmol": -1.2000000000000004,
+            "bilirubin_umol": 0.0,
+            "chloride_mmol": 0.0,
+            "glucagon_pmol": 0.0,
+            "glucose_equiv_mmol": 0.0,
+            "insulin_pmol": 0.0,
+            "ketone_mmol": 0.0,
+            "lactate_mmol": 0.0,
+            "nefa_mmol": 0.0,
+            "potassium_mmol": 0.0,
+            "rbc_l": 0.0,
+            "sodium_mmol": -2.400000000000001,
+            "water_l": -0.024000000000000014
+          },
+          "iterations": 4,
+          "max_ion_balance_residual": 4.050093593832571e-13,
+          "max_mass_balance_residual": 4.263256414560601e-14,
+          "max_volume_balance_residual": 1.5551795962132076e-15
+        },
+        "probe": true,
+        "snapshot": {
+          "derived": {
+            "arterial_ph": 7.397420489222126,
+            "co_l_min": 4.337628101542726,
+            "cvp_mmhg": 4.725647851437201,
+            "gfr_ml_min": 96.41596895020658,
+            "glucose_mg_dl": 114.49887106837775,
+            "hematocrit_frac": 0.4090232833181066,
+            "hepatic_blood_flow_l_min": 1.3682055729276195,
+            "hr_bpm": 72.0,
+            "ketone_mmol_l": 0.10021474588403721,
+            "la_pcwp_mmhg": 9.942426668257044,
+            "lactate_mmol_l": 1.002147458840372,
+            "map_mmhg": 88.28459235433867,
+            "pa_mean_mmhg": 21.47053128583606,
+            "plasma_albumin_g_dl": 4.48330179722278,
+            "plasma_osmolality_mosm_kg": 291.4339454121797,
+            "pvr_mmhg_min_l": 2.6576977896004768,
+            "renal_blood_flow_l_min": 0.8591777401355697,
+            "serum_k_mmol_l": 4.2090226028788065,
+            "serum_na_mmol_l": 140.08589835361488,
+            "strong_ion_diff_meq_l": 39.06943777825461,
+            "svr_mmhg_min_l": 19.263741046214356,
+            "urine_flow_ml_min": 0.8862611505942241
+          },
+          "dt_h": 0.0,
+          "pk": {
+            "albumin_g_dl": 4.48330179722278,
+            "cl_hepatic_scale": 0.976,
+            "gfr_ml_min": 96.41596895020658,
+            "plasma_volume_l": 2.5044042332718446,
+            "q_hepatic_l_min": 1.3682055729276195
+          },
+          "stocks": {
+            "albumin_plasma_g": 112.28,
+            "ammonia_plasma_umol": 76.8,
+            "bilirubin_plasma_umol": 10.935532233883057,
+            "chloride_ecf_mmol": 1164.8,
+            "clotting_factors_2_7_9_10_frac": 0.976,
+            "contractility_log": -0.0072,
+            "extravascular_lung_water_l": 0.444,
+            "glucagon_plasma_pmol": 69.38307030129126,
+            "glucose_ecf_mmol": 71.02794088922013,
+            "hco3_ecf_mmol": 267.59999999999997,
+            "hepatic_synthetic_reserve": 0.976,
+            "insulin_plasma_pmol": 66.274,
+            "interstitial_volume_l": 8.227595766728156,
+            "intracellular_volume_l": 20.8,
+            "ketone_ecf_mmol": 1.1199999999999999,
+            "lactate_ecf_mmol": 11.2,
+            "liver_glycogen_mmol": 284.09646408413687,
+            "muscle_glycogen_mmol": 1999.2,
+            "nefa_ecf_mmol": 5.712,
+            "paco2_mmhg": 40.24,
+            "pao2_mmhg": 95.0,
+            "plasma_volume_l": 2.5044042332718446,
+            "potassium_ecf_mmol": 47.040036609773544,
+            "potassium_icf_mmol": 2911.9999633902266,
+            "pvr_log": 0.012,
+            "r_aff_log": 0.024,
+            "r_eff_log": 0.0,
+            "rbc_volume_l": 1.7333333333333334,
+            "sodium_ecf_mmol": 1565.6,
+            "svr_log": 0.0312
+          },
+          "subject": "female_ref",
+          "time_h": 24.0
+        }
+      },
+      "hour_one_proposals": [
+        {
+          "boundary": {},
+          "channel": "metabolism",
+          "delta": {
+            "d_glucose_mmol": 0.59616,
+            "d_liver_glycogen_mmol": -0.59616,
+            "svr_log_delta": 0.001
+          },
+          "k_shift_mmol_h_ph": 0.0,
+          "owner": "metabolism_acidbase",
+          "starling_l_h_mmhg": 0.0
+        },
+        {
+          "boundary": {
+            "bicarbonate_mmol": -0.05
+          },
+          "channel": "acid_base",
+          "delta": {
+            "d_hco3_ecf_mmol": -0.05
+          },
+          "k_shift_mmol_h_ph": 0.002,
+          "owner": "metabolism_acidbase",
+          "starling_l_h_mmhg": 0.0
+        },
+        {
+          "boundary": {},
+          "channel": "fluid",
+          "delta": {
+            "d_water_isf_l": 0.002,
+            "d_water_plasma_l": -0.002
+          },
+          "k_shift_mmol_h_ph": 0.0,
+          "owner": "cardiorenal_pk",
+          "starling_l_h_mmhg": 0.00002
+        },
+        {
+          "boundary": {
+            "sodium_mmol": -0.1,
+            "water_l": -0.001
+          },
+          "channel": "renal",
+          "delta": {
+            "d_na_ecf_mmol": -0.1,
+            "d_water_plasma_l": -0.001,
+            "r_aff_log_delta": 0.001
+          },
+          "k_shift_mmol_h_ph": 0.0,
+          "owner": "cardiorenal_pk",
+          "starling_l_h_mmhg": 0.0
+        },
+        {
+          "boundary": {},
+          "channel": "pulmonary",
+          "delta": {
+            "d_evlw_l": 0.001,
+            "d_paco2_mmhg": 0.01,
+            "d_water_plasma_l": -0.001,
+            "pvr_log_delta": 0.0005
+          },
+          "k_shift_mmol_h_ph": 0.0,
+          "owner": "lung_circulation",
+          "starling_l_h_mmhg": 0.0
+        },
+        {
+          "boundary": {},
+          "channel": "circulation",
+          "delta": {
+            "contractility_log_delta": -0.0003,
+            "svr_log_delta": -0.0004
+          },
+          "k_shift_mmol_h_ph": 0.0,
+          "owner": "lung_circulation",
+          "starling_l_h_mmhg": 0.0
+        },
+        {
+          "boundary": {
+            "albumin_g": 0.02,
+            "ammonia_umol": -0.05
+          },
+          "channel": "hepatic",
+          "delta": {
+            "d_albumin_g": 0.02,
+            "d_ammonia_umol": -0.05,
+            "d_hepatic_reserve": -0.001,
+            "svr_log_delta": 0.0007
+          },
+          "k_shift_mmol_h_ph": 0.0,
+          "owner": "liver_coag_brain",
+          "starling_l_h_mmhg": 0.0
+        },
+        {
+          "boundary": {},
+          "channel": "haemostasis",
+          "delta": {
+            "d_clotting_factor_frac": -0.001
+          },
+          "k_shift_mmol_h_ph": 0.0,
+          "owner": "liver_coag_brain",
+          "starling_l_h_mmhg": 0.0
+        }
+      ],
+      "initial": {
+        "derived": {
+          "arterial_ph": 7.401029995663981,
+          "co_l_min": 4.608,
+          "cvp_mmhg": 4.83225,
+          "gfr_ml_min": 105.0,
+          "glucose_mg_dl": 91.76,
+          "hematocrit_frac": 0.39999999999999997,
+          "hepatic_blood_flow_l_min": 1.45,
+          "hr_bpm": 72.0,
+          "ketone_mmol_l": 0.09999999999999999,
+          "la_pcwp_mmhg": 10.16671,
+          "lactate_mmol_l": 1.0,
+          "map_mmhg": 90.6663,
+          "pa_mean_mmhg": 22.267299601361504,
+          "plasma_albumin_g_dl": 4.3,
+          "plasma_osmolality_mosm_kg": 290.0,
+          "pvr_mmhg_min_l": 2.62599600723991,
+          "renal_blood_flow_l_min": 0.9216,
+          "serum_k_mmol_l": 4.2,
+          "serum_na_mmol_l": 140.0,
+          "strong_ion_diff_meq_l": 39.2,
+          "svr_mmhg_min_l": 18.627180989583337,
+          "urine_flow_ml_min": 0.9651660593739659
+        },
+        "dt_h": 1.0,
+        "pk": {
+          "albumin_g_dl": 4.3,
+          "cl_hepatic_scale": 1.0,
+          "gfr_ml_min": 105.0,
+          "plasma_volume_l": 2.6,
+          "q_hepatic_l_min": 1.45
+        },
+        "stocks": {
+          "albumin_plasma_g": 111.8,
+          "ammonia_plasma_umol": 78.0,
+          "bilirubin_plasma_umol": 10.935532233883057,
+          "chloride_ecf_mmol": 1164.8,
+          "clotting_factors_2_7_9_10_frac": 1.0,
+          "contractility_log": 0.0,
+          "extravascular_lung_water_l": 0.42,
+          "glucagon_plasma_pmol": 69.38307030129126,
+          "glucose_ecf_mmol": 57.04440497335702,
+          "hco3_ecf_mmol": 268.79999999999995,
+          "hepatic_synthetic_reserve": 1.0,
+          "insulin_plasma_pmol": 66.274,
+          "interstitial_volume_l": 8.18,
+          "intracellular_volume_l": 20.8,
+          "ketone_ecf_mmol": 1.1199999999999999,
+          "lactate_ecf_mmol": 11.2,
+          "liver_glycogen_mmol": 298.08,
+          "muscle_glycogen_mmol": 1999.2,
+          "nefa_ecf_mmol": 5.712,
+          "paco2_mmhg": 40.0,
+          "pao2_mmhg": 95.0,
+          "plasma_volume_l": 2.6,
+          "potassium_ecf_mmol": 47.04,
+          "potassium_icf_mmol": 2912.0,
+          "pvr_log": 0.0,
+          "r_aff_log": 0.0,
+          "r_eff_log": 0.0,
+          "rbc_volume_l": 1.7333333333333334,
+          "sodium_ecf_mmol": 1568.0,
+          "svr_log": 0.0
+        },
+        "subject": "female_ref",
+        "time_h": 0.0
+      },
+      "subject": "female_ref"
+    },
+    {
+      "after_1h": {
+        "audit": {
+          "boundary": {
+            "albumin_g": 0.02,
+            "ammonia_umol": -0.05,
+            "bicarbonate_mmol": -0.05,
+            "bilirubin_umol": 0.0,
+            "chloride_mmol": 0.0,
+            "glucagon_pmol": 0.0,
+            "glucose_equiv_mmol": 0.0,
+            "insulin_pmol": 0.0,
+            "ketone_mmol": 0.0,
+            "lactate_mmol": 0.0,
+            "nefa_mmol": 0.0,
+            "potassium_mmol": 0.0,
+            "rbc_l": 0.0,
+            "sodium_mmol": -0.1,
+            "water_l": -0.001
+          },
+          "iterations": 3,
+          "max_ion_balance_residual": 2.2026824808563106e-13,
+          "max_mass_balance_residual": 1.0231399061311208e-14,
+          "max_volume_balance_residual": 2.229119666630197e-16
+        },
+        "probe": true,
+        "snapshot": {
+          "derived": {
+            "arterial_ph": 7.400887825791225,
+            "co_l_min": 5.004331779606909,
+            "cvp_mmhg": 3.753656471638009,
+            "gfr_ml_min": 104.65436555235237,
+            "glucose_mg_dl": 92.53378231016501,
+            "hematocrit_frac": 0.44031807718375326,
+            "hepatic_blood_flow_l_min": 1.446771686811732,
+            "hr_bpm": 66.0,
+            "ketone_mmol_l": 0.10000714336738341,
+            "la_pcwp_mmhg": 8.41100965848933,
+            "lactate_mmol_l": 1.0000714336738339,
+            "map_mmhg": 93.29541203928345,
+            "pa_mean_mmhg": 18.816416029631966,
+            "plasma_albumin_g_dl": 4.306200009196947,
+            "plasma_osmolality_mosm_kg": 290.0486644224905,
+            "pvr_mmhg_min_l": 2.07927987779419,
+            "renal_blood_flow_l_min": 1.0004659693737241,
+            "serum_k_mmol_l": 4.200300031535653,
+            "serum_na_mmol_l": 140.00285734695336,
+            "strong_ion_diff_meq_l": 39.195656842736454,
+            "svr_mmhg_min_l": 17.89284953738198,
+            "urine_flow_ml_min": 0.964321700256051
+          },
+          "dt_h": 0.0,
+          "pk": {
+            "albumin_g_dl": 4.306200009196947,
+            "cl_hepatic_scale": 0.999,
+            "gfr_ml_min": 104.65436555235237,
+            "plasma_volume_l": 3.096001108059599,
+            "q_hepatic_l_min": 1.446771686811732
+          },
+          "stocks": {
+            "albumin_plasma_g": 133.32000000000002,
+            "ammonia_plasma_umol": 92.95,
+            "bilirubin_plasma_umol": 13.038519201937492,
+            "chloride_ecf_mmol": 1456.0,
+            "clotting_factors_2_7_9_10_frac": 0.999,
+            "contractility_log": -0.0003,
+            "extravascular_lung_water_l": 0.511,
+            "glucagon_plasma_pmol": 82.72596843615496,
+            "glucose_ecf_mmol": 71.90166621669627,
+            "hco3_ecf_mmol": 335.95,
+            "hepatic_synthetic_reserve": 0.999,
+            "insulin_plasma_pmol": 79.01899999999999,
+            "interstitial_volume_l": 10.391998891940402,
+            "intracellular_volume_l": 28.0,
+            "ketone_ecf_mmol": 1.4000000000000001,
+            "lactate_ecf_mmol": 14.0,
+            "liver_glycogen_mmol": 297.48384,
+            "muscle_glycogen_mmol": 2432.36,
+            "nefa_ecf_mmol": 7.140000000000001,
+            "paco2_mmhg": 40.01,
+            "pao2_mmhg": 95.0,
+            "plasma_volume_l": 3.096001108059599,
+            "potassium_ecf_mmol": 58.80000014146759,
+            "potassium_icf_mmol": 3919.999999858532,
+            "pvr_log": 0.0005,
+            "r_aff_log": 0.001,
+            "r_eff_log": 0.0,
+            "rbc_volume_l": 2.4357142857142855,
+            "sodium_ecf_mmol": 1959.9,
+            "svr_log": 0.0013
+          },
+          "subject": "male_ref",
+          "time_h": 1.0
+        }
+      },
+      "after_24h": {
+        "audit": {
+          "boundary": {
+            "albumin_g": 0.48000000000000015,
+            "ammonia_umol": -1.2000000000000004,
+            "bicarbonate_mmol": -1.2000000000000004,
+            "bilirubin_umol": 0.0,
+            "chloride_mmol": 0.0,
+            "glucagon_pmol": 0.0,
+            "glucose_equiv_mmol": 0.0,
+            "insulin_pmol": 0.0,
+            "ketone_mmol": 0.0,
+            "lactate_mmol": 0.0,
+            "nefa_mmol": 0.0,
+            "potassium_mmol": 0.0,
+            "rbc_l": 0.0,
+            "sodium_mmol": -2.400000000000001,
+            "water_l": -0.024000000000000014
+          },
+          "iterations": 4,
+          "max_ion_balance_residual": 4.192202140984591e-13,
+          "max_mass_balance_residual": 4.263256414560601e-14,
+          "max_volume_balance_residual": 1.5551795962132076e-15
+        },
+        "probe": true,
+        "snapshot": {
+          "derived": {
+            "arterial_ph": 7.3976233305788135,
+            "co_l_min": 4.742796423059395,
+            "cvp_mmhg": 3.6914552347736227,
+            "gfr_ml_min": 96.96712493772351,
+            "glucose_mg_dl": 109.94328728249783,
+            "hematocrit_frac": 0.4477374625677555,
+            "hepatic_blood_flow_l_min": 1.374321901139149,
+            "hr_bpm": 66.0,
+            "ketone_mmol_l": 0.1001717229536348,
+            "la_pcwp_mmhg": 8.271632172033296,
+            "lactate_mmol_l": 1.001717229536348,
+            "map_mmhg": 91.33087152783405,
+            "pa_mean_mmhg": 18.247296357685624,
+            "plasma_albumin_g_dl": 4.452897496529275,
+            "plasma_osmolality_mosm_kg": 291.1466638470607,
+            "pvr_mmhg_min_l": 2.1033296173436455,
+            "renal_blood_flow_l_min": 0.9394316472723766,
+            "serum_k_mmol_l": 4.207215390089299,
+            "serum_na_mmol_l": 140.06868918145392,
+            "strong_ion_diff_meq_l": 39.09559547022667,
+            "svr_mmhg_min_l": 18.47842674987252,
+            "urine_flow_ml_min": 0.8934887932802975
+          },
+          "dt_h": 0.0,
+          "pk": {
+            "albumin_g_dl": 4.452897496529275,
+            "cl_hepatic_scale": 0.976,
+            "gfr_ml_min": 96.96712493772351,
+            "plasma_volume_l": 3.0043359431532446,
+            "q_hepatic_l_min": 1.374321901139149
+          },
+          "stocks": {
+            "albumin_plasma_g": 133.78,
+            "ammonia_plasma_umol": 91.8,
+            "bilirubin_plasma_umol": 13.038519201937492,
+            "chloride_ecf_mmol": 1456.0,
+            "clotting_factors_2_7_9_10_frac": 0.976,
+            "contractility_log": -0.0072,
+            "extravascular_lung_water_l": 0.534,
+            "glucagon_plasma_pmol": 82.72596843615496,
+            "glucose_ecf_mmol": 85.28904213255939,
+            "hco3_ecf_mmol": 334.8,
+            "hepatic_synthetic_reserve": 0.976,
+            "insulin_plasma_pmol": 79.01899999999999,
+            "interstitial_volume_l": 10.437664056846756,
+            "intracellular_volume_l": 28.0,
+            "ketone_ecf_mmol": 1.4000000000000001,
+            "lactate_ecf_mmol": 14.0,
+            "liver_glycogen_mmol": 284.09646408413687,
+            "muscle_glycogen_mmol": 2432.36,
+            "nefa_ecf_mmol": 7.140000000000001,
+            "paco2_mmhg": 40.24,
+            "pao2_mmhg": 95.0,
+            "plasma_volume_l": 3.0043359431532446,
+            "potassium_ecf_mmol": 58.80004229188805,
+            "potassium_icf_mmol": 3919.999957708112,
+            "pvr_log": 0.012,
+            "r_aff_log": 0.024,
+            "r_eff_log": 0.0,
+            "rbc_volume_l": 2.4357142857142855,
+            "sodium_ecf_mmol": 1957.6,
+            "svr_log": 0.0312
+          },
+          "subject": "male_ref",
+          "time_h": 24.0
+        }
+      },
+      "hour_one_proposals": [
+        {
+          "boundary": {},
+          "channel": "metabolism",
+          "delta": {
+            "d_glucose_mmol": 0.59616,
+            "d_liver_glycogen_mmol": -0.59616,
+            "svr_log_delta": 0.001
+          },
+          "k_shift_mmol_h_ph": 0.0,
+          "owner": "metabolism_acidbase",
+          "starling_l_h_mmhg": 0.0
+        },
+        {
+          "boundary": {
+            "bicarbonate_mmol": -0.05
+          },
+          "channel": "acid_base",
+          "delta": {
+            "d_hco3_ecf_mmol": -0.05
+          },
+          "k_shift_mmol_h_ph": 0.002,
+          "owner": "metabolism_acidbase",
+          "starling_l_h_mmhg": 0.0
+        },
+        {
+          "boundary": {},
+          "channel": "fluid",
+          "delta": {
+            "d_water_isf_l": 0.002,
+            "d_water_plasma_l": -0.002
+          },
+          "k_shift_mmol_h_ph": 0.0,
+          "owner": "cardiorenal_pk",
+          "starling_l_h_mmhg": 0.00002
+        },
+        {
+          "boundary": {
+            "sodium_mmol": -0.1,
+            "water_l": -0.001
+          },
+          "channel": "renal",
+          "delta": {
+            "d_na_ecf_mmol": -0.1,
+            "d_water_plasma_l": -0.001,
+            "r_aff_log_delta": 0.001
+          },
+          "k_shift_mmol_h_ph": 0.0,
+          "owner": "cardiorenal_pk",
+          "starling_l_h_mmhg": 0.0
+        },
+        {
+          "boundary": {},
+          "channel": "pulmonary",
+          "delta": {
+            "d_evlw_l": 0.001,
+            "d_paco2_mmhg": 0.01,
+            "d_water_plasma_l": -0.001,
+            "pvr_log_delta": 0.0005
+          },
+          "k_shift_mmol_h_ph": 0.0,
+          "owner": "lung_circulation",
+          "starling_l_h_mmhg": 0.0
+        },
+        {
+          "boundary": {},
+          "channel": "circulation",
+          "delta": {
+            "contractility_log_delta": -0.0003,
+            "svr_log_delta": -0.0004
+          },
+          "k_shift_mmol_h_ph": 0.0,
+          "owner": "lung_circulation",
+          "starling_l_h_mmhg": 0.0
+        },
+        {
+          "boundary": {
+            "albumin_g": 0.02,
+            "ammonia_umol": -0.05
+          },
+          "channel": "hepatic",
+          "delta": {
+            "d_albumin_g": 0.02,
+            "d_ammonia_umol": -0.05,
+            "d_hepatic_reserve": -0.001,
+            "svr_log_delta": 0.0007
+          },
+          "k_shift_mmol_h_ph": 0.0,
+          "owner": "liver_coag_brain",
+          "starling_l_h_mmhg": 0.0
+        },
+        {
+          "boundary": {},
+          "channel": "haemostasis",
+          "delta": {
+            "d_clotting_factor_frac": -0.001
+          },
+          "k_shift_mmol_h_ph": 0.0,
+          "owner": "liver_coag_brain",
+          "starling_l_h_mmhg": 0.0
+        }
+      ],
+      "initial": {
+        "derived": {
+          "arterial_ph": 7.401029995663981,
+          "co_l_min": 5.016,
+          "cvp_mmhg": 3.75637,
+          "gfr_ml_min": 105.0,
+          "glucose_mg_dl": 91.76,
+          "hematocrit_frac": 0.43999999999999995,
+          "hepatic_blood_flow_l_min": 1.45,
+          "hr_bpm": 66.0,
+          "ketone_mmol_l": 0.1,
+          "la_pcwp_mmhg": 8.41709,
+          "lactate_mmol_l": 1.0,
+          "map_mmhg": 93.38134,
+          "pa_mean_mmhg": 18.841544336573374,
+          "plasma_albumin_g_dl": 4.300000000000001,
+          "plasma_osmolality_mosm_kg": 290.0,
+          "pvr_mmhg_min_l": 2.0782404977219646,
+          "renal_blood_flow_l_min": 1.0032,
+          "serum_k_mmol_l": 4.2,
+          "serum_na_mmol_l": 140.0,
+          "strong_ion_diff_meq_l": 39.199999999999996,
+          "svr_mmhg_min_l": 17.86781698564593,
+          "urine_flow_ml_min": 0.9675064961932629
+        },
+        "dt_h": 1.0,
+        "pk": {
+          "albumin_g_dl": 4.300000000000001,
+          "cl_hepatic_scale": 1.0,
+          "gfr_ml_min": 105.0,
+          "plasma_volume_l": 3.1,
+          "q_hepatic_l_min": 1.45
+        },
+        "stocks": {
+          "albumin_plasma_g": 133.3,
+          "ammonia_plasma_umol": 93.0,
+          "bilirubin_plasma_umol": 13.038519201937492,
+          "chloride_ecf_mmol": 1456.0,
+          "clotting_factors_2_7_9_10_frac": 1.0,
+          "contractility_log": 0.0,
+          "extravascular_lung_water_l": 0.51,
+          "glucagon_plasma_pmol": 82.72596843615496,
+          "glucose_ecf_mmol": 71.30550621669627,
+          "hco3_ecf_mmol": 336.0,
+          "hepatic_synthetic_reserve": 1.0,
+          "insulin_plasma_pmol": 79.01899999999999,
+          "interstitial_volume_l": 10.39,
+          "intracellular_volume_l": 28.0,
+          "ketone_ecf_mmol": 1.4000000000000001,
+          "lactate_ecf_mmol": 14.0,
+          "liver_glycogen_mmol": 298.08,
+          "muscle_glycogen_mmol": 2432.36,
+          "nefa_ecf_mmol": 7.140000000000001,
+          "paco2_mmhg": 40.0,
+          "pao2_mmhg": 95.0,
+          "plasma_volume_l": 3.1,
+          "potassium_ecf_mmol": 58.800000000000004,
+          "potassium_icf_mmol": 3920.0,
+          "pvr_log": 0.0,
+          "r_aff_log": 0.0,
+          "r_eff_log": 0.0,
+          "rbc_volume_l": 2.4357142857142855,
+          "sodium_ecf_mmol": 1960.0,
+          "svr_log": 0.0
+        },
+        "subject": "male_ref",
+        "time_h": 0.0
+      },
+      "subject": "male_ref"
+    }
+  ],
+  "orders": [
+    "canonical",
+    "reversed",
+    {
+      "shuffled": 21
+    },
+    {
+      "shuffled": 77
+    }
+  ],
+  "schema": "kc.conservation_bus.stage0.v1",
+  "split_hours": [
+    6,
+    6,
+    12
+  ],
+  "synthetic": true
+}

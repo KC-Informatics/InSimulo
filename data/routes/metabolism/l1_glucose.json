@@ -1,0 +1,812 @@
+{
+ "_about": "Level-1 glucose-insulin(-glucagon) metabolism for kc-body (sim/metabolism/dallaman.py). Model: the Dalla Man, Rizza & Cobelli 2007 meal simulation model, re-implemented in Python from the published equations, plus an optional glucagon subsystem from the UVA/Padova simulator. Every value carries a source key (see 'sources') and a tier: literature = read from the cited source in this session; secondary = read from a secondary source that quotes the primary, which could not be reached; derived = computed from the basal steady-state constraints in sim/metabolism/dallaman.py (the published value, if any, is kept as 'table_value'); recalled = standard value quoted from memory, not re-read for this file; model = a kc-body modelling choice with no direct measurement.",
+ "_licence": "No code was ported. Equations are re-implemented from the papers. The normal parameter values were read from the BioModels SBML encoding BIOMD0000000379 (BioModels terms: CC0 1.0 public domain), which reproduces Table 1 of Dalla Man et al. 2007. The type-2 set was read from a MathWorks documentation page (facts only, no code copied).",
+ "_units": "Time min. Glucose masses mg/kg body weight; glucose concentration mg/dL. Insulin masses pmol/kg; insulin concentration pmol/L. Fluxes mg/kg/min (glucose) and pmol/kg/min (insulin). Meal dose mg (absolute). Glucagon concentration ng/L (= pg/mL), glucagon fluxes ng/L/min.",
+ "sources": {
+  "DM2007": "Dalla Man C, Rizza RA, Cobelli C. Meal simulation model of the glucose-insulin system. IEEE Trans Biomed Eng 2007;54(10):1740-9. doi:10.1109/TBME.2007.893506. PMID 17926672. (Paywalled; values read via BIOMD379 and SIMBIO.)",
+  "BIOMD379": "BioModels BIOMD0000000379, 'DallaMan2007 - Meal simulation model of the glucose-insulin system', SBML downloaded and parsed this session (./tmp/metabolism/dl/biomd379.xml). Curator extras not in the paper (part = 0.2, E = 0, G_b 95, S_b 1.8) are ignored.",
+  "GIM2007": "Dalla Man C, Raimondo DM, Rizza RA, Cobelli C. GIM, simulation software of meal glucose-insulin model. J Diabetes Sci Technol 2007;1(3):323-30. PMC2769591. Default normal subject: Gb 91.76 mg/dL, Ib 25.49 pmol/L, EGPb 1.92 mg/kg/min, BW 78 kg; daily-life scenario 45 g at 8:00, 70 g at 12:00, 70 g at 20:00.",
+  "SIMBIO": "MathWorks SimBiology documentation example 'Simulate the Glucose-Insulin Response' (type 2 diabetic parameter set, attributed to Dalla Man et al. 2007), read this session.",
+  "RITSCHEL2023": "Ritschel TKS, Reenberg AT, Carstensen PE, Bendsen J, Jorgensen JB. Mathematical meal models for simulation of human metabolism. arXiv:2307.16444 (2023), Table A.1 (Dalla Man gut parameters kmax 0.0465, kmin 0.0076, kabs 0.023, kgri 0.0465; used only as a cross-check of the T2D gut values).",
+  "PATENT": "Patent WO2010151834A1 (UVA/Padova simulator), steady-state relations EGPb = Ub + Eb, m6 = m5 Sb + HEb, kp1 = EGPb + kp2 Gpb + kp3 Ib + kp4 Ipob, Vm0 = (EGPb - Fcns)(Km0 + Gtb)/Gtb.",
+  "DM2014": "Dalla Man C, Micheletto F, Lv D, Breton M, Kovatchev B, Cobelli C. The UVA/PADOVA type 1 diabetes simulator: new features. J Diabetes Sci Technol 2014;8(1):26-34. PMC4454102. Primary source of the glucagon subsystem; full text NOT reachable this session (publisher blocks XML; web pages behind bot checks).",
+  "VISENTIN2016": "Visentin R, Dalla Man C, Kovatchev B, Cobelli C. One-day Bayesian cloning of type 1 diabetes subjects: toward a single-day UVA/Padova type 1 diabetes simulator. IEEE Trans Biomed Eng 2016;63(11):2416-24. Appendix eqs A5, A8, A15-A18 (glucagon kinetics, secretion, action on EGP), read this session from the author's open-access PDF.",
+  "SCHWARTZ1987": "Schwartz NS, Clutter WE, Shah SD, Cryer PE. Glycemic thresholds for activation of glucose counterregulatory systems are higher than the threshold for symptoms. J Clin Invest 1987;79(3):777-781. PMID 3546378 (verified in Europe PMC). Full text read: glucagon threshold 68+/-2 mg/dL arterialised venous glucose, 10 healthy subjects, stepped hyperinsulinaemic clamps 90 -> 40 mg/dL.",
+  "BANARER2002": "Banarer S, McGregor VP, Cryer PE. Intraislet hyperinsulinemia prevents the glucagon response to hypoglycemia despite an intact autonomic response. Diabetes 2002;51(4):958-965. PMID 11916913 (verified in Europe PMC; abstract read). Hypoglycaemia to ~55 mg/dL with infused insulin (plasma 245+/-20 pmol/L, ISR 15+/-4 pmol/min): glucagon 17+/-1 -> 22+/-2 pmol/L; with tolbutamide (ISR 198+/-60 pmol/min) the rise is prevented.",
+  "SHIRIN2019": "Shirin A, Della Rossa F, Klickstein I, Russell J, Sorrentino F. Optimal regulation of blood glucose level in type I diabetes using insulin and glucagon. arXiv:1810.04164 (v. Feb 2019), Supplement eq S7 and Tables S1-S2 (average T1D glucagon parameters, citing DM2014), read this session.",
+  "KNOPP2019": "Knopp JL, Holder-Pearson L, Chase JG. Insulin units and conversion factors: a story of truth, boots, and faster half-truths. J Diabetes Sci Technol 2019;13(3):597-600. PMID 30318910 (abstract read: the widely used factor under-reports by ~15%; the paper argues for 6.0 pmol/L per uU/mL).",
+  "ROTHMAN1991": "Rothman DL, Magnusson I, Katz LD, Shulman RG, Shulman GI. Quantitation of hepatic glycogenolysis and gluconeogenesis in fasting humans with 13C NMR. Science 1991;254:573-6. PMID 1948033 (abstract checked in Europe PMC).",
+  "LANDAU1996": "Landau BR, Wahren J, Chandramouli V, Schumann WC, Ekberg K, Kalhan SC. Contributions of gluconeogenesis to glucose production in the fasted state. J Clin Invest 1996;98:378-85. PMID 8755648, PMC507441 (full text read: 8 subjects, 63-86 kg; evening meal 12-14 kcal/kg, 48% CHO, at 5 pm; GNG 47+/-4% at 14 h, 67+/-4% at 22 h, 93+/-2% at 42 h after the 10% branch-point correction; plasma glucose 5.2+/-0.1 mM at 14 h, 4.3+/-0.1 at 42 h).",
+  "TAYLOR1996": "Taylor R, Magnusson I, Rothman DL, Cline GW, Caumo A, Cobelli C, Shulman GI. Direct assessment of liver glycogen storage by 13C NMR spectroscopy and regulation of glucose homeostasis after a mixed meal in normal subjects. J Clin Invest 1996;97:126-32. PMID 8550823, PMC507070 (full text read: study A n=8, 75.6+/-4.0 kg, liver 1.44+/-0.06 L; test meal 824 kcal, 67.3% CHO as glucose; glycogen 350+/-18 mM 4 h after a 650 kcal 60% CHO evening meal -> 207+/-22 mM at 6 am; after the test meal mean of individual peaks 316+/-19 mM at 318+/-31 min, mean individual increment 109.8+/-13.0 mM, net synthesis 28.3+/-3.7 g; HGO basal 1.90+/-0.04 mg/kg/min, nadir at 30 min, 0.31-0.49 mg/kg/min from 60 to 255 min, back to fasting at 380+/-28 min; direct pathway 46+/-5% (2-4 h), 68+/-8% (4-6 h)).",
+  "PETERSEN1996": "Petersen KF, Price T, Cline GW, Rothman DL, Shulman GI. Contribution of net hepatic glycogenolysis to glucose production during the early postprandial period. Am J Physiol 1996;270:E186-91. PMID 8772491 (abstract: 1000 kcal liquid meal, 60% as glucose, at 6 pm; glycogen 470 mM at 11 pm falling linearly overnight; liver 1.47+/-0.06 L; net glycogenolysis 5.8+/-0.8 umol/kg/min = 45+/-6% of EGP 12.6+/-0.6; GNG 55+/-6%).",
+  "MAGNUSSON1992": "Magnusson I, Rothman DL, Katz LD, Shulman RG, Shulman GI. Increased rate of gluconeogenesis in type II diabetes mellitus. A 13C NMR study. J Clin Invest 1992;90:1323-7. PMID 1401068, PMC443176 (full text read: 650 kcal 60.5% CHO meal at 5 pm; controls (n=5) glycogen 282+/-60 mM 4 h after the meal, 98+/-23 mM at 22.5 h, decline 10.5+/-2.0 mM/h, liver 1.19+/-0.13 L; EGP at 22 h 8.9+/-0.5 umol/kg/min, net glycogenolysis 2.8+/-0.7, GNG 6.1+/-0.5 = 70+/-6%).",
+  "SHULMAN1990": "Shulman GI, Rothman DL, Jue T, Stein P, DeFronzo RA, Shulman RG. Quantitation of muscle glycogen synthesis in normal subjects and subjects with NIDDM by 13C NMR. N Engl J Med 1990;322:223-8. PMID 2403659 (abstract: hyperglycaemic-hyperinsulinaemic clamp, normal: uptake 51+/-3, nonoxidative 42+/-4 umol/kg/min; muscle glycogen accounts for all nonoxidative metabolism).",
+  "TAYLOR1993": "Taylor R, Price TB, Katz LD, Shulman RG, Shulman GI. Direct measurement of change in muscle glycogen concentration after a mixed meal in normal subjects. Am J Physiol 1993;265:E224-9. PMID 8368292 (abstract: gastrocnemius glycogen 83.3+/-5.2 -> 100.2+/-6.7 mM at 4.9 h -> 90.6+/-5.9 at 7 h; 26-35% of absorbed carbohydrate stored in muscle at the peak; meal size not in the abstract).",
+  "GERICH2010": "Gerich JE. Role of the kidney in normal glucose homeostasis and in the hyperglycaemia of diabetes mellitus: therapeutic implications. Diabet Med 2010;27:136-42. PMID 20546255, PMC4232006 (full text read: Table 1 share of glucose use by tissue, post-absorptive (~11.1 umol/kg/min) brain 40-45%, muscle 15-20%, liver 10-15%, GI tract 5-10%, kidney 5-10%, other 5-10%; postprandial (~55) brain ~10, muscle 30-35, liver 25-30, GI 10-15, kidney 10-15, other 5-10; text: ~5% of ingested glucose to adipose; Table 2 post-absorptive release: liver 75-80%, kidney 20-25% (all gluconeogenesis)).",
+  "MEYER2002": "Meyer C, Dostou JM, Welle SL, Gerich JE. Role of human liver, kidney, and skeletal muscle in postprandial glucose homeostasis. Am J Physiol Endocrinol Metab 2002;282:E419-27. PMID 11788375 (abstract: 75 g oral glucose, 10 normal; renal release ~60% of postprandial endogenous release; endogenous release suppressed 61+/-3%).",
+  "KLEIN1993_detail": "KLEIN1993 abstract (PMID 8238506): 6 men, timepoints 12-72 h; glucose 5.58+/-0.08 -> 4.14+/-0.10 mM, Ra 11.0+/-0.4 -> 8.3+/-0.3 umol/kg/min, insulin 64.6+/-12.9 -> 30.1+/-7.9 pmol/L (12 -> 72 h); no significant glucose-kinetics change between 18 and 24 h.",
+  "PRAGER1986": "Prager R, Wallace P, Olefsky JM. In vivo kinetics of insulin action on peripheral glucose disposal and hepatic glucose output in normal and obese subjects. J Clin Invest 1986;78(2):472-481. PMID 3525609, PMC423584 (normal subjects: HGO suppression t1/2 ~20-26 min at 15-40 mU/m2/min and ~11 min at 120 mU/m2/min; deactivation t1/2 ~49-65 min, ~2.5-3x slower than activation).",
+  "FERRANNINI1985": "Ferrannini E, Bjorkman O, Reichard GA Jr, Pilo A, Olsson M, Wahren J, DeFronzo RA. The disposal of an oral glucose load in healthy subjects. A quantitative study. Diabetes 1985;34(6):580-588. PMID 3891471 (abstract verified via PubMed E-utilities: 11 normal volunteers, 1 g/kg oral glucose; 73+/-4% of the oral load recovered in the systemic circulation within 3.5 h, 27% first-pass splanchnic extraction).",
+  "WOERLE2003": "Woerle HJ, Meyer C, Dostou JM, Gosmanov NR, Islam N, Popa E, Wittlin SD, Welle SL, Gerich JE. Pathways for glucose disposal after meal ingestion in humans. Am J Physiol Endocrinol Metab 2003;284(4):E716-E725. PMID 12475753 (abstract verified via PubMed E-utilities: 11 normal volunteers, ~78 g meal; ~23 g = 29.5% initial splanchnic uptake, ~70.5% systemic).",
+  "BASU2000": "Basu A, Basu R, Shah P, Vella A, Johnson CM, Nair KS, Jensen MD, Schwenk WF, Rizza RA. Effects of type 2 diabetes on the ability of insulin and glucose to regulate splanchnic and muscle glucose metabolism: evidence for a defect in hepatic glucokinase activity. Diabetes 2000;49(2):272-283. PMID 10868944 (abstract verified via PubMed E-utilities: splanchnic glucose uptake 50-60% lower in T2D vs nondiabetic controls).",
+  "BASU2001": "Basu A, Basu R, Shah P, Vella A, Johnson CM, Jensen M, Nair KS, Schwenk WF, Rizza RA. Type 2 diabetes impairs splanchnic uptake of glucose but does not alter intestinal glucose absorption during enteral glucose feeding: additional evidence for a defect in hepatic glucokinase activity. Diabetes 2001;50(6):1351-1362. PMID 11375336 (abstract verified).",
+  "BRUNZELL1976": "Brunzell JD, Robertson RP, Lerner RL, Hazzard WR, Ensinck JW, Bierman EL, Porte D Jr. Relationships between fasting plasma glucose levels and insulin secretion during intravenous glucose tolerance tests. J Clin Endocrinol Metab 1976;42(2):222-229. PMID 1262429 (abstract verified via PubMed E-utilities: acute first-phase insulin response is present when FPG < 115 mg/dL and absent when FPG > 115 mg/dL).",
+  "DEIBERT1980": "Deibert DC, DeFronzo RA. Epinephrine-induced insulin resistance in man. J Clin Invest 1980;65(3):717-721. PMID 6243677 (abstract verified via PubMed XML: physiological epinephrine 0.05 ug/kg/min during ~100 uU/mL hyperinsulinaemic clamp reduces glucose metabolism 41% from 5.49+/-0.58 to 3.26 mg/kg/min, P<0.001, and impairs insulin suppression of HGP via beta-adrenergic receptors).",
+  "RIZZA1980_EPI": "Rizza RA, Cryer PE, Haymond MW, Gerich JE. Adrenergic mechanisms of catecholamine action on glucose homeostasis in man. J Clin Invest 1980;65(3):682-689. PMID 7001182 (abstract verified via PubMed XML: beta-adrenergic blockade completely prevents epinephrine suppression of glucose clearance and inhibits hepatic glucose production stimulation by 80%).",
+  "SACCA1983": "Sacca L, Vigorito C, Cicala M, Corso G, Sherwin RS. Role of gluconeogenesis in epinephrine-stimulated hepatic glucose production in humans. Am J Physiol 1983;245(3):E294-E302. PMID 6614167 (abstract verified via PubMed XML: 0.06 ug/kg/min epinephrine transiently increases net splanchnic glucose output by 150% and increases gluconeogenesis 4-fold).",
+  "MITRAKOU1991": "Mitrakou A, Ryan C, Veneman T, Mokan M, Jenssen T, Kiss I, Durrant J, Cryer P, Gerich J. Hierarchy of glycemic thresholds for counterregulatory hormone secretion, symptoms, and cerebral dysfunction. Am J Physiol 1991;260(1 Pt 1):E67-E74. PMID 1987794 (abstract verified via PubMed XML: glucagon 68+/-1, epinephrine 68+/-1, autonomic symptoms 58+/-2, neuroglycopenic symptoms 51+/-3, cognitive dysfunction 49+/-2 mg/dL)."
+ },
+ "conversions": {
+  "insulin_pmol_per_L_per_uU_per_mL": {
+   "value": 6.0,
+   "tier": "literature",
+   "source": "KNOPP2019",
+   "note": "6.945 is also widely used; the clamp checks print which factor was used"
+  },
+  "glucose_mg_per_mmol": {
+   "value": 18.016,
+   "tier": "literature",
+   "note": "molar mass of glucose 180.16 g/mol"
+  }
+ },
+ "subjects": {
+  "normal": {
+   "_source": "DM2007 Table 1 (mean of the large normal database, triple-tracer mixed meal), values as encoded in BIOMD379; basal values from GIM2007",
+   "basal": {
+    "Gb_mg_dL": {
+     "value": 91.76,
+     "tier": "literature",
+     "source": "GIM2007"
+    },
+    "Ib_pmol_L": {
+     "value": 25.49,
+     "tier": "literature",
+     "source": "GIM2007"
+    },
+    "EGPb_mg_kg_min": {
+     "value": 1.92,
+     "tier": "literature",
+     "source": "GIM2007"
+    },
+    "BW_kg": {
+     "value": 78,
+     "tier": "literature",
+     "source": "GIM2007; BIOMD379"
+    },
+    "HEb": {
+     "value": 0.6,
+     "tier": "literature",
+     "source": "BIOMD379"
+    }
+   },
+   "glucose_kinetics": {
+    "VG_dL_kg": {
+     "value": 1.88,
+     "tier": "literature",
+     "source": "BIOMD379"
+    },
+    "k1_per_min": {
+     "value": 0.065,
+     "tier": "literature",
+     "source": "BIOMD379"
+    },
+    "k2_per_min": {
+     "value": 0.079,
+     "tier": "literature",
+     "source": "BIOMD379"
+    }
+   },
+   "insulin_kinetics": {
+    "VI_L_kg": {
+     "value": 0.05,
+     "tier": "literature",
+     "source": "BIOMD379"
+    },
+    "m1_per_min": {
+     "value": 0.19,
+     "tier": "literature",
+     "source": "BIOMD379"
+    },
+    "m2_per_min": {
+     "value": 0.484,
+     "tier": "literature",
+     "source": "BIOMD379"
+    },
+    "m4_per_min": {
+     "value": 0.194,
+     "tier": "literature",
+     "source": "BIOMD379"
+    },
+    "m5_min_kg_per_pmol": {
+     "value": 0.0304,
+     "tier": "literature",
+     "source": "BIOMD379"
+    },
+    "m6": {
+     "value": 0.6471,
+     "tier": "literature",
+     "source": "BIOMD379",
+     "note": "re-derived from m6 = m5 Sb + HEb in the code; derived value is printed by check_metabolism.py"
+    }
+   },
+   "gut": {
+    "kmax_per_min": {
+     "value": 0.0558,
+     "tier": "literature",
+     "source": "BIOMD379"
+    },
+    "kmin_per_min": {
+     "value": 0.008,
+     "tier": "literature",
+     "source": "BIOMD379"
+    },
+    "kabs_per_min": {
+     "value": 0.057,
+     "tier": "literature",
+     "source": "BIOMD379"
+    },
+    "kgri_per_min": {
+     "value": 0.0558,
+     "tier": "literature",
+     "source": "BIOMD379",
+     "note": "= kmax in DM2007"
+    },
+    "f": {
+     "value": 0.73,
+     "tier": "literature (finite-window proxy)",
+     "source": "FERRANNINI1985 (73+/-4% of 1 g/kg oral glucose recovered in systemic circulation over 3.5 h; corroborated by WOERLE2003 ~70.5% over 6 h)",
+     "table_value": 0.9,
+     "note": "Finite-window systemic recovery proxy replacing DM2007 fixed 0.90 assumption; Meyer 2002 stays held-out."
+    },
+    "b": {
+     "value": 0.82,
+     "tier": "literature",
+     "source": "BIOMD379"
+    },
+    "d": {
+     "value": 0.01,
+     "tier": "literature",
+     "source": "BIOMD379"
+    }
+   },
+   "egp": {
+    "kp1_mg_kg_min": {
+     "value": 2.7,
+     "tier": "literature",
+     "source": "BIOMD379",
+     "note": "re-derived from EGPb in the code (2.70 to 3 s.f.)"
+    },
+    "kp2_per_min": {
+     "value": 0.0021,
+     "tier": "literature",
+     "source": "BIOMD379"
+    },
+    "kp3_mg_kg_min_per_pmol_L": {
+     "value": 0.009,
+     "tier": "literature",
+     "source": "BIOMD379"
+    },
+    "kp4_mg_kg_min_per_pmol_kg": {
+     "value": 0.0618,
+     "tier": "literature",
+     "source": "BIOMD379"
+    },
+    "ki_per_min": {
+     "value": 0.07,
+     "tier": "fitted (calibration)",
+     "source": "PRAGER1986 (replaces DM2007 symmetric 0.0079/min which gives >90-130 min HGO suppression t1/2 vs human 11-26 min)",
+     "table_value": 0.0079,
+     "note": "Hepatic insulin activation rate constant (I rising -> I1 -> Id); calibrated to Prager 1986 human HGO suppression kinetics. Case 17 HGO suppression rows are therefore calibration checks, not held-out evidence."
+    },
+    "kioff_per_min": {
+     "value": 0.025,
+     "tier": "fitted (calibration)",
+     "source": "PRAGER1986 (human HGO recovery after insulin withdrawal t1/2 ~49-65 min, ~2.8x slower than activation)",
+     "note": "Hepatic insulin deactivation rate constant (I falling -> I1 -> Id). Case 17 HGO recovery rows are therefore calibration checks, not held-out evidence."
+    }
+   },
+   "utilisation": {
+    "Fcns_mg_kg_min": {
+     "value": 1.0,
+     "tier": "literature",
+     "source": "BIOMD379",
+     "note": "U_ii, insulin-independent (mostly brain)"
+    },
+    "Vm0_mg_kg_min": {
+     "value": 2.5,
+     "tier": "literature",
+     "source": "BIOMD379",
+     "note": "re-derived from EGPb in the code"
+    },
+    "Vmx_mg_kg_min_per_pmol_L": {
+     "value": 0.047,
+     "tier": "literature",
+     "source": "BIOMD379"
+    },
+    "Km0_mg_kg": {
+     "value": 225.59,
+     "tier": "literature",
+     "source": "BIOMD379"
+    },
+    "p2U_per_min": {
+     "value": 0.0331,
+     "tier": "literature",
+     "source": "BIOMD379"
+    }
+   },
+   "secretion": {
+    "K_pmol_kg_per_mg_dL": {
+     "value": 2.3,
+     "tier": "literature",
+     "source": "BIOMD379"
+    },
+    "alpha_per_min": {
+     "value": 0.05,
+     "tier": "literature",
+     "source": "BIOMD379"
+    },
+    "beta_pmol_kg_min_per_mg_dL": {
+     "value": 0.11,
+     "tier": "literature",
+     "source": "BIOMD379"
+    },
+    "gamma_per_min": {
+     "value": 0.5,
+     "tier": "literature",
+     "source": "BIOMD379"
+    }
+   },
+   "renal": {
+    "ke1_per_min": {
+     "value": 0.0005,
+     "tier": "literature",
+     "source": "BIOMD379"
+    },
+    "ke2_mg_kg": {
+     "value": 339,
+     "tier": "literature",
+     "source": "BIOMD379",
+     "note": "339 / VG 1.88 = 180 mg/dL plasma threshold"
+    }
+   }
+  },
+  "t2d": {
+   "_source": "DM2007 type-2 diabetic parameter set (the paper's smaller T2D database), values as listed in SIMBIO; gut kmax/kmin/kabs/kgri cross-checked against RITSCHEL2023",
+   "basal": {
+    "Gb_mg_dL": {
+     "value": 164.18,
+     "tier": "literature",
+     "source": "SIMBIO"
+    },
+    "Ib_pmol_L": {
+     "value": 54.81,
+     "tier": "literature",
+     "source": "SIMBIO"
+    },
+    "EGPb_mg_kg_min": {
+     "value": null,
+     "tier": "derived",
+     "source": "not published in any source reachable this session; the code solves for the EGPb that reproduces the published Vm0 (4.65) exactly, which gives EGPb ~2.0 mg/kg/min and kp1 within 2% of the published 3.09"
+    },
+    "BW_kg": {
+     "value": 78,
+     "tier": "model",
+     "note": "no T2D body weight found; the normal value is used"
+    },
+    "HEb": {
+     "value": 0.6,
+     "tier": "literature",
+     "source": "SIMBIO"
+    }
+   },
+   "glucose_kinetics": {
+    "VG_dL_kg": {
+     "value": 1.49,
+     "tier": "literature",
+     "source": "SIMBIO"
+    },
+    "k1_per_min": {
+     "value": 0.042,
+     "tier": "literature",
+     "source": "SIMBIO"
+    },
+    "k2_per_min": {
+     "value": 0.071,
+     "tier": "literature",
+     "source": "SIMBIO"
+    }
+   },
+   "insulin_kinetics": {
+    "VI_L_kg": {
+     "value": 0.04,
+     "tier": "literature",
+     "source": "SIMBIO"
+    },
+    "m1_per_min": {
+     "value": 0.379,
+     "tier": "literature",
+     "source": "SIMBIO"
+    },
+    "m2_per_min": {
+     "value": 0.673,
+     "tier": "literature",
+     "source": "SIMBIO"
+    },
+    "m4_per_min": {
+     "value": 0.269,
+     "tier": "literature",
+     "source": "SIMBIO"
+    },
+    "m5_min_kg_per_pmol": {
+     "value": 0.0526,
+     "tier": "literature",
+     "source": "SIMBIO"
+    },
+    "m6": {
+     "value": 0.8118,
+     "tier": "literature",
+     "source": "SIMBIO",
+     "note": "INCONSISTENT with the published insulin kinetics: m6 = m5 Sb + HEb gives Sb 4.03 pmol/kg/min, while the insulin steady state at Ib 54.81 with m1, m2, m4, HEb gives Sb 3.69. The code keeps the kinetics and Ib and re-derives m6 (0.794, -2.2%)."
+    }
+   },
+   "gut": {
+    "kmax_per_min": {
+     "value": 0.0465,
+     "tier": "literature",
+     "source": "SIMBIO; RITSCHEL2023"
+    },
+    "kmin_per_min": {
+     "value": 0.0076,
+     "tier": "literature",
+     "source": "SIMBIO; RITSCHEL2023"
+    },
+    "kabs_per_min": {
+     "value": 0.023,
+     "tier": "literature",
+     "source": "SIMBIO; RITSCHEL2023"
+    },
+    "kgri_per_min": {
+     "value": 0.0465,
+     "tier": "literature",
+     "source": "SIMBIO; RITSCHEL2023"
+    },
+    "f": {
+     "value": 0.9,
+     "tier": "retained assumption",
+     "source": "SIMBIO (retained); BASU2000; BASU2001",
+     "note": "Retained at 0.90 as a modelling assumption because BASU2000/BASU2001 demonstrate impaired splanchnic glucose uptake in T2D with intact intestinal absorption, though neither directly estimates a universal 90% systemic fraction."
+    },
+    "b": {
+     "value": 0.68,
+     "tier": "literature",
+     "source": "SIMBIO"
+    },
+    "d": {
+     "value": 0.09,
+     "tier": "literature",
+     "source": "SIMBIO"
+    }
+   },
+   "egp": {
+    "kp1_mg_kg_min": {
+     "value": 3.09,
+     "tier": "literature",
+     "source": "SIMBIO",
+     "note": "re-derived from EGPb in the code; the derived value is printed"
+    },
+    "kp2_per_min": {
+     "value": 0.0007,
+     "tier": "literature",
+     "source": "SIMBIO"
+    },
+    "kp3_mg_kg_min_per_pmol_L": {
+     "value": 0.005,
+     "tier": "literature",
+     "source": "SIMBIO"
+    },
+    "kp4_mg_kg_min_per_pmol_kg": {
+     "value": 0.0786,
+     "tier": "literature",
+     "source": "SIMBIO"
+    },
+    "ki_per_min": {
+     "value": 0.0066,
+     "tier": "literature",
+     "source": "SIMBIO"
+    }
+   },
+   "utilisation": {
+    "Fcns_mg_kg_min": {
+     "value": 1.0,
+     "tier": "literature",
+     "source": "SIMBIO"
+    },
+    "Vm0_mg_kg_min": {
+     "value": 4.65,
+     "tier": "literature",
+     "source": "SIMBIO",
+     "note": "honoured exactly: T2D EGPb is solved from it"
+    },
+    "Vmx_mg_kg_min_per_pmol_L": {
+     "value": 0.034,
+     "tier": "literature",
+     "source": "SIMBIO"
+    },
+    "Km0_mg_kg": {
+     "value": 466.21,
+     "tier": "literature",
+     "source": "SIMBIO"
+    },
+    "p2U_per_min": {
+     "value": 0.084,
+     "tier": "literature",
+     "source": "SIMBIO"
+    }
+   },
+   "secretion": {
+    "K_pmol_kg_per_mg_dL": {
+     "value": 0.0,
+     "tier": "anchored (model assumption)",
+     "source": "BRUNZELL1976",
+     "table_value": 0.99,
+     "note": "Anchored to BRUNZELL1976 (absent acute IV insulin response when FPG > 115 mg/dL; default T2D Gb = 164.18 mg/dL). Also removes dynamic meal rate-term K*dG/dt; case 5 T2D AIR row is marked anchored/fitted rather than held-out."
+    },
+    "alpha_per_min": {
+     "value": 0.013,
+     "tier": "literature",
+     "source": "SIMBIO"
+    },
+    "beta_pmol_kg_min_per_mg_dL": {
+     "value": 0.05,
+     "tier": "literature",
+     "source": "SIMBIO"
+    },
+    "gamma_per_min": {
+     "value": 0.5,
+     "tier": "literature",
+     "source": "SIMBIO"
+    }
+   },
+   "renal": {
+    "ke1_per_min": {
+     "value": 0.0007,
+     "tier": "literature",
+     "source": "SIMBIO"
+    },
+    "ke2_mg_kg": {
+     "value": 269,
+     "tier": "literature",
+     "source": "SIMBIO",
+     "note": "269 / VG 1.49 = 181 mg/dL plasma threshold"
+    }
+   }
+  }
+ },
+ "glucagon": {
+  "_source": "Equations: VISENTIN2016 appendix (A5 EGP term xi*XH, A8 XH, A15 kinetics, A16-A18 secretion) and SHIRIN2019 eq S7 (the single-branch static-secretion form used here, because it is the form the available numbers belong to). Numbers: SHIRIN2019 Tables S1-S2, which cite DM2014 (average ADULT TYPE-1 virtual subject). The primary table (DM2014 Table 1) could not be read.",
+  "_status": "OPTIONAL. The three glucagon states are always integrated (plasma glucagon H is an output), but the action on EGP (xi * XH) is OFF by default: (1) the parameters are type-1 values; (2) the DM2007 EGP model was fitted to normal data with glucagon acting implicitly, so switching it on double-counts; (3) the insulin term in the static secretion damps the alpha-cell response under hyperinsulinaemia, which disagrees with healthy hypoglycaemic clamps (see check_metabolism.py, case 7).",
+  "_form": "dH/dt = -n H + SRH + RaH; SRH = SRsH + SRdH; dSRsH/dt = -rho [SRsH - max(sigma (Gth - G)/(max(I - Ith, 0) + 1) + SRbH, 0)]; SRdH = delta max(-dG/dt, 0); dXH/dt = -kH XH + kH max(H - Hb, 0); EGP += xi XH; SRbH = n Hb.",
+  "n_per_min": {
+   "value": 0.15,
+   "tier": "secondary",
+   "source": "SHIRIN2019 Table S1 (cites DM2014)"
+  },
+  "rho_per_min": {
+   "value": 0.57,
+   "tier": "secondary",
+   "source": "SHIRIN2019 Table S1 (cites DM2014)",
+   "note": "SHIRIN2019 swaps the unit columns of rho and sigma; rho is a rate constant (min^-1) per VISENTIN2016 Table II"
+  },
+  "sigma": {
+   "value": 1.093,
+   "tier": "secondary",
+   "source": "SHIRIN2019 Table S1 (cites DM2014)",
+   "note": "ng/L/min per mg/dL (times the insulin term); DM2014 reports that sigma and delta wane with diabetes duration, so a T1D value is lower than a healthy alpha-cell"
+  },
+  "delta_ng_L_per_mg_dL": {
+   "value": 0.682,
+   "tier": "secondary",
+   "source": "SHIRIN2019 Table S1 (cites DM2014)"
+  },
+  "kH_per_min": {
+   "value": 0.16,
+   "tier": "secondary",
+   "source": "SHIRIN2019 Table S1 (cites DM2014)"
+  },
+  "xi_mg_kg_min_per_ng_L": {
+   "value": 0.009,
+   "tier": "secondary",
+   "source": "SHIRIN2019 Table S1 (cites DM2014; printed there as zeta)"
+  },
+  "Hb_ng_L": {
+   "value": 93,
+   "tier": "secondary",
+   "source": "SHIRIN2019 Table S2 (type-1 basal glucagon)"
+  },
+  "Gth": {
+   "value": 68,
+   "tier": "literature",
+   "source": "SCHWARTZ1987",
+   "note": "glycaemic threshold for glucagon release in healthy people (68+/-2 mg/dL). SHIRIN2019/DM2014 use Gth = Gb, which makes glucagon rise as soon as glucose dips below basal; used only by Hform threshold_islet. The uva2014 form keeps Gth = Gb."
+  },
+  "Hform": {
+   "value": "threshold_islet",
+   "tier": "literature",
+   "source": "SCHWARTZ1987 (threshold) + BANARER2002 (insulin signal is intra-islet, i.e. beta-cell secretion, not plasma insulin)",
+   "note": "static secretion target: G >= Gb (hypothesis, zero new params): max(sigma*(Gb - G)*(1 + max(S/Sb - 1, 0))/(Ib + 1) + SRbH, 0) so direct glucose suppression remains active even at S=0 and strengthens with intra-islet beta-cell secretion S/Sb; Gth <= G < Gb: SRbH (flat); G < Gth: sigma*(Gth - G)/(Iislet + 1) + SRbH with Iislet = Ib*max(S/Sb - 1, 0) (SCHWARTZ1987 + BANARER2002). Set to uva2014 for the published form."
+  },
+  "Ith": {
+   "value": "Ib",
+   "tier": "secondary",
+   "source": "SHIRIN2019 Table S1"
+  },
+  "action_on_EGP_default": {
+   "value": false,
+   "tier": "model"
+  }
+ },
+ "hypo_counterreg": {
+  "_about": "Acute hypoglycaemic counter-regulation active strictly below Gth (68 mg/dL): combines smoothly gated hepatic glucagon stimulation (hypo_frac * xi * XH) with beta-adrenergic epinephrine suppression of insulin-stimulated glucose disposal (Vmx * X only, leaving basal Vm0 intact) and hepatic glucose output rescue. Identically zero for all G >= Gth (normal meals, OGTT, euglycaemic clamps, and overnight fasting). Both the linear ramp [68 -> 51 mg/dL] and sustained hepatic epinephrine transfer stacked with xi*XH are explicit modeling assumptions (role: assumed).",
+  "enabled_default": {
+   "value": true,
+   "role": "assumed",
+   "tier": "assumption",
+   "source": "SCHWARTZ1987; MITRAKOU1991; DEIBERT1980; RIZZA1980_EPI; SACCA1983 (combined transfer architecture is an explicit modeling assumption)"
+  },
+  "G_full_mg_dL": {
+   "value": 51.0,
+   "role": "assumed",
+   "tier": "assumption",
+   "source": "MITRAKOU1991 (neuroglycopenic symptom threshold 51+/-3 mg/dL; using this symptom threshold as the full-action endpoint of a linear ramp from Gth=68 mg/dL is an explicit modeling assumption, not a measured maximal hormone dose-response)"
+  },
+  "epi_uid_suppression": {
+   "value": 0.41,
+   "role": "sourced",
+   "tier": "literature",
+   "source": "DEIBERT1980 (PMID 6243677: epinephrine 0.05 ug/kg/min reduces euglycaemic hyperinsulinaemic glucose disposal by 41%, 5.49 -> 3.26 mg/kg/min; applied exclusively to insulin-stimulated Vmx*X, not basal Vm0; beta-adrenergic mechanism in RIZZA1980_EPI PMID 7001182)"
+  },
+  "epi_egp_boost_EGPb": {
+   "value": 1.5,
+   "role": "assumed",
+   "tier": "assumption",
+   "source": "SACCA1983 (PMID 6614167: physiological epinephrine 0.06 ug/kg/min caused a transient +150% peak in net splanchnic glucose output returning to baseline by 60 min; applying +1.5*EGPb as a sustained steady transfer stacked with hypo_frac*xi*XH below Gth is an explicit modeling assumption; beta-adrenergic hepatic action in RIZZA1980_EPI PMID 7001182)"
+  }
+ },
+ "model_choices": {
+  "EGP_nonnegative": {
+   "value": true,
+   "tier": "model",
+   "note": "EGP = max(0, kp1 - ...). Without it the clamp at ~600 pmol/L gives a negative hepatic output (about -3 mg/kg/min)."
+  },
+  "HE_clip": {
+   "value": [
+    0.0,
+    0.95
+   ],
+   "tier": "model",
+   "note": "hepatic insulin extraction HE = m6 - m5 S kept inside [0, 0.95]; it never reaches either bound in the check cases"
+  },
+  "kempt_dose": {
+   "value": "last meal",
+   "tier": "model",
+   "note": "kempt uses the dose D of the most recent meal, as in DM2007 / GIM for multi-meal days"
+  },
+  "ideal_clamp": {
+   "value": true,
+   "tier": "model",
+   "note": "clamp mode holds plasma glucose mass Gp exactly and reports the glucose infusion rate that this needs (GIR = minus the other terms of dGp/dt)"
+  }
+ },
+ "exercise": {
+  "adaptation_default": {
+   "value": false
+  },
+  "vo2max_ml_min_kg": {
+   "value": 50.0,
+   "tier": "illustrative subject default",
+   "note": "Override for the person or cohort."
+  },
+  "rest_vo2_ml_min_kg": {
+   "value": 3.5,
+   "tier": "convention",
+   "note": "Resting pulmonary 1 MET approximation. May be overridden."
+  },
+  "working_o2_share": {
+   "value": 0.84,
+   "tier": "model assumption",
+   "source": "kc-body plan_exercise, default share of extra pulmonary oxygen used by working leg muscle"
+  },
+  "reference_rest_pct": {
+   "value": 7,
+   "tier": "convention",
+   "note": "3.5 / 50 x 100. Normalize relative work to preserve zero at actual resting VO2."
+  },
+  "uptake_intensity_pct": {
+   "value": [
+    7,
+    23,
+    53,
+    100
+   ]
+  },
+  "uptake_increment_mg_kg_min": {
+   "value": [
+    0,
+    1.16987012987013,
+    2.33,
+    4.406666666666667
+   ],
+   "tier": "derived",
+   "source": "Helge 2003 (12509497) first 23% stage, Kreisman 2001 (11344216) 53% control, Marliss 1992 (1458713) about 100% at exhaustion."
+  },
+  "base_egp_intensity_pct": {
+   "value": [
+    7,
+    23,
+    53,
+    80
+   ]
+  },
+  "base_egp_increment_mg_kg_min": {
+   "value": [
+    0,
+    1.16987012987013,
+    2.2,
+    3.127116883116883
+   ],
+   "tier": "derived and illustrative",
+   "source": "Light: match observed contraction uptake at 23%, Helge 2003, euglycaemia. Moderate: 53% CON, Kreisman 2001, Ra doubled to 4.40. Extrapolate this slope to 80%."
+  },
+  "high_egp_intensity_pct": {
+   "value": [
+    70,
+    80,
+    100
+   ],
+   "tier": "illustrative threshold and literature anchors",
+   "source": "70% is the assumed start of the ramp. 80% islet clamp (9277388) and exhaustion (1458713) set amplitude."
+  },
+  "high_egp_increment_mg_kg_min": {
+   "value": [
+    0,
+    1.4309311168831171,
+    8.01574025974026
+   ],
+   "tier": "derived",
+   "source": "Subtract baseline demand curve from total exercise increment: Coggan et al. 1997 (9277388) and Marliss 1992 (1458713)."
+  },
+  "cycling_glycogen_intensity_pct": {
+   "value": [
+    7,
+    31,
+    64,
+    84
+   ]
+  },
+  "cycling_glycogen_rate_per_min": {
+   "value": [
+    0,
+    0.003520248667991369,
+    0.013526771566045004,
+    0.023575420083494048
+   ],
+   "tier": "fitted to outside study",
+   "source": "Gollnick 1974 (4278539), Fig. 2, approximate points. Fit log(fraction of store remaining) through zero vs minutes."
+  },
+  "running_glycogen_rate_at_70_per_min": {
+   "value": 0.004354546177253613,
+   "tier": "derived",
+   "source": "Chryssanthopoulos et al. PMID 12015629, water condition treadmill running at 70%, 77.9 of 338.8 mmol/kg dry used in 60 min."
+  },
+  "secretion_reduction": {
+   "value": 0.45,
+   "tier": "derived proxy",
+   "source": "Petersen 2004 PMID 15356077, about 45% lower plasma insulin at 35% and 70% VO2max. A plasma concentration change is used as a provisional secretion multiplier."
+  },
+  "full_secretion_reduction_pct": {
+   "value": 35,
+   "tier": "literature anchor",
+   "source": "Petersen 2004, lowest measured exercise intensity"
+  },
+  "working_muscle_kg_per_kg_BW": {
+   "value": 0.2,
+   "tier": "assumption",
+   "note": "Half of the model's 40%-body-mass skeletal muscle store supplies lower-body exercise."
+  }
+ },
+ "fasting": {
+  "_about": "Opt-in model of spontaneous fasting from the normal post-absorptive state. Set fasting_adaptation=true in params or adaptation_default here, and provide actual fasting_hours in ext. With no fasting age, use the usual meal model.",
+  "_liver": "Net glycogen release proportional to remaining store, capped at overnight demand. GNG capacity interpolates between inherited overnight and late values as glycogen is used. No shortfall backfill. Hepatic flux evidence: PMID 9276749, 1401068 and 1948033. Linear forms are model assumptions.",
+  "adaptation_default": {
+   "value": true,
+   "tier": "literature",
+   "source": "TAYLOR1996; Hasselbalch 1994 PMID 8263048; Bak 2018 PMID 30183740",
+   "note": "Enabled by default so prolonged fasting protocols (with explicit fasting_hours in ext) reflect human cerebral ketone sparing and residual basal insulin secretion; meal/clamp protocols without fasting_hours are unaffected."
+  },
+  "start_h": {
+   "value": 13.0,
+   "tier": "initial condition",
+   "source": "Taylor 1996 PMID 8550823, overnight glycogen starting state"
+  },
+  "brain_full_h": {
+   "value": 84.0,
+   "tier": "literature",
+   "source": "Hasselbalch 1994 PMID 8263048, 3.5 days; linear interpolation from the model's overnight state is an assumption"
+  },
+  "brain_glucose_drop": {
+   "value": 0.24,
+   "tier": "literature",
+   "source": "Hasselbalch 1994 PMID 8263048, 24% reduction in cerebral glucose metabolism by Fick at 3.5 days"
+  },
+  "secretion_reserve": {
+   "value": 0.6,
+   "tier": "derived proxy",
+   "source": "Bak 2018 PMID 30183740 Table 2, lean fasted basal C-peptide 212/350 pmol/L at 72/12 h. Relative C-peptide is a proxy for the residual secretion fraction; exponential shape is a model assumption."
+  }
+ },
+ "glycogen": {
+  "_about": "Liver and muscle glycogen added by the kc-body metabolism lane (not part of DM2007). The DM2007 EGP expression is read as the hepatic glucose DEMAND D (hormonal and glucose signals); glycogen and gluconeogenesis are the two SUPPLIES. Full equations in dallaman.py and docs/METABOLISM_L1.md. Model time 0 at the basal state = about 13 h after the last meal (TAYLOR1996 fasting measurement at 6 am after a 5 pm meal).",
+  "_form": "C = liver glycogen (mg glucose/kg body weight), Cm = C/convL (mmol glucosyl/L liver), convL = VL*180.16/BW. r = [Cm/(Kg + Cm)] / [C0/(Kg + C0)] (relative glycogenolytic capacity, 1 at C0); GLYpref = min(D (1 - fg0) r, D); GNGrel = min(D - GLYpref, GNGmax); overflow = D - GLYpref - GNGrel; GLY = GLYpref + overflow min(1, r); EGP = GLY + GNGrel. With r >= 1 (store at or above C0) EGP = D exactly, so DM2007 meal and clamp runs that start from the basal state are unchanged. GNG flux Jgng = max(GNGrel, GNGb), GNGb = fg0 EGPb (gluconeogenesis keeps running when release is suppressed; the excess is the indirect pathway). Direct pathway Jdir = (1 - f) kabs Qgut/BW (first-pass hepatic share of absorbed glucose). dC/dt = Jdir + (Jgng - GNGrel) - GLY. Muscle (passive, does not feed plasma): dM/dt = phi max(Uid - Uidb, 0) - kM (M - Mb). GNG here is whole-body (liver + kidney), as measured by the 2H2O and 13C-MRS methods.",
+  "liver_volume_L": {
+   "value": 1.44,
+   "tier": "literature",
+   "source": "TAYLOR1996 study A (MRI, 1.44+/-0.06 L); PETERSEN1996 1.47+/-0.06"
+  },
+  "C0_mmol_L": {
+   "value": 207.0,
+   "tier": "literature (initial condition)",
+   "source": "TAYLOR1996: 207+/-22 mmol/L liver after an overnight fast (13 h)"
+  },
+  "fg0_basal_GNG_fraction": {
+   "value": 0.47,
+   "tier": "fitted (calibration)",
+   "source": "LANDAU1996: 47+/-4% at 14 h; used to set the basal split, so the Landau 14 h row is NOT an independent check"
+  },
+  "Kg_mmol_L": {
+   "value": 89.674,
+   "tier": "fitted (calibration)",
+   "source": "fitted so that GNG/EGP 9 h after the basal state (22 h fast) equals LANDAU1996's 67%; sim/metabolism/fit_glycogen.py. The Landau 22 h row is therefore NOT an independent check. (Fitting liver glycogen at 22.5 h to MAGNUSSON1992's 98 mmol/L was tried first and is infeasible from TAYLOR1996's 207 mmol/L at 13 h: best case 89 mmol/L at Kg -> infinity; the cohorts' overnight declines differ, 0.265 mmol/L/min vs 10.5 mmol/L/h.)"
+  },
+  "GNGmax_mg_kg_min": {
+   "value": 1.4487,
+   "tier": "fitted (calibration)",
+   "source": "fitted so that EGP at 72 h of fasting (59 h after basal) / EGPb equals KLEIN1993's 72 h / 12 h ratio 8.3/11.0 umol/kg/min (= 1.449 mg/kg/min at EGPb 1.92); sim/metabolism/fit_glycogen.py. By 72 h glycogen is nearly gone, so EGP(72 h) = GNGmax: the Klein 72-h Ra row is NOT an independent check."
+  },
+  "direct_pathway_fraction_of_first_pass": {
+   "value": 0.6875,
+   "tier": "model assumption",
+   "source": "model assumption (replaces prior 1.0 assumption that ignored gut uptake and splanchnic glycolysis when 1-f rises from 10% to 27%)",
+   "note": "Assumed fraction of total first-pass splanchnic extraction (1-f) directed to hepatic glycogen storage via the direct pathway; remaining (1-fdir) is assigned to non-storage splanchnic/gut uptake in organ_glucose_fluxes()."
+  },
+  "GNG_floor": {
+   "value": "fg0*EGPb",
+   "tier": "assumption",
+   "source": "gluconeogenic flux is not cut when hepatic release is suppressed; its excess is stored (indirect pathway). TAYLOR1996 direct-pathway share is the check."
+  },
+  "muscle_kg_per_kg_BW": {
+   "value": 0.4,
+   "tier": "literature (assumption of the source)",
+   "source": "SHULMAN1990 extrapolation uses muscle = 40% of body weight"
+  },
+  "Mb_mmol_L": {
+   "value": 83.3,
+   "tier": "literature (initial condition)",
+   "source": "TAYLOR1993 fasting gastrocnemius glycogen 83.3+/-5.2 mmol/L"
+  },
+  "phi_muscle_storage": {
+   "value": 0.82,
+   "tier": "literature",
+   "source": "SHULMAN1990: nonoxidative / total uptake during the clamp = 42/51 (all nonoxidative = muscle glycogen); applied to insulin-stimulated uptake above basal"
+  },
+  "kM_per_min": {
+   "value": 0.00666,
+   "tier": "fitted (calibration)",
+   "source": "TAYLOR1993 fall 100.2 -> 90.6 mM between 4.9 and 7 h toward 83.3: ln(16.9/7.3)/126 min. The 4.9 h peak time only defines the fall interval; the model still peaks at 2.6 h, reported as MISMATCH in check case 13"
+  },
+  "renal_share_of_EGP_basal": {
+   "value": 0.225,
+   "tier": "literature",
+   "source": "GERICH2010 Table 2: kidney 20-25% of post-absorptive glucose release (all gluconeogenesis); used only by organ_glucose_fluxes() to split EGP into liver and kidney release"
+  }
+ }
+}

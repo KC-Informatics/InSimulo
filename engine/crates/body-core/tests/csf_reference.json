@@ -1,0 +1,370 @@
+[
+ {
+  "subject": "female_ref",
+  "sid": "anterior_horn_of_lateral_ventricle_l",
+  "normal": null,
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "female_ref",
+  "sid": "anterior_horn_of_lateral_ventricle_r",
+  "normal": null,
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "female_ref",
+  "sid": "body_of_lateral_ventricle_l",
+  "normal": [
+   -1,
+   0,
+   0
+  ],
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "female_ref",
+  "sid": "body_of_lateral_ventricle_r",
+  "normal": [
+   1,
+   0,
+   0
+  ],
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "female_ref",
+  "sid": "posterior_horn_of_lateral_ventricle_l",
+  "normal": null,
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "female_ref",
+  "sid": "posterior_horn_of_lateral_ventricle_r",
+  "normal": null,
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "female_ref",
+  "sid": "inferior_horn_of_lateral_ventricle_l",
+  "normal": [
+   -1,
+   0,
+   0
+  ],
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "female_ref",
+  "sid": "inferior_horn_of_lateral_ventricle_r",
+  "normal": [
+   1,
+   0,
+   0
+  ],
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "female_ref",
+  "sid": "atrium_of_lateral_ventricle_l",
+  "normal": [
+   -1,
+   0,
+   0
+  ],
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "female_ref",
+  "sid": "atrium_of_lateral_ventricle_r",
+  "normal": [
+   1,
+   0,
+   0
+  ],
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "female_ref",
+  "sid": "third_ventricle_l",
+  "normal": [
+   0,
+   1,
+   0
+  ],
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "female_ref",
+  "sid": "third_ventricle_r",
+  "normal": [
+   0,
+   1,
+   0
+  ],
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "female_ref",
+  "sid": "cerebral_aqueduct_l",
+  "normal": null,
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "female_ref",
+  "sid": "cerebral_aqueduct_r",
+  "normal": null,
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "female_ref",
+  "sid": "fourth_ventricle_l",
+  "normal": [
+   0,
+   0,
+   -1
+  ],
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "female_ref",
+  "sid": "fourth_ventricle_r",
+  "normal": [
+   0,
+   0,
+   -1
+  ],
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "female_ref",
+  "sid": "central_canal_of_medulla_oblongata_l",
+  "normal": null,
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "female_ref",
+  "sid": "central_canal_of_medulla_oblongata_r",
+  "normal": null,
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "male_ref",
+  "sid": "allen_anterior_horn_of_lateral_ventricle_l",
+  "normal": null,
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "male_ref",
+  "sid": "allen_anterior_horn_of_lateral_ventricle_r",
+  "normal": null,
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "male_ref",
+  "sid": "allen_body_of_lateral_ventricle_l",
+  "normal": [
+   -1,
+   0,
+   0
+  ],
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "male_ref",
+  "sid": "allen_body_of_lateral_ventricle_r",
+  "normal": [
+   1,
+   0,
+   0
+  ],
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "male_ref",
+  "sid": "allen_posterior_horn_of_lateral_ventricle_l",
+  "normal": null,
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "male_ref",
+  "sid": "allen_posterior_horn_of_lateral_ventricle_r",
+  "normal": null,
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "male_ref",
+  "sid": "allen_inferior_horn_of_lateral_ventricle_l",
+  "normal": [
+   -1,
+   0,
+   0
+  ],
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "male_ref",
+  "sid": "allen_inferior_horn_of_lateral_ventricle_r",
+  "normal": [
+   1,
+   0,
+   0
+  ],
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "male_ref",
+  "sid": "allen_atrium_of_lateral_ventricle_l",
+  "normal": [
+   -1,
+   0,
+   0
+  ],
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "male_ref",
+  "sid": "allen_atrium_of_lateral_ventricle_r",
+  "normal": [
+   1,
+   0,
+   0
+  ],
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "male_ref",
+  "sid": "allen_third_ventricle_l",
+  "normal": [
+   0,
+   1,
+   0
+  ],
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "male_ref",
+  "sid": "allen_third_ventricle_r",
+  "normal": [
+   0,
+   1,
+   0
+  ],
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "male_ref",
+  "sid": "allen_cerebral_aqueduct_l",
+  "normal": null,
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "male_ref",
+  "sid": "allen_cerebral_aqueduct_r",
+  "normal": null,
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "male_ref",
+  "sid": "allen_fourth_ventricle_l",
+  "normal": [
+   0,
+   0,
+   -1
+  ],
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "male_ref",
+  "sid": "allen_fourth_ventricle_r",
+  "normal": [
+   0,
+   0,
+   -1
+  ],
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "male_ref",
+  "sid": "allen_central_canal_of_medulla_oblongata_l",
+  "normal": null,
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ },
+ {
+  "subject": "male_ref",
+  "sid": "allen_central_canal_of_medulla_oblongata_r",
+  "normal": null,
+  "wall": 0.00014,
+  "length": 9.82e-06,
+  "hz": 10.0
+ }
+]

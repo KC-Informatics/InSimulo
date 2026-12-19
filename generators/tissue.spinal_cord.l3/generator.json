@@ -1,0 +1,447 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.spinal_cord.l3",
+ "version": 1,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "label": "Spinal cord: white matter tracts and grey matter",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.spinal_cord",
+   "UBERON:0006447",
+   "UBERON:0006448",
+   "UBERON:0006449",
+   "UBERON:0006450",
+   "UBERON:0006451",
+   "UBERON:0006452",
+   "UBERON:0006453",
+   "UBERON:0006454",
+   "UBERON:0006455",
+   "UBERON:0006456",
+   "UBERON:0006457",
+   "UBERON:0006458",
+   "UBERON:0006459",
+   "UBERON:0006460",
+   "UBERON:0006461",
+   "UBERON:0006462",
+   "UBERON:0006463",
+   "UBERON:0006464",
+   "UBERON:0006465",
+   "UBERON:0006466",
+   "UBERON:0006467",
+   "UBERON:0006468",
+   "UBERON:0006469",
+   "UBERON:0006470",
+   "UBERON:0006488",
+   "UBERON:0006489",
+   "UBERON:0006490",
+   "UBERON:0006491",
+   "UBERON:0006492",
+   "UBERON:0006493"
+  ],
+  "structure_ids": [
+   "c1_segment_of_cervical_spinal_cord",
+   "c2_segment_of_cervical_spinal_cord",
+   "c3_segment_of_cervical_spinal_cord",
+   "c4_segment_of_cervical_spinal_cord",
+   "c5_segment_of_cervical_spinal_cord",
+   "c6_segment_of_cervical_spinal_cord",
+   "c7_segment_of_cervical_spinal_cord",
+   "c8_segment_of_cervical_spinal_cord",
+   "eighth_thoracic_spinal_cord_segment",
+   "eigth_thoracic_spinal_cord_segment",
+   "eleventh_thoracic_spinal_cord_segment",
+   "fifth_lumbar_spinal_cord_segment",
+   "fifth_sacral_spinal_cord_segment",
+   "fifth_thoracic_spinal_cord_segment",
+   "first_lumbar_spinal_cord_segment",
+   "first_sacral_spinal_cord_segment",
+   "first_thoracic_spinal_cord_segment",
+   "fourth_lumbar_spinal_cord_segment",
+   "fourth_sacral_spinal_cord_segment",
+   "fourth_thoracic_spinal_cord_segment",
+   "ninth_thoracic_spinal_cord_segment",
+   "second_lumbar_spinal_cord_segment",
+   "second_sacral_spinal_cord_segment",
+   "second_thoracic_spinal_cord_segment",
+   "seventh_thoracic_spinal_cord_segment",
+   "sixth_thoracic_spinal_cord_segment",
+   "tenth_thoracic_spinal_cord_segment",
+   "third_lumbar_spinal_cord_segment",
+   "third_sacral_spinal_cord_segment",
+   "third_thoracic_spinal_cord_segment",
+   "twelfth_thoracic_spinal_cord_segment"
+  ]
+ },
+ "band": {
+  "w_show_m": 0.00012,
+  "w_hide_m": 0.012
+ },
+ "interior": {
+  "fill_rgb": [
+   0.88,
+   0.82,
+   0.78
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)"
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 4000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "astrocyte": {
+   "file": "templates/astrocyte.glb",
+   "tier": "illustrative"
+  },
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "multipolar": {
+   "file": "templates/multipolar.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.spinal_cord",
+  "motifs": [
+   {
+    "name": "white_matter_axon",
+    "kind": "fibre",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0001,
+     0.0025
+    ],
+    "pitch_m": 1.6e-05,
+    "radius_m": 3e-06,
+    "seg_m": 0.001,
+    "rgb": [
+     0.96,
+     0.95,
+     0.9
+    ],
+    "cell_type": "myelinated_axon",
+    "prob": 1.0
+   },
+   {
+    "name": "tract",
+    "kind": "fibre",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0001,
+     0.0025
+    ],
+    "pitch_m": 0.0004,
+    "radius_m": 0.00015,
+    "seg_m": 0.001,
+    "rgb": [
+     0.96,
+     0.95,
+     0.9
+    ],
+    "cell_type": "white_matter_tract",
+    "prob": 1.0
+   },
+   {
+    "name": "motor_neuron",
+    "kind": "scatter",
+    "levels": [
+     3,
+     4
+    ],
+    "d_m": [
+     0.0026,
+     0.02
+    ],
+    "pitch_m": 0.00012,
+    "size_m": [
+     5e-05,
+     5e-05,
+     5e-05
+    ],
+    "template": "multipolar",
+    "rgb": [
+     0.82,
+     0.72,
+     0.95
+    ],
+    "cell_type": "motor_neuron",
+    "orient": "random",
+    "prob": 0.3,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "astrocyte",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.02
+    ],
+    "pitch_m": 6e-05,
+    "size_m": [
+     4.5e-05,
+     4.5e-05,
+     4.5e-05
+    ],
+    "template": "astrocyte",
+    "rgb": [
+     0.55,
+     0.8,
+     0.7
+    ],
+    "cell_type": "astrocyte",
+    "orient": "random",
+    "prob": 0.7,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "capillary_100um",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0001,
+     0.0025
+    ],
+    "pitch_m": 8e-05,
+    "radius_m": 3.5e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.0003315,
+      "male": 0.0003816
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "brain_white_matter"
+    }
+   },
+   {
+    "name": "arteriole_100um",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0001,
+     0.0025
+    ],
+    "pitch_m": 0.00064,
+    "size_m": [
+     0.0016,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.8,
+     0.12,
+     0.14
+    ],
+    "cell_type": "arteriole",
+    "orient": "axis",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "venule_100um",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0001,
+     0.0025
+    ],
+    "pitch_m": 0.00064,
+    "size_m": [
+     0.0016,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.42,
+     0.22,
+     0.52
+    ],
+    "cell_type": "venule",
+    "orient": "axis",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "capillary_2600um",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0026,
+     0.02
+    ],
+    "pitch_m": 4.5e-05,
+    "radius_m": 3.5e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.0006077,
+      "male": 0.0006996
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "brain_grey_matter"
+    }
+   },
+   {
+    "name": "arteriole_2600um",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0026,
+     0.02
+    ],
+    "pitch_m": 0.0004,
+    "size_m": [
+     0.0016,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.8,
+     0.12,
+     0.14
+    ],
+    "cell_type": "arteriole",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "venule_2600um",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0026,
+     0.02
+    ],
+    "pitch_m": 0.0004,
+    "size_m": [
+     0.0016,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.42,
+     0.22,
+     0.52
+    ],
+    "cell_type": "venule",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   }
+  ]
+ },
+ "children": [
+  "tissue.spinal_cord.l4"
+ ],
+ "source_ids": [],
+ "parameters": {},
+ "notes": "Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

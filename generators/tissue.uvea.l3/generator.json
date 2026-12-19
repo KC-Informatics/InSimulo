@@ -1,0 +1,307 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.uvea.l3",
+ "version": 1,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "label": "Iris, ciliary body and choroid",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.uvea",
+   "UBERON:0010427"
+  ],
+  "structure_ids": [
+   "ciliary_body_l",
+   "ciliary_body_r",
+   "ciliary_muscle_l",
+   "ciliary_muscle_r",
+   "ciliary_processes_l",
+   "ciliary_processes_r",
+   "iris_l",
+   "iris_r",
+   "optic_choroid_l",
+   "optic_choroid_r"
+  ]
+ },
+ "band": {
+  "w_show_m": 0.00012,
+  "w_hide_m": 0.012
+ },
+ "interior": {
+  "fill_rgb": [
+   0.4,
+   0.25,
+   0.2
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)"
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 4000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "astrocyte": {
+   "file": "templates/astrocyte.glb",
+   "tier": "illustrative"
+  },
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "capsule": {
+   "file": "templates/capsule.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  },
+  "spindle": {
+   "file": "templates/spindle.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.uvea",
+  "motifs": [
+   {
+    "name": "melanocyte",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.03
+    ],
+    "pitch_m": 3e-05,
+    "size_m": [
+     2.5e-05,
+     1e-05,
+     1e-05
+    ],
+    "template": "astrocyte",
+    "rgb": [
+     0.35,
+     0.22,
+     0.15
+    ],
+    "cell_type": "uveal_melanocyte",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "ciliary_or_sphincter_muscle_bundle",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.03
+    ],
+    "pitch_m": 0.0005,
+    "size_m": [
+     0.003,
+     0.00035,
+     0.00035
+    ],
+    "rgb": [
+     0.8,
+     0.42,
+     0.4
+    ],
+    "cell_type": "smooth_muscle_tissue",
+    "orient": "circ",
+    "prob": 1.0,
+    "tilt": 0.1,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "ciliary_or_sphincter_muscle_cell",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.03
+    ],
+    "pitch_m": 2.2e-05,
+    "size_m": [
+     0.00015,
+     6e-06,
+     6e-06
+    ],
+    "template": "spindle",
+    "rgb": [
+     0.8,
+     0.42,
+     0.4
+    ],
+    "cell_type": "smooth_muscle_cell",
+    "orient": "circ",
+    "prob": 1.0,
+    "tilt": 0.05,
+    "size_jitter": 0.15,
+    "lattice": "ciliary_or_sphincter_muscle_smc"
+   },
+   {
+    "name": "ciliary_or_sphincter_muscle_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.03
+    ],
+    "pitch_m": 2.2e-05,
+    "size_m": [
+     1.5e-05,
+     3e-06,
+     3e-06
+    ],
+    "template": "capsule",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "smooth_muscle_cell_nucleus",
+    "orient": "circ",
+    "prob": 1.0,
+    "tilt": 0.05,
+    "size_jitter": 0.1,
+    "lattice": "ciliary_or_sphincter_muscle_smc"
+   },
+   {
+    "name": "capillary",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.03
+    ],
+    "pitch_m": 3e-05,
+    "radius_m": 3.5e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.001775,
+      "male": 0.002225
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "uvea_choroid"
+    }
+   },
+   {
+    "name": "arteriole",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.03
+    ],
+    "pitch_m": 0.0004,
+    "size_m": [
+     0.0016,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.8,
+     0.12,
+     0.14
+    ],
+    "cell_type": "arteriole",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "venule",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.03
+    ],
+    "pitch_m": 0.0004,
+    "size_m": [
+     0.0016,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.42,
+     0.22,
+     0.52
+    ],
+    "cell_type": "venule",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   }
+  ]
+ },
+ "children": [
+  "tissue.uvea.l4"
+ ],
+ "source_ids": [],
+ "parameters": {},
+ "notes": "Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

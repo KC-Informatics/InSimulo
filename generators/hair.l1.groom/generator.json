@@ -1,0 +1,208 @@
+{
+ "contract": "0.3.2",
+ "id": "hair.l1.groom",
+ "version": 1,
+ "level": 1,
+ "tile_edge_m": 0.25,
+ "applies_to": {
+  "structure_ids": [
+   "skin"
+  ],
+  "uberon": [
+   "UBERON:0002097"
+  ],
+  "note": "Body-scale groomed head hair (styles: cropped, short, medium, none), eyebrows, eyelashes, and optional male beard. Roots come from the exact shared follicle lattice of skin.l3.layers_and_appendages / hair.l2.shafts. Exports full and mobile-60fps far-view binary strand sets (kc-body-hair v1)."
+ },
+ "uses_fields": [
+  {
+   "name": "signed_distance",
+   "of": "skin",
+   "role": "outer skin surface (0), outward normal, and multi-step SDF collision constraint so medium/short hair rests on head, ears, neck, and shoulders without passing through the skin"
+  },
+  {
+   "name": "skin_site",
+   "of": "skin",
+   "role": "anatomical body-site class (1=scalp, 2=eyebrow, 3=eyelid, 5=face_lower) and automatic head/eye/whorl landmark bounding boxes on any skin mesh"
+  }
+ ],
+ "uses_state": [
+  "skin",
+  "hair"
+ ],
+ "lattices": [
+  {
+   "id": 1,
+   "spacing_m": 0.001,
+   "seed_generator_id": "skin.l3.layers_and_appendages",
+   "role": "SHARED follicle surface lattice (3 candidates per 1 mm^3 surface-straddling cell -> 300/cm^2 capacity). Identical roots and seeds as hair.l2.shafts and skin.l3.layers_and_appendages."
+  }
+ ],
+ "parameters": {
+  "scalp_density_cm2": {
+   "value": 190.0,
+   "unit": "hairs/cm2",
+   "record": "data/routes/skin/records.json#l2.hair.density_scalp",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Szabo / Otberg / Krause & Foitzik (PMC3710196, PMC6163216)"
+  },
+  "scalp_terminal_share": {
+   "value": 0.85,
+   "unit": "fraction",
+   "record": "data/routes/skin/records.json#l2.hair.terminal_share_scalp",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Adult scalp terminal-to-vellus ratio (~85% terminal)"
+  },
+  "scalp_shaft_diameter_um": {
+   "value": 70.0,
+   "unit": "um",
+   "record": "data/routes/skin/records.json#l2.hair.shaft_diameter_scalp",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Adult terminal scalp shaft diameter (~70 um)"
+  },
+  "whorl_clockwise_fraction": {
+   "value": 0.8,
+   "unit": "fraction",
+   "record": "data/routes/skin/records.json#l1.hair.whorl_clockwise_fraction",
+   "tier": "statistical",
+   "verified": false,
+   "source_note": "Wunderlich & Heerema 1975 (PMID:1183129); Klar 2003 (PMID:14504234); Liu et al. 2023 (PMID:37532386); abstract not quoted verbatim"
+  },
+  "eyebrow_eyelash_length_mm": {
+   "value": 9.0,
+   "unit": "mm",
+   "record": "data/routes/skin/records.json#l2.hair.eyebrow_eyelash_params",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Eyebrow and upper eyelash terminal length (~9 mm)"
+  },
+  "eyebrow_count_per_brow": {
+   "value": 375.0,
+   "unit": "hairs/brow",
+   "record": "data/routes/skin/records.json#l1.hair.eyebrow_count_per_brow",
+   "tier": "illustrative",
+   "verified": false,
+   "source_note": "Standard dermatological range 250-500 hairs per brow; secondary textbook range"
+  },
+  "eyelash_count_per_eye": {
+   "value": 125.0,
+   "unit": "lashes/eye",
+   "record": "data/routes/skin/records.json#l1.hair.eyelash_count_per_eye",
+   "tier": "measured",
+   "verified": false,
+   "source_note": "Na et al. 2006 (PMID:17107402) & Thibaut et al. 2010 (PMID:19804590): 90-160 upper, 50-80 lower lashes/eye; abstract not quoted verbatim"
+  },
+  "curl_class_default": {
+   "value": 3,
+   "unit": "curl_class_1_to_8",
+   "record": "data/routes/skin/records.json#l2.hair.curl_classes",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Loussouarn et al. 2007 (PMID:18494903) 8-class curl scale"
+  },
+  "age_years_default": {
+   "value": 35.0,
+   "unit": "years",
+   "record": "data/routes/skin/records.json#l3.variation.age_years",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Default reference adult age (35 yr); drives greying >45 yr and gradual diffuse thinning >40 yr"
+  }
+ },
+ "structural": {
+  "styles": {
+   "value": [
+    "cropped",
+    "short",
+    "medium",
+    "none"
+   ],
+   "reason": "Generic body-scale hair lengths: cropped (~1 cm), short (~4-6 cm), medium (~15-20 cm gravity-draped), none (0 scalp strands, keeps eyebrows and eyelashes)"
+  },
+  "points_per_strand": {
+   "value": {
+    "cropped": 6,
+    "short": 10,
+    "medium": 14,
+    "eyebrow": 5,
+    "eyelash": 5,
+    "beard": 6
+   },
+   "reason": "Polyline vertex counts balancing smooth crown-whorl/gravity curves against mobile 60-fps far-set vertex budget (<140k vertices)"
+  },
+  "far_set_max_strands": {
+   "value": 15000,
+   "reason": "Target ceiling for mobile 60-fps far-view strand set (every M-th scalp strand with recorded multiplicity so viewer widens strands cleanly)"
+  },
+  "collision_clearance_root_m": {
+   "value": 0.0012,
+   "reason": "Minimum 1.2 mm outward SDF clearance near root growing to 3.0 mm along draped tips so hair rests naturally on head, ears, neck, and shoulders without penetrating skin"
+  }
+ },
+ "batches": [
+  {
+   "name": "scalp_hair",
+   "primitive": "tube",
+   "template": null,
+   "kind": "data/routes/cells/cell_types.json#epidermal_keratinocyte",
+   "tier": "illustrative",
+   "params": [
+    "group_id (0=scalp)",
+    "colour_rand (0..1)",
+    "is_grey (0/1)",
+    "multiplicity (1 full)"
+   ],
+   "note": "Groomed terminal scalp strands following crown parietal whorl, regional emergence angles, and SDF-collided gravity drape."
+  },
+  {
+   "name": "eyebrow_hair",
+   "primitive": "tube",
+   "template": null,
+   "kind": "data/routes/cells/cell_types.json#epidermal_keratinocyte",
+   "tier": "illustrative",
+   "params": [
+    "group_id (1=eyebrow)",
+    "colour_rand (0..1)",
+    "is_grey (0/1)",
+    "multiplicity"
+   ],
+   "note": "Three-zone eyebrow arch strands (medial upward, central lateral, lateral downward tail) anchored on exact shared lattice roots."
+  },
+  {
+   "name": "eyelash_hair",
+   "primitive": "tube",
+   "template": null,
+   "kind": "data/routes/cells/cell_types.json#epidermal_keratinocyte",
+   "tier": "illustrative",
+   "params": [
+    "group_id (2=eyelash)",
+    "colour_rand (0..1)",
+    "is_grey (0/1)",
+    "multiplicity"
+   ],
+   "note": "Upper (~100-150/eye, upward curved) and lower (~50-80/eye, downward curved) palpebral margin eyelashes anchored on shared lattice=1."
+  },
+  {
+   "name": "beard_hair",
+   "primitive": "tube",
+   "template": null,
+   "kind": "data/routes/cells/cell_types.json#epidermal_keratinocyte",
+   "tier": "illustrative",
+   "params": [
+    "group_id (3=beard)",
+    "colour_rand (0..1)",
+    "is_grey (0/1)",
+    "multiplicity"
+   ],
+   "note": "Optional lower-face male beard (off by default: include_beard=false), anchored on exact shared face_lower follicle roots."
+  }
+ ],
+ "budget": {
+  "max_instances": 160000,
+  "max_bytes": 41943040,
+  "reference_generate_ms": 1500.0,
+  "thinning_rule": "Far-view binary export thins scalp by deterministic stride M (targeting <=15,000 total strands) and records per-group multiplicity in the header."
+ }
+}

@@ -1,0 +1,521 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.tongue.l3",
+ "version": 1,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "label": "Tongue: papillae, epithelium and muscle",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.tongue",
+   "UBERON:0000396",
+   "UBERON:0002448",
+   "UBERON:0007371",
+   "UBERON:0010033"
+  ],
+  "structure_ids": [
+   "circumvallate_papillae",
+   "dorsal_tongue",
+   "fungiform_papillae",
+   "posterior_part_of_tongue"
+  ]
+ },
+ "band": {
+  "w_show_m": 0.00012,
+  "w_hide_m": 0.012
+ },
+ "interior": {
+  "fill_rgb": [
+   0.7,
+   0.35,
+   0.38
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)"
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 4000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "cell_box": {
+   "file": "templates/cell_box.glb",
+   "tier": "illustrative"
+  },
+  "finger": {
+   "file": "templates/finger.glb",
+   "tier": "illustrative"
+  },
+  "plate": {
+   "file": "templates/plate.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  },
+  "squame": {
+   "file": "templates/squame.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.tongue",
+  "motifs": [
+   {
+    "name": "filiform_papilla",
+    "kind": "sheet",
+    "levels": [
+     3
+    ],
+    "at_m": 0.0,
+    "facing": "out",
+    "protrude": true,
+    "pitch_m": 0.00025,
+    "size_m": [
+     0.00012,
+     0.00012,
+     0.0003
+    ],
+    "template": "finger",
+    "rgb": [
+     0.95,
+     0.9,
+     0.8
+    ],
+    "cell_type": "filiform_papilla",
+    "orient": "random",
+    "tilt": 0.3,
+    "jitter": 0.45
+   },
+   {
+    "name": "epithelium",
+    "kind": "sheet",
+    "levels": [
+     3
+    ],
+    "at_m": 0.0,
+    "facing": "out",
+    "protrude": false,
+    "pitch_m": 0.00016,
+    "size_m": [
+     0.00017,
+     0.00017,
+     0.0002
+    ],
+    "template": "plate",
+    "rgb": [
+     0.95,
+     0.9,
+     0.8
+    ],
+    "cell_type": "stratified_squamous_epithelium",
+    "orient": "random",
+    "tilt": 0.15,
+    "jitter": 0.45
+   },
+   {
+    "name": "superficial_squame",
+    "kind": "sheet",
+    "levels": [
+     4
+    ],
+    "at_m": 0.0,
+    "facing": "out",
+    "protrude": false,
+    "pitch_m": 3.5e-05,
+    "size_m": [
+     4.2e-05,
+     4.2e-05,
+     4.9999999999999996e-06
+    ],
+    "template": "squame",
+    "rgb": [
+     0.95,
+     0.9,
+     0.8
+    ],
+    "cell_type": "squamous_epithelial_cell",
+    "orient": "random",
+    "tilt": 0.05,
+    "jitter": 0.45
+   },
+   {
+    "name": "intermediate_cell",
+    "kind": "sheet",
+    "levels": [
+     4
+    ],
+    "at_m": 7e-05,
+    "facing": "out",
+    "protrude": false,
+    "pitch_m": 1.8e-05,
+    "size_m": [
+     1.8e-05,
+     1.8e-05,
+     1.3e-05
+    ],
+    "template": "cell_box",
+    "rgb": [
+     0.86,
+     0.62,
+     0.62
+    ],
+    "cell_type": "keratinocyte",
+    "orient": "random",
+    "tilt": 0.15,
+    "jitter": 0.45,
+    "pack": true,
+    "nucleus": {
+     "template": "ball",
+     "size_m": [
+      7e-06,
+      7e-06,
+      4.9999999999999996e-06
+     ],
+     "pos": 0.5,
+     "rgb": [
+      0.36,
+      0.26,
+      0.58
+     ]
+    },
+    "dome": 0.08
+   },
+   {
+    "name": "basal_cell",
+    "kind": "sheet",
+    "levels": [
+     4
+    ],
+    "at_m": 0.00019,
+    "facing": "out",
+    "protrude": false,
+    "pitch_m": 1e-05,
+    "size_m": [
+     1e-05,
+     1e-05,
+     1.4e-05
+    ],
+    "template": "cell_box",
+    "rgb": [
+     0.55,
+     0.35,
+     0.55
+    ],
+    "cell_type": "basal_cell",
+    "orient": "random",
+    "tilt": 0.15,
+    "jitter": 0.45,
+    "pack": true,
+    "nucleus": {
+     "template": "ball",
+     "size_m": [
+      6e-06,
+      6e-06,
+      8e-06
+     ],
+     "pos": 0.45,
+     "rgb": [
+      0.36,
+      0.26,
+      0.58
+     ]
+    },
+    "dome": 0.1
+   },
+   {
+    "name": "muscle_bundle",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0015,
+     0.03
+    ],
+    "pitch_m": 0.0009,
+    "size_m": [
+     0.004,
+     0.0005,
+     0.0005
+    ],
+    "rgb": [
+     0.7,
+     0.2,
+     0.22
+    ],
+    "cell_type": "skeletal_muscle_tissue",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "muscle_fibre",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0015,
+     0.03
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     0.0006,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.7,
+     0.2,
+     0.22
+    ],
+    "cell_type": "skeletal_muscle_fibre",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "capillary_220um",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00022,
+     0.0006
+    ],
+    "pitch_m": 6e-05,
+    "radius_m": 3.5e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.001309,
+      "male": 0.001351
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "oral_mucosa"
+    }
+   },
+   {
+    "name": "arteriole_220um",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.00022,
+     0.0006
+    ],
+    "pitch_m": 0.00048,
+    "size_m": [
+     0.0016,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.8,
+     0.12,
+     0.14
+    ],
+    "cell_type": "arteriole",
+    "orient": "axis",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "venule_220um",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.00022,
+     0.0006
+    ],
+    "pitch_m": 0.00048,
+    "size_m": [
+     0.0016,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.42,
+     0.22,
+     0.52
+    ],
+    "cell_type": "venule",
+    "orient": "axis",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "capillary_1500um",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0015,
+     0.03
+    ],
+    "pitch_m": 5.5e-05,
+    "radius_m": 3.5e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.0002043,
+      "male": 0.0002204
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "skeletal_muscle"
+    }
+   },
+   {
+    "name": "arteriole_1500um",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0015,
+     0.03
+    ],
+    "pitch_m": 0.00044,
+    "size_m": [
+     0.0016,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.8,
+     0.12,
+     0.14
+    ],
+    "cell_type": "arteriole",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "venule_1500um",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0015,
+     0.03
+    ],
+    "pitch_m": 0.00044,
+    "size_m": [
+     0.0016,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.42,
+     0.22,
+     0.52
+    ],
+    "cell_type": "venule",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   }
+  ]
+ },
+ "children": [
+  "tissue.tongue.l4"
+ ],
+ "source_ids": [
+  "Gray's Anatomy 42nd ed. (tongue papillae, intrinsic muscle)"
+ ],
+ "parameters": {},
+ "notes": "Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

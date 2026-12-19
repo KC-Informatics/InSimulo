@@ -1,0 +1,13 @@
+window,metric,unit,start_s,end_s,step_s,observed_mean,observed_sd,female,male,archived_weighted,archived_error,observation_source,prediction_key
+A0,cardiac_output,L/min,0,300,10,5.9,1.9,4.607999999947871,5.016000000000825,4.97519999999553,-0.9248000000044705,Taboni Table 1 [A0],taboni/subjects/*/active/0/cardiac_output
+A0,heart_rate,beats/min,0,300,10,78,9,72,66,66.6,-11.400000000000006,Taboni Table 1 [A0],taboni/subjects/*/active/0/heart_rate
+A0,stroke_volume,mL/beat,0,300,10,75,20,63.99999999927596,76.00000000001248,74.79999999993883,-0.20000000006116636,Taboni Table 1 [A0],taboni/subjects/*/active/0/stroke_volume
+A1,cardiac_output,L/min,600,900,10,9.7,2.4,8.420812735556753,8.809450684836007,8.770586889908081,-0.9294131100919181,Taboni Table 1 [A1],taboni/subjects/*/active/1/cardiac_output
+A1,heart_rate,beats/min,600,900,10,96,9,105.98279757602458,94.84170485814677,95.95581412993455,-0.04418587006544783,Taboni Table 1 [A1],taboni/subjects/*/active/1/heart_rate
+A1,stroke_volume,mL/beat,600,900,10,102,24,79.45452402358738,92.88583222346357,91.54270140347595,-10.457298596524055,Taboni Table 1 [A1],taboni/subjects/*/active/1/stroke_volume
+B1,cardiac_output,L/min,600,900,10,9,2.2,8.420812735556753,8.809450684836007,8.770586889908081,-0.22941311009191878,Taboni Table 1 [B1],taboni/subjects/*/active/2/cardiac_output
+B1,heart_rate,beats/min,600,900,10,96,10,105.98279757602458,94.84170485814677,95.95581412993455,-0.04418587006544783,Taboni Table 1 [B1],taboni/subjects/*/active/2/heart_rate
+B1,stroke_volume,mL/beat,600,900,10,94,25,79.45452402358738,92.88583222346357,91.54270140347595,-2.457298596524055,Taboni Table 1 [B1],taboni/subjects/*/active/2/stroke_volume
+B2,cardiac_output,L/min,1200,1500,10,11.6,2,11.057843378728517,11.345659015447616,11.316877451775706,-0.28312254822429317,Taboni Table 1 [B2],taboni/subjects/*/active/3/cardiac_output
+B2,heart_rate,beats/min,1200,1500,10,122,20,125.8622902368289,111.32861494350534,112.7819824728377,-9.218017527162303,Taboni Table 1 [B2],taboni/subjects/*/active/3/heart_rate
+B2,stroke_volume,mL/beat,1200,1500,10,97,21,87.85668335079536,101.9114359908863,100.5059607268772,3.5059607268772055,Taboni Table 1 [B2],taboni/subjects/*/active/3/stroke_volume

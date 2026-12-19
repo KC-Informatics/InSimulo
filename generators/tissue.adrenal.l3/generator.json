@@ -1,0 +1,470 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.adrenal.l3",
+ "version": 2,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "label": "Adrenal: cortex zones and medulla",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.adrenal",
+   "UBERON:0001233",
+   "UBERON:0001234"
+  ],
+  "structure_ids": [
+   "adrenal_gland_l",
+   "adrenal_gland_r"
+  ]
+ },
+ "band": {
+  "w_show_m": 0.00012,
+  "w_hide_m": 0.012
+ },
+ "interior": {
+  "fill_rgb": [
+   0.9,
+   0.72,
+   0.45
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)"
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 4000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "cell_box": {
+   "file": "templates/cell_box.glb",
+   "tier": "illustrative"
+  },
+  "fibro": {
+   "file": "templates/fibro.glb",
+   "tier": "illustrative"
+  },
+  "plate": {
+   "file": "templates/plate.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  },
+  "wedge": {
+   "file": "templates/wedge.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.adrenal",
+  "motifs": [
+   {
+    "name": "capsule",
+    "kind": "sheet",
+    "levels": [
+     3
+    ],
+    "at_m": 5e-05,
+    "facing": "out",
+    "protrude": false,
+    "pitch_m": 0.0002,
+    "size_m": [
+     0.00022,
+     0.00022,
+     5e-05
+    ],
+    "template": "plate",
+    "rgb": [
+     0.92,
+     0.88,
+     0.8
+    ],
+    "cell_type": "adrenal_capsule",
+    "orient": "random",
+    "tilt": 0.15,
+    "jitter": 0.45
+   },
+   {
+    "name": "glomerulosa_cluster",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0001,
+     0.00025
+    ],
+    "pitch_m": 0.00012,
+    "size_m": [
+     0.0001,
+     0.0001,
+     0.0001
+    ],
+    "template": "ball",
+    "rgb": [
+     0.95,
+     0.8,
+     0.5
+    ],
+    "cell_type": "zona_glomerulosa",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "fasciculata_cord",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.00025,
+     0.0013
+    ],
+    "pitch_m": 0.00012,
+    "size_m": [
+     0.0006,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.98,
+     0.88,
+     0.55
+    ],
+    "cell_type": "zona_fasciculata",
+    "orient": "normal",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "medulla",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0016,
+     0.02
+    ],
+    "pitch_m": 0.00016999999999999999,
+    "size_m": [
+     0.000165,
+     0.000125,
+     9.499999999999999e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.61,
+     0.37,
+     0.55
+    ],
+    "cell_type": "chromaffin_nest",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "reticularis",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0013,
+     0.0016
+    ],
+    "pitch_m": 1.6e-05,
+    "size_m": [
+     1.4999999999999999e-05,
+     1.4e-05,
+     1.4999999999999999e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.76,
+     0.43,
+     0.25
+    ],
+    "cell_type": "zona_reticularis_cell",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "glomerulosa_cell",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0001,
+     0.00025
+    ],
+    "pitch_m": 1.3e-05,
+    "size_m": [
+     1.2e-05,
+     1.2e-05,
+     1.2e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.92,
+     0.75,
+     0.45
+    ],
+    "cell_type": "zona_glomerulosa_cell",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "fasciculata_cell",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00025,
+     0.0013
+    ],
+    "pitch_m": 1.8e-05,
+    "size_m": [
+     2e-05,
+     1.6e-05,
+     1.6e-05
+    ],
+    "template": "cell_box",
+    "rgb": [
+     0.98,
+     0.9,
+     0.6
+    ],
+    "cell_type": "spongiocyte",
+    "orient": "normal",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "chromaffin_cell",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0016,
+     0.02
+    ],
+    "pitch_m": 1.8e-05,
+    "size_m": [
+     1.8e-05,
+     1.6e-05,
+     1.6e-05
+    ],
+    "template": "wedge",
+    "rgb": [
+     0.65,
+     0.45,
+     0.6
+    ],
+    "cell_type": "chromaffin_cell",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "capillary_100um",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0001,
+     0.02
+    ],
+    "pitch_m": 4e-05,
+    "radius_m": 3.5e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.0006246,
+      "male": 0.0006949
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "endocrine_gland"
+    }
+   },
+   {
+    "name": "arteriole_100um",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0001,
+     0.02
+    ],
+    "pitch_m": 0.0004,
+    "size_m": [
+     0.0016,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.8,
+     0.12,
+     0.14
+    ],
+    "cell_type": "arteriole",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "venule_100um",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0001,
+     0.02
+    ],
+    "pitch_m": 0.0004,
+    "size_m": [
+     0.0016,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.42,
+     0.22,
+     0.52
+    ],
+    "cell_type": "venule",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "outer_coat_fibroblast",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.0001
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     5e-05,
+     1e-05,
+     2.4999999999999998e-06
+    ],
+    "template": "fibro",
+    "rgb": [
+     0.92,
+     0.88,
+     0.8
+    ],
+    "cell_type": "fibroblast",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.3,
+    "lattice": "outer_coat_fibroblast_fb"
+   },
+   {
+    "name": "outer_coat_fibroblast_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.0001
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     1.2e-05,
+     4e-06,
+     3.3999999999999996e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "fibroblast_nucleus",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.1,
+    "lattice": "outer_coat_fibroblast_fb"
+   }
+  ]
+ },
+ "children": [
+  "tissue.adrenal.l4"
+ ],
+ "source_ids": [],
+ "parameters": {},
+ "notes": "Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

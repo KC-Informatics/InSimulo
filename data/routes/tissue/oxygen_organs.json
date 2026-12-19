@@ -1,0 +1,1740 @@
+{
+  "_meta": {
+    "description": "Sourced per-organ, per-subject capillary oxygen transport & Krogh-Erlang diffusion parameters driven by L1 circulation flows and ICRP 89 masses.",
+    "generated_by": "sim/micro/oxygen_ischaemia.py",
+    "constants": {
+      "hill_P50_mmHg": 26.8,
+      "hill_n": 2.7,
+      "alpha_b_mL_per_mL_mmHg": 3e-05,
+      "o2_per_mL_rbc": 0.46744186,
+      "krogh_K_m2_per_s_mmHg": 7.23e-14,
+      "intravascular_Nu": 1.8,
+      "michaelis_menten_Km_mmHg": 1.0,
+      "hypoxia_threshold_mmHg": 10.0,
+      "severe_hypoxia_threshold_mmHg": 5.0,
+      "myocardial_contract_half_mmHg": 4.0,
+      "myoglobin_P50_mmHg": 2.39,
+      "myoglobin_skeletal_mg_per_g": 4.7,
+      "myoglobin_heart_mg_per_g": 1.9,
+      "myoglobin_D_skeletal_m2_s": 2.16e-11,
+      "myoglobin_D_heart_m2_s": 1.98e-11,
+      "myoglobin_P_fac_skeletal_mmHg": 2.5838,
+      "myoglobin_P_fac_heart_mmHg": 0.9575,
+      "skeletal_r_k_anatomical_um": 28.2,
+      "skeletal_r_k_rest_um": 55.0,
+      "skeletal_effective_exchange_frac_rest": 0.2629,
+      "l1_skeletal_muscle_vo2_mL_100g_min": 0.1869,
+      "l4_skeletal_muscle_vo2_mL_100g_min": 0.28,
+      "skeletal_muscle_rate_status": "separate inputs, unresolved cross-scale discrepancy",
+      "skeletal_recruit_K": 2.0,
+      "skeletal_particulate_Nu": 0.52
+    },
+    "myoglobin_sources": {
+      "P50_mmHg": "Schenkman KA et al. (1997) J Appl Physiol 82(1):86-92, PMID 9029202 (equine Mb 2.39 Torr at 37 C, pH 7.0); human Mb Rossi-Fanelli & Antonini (1958) Arch Biochem Biophys 77:478-492; used in human MRS (Richardson RS et al. 1995 J Clin Invest 96:1916)",
+      "skeletal_conc": "Moller P & Sylven C (1981) Scand J Clin Lab Invest 41(5):479-482, PMID 7313529 (human leg muscle 4.7 mg/g wet wt, n=18M+13F, no sex difference; ~0.289 mmol/L tissue, 0.386 mmol/L cytosol; O2 store ~0.65 mL/100g = ~9 s at 150 W)",
+      "heart_conc": "Sylven C, Jansson E & Book K (1984) Cardiovasc Res 18(7):443-446, PMID 6744365 (human LV myocardium ~40% of untrained skeletal muscle = ~1.9 mg/g wet wt; ~0.117 mmol/L tissue, 0.156 mmol/L cytosol; O2 store ~0.26 mL/100g = ~1.6 s at resting VO2)",
+      "diffusivity": "Papadopoulos S et al. (2001) PNAS 98(10):5904-5909, PMID 11320218 (FRAP in single living rat soleus 1.2e-7 and rat cardiomyocyte 1.1e-7 cm^2/s at 22 C, +80% at 37 C -> 2.16e-11 and 1.98e-11 m^2/s; animal cells, no direct human intracellular measurement); NMR upper bound Lin, Kreutzer & Jue (2007) J Physiol 578:595 PMID 17038435 & Biophys J 92:2608 PMID 17218454 (~7.6e-11 m^2/s in perfused rat myocardium at 37 C)",
+      "recruitment_and_wall": "ILLUSTRATIVE: assumed vastus lateralis ~400 cap/mm^2 -> anatomical R_k ~28.2 um (cf. Brodal P, Ingjer F & Hermansen L 1977 Am J Physiol 232:H705 PMID 879309 EM ultrathin sections 585 +/- 40 /mm^2 UT, 821 +/- 28 ET). MODEL CHOICE: resting effective R_k 55 um (implied effective exchange fraction 0.263) shrinking toward R_k,anat with flow (K_rec = 2.0) is an illustrative effective-exchange-area model, not a measured recruitment fraction (rat spinotrapezius: 84.0 +/- 0.7 % of capillaries carry continuous RBC flow at rest, Kindig, Richardson & Poole 2002 J Appl Physiol 92:2513 PMID 12015367, animal). FITTED: Nu_eff = 0.35 chosen to give working human leg venous SO2 20-30 % and the steep capillary-to-sarcolemma drop to 3-5 mmHg of Richardson RS et al. (1995) J Clin Invest 96:1916; not a value from Federspiel & Popel 1986 (PMID 3762425) or Groebe & Thews 1990 (PMID 2375415), whose capillary Nusselt numbers are several times larger."
+    },
+    "subjects": {
+      "female_ref": {
+        "hct": 0.38,
+        "pa_o2_mmhg": 95.0,
+        "p50_mmhg": 26.8,
+        "hill_n": 2.7
+      },
+      "male_ref": {
+        "hct": 0.43,
+        "pa_o2_mmhg": 95.0,
+        "p50_mmhg": 26.8,
+        "hill_n": 2.7
+      }
+    }
+  },
+  "organs": {
+    "liver": {
+      "sources": {
+        "vo2_source": "docs/ORGAN_O2.md & data/routes/circulation/l1_lungs.json (Elia 1992 / Wang 2010: 200 kcal/kg/day -> ~2.9 mL/100g/min; Myers JD 1947 J Clin Invest 26:1130)",
+        "po2_published_mmhg": [
+          30.0,
+          65.0
+        ],
+        "po2_status": "independent_human",
+        "po2_source": "Jungermann K & Kietzmann T (2000) Annu Rev Nutr 20:511-536 (periportal 60-65 mmHg, pericentral 30-35 mmHg); Carreau et al. (2011) J Cell Mol Med 15:1239 PMC4373326 (mean 40.6 +/- 5.4 mmHg)",
+        "venous_so2_published_pct": null,
+        "venous_so2_status": "unchecked",
+        "venous_so2_source": null,
+        "venous_so2_unchecked_reason": "docs/ORGAN_O2.md: Myers 1947 measured hepatic a-v O2 content difference (4.9, range 4.0-5.8 mL/dL), not saturation; prior 70-78 % band lacked an independent primary SO2 citation and was misattributed to po2_source."
+      },
+      "subjects": {
+        "female_ref": {
+          "params": {
+            "perfusion_mL_100g_min": 79.10285714285713,
+            "vo2_mL_100g_min": 2.9,
+            "r_c_um": 4.5,
+            "r_k_um": 14.0,
+            "inlet_po2_mmhg": 60.5,
+            "precap_o2_frac": 0.0,
+            "av_shunt_po2_drop_mmhg": 0.0,
+            "cap_path_um": 300.0
+          },
+          "baseline": {
+            "organ": "liver",
+            "subject": "female_ref",
+            "flow_scale": 1.0,
+            "demand_scale": 1.0,
+            "perfusion_mL_100g_min": 79.1,
+            "vo2_mL_100g_min": 2.9,
+            "p_cap_in_mmhg": 60.5,
+            "p_cap_out_mmhg": 36.83,
+            "blood_knots_mmhg": [
+              60.5,
+              48.8,
+              41.79,
+              36.83
+            ],
+            "so2_in_pct": 90.0,
+            "so2_cap_out_pct": 70.2,
+            "so2_venous_pct": 70.2,
+            "tissue_po2_mean_mmhg": 45.38,
+            "tissue_po2_inlet_mmhg": 59.29,
+            "tissue_po2_outlet_mmhg": 36.25,
+            "dp_wall_mmhg": 0.34,
+            "k_krogh_mmhg": 0.34,
+            "rc_over_rk": 0.3214,
+            "hypoxic_frac_10": 0.0,
+            "severe_frac_5": 0.0,
+            "aerobic_viable_frac": 0.9918,
+            "mb_p_fac_mmhg": 0.0,
+            "mb_sat_mean_pct": 0.0
+          }
+        },
+        "male_ref": {
+          "params": {
+            "perfusion_mL_100g_min": 73.58857142857143,
+            "vo2_mL_100g_min": 2.9,
+            "r_c_um": 4.5,
+            "r_k_um": 14.0,
+            "inlet_po2_mmhg": 63.0,
+            "precap_o2_frac": 0.0,
+            "av_shunt_po2_drop_mmhg": 0.0,
+            "cap_path_um": 300.0
+          },
+          "baseline": {
+            "organ": "liver",
+            "subject": "male_ref",
+            "flow_scale": 1.0,
+            "demand_scale": 1.0,
+            "perfusion_mL_100g_min": 73.59,
+            "vo2_mL_100g_min": 2.9,
+            "p_cap_in_mmhg": 63.0,
+            "p_cap_out_mmhg": 38.12,
+            "blood_knots_mmhg": [
+              63.0,
+              50.54,
+              43.23,
+              38.12
+            ],
+            "so2_in_pct": 91.0,
+            "so2_cap_out_pct": 72.1,
+            "so2_venous_pct": 72.1,
+            "tissue_po2_mean_mmhg": 47.04,
+            "tissue_po2_inlet_mmhg": 61.74,
+            "tissue_po2_outlet_mmhg": 37.54,
+            "dp_wall_mmhg": 0.34,
+            "k_krogh_mmhg": 0.34,
+            "rc_over_rk": 0.3214,
+            "hypoxic_frac_10": 0.0,
+            "severe_frac_5": 0.0,
+            "aerobic_viable_frac": 0.9924,
+            "mb_p_fac_mmhg": 0.0,
+            "mb_sat_mean_pct": 0.0
+          }
+        }
+      }
+    },
+    "kidney_cortex": {
+      "sources": {
+        "vo2_source": "docs/ORGAN_O2.md & data/routes/circulation/l1_lungs.json (Elia 1992: 440 kcal/kg/day -> 6.33 mL/100g/min)",
+        "po2_published_mmhg": [
+          40.0,
+          50.0
+        ],
+        "po2_status": "animal",
+        "po2_source": "Welch WJ et al. (2001) Kidney Int 59:230-237 (cortical efferent/tissue PO2 ~45 mmHg, animal); Evans RG et al. (2008) Clin Exp Pharmacol Physiol 35:1405 (preglomerular AV O2 shunting)",
+        "po2_caveats": "Welch 2001 cortical microelectrode PO2 is rat (animal); human Carreau 2011 PMC4373326 Table 2 gives 72 +/- 20 mmHg.",
+        "venous_so2_published_pct": [
+          86.0,
+          92.0
+        ],
+        "venous_so2_status": "unchecked",
+        "venous_so2_source": "docs/ORGAN_O2.md (renal venous MRI ~91 %, 10 healthy subjects, PMC10950521 \u2014 summary only, unverified) [source uncertain]",
+        "venous_so2_unchecked_reason": "docs/ORGAN_O2.md flags PMC10950521 (~91 % renal venous MRI) as summary-only / unverified; prior row misattributed 86-92 % to Welch 2001."
+      },
+      "subjects": {
+        "female_ref": {
+          "params": {
+            "perfusion_mL_100g_min": 270.75490909090905,
+            "vo2_mL_100g_min": 6.33,
+            "r_c_um": 4.0,
+            "r_k_um": 24.0,
+            "inlet_po2_mmhg": 95.0,
+            "precap_o2_frac": 0.0,
+            "av_shunt_po2_drop_mmhg": 37.0,
+            "cap_path_um": 350.0
+          },
+          "baseline": {
+            "organ": "kidney_cortex",
+            "subject": "female_ref",
+            "flow_scale": 1.0,
+            "demand_scale": 1.0,
+            "perfusion_mL_100g_min": 270.75,
+            "vo2_mL_100g_min": 6.33,
+            "p_cap_in_mmhg": 58.0,
+            "p_cap_out_mmhg": 41.39,
+            "blood_knots_mmhg": [
+              58.0,
+              50.61,
+              45.39,
+              41.39
+            ],
+            "so2_in_pct": 88.9,
+            "so2_cap_out_pct": 76.4,
+            "so2_venous_pct": 84.7,
+            "tissue_po2_mean_mmhg": 41.17,
+            "tissue_po2_inlet_mmhg": 50.47,
+            "tissue_po2_outlet_mmhg": 34.25,
+            "dp_wall_mmhg": 2.38,
+            "k_krogh_mmhg": 2.21,
+            "rc_over_rk": 0.1667,
+            "hypoxic_frac_10": 0.0,
+            "severe_frac_5": 0.0,
+            "aerobic_viable_frac": 0.9903,
+            "mb_p_fac_mmhg": 0.0,
+            "mb_sat_mean_pct": 0.0
+          }
+        },
+        "male_ref": {
+          "params": {
+            "perfusion_mL_100g_min": 334.97032258064513,
+            "vo2_mL_100g_min": 6.33,
+            "r_c_um": 4.0,
+            "r_k_um": 24.0,
+            "inlet_po2_mmhg": 95.0,
+            "precap_o2_frac": 0.0,
+            "av_shunt_po2_drop_mmhg": 37.0,
+            "cap_path_um": 350.0
+          },
+          "baseline": {
+            "organ": "kidney_cortex",
+            "subject": "male_ref",
+            "flow_scale": 1.0,
+            "demand_scale": 1.0,
+            "perfusion_mL_100g_min": 334.97,
+            "vo2_mL_100g_min": 6.33,
+            "p_cap_in_mmhg": 58.0,
+            "p_cap_out_mmhg": 44.73,
+            "blood_knots_mmhg": [
+              58.0,
+              52.42,
+              48.16,
+              44.73
+            ],
+            "so2_in_pct": 88.9,
+            "so2_cap_out_pct": 79.9,
+            "so2_venous_pct": 88.2,
+            "tissue_po2_mean_mmhg": 43.31,
+            "tissue_po2_inlet_mmhg": 50.55,
+            "tissue_po2_outlet_mmhg": 37.58,
+            "dp_wall_mmhg": 2.38,
+            "k_krogh_mmhg": 2.21,
+            "rc_over_rk": 0.1667,
+            "hypoxic_frac_10": 0.0,
+            "severe_frac_5": 0.0,
+            "aerobic_viable_frac": 0.9913,
+            "mb_p_fac_mmhg": 0.0,
+            "mb_sat_mean_pct": 0.0
+          }
+        }
+      }
+    },
+    "heart": {
+      "sources": {
+        "vo2_source": "docs/ORGAN_O2.md (Ito 1956; Rooke & Feigl 1982; Klabunde CAD003): resting LV myocardial VO2 8-10 mL/100g/min",
+        "po2_published_mmhg": [
+          18.0,
+          28.0
+        ],
+        "po2_status": "unchecked",
+        "po2_unchecked_reason": "No verified human LV tissue measurement supporting the full 18-28 mmHg comparison interval.",
+        "po2_source": "Whalen WJ (1971) Physiologist 14:69-82; Rumsey WL et al. (1990) Am J Physiol 258:H1212; Pittman RN (2011) Regulation of Tissue Oxygenation (myocardial tissue PO2 ~18-25 mmHg)",
+        "venous_so2_published_pct": [
+          25.0,
+          38.0
+        ],
+        "venous_so2_status": "unchecked",
+        "venous_so2_unchecked_reason": "Coronary extraction is a content ratio. Its complement is not a measured venous haemoglobin saturation range.",
+        "venous_so2_source": "docs/ORGAN_O2.md (Binak K et al. 1967 human coronary sinus O2 extraction 68 %, range 51-80 % -> ~32 % venous SO2)"
+      },
+      "subjects": {
+        "female_ref": {
+          "params": {
+            "perfusion_mL_100g_min": 84.0912,
+            "vo2_mL_100g_min": 9.8,
+            "r_c_um": 2.6,
+            "r_k_um": 12.5,
+            "r_k_anat_um": 12.5,
+            "inlet_po2_mmhg": 95.0,
+            "precap_o2_frac": 0.06,
+            "av_shunt_po2_drop_mmhg": 0.0,
+            "cap_path_um": 600.0,
+            "mb_p_fac_mmhg": 0.9575,
+            "nu_iv": 1.8
+          },
+          "baseline": {
+            "organ": "heart",
+            "subject": "female_ref",
+            "flow_scale": 1.0,
+            "demand_scale": 1.0,
+            "perfusion_mL_100g_min": 84.09,
+            "vo2_mL_100g_min": 9.8,
+            "p_cap_in_mmhg": 71.39,
+            "p_cap_out_mmhg": 21.15,
+            "blood_knots_mmhg": [
+              71.39,
+              39.32,
+              28.47,
+              21.15
+            ],
+            "so2_in_pct": 93.4,
+            "so2_cap_out_pct": 34.5,
+            "so2_venous_pct": 34.5,
+            "tissue_po2_mean_mmhg": 33.83,
+            "tissue_po2_inlet_mmhg": 66.5,
+            "tissue_po2_outlet_mmhg": 18.87,
+            "dp_wall_mmhg": 0.93,
+            "k_krogh_mmhg": 0.87,
+            "rc_over_rk": 0.208,
+            "hypoxic_frac_10": 0.0,
+            "severe_frac_5": 0.0,
+            "aerobic_viable_frac": 0.9811,
+            "mb_p_fac_mmhg": 0.9575,
+            "mb_sat_mean_pct": 92.7
+          }
+        },
+        "male_ref": {
+          "params": {
+            "perfusion_mL_100g_min": 72.74000000000001,
+            "vo2_mL_100g_min": 9.8,
+            "r_c_um": 2.6,
+            "r_k_um": 12.5,
+            "r_k_anat_um": 12.5,
+            "inlet_po2_mmhg": 95.0,
+            "precap_o2_frac": 0.06,
+            "av_shunt_po2_drop_mmhg": 0.0,
+            "cap_path_um": 600.0,
+            "mb_p_fac_mmhg": 0.9575,
+            "nu_iv": 1.8
+          },
+          "baseline": {
+            "organ": "heart",
+            "subject": "male_ref",
+            "flow_scale": 1.0,
+            "demand_scale": 1.0,
+            "perfusion_mL_100g_min": 72.74,
+            "vo2_mL_100g_min": 9.8,
+            "p_cap_in_mmhg": 70.88,
+            "p_cap_out_mmhg": 20.64,
+            "blood_knots_mmhg": [
+              70.88,
+              38.87,
+              28.03,
+              20.64
+            ],
+            "so2_in_pct": 93.3,
+            "so2_cap_out_pct": 33.1,
+            "so2_venous_pct": 33.1,
+            "tissue_po2_mean_mmhg": 33.36,
+            "tissue_po2_inlet_mmhg": 65.98,
+            "tissue_po2_outlet_mmhg": 18.36,
+            "dp_wall_mmhg": 0.93,
+            "k_krogh_mmhg": 0.87,
+            "rc_over_rk": 0.208,
+            "hypoxic_frac_10": 0.0,
+            "severe_frac_5": 0.0,
+            "aerobic_viable_frac": 0.9804,
+            "mb_p_fac_mmhg": 0.9575,
+            "mb_sat_mean_pct": 92.6
+          }
+        }
+      }
+    },
+    "brain_cortex": {
+      "sources": {
+        "vo2_source": "docs/ORGAN_O2.md & l1_lungs.json (Kety & Schmidt 1948; Madsen et al. 1993 PMID 8314918; Elia 1992 240 kcal/kg/day): whole brain 3.45 mL/100g/min, grey matter ~1.35x = 4.66 mL/100g/min",
+        "po2_published_mmhg": [
+          25.0,
+          36.0
+        ],
+        "po2_status": "independent_human",
+        "po2_source": "Carreau A et al. (2011) J Cell Mol Med 15:1239 PMC4373326 (brain 33.8 +/- 2.6 mmHg); Sakadzic S et al. (2014) Nat Commun 5:5734 PMID 25483924 PMC4260810 (~50% baseline arteriolar O2 delivery, mouse cortex)",
+        "venous_so2_published_pct": [
+          58.0,
+          68.0
+        ],
+        "venous_so2_status": "unchecked",
+        "venous_so2_unchecked_reason": "Mixed jugular drainage is not specific to cortex. No matching human cortical saturation interval verified.",
+        "venous_so2_source": "docs/ORGAN_O2.md (Kety SS & Schmidt CF 1948 J Clin Invest 27:476; Madsen PL et al. 1993 PMID 8314918: human jugular bulb ~60-65 %)"
+      },
+      "subjects": {
+        "female_ref": {
+          "params": {
+            "perfusion_mL_100g_min": 57.31684615384614,
+            "vo2_mL_100g_min": 4.657500000000001,
+            "r_c_um": 3.0,
+            "r_k_um": 25.0,
+            "inlet_po2_mmhg": 95.0,
+            "precap_o2_frac": 0.5,
+            "av_shunt_po2_drop_mmhg": 0.0,
+            "cap_path_um": 350.0
+          },
+          "baseline": {
+            "organ": "brain_cortex",
+            "subject": "female_ref",
+            "flow_scale": 1.0,
+            "demand_scale": 1.0,
+            "perfusion_mL_100g_min": 57.32,
+            "vo2_mL_100g_min": 4.658,
+            "p_cap_in_mmhg": 42.43,
+            "p_cap_out_mmhg": 29.14,
+            "blood_knots_mmhg": [
+              42.43,
+              36.84,
+              32.6,
+              29.14
+            ],
+            "so2_in_pct": 77.6,
+            "so2_cap_out_pct": 55.6,
+            "so2_venous_pct": 55.6,
+            "tissue_po2_mean_mmhg": 31.54,
+            "tissue_po2_inlet_mmhg": 38.78,
+            "tissue_po2_outlet_mmhg": 25.8,
+            "dp_wall_mmhg": 0.96,
+            "k_krogh_mmhg": 0.88,
+            "rc_over_rk": 0.12,
+            "hypoxic_frac_10": 0.0,
+            "severe_frac_5": 0.0,
+            "aerobic_viable_frac": 0.9835,
+            "mb_p_fac_mmhg": 0.0,
+            "mb_sat_mean_pct": 0.0
+          }
+        },
+        "male_ref": {
+          "params": {
+            "perfusion_mL_100g_min": 65.97757241379311,
+            "vo2_mL_100g_min": 4.657500000000001,
+            "r_c_um": 3.0,
+            "r_k_um": 25.0,
+            "inlet_po2_mmhg": 95.0,
+            "precap_o2_frac": 0.5,
+            "av_shunt_po2_drop_mmhg": 0.0,
+            "cap_path_um": 350.0
+          },
+          "baseline": {
+            "organ": "brain_cortex",
+            "subject": "male_ref",
+            "flow_scale": 1.0,
+            "demand_scale": 1.0,
+            "perfusion_mL_100g_min": 65.98,
+            "vo2_mL_100g_min": 4.658,
+            "p_cap_in_mmhg": 46.56,
+            "p_cap_out_mmhg": 33.57,
+            "blood_knots_mmhg": [
+              46.56,
+              41.07,
+              36.92,
+              33.57
+            ],
+            "so2_in_pct": 81.6,
+            "so2_cap_out_pct": 64.7,
+            "so2_venous_pct": 64.7,
+            "tissue_po2_mean_mmhg": 35.81,
+            "tissue_po2_inlet_mmhg": 42.92,
+            "tissue_po2_outlet_mmhg": 30.22,
+            "dp_wall_mmhg": 0.96,
+            "k_krogh_mmhg": 0.88,
+            "rc_over_rk": 0.12,
+            "hypoxic_frac_10": 0.0,
+            "severe_frac_5": 0.0,
+            "aerobic_viable_frac": 0.9873,
+            "mb_p_fac_mmhg": 0.0,
+            "mb_sat_mean_pct": 0.0
+          }
+        }
+      }
+    },
+    "skeletal_muscle": {
+      "sources": {
+        "vo2_source": "Representative resting human quadriceps femoris [15O]O2 PET mVO2 (~0.2-0.4 mL/100g/min, chosen 0.28; Heinonen et al. 2011 Am J Physiol Heart Circ Physiol 300:H1510 PMID 21257921 Fig. 2C; Laaksonen et al. 2018); higher than whole-body Elia/Wang L1 average (0.187 mL/100g/min in l1_lungs.json).",
+        "po2_published_mmhg": [
+          24.0,
+          33.0
+        ],
+        "po2_status": "independent_human",
+        "po2_source": "Carreau A et al. (2011) J Cell Mol Med 15:1239 PMC4373326 Table 2 (compiled human skeletal muscle 29.2 +/- 1.8 mmHg across needle Refs. 67-71 & 1H-MRS Ref. 72 Richardson RS et al. 2006 J Physiol 571:415 PMC1796788 resting PiO2 34 +/- 6 mmHg)",
+        "po2_caveats": "precap_o2_frac=0.67 at rest is animal microvascular work (Swain & Pittman 1989 PMID 2912188 resting hamster retractor muscle; Duling & Berne 1970 PMID 5486243); 1/sqrt(flow_scale) hyperaemia attenuation is a phenomenological working hypothesis (not established by Swain 1989; distinct from laminar Leveque q^(-1/3)); resting R_k=55 um is illustrative (implied exchange frac 0.263 vs Kindig 2002 rat 84.0 +/- 0.7 % RBC-filled); Nu_eff=0.52 is exercise-fitted yet active at rest.",
+        "venous_so2_published_pct": null,
+        "venous_so2_status": "unchecked",
+        "venous_so2_source": null,
+        "venous_so2_unchecked_reason": "Circular / unsupported reference removed: docs/ORGAN_O2.md:49 explicitly marks resting muscle venous SO2 (70 % somatic model) as 'not scored' with no clean human per-100g source; prior 65-75 % band was model-derived and misattributed to Carreau 2011 (tissue PO2 only, zero SO2 data)."
+      },
+      "subjects": {
+        "female_ref": {
+          "params": {
+            "perfusion_mL_100g_min": 2.8827565714285712,
+            "vo2_mL_100g_min": 0.28,
+            "r_c_um": 3.5,
+            "r_k_um": 55.0,
+            "r_k_anat_um": 28.2,
+            "inlet_po2_mmhg": 95.0,
+            "precap_o2_frac": 0.67,
+            "av_shunt_po2_drop_mmhg": 0.0,
+            "cap_path_um": 750.0,
+            "mb_p_fac_mmhg": 2.5838,
+            "nu_iv": 0.52
+          },
+          "baseline": {
+            "organ": "skeletal_muscle",
+            "subject": "female_ref",
+            "flow_scale": 1.0,
+            "demand_scale": 1.0,
+            "perfusion_mL_100g_min": 2.88,
+            "vo2_mL_100g_min": 0.28,
+            "p_cap_in_mmhg": 35.35,
+            "p_cap_out_mmhg": 27.02,
+            "blood_knots_mmhg": [
+              35.35,
+              32.17,
+              29.44,
+              27.02
+            ],
+            "so2_in_pct": 67.9,
+            "so2_cap_out_pct": 50.6,
+            "so2_venous_pct": 50.6,
+            "tissue_po2_mean_mmhg": 29.57,
+            "tissue_po2_inlet_mmhg": 33.91,
+            "tissue_po2_outlet_mmhg": 25.77,
+            "dp_wall_mmhg": 0.65,
+            "k_krogh_mmhg": 0.17,
+            "rc_over_rk": 0.0636,
+            "hypoxic_frac_10": 0.0,
+            "severe_frac_5": 0.0,
+            "aerobic_viable_frac": 0.9817,
+            "mb_p_fac_mmhg": 2.5838,
+            "mb_sat_mean_pct": 92.5
+          }
+        },
+        "male_ref": {
+          "params": {
+            "perfusion_mL_100g_min": 3.1104020689655174,
+            "vo2_mL_100g_min": 0.28,
+            "r_c_um": 3.5,
+            "r_k_um": 55.0,
+            "r_k_anat_um": 28.2,
+            "inlet_po2_mmhg": 95.0,
+            "precap_o2_frac": 0.67,
+            "av_shunt_po2_drop_mmhg": 0.0,
+            "cap_path_um": 750.0,
+            "mb_p_fac_mmhg": 2.5838,
+            "nu_iv": 0.52
+          },
+          "baseline": {
+            "organ": "skeletal_muscle",
+            "subject": "male_ref",
+            "flow_scale": 1.0,
+            "demand_scale": 1.0,
+            "perfusion_mL_100g_min": 3.11,
+            "vo2_mL_100g_min": 0.28,
+            "p_cap_in_mmhg": 38.2,
+            "p_cap_out_mmhg": 30.22,
+            "blood_knots_mmhg": [
+              38.2,
+              35.14,
+              32.52,
+              30.22
+            ],
+            "so2_in_pct": 72.3,
+            "so2_cap_out_pct": 58.0,
+            "so2_venous_pct": 58.0,
+            "tissue_po2_mean_mmhg": 32.59,
+            "tissue_po2_inlet_mmhg": 36.77,
+            "tissue_po2_outlet_mmhg": 28.96,
+            "dp_wall_mmhg": 0.65,
+            "k_krogh_mmhg": 0.17,
+            "rc_over_rk": 0.0636,
+            "hypoxic_frac_10": 0.0,
+            "severe_frac_5": 0.0,
+            "aerobic_viable_frac": 0.985,
+            "mb_p_fac_mmhg": 2.5838,
+            "mb_sat_mean_pct": 93.1
+          }
+        }
+      }
+    },
+    "small_intestine": {
+      "sources": {
+        "vo2_source": "docs/ORGAN_O2.md (Myers JD 1947 splanchnic-derived gut VO2 = 0.80 mL/100g/min; mucosal share 2x = 1.60 mL/100g/min, illustrative split)",
+        "po2_published_mmhg": [
+          35.0,
+          58.0
+        ],
+        "po2_status": "unchecked",
+        "po2_unchecked_reason": "The interval mixes intestinal tissue and animal villus measurements. A matched human mucosal interval is missing.",
+        "po2_source": "Carreau A et al. (2011) J Cell Mol Med 15:1239 PMC4373326 (intestinal tissue 57.6 +/- 2.3 mmHg); Bohlen HG (1980) Am J Physiol 238:G164 (villus mucosa 30-55 mmHg, animal)",
+        "venous_so2_published_pct": null,
+        "venous_so2_status": "unchecked",
+        "venous_so2_source": null,
+        "venous_so2_unchecked_reason": "docs/ORGAN_O2.md: portal venous blood cannot be sampled in healthy people without surgery (Myers 1947); prior 85-93 % band mirrored model output (87-93 %) and was misattributed to Carreau 2011."
+      },
+      "subjects": {
+        "female_ref": {
+          "params": {
+            "perfusion_mL_100g_min": 64.24963636363637,
+            "vo2_mL_100g_min": 1.6,
+            "r_c_um": 3.5,
+            "r_k_um": 28.0,
+            "inlet_po2_mmhg": 95.0,
+            "precap_o2_frac": 0.1,
+            "av_shunt_po2_drop_mmhg": 14.0,
+            "cap_path_um": 350.0
+          },
+          "baseline": {
+            "organ": "small_intestine",
+            "subject": "female_ref",
+            "flow_scale": 1.0,
+            "demand_scale": 1.0,
+            "perfusion_mL_100g_min": 64.25,
+            "vo2_mL_100g_min": 1.6,
+            "p_cap_in_mmhg": 69.95,
+            "p_cap_out_mmhg": 45.91,
+            "blood_knots_mmhg": [
+              69.95,
+              58.32,
+              51.07,
+              45.91
+            ],
+            "so2_in_pct": 93.0,
+            "so2_cap_out_pct": 81.1,
+            "so2_venous_pct": 83.8,
+            "tissue_po2_mean_mmhg": 52.85,
+            "tissue_po2_inlet_mmhg": 66.85,
+            "tissue_po2_outlet_mmhg": 43.43,
+            "dp_wall_mmhg": 0.75,
+            "k_krogh_mmhg": 0.68,
+            "rc_over_rk": 0.125,
+            "hypoxic_frac_10": 0.0,
+            "severe_frac_5": 0.0,
+            "aerobic_viable_frac": 0.994,
+            "mb_p_fac_mmhg": 0.0,
+            "mb_sat_mean_pct": 0.0
+          }
+        },
+        "male_ref": {
+          "params": {
+            "perfusion_mL_100g_min": 69.04666666666667,
+            "vo2_mL_100g_min": 1.6,
+            "r_c_um": 3.5,
+            "r_k_um": 28.0,
+            "inlet_po2_mmhg": 95.0,
+            "precap_o2_frac": 0.1,
+            "av_shunt_po2_drop_mmhg": 14.0,
+            "cap_path_um": 350.0
+          },
+          "baseline": {
+            "organ": "small_intestine",
+            "subject": "male_ref",
+            "flow_scale": 1.0,
+            "demand_scale": 1.0,
+            "perfusion_mL_100g_min": 69.05,
+            "vo2_mL_100g_min": 1.6,
+            "p_cap_in_mmhg": 71.49,
+            "p_cap_out_mmhg": 48.92,
+            "blood_knots_mmhg": [
+              71.49,
+              60.85,
+              53.94,
+              48.92
+            ],
+            "so2_in_pct": 93.4,
+            "so2_cap_out_pct": 83.5,
+            "so2_venous_pct": 86.1,
+            "tissue_po2_mean_mmhg": 55.45,
+            "tissue_po2_inlet_mmhg": 68.44,
+            "tissue_po2_outlet_mmhg": 46.43,
+            "dp_wall_mmhg": 0.75,
+            "k_krogh_mmhg": 0.68,
+            "rc_over_rk": 0.125,
+            "hypoxic_frac_10": 0.0,
+            "severe_frac_5": 0.0,
+            "aerobic_viable_frac": 0.9946,
+            "mb_p_fac_mmhg": 0.0,
+            "mb_sat_mean_pct": 0.0
+          }
+        }
+      }
+    },
+    "skin": {
+      "sources": {
+        "vo2_source": "Resting human dermis/epidermis low metabolic demand ~0.25 mL/100g/min; effective precapillary PO2 drop (55 mmHg) matches human nailfold dermal-papilla perivascular base PO2 40.0 +/- 4.8 mmHg (tip 30.4 +/- 5.2 mmHg; Wang, Winlove & Michel 2003 J Physiol 549:855, PMID 12702744 PMC2342999; tissue microelectrode, not intravascular blood-gas).",
+        "po2_published_mmhg": [
+          25.0,
+          45.0
+        ],
+        "po2_status": "independent_human",
+        "po2_source": "Carreau A et al. (2011) J Cell Mol Med 15:1239 PMC4373326 Table 2 (sub-papillary plexus 35.2 +/- 8 mmHg, dermal papillae 24 +/- 6.4 mmHg); Wang, Winlove & Michel (2003) J Physiol 549:855 PMID 12702744 PMC2342999 (nailfold papillary tissue base 40.0 +/- 4.8, tip 30.4 +/- 5.2 mmHg)",
+        "venous_so2_published_pct": null,
+        "venous_so2_status": "unchecked",
+        "venous_so2_source": null,
+        "venous_so2_unchecked_reason": "No verified human resting skin venous SO2 source; prior 75-90 % band was unsourced and misattributed to Carreau 2011."
+      },
+      "subjects": {
+        "female_ref": {
+          "params": {
+            "perfusion_mL_100g_min": 9.139173913043477,
+            "vo2_mL_100g_min": 0.25,
+            "r_c_um": 4.0,
+            "r_k_um": 45.0,
+            "inlet_po2_mmhg": 95.0,
+            "precap_o2_frac": 0.0,
+            "av_shunt_po2_drop_mmhg": 55.0,
+            "cap_path_um": 300.0
+          },
+          "baseline": {
+            "organ": "skin",
+            "subject": "female_ref",
+            "flow_scale": 1.0,
+            "demand_scale": 1.0,
+            "perfusion_mL_100g_min": 9.14,
+            "vo2_mL_100g_min": 0.25,
+            "p_cap_in_mmhg": 40.0,
+            "p_cap_out_mmhg": 31.08,
+            "blood_knots_mmhg": [
+              40.0,
+              36.51,
+              33.6,
+              31.08
+            ],
+            "so2_in_pct": 74.7,
+            "so2_cap_out_pct": 59.9,
+            "so2_venous_pct": 82.7,
+            "tissue_po2_mean_mmhg": 33.8,
+            "tissue_po2_inlet_mmhg": 38.5,
+            "tissue_po2_outlet_mmhg": 29.78,
+            "dp_wall_mmhg": 0.34,
+            "k_krogh_mmhg": 0.31,
+            "rc_over_rk": 0.0889,
+            "hypoxic_frac_10": 0.0,
+            "severe_frac_5": 0.0,
+            "aerobic_viable_frac": 0.986,
+            "mb_p_fac_mmhg": 0.0,
+            "mb_sat_mean_pct": 0.0
+          }
+        },
+        "male_ref": {
+          "params": {
+            "perfusion_mL_100g_min": 8.039363636363637,
+            "vo2_mL_100g_min": 0.25,
+            "r_c_um": 4.0,
+            "r_k_um": 45.0,
+            "inlet_po2_mmhg": 95.0,
+            "precap_o2_frac": 0.0,
+            "av_shunt_po2_drop_mmhg": 55.0,
+            "cap_path_um": 300.0
+          },
+          "baseline": {
+            "organ": "skin",
+            "subject": "male_ref",
+            "flow_scale": 1.0,
+            "demand_scale": 1.0,
+            "perfusion_mL_100g_min": 8.04,
+            "vo2_mL_100g_min": 0.25,
+            "p_cap_in_mmhg": 40.0,
+            "p_cap_out_mmhg": 31.04,
+            "blood_knots_mmhg": [
+              40.0,
+              36.49,
+              33.56,
+              31.04
+            ],
+            "so2_in_pct": 74.7,
+            "so2_cap_out_pct": 59.8,
+            "so2_venous_pct": 82.5,
+            "tissue_po2_mean_mmhg": 33.77,
+            "tissue_po2_inlet_mmhg": 38.5,
+            "tissue_po2_outlet_mmhg": 29.74,
+            "dp_wall_mmhg": 0.34,
+            "k_krogh_mmhg": 0.31,
+            "rc_over_rk": 0.0889,
+            "hypoxic_frac_10": 0.0,
+            "severe_frac_5": 0.0,
+            "aerobic_viable_frac": 0.9859,
+            "mb_p_fac_mmhg": 0.0,
+            "mb_sat_mean_pct": 0.0
+          }
+        }
+      }
+    },
+    "generic_vascular": {
+      "sources": {
+        "vo2_source": "Resting visceral/connective somatic fallback (~0.90 mL/100g/min, perfusion ~15-16 mL/100g/min; synthetic compartment)",
+        "po2_published_mmhg": [
+          25.0,
+          45.0
+        ],
+        "po2_status": "unchecked",
+        "po2_source": "Carreau A et al. (2011) J Cell Mol Med 15:1239 PMC4373326 (generic parenchymal range)",
+        "po2_unchecked_reason": "Synthetic fallback compartment, not an anatomical human organ.",
+        "venous_so2_published_pct": null,
+        "venous_so2_status": "unchecked",
+        "venous_so2_source": null,
+        "venous_so2_unchecked_reason": "Synthetic fallback compartment; no independent human venous SO2 source."
+      },
+      "subjects": {
+        "female_ref": {
+          "params": {
+            "perfusion_mL_100g_min": 15.0,
+            "vo2_mL_100g_min": 0.9,
+            "r_c_um": 3.5,
+            "r_k_um": 30.0,
+            "inlet_po2_mmhg": 95.0,
+            "precap_o2_frac": 0.25,
+            "av_shunt_po2_drop_mmhg": 0.0,
+            "cap_path_um": 400.0
+          },
+          "baseline": {
+            "organ": "generic_vascular",
+            "subject": "female_ref",
+            "flow_scale": 1.0,
+            "demand_scale": 1.0,
+            "perfusion_mL_100g_min": 15.0,
+            "vo2_mL_100g_min": 0.9,
+            "p_cap_in_mmhg": 58.99,
+            "p_cap_out_mmhg": 33.75,
+            "blood_knots_mmhg": [
+              58.99,
+              46.21,
+              38.88,
+              33.75
+            ],
+            "so2_in_pct": 89.4,
+            "so2_cap_out_pct": 65.1,
+            "so2_venous_pct": 65.1,
+            "tissue_po2_mean_mmhg": 41.98,
+            "tissue_po2_inlet_mmhg": 56.96,
+            "tissue_po2_outlet_mmhg": 32.43,
+            "dp_wall_mmhg": 0.4,
+            "k_krogh_mmhg": 0.37,
+            "rc_over_rk": 0.1167,
+            "hypoxic_frac_10": 0.0,
+            "severe_frac_5": 0.0,
+            "aerobic_viable_frac": 0.9903,
+            "mb_p_fac_mmhg": 0.0,
+            "mb_sat_mean_pct": 0.0
+          }
+        },
+        "male_ref": {
+          "params": {
+            "perfusion_mL_100g_min": 16.0,
+            "vo2_mL_100g_min": 0.9,
+            "r_c_um": 3.5,
+            "r_k_um": 30.0,
+            "inlet_po2_mmhg": 95.0,
+            "precap_o2_frac": 0.25,
+            "av_shunt_po2_drop_mmhg": 0.0,
+            "cap_path_um": 400.0
+          },
+          "baseline": {
+            "organ": "generic_vascular",
+            "subject": "male_ref",
+            "flow_scale": 1.0,
+            "demand_scale": 1.0,
+            "perfusion_mL_100g_min": 16.0,
+            "vo2_mL_100g_min": 0.9,
+            "p_cap_in_mmhg": 62.0,
+            "p_cap_out_mmhg": 36.97,
+            "blood_knots_mmhg": [
+              62.0,
+              49.41,
+              42.09,
+              36.97
+            ],
+            "so2_in_pct": 90.6,
+            "so2_cap_out_pct": 70.4,
+            "so2_venous_pct": 70.4,
+            "tissue_po2_mean_mmhg": 45.17,
+            "tissue_po2_inlet_mmhg": 59.99,
+            "tissue_po2_outlet_mmhg": 35.65,
+            "dp_wall_mmhg": 0.4,
+            "k_krogh_mmhg": 0.37,
+            "rc_over_rk": 0.1167,
+            "hypoxic_frac_10": 0.0,
+            "severe_frac_5": 0.0,
+            "aerobic_viable_frac": 0.9917,
+            "mb_p_fac_mmhg": 0.0,
+            "mb_sat_mean_pct": 0.0
+          }
+        }
+      }
+    }
+  },
+  "ischaemia_sweep": {
+    "liver": {
+      "female_ref": {
+        "100pct": {
+          "tissue_po2_mean_mmhg": 45.38,
+          "p_cap_in_mmhg": 60.5,
+          "p_cap_out_mmhg": 36.83,
+          "so2_venous_pct": 70.2,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9918,
+          "mb_sat_mean_pct": 0.0
+        },
+        "50pct": {
+          "tissue_po2_mean_mmhg": 38.08,
+          "p_cap_in_mmhg": 60.5,
+          "p_cap_out_mmhg": 26.97,
+          "so2_venous_pct": 50.4,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9874,
+          "mb_sat_mean_pct": 0.0
+        },
+        "25pct": {
+          "tissue_po2_mean_mmhg": 28.6,
+          "p_cap_in_mmhg": 60.5,
+          "p_cap_out_mmhg": 12.62,
+          "so2_venous_pct": 11.6,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9699,
+          "mb_sat_mean_pct": 0.0
+        },
+        "15pct": {
+          "tissue_po2_mean_mmhg": 17.97,
+          "p_cap_in_mmhg": 60.5,
+          "p_cap_out_mmhg": 0.01,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.375,
+          "severe_frac_5": 0.3169,
+          "aerobic_viable_frac": 0.6565,
+          "mb_sat_mean_pct": 0.0
+        },
+        "10pct": {
+          "tissue_po2_mean_mmhg": 11.98,
+          "p_cap_in_mmhg": 60.5,
+          "p_cap_out_mmhg": 0.0,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.5833,
+          "severe_frac_5": 0.5441,
+          "aerobic_viable_frac": 0.438,
+          "mb_sat_mean_pct": 0.0
+        }
+      },
+      "male_ref": {
+        "100pct": {
+          "tissue_po2_mean_mmhg": 47.04,
+          "p_cap_in_mmhg": 63.0,
+          "p_cap_out_mmhg": 38.12,
+          "so2_venous_pct": 72.1,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9924,
+          "mb_sat_mean_pct": 0.0
+        },
+        "50pct": {
+          "tissue_po2_mean_mmhg": 39.51,
+          "p_cap_in_mmhg": 63.0,
+          "p_cap_out_mmhg": 28.14,
+          "so2_venous_pct": 53.3,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9883,
+          "mb_sat_mean_pct": 0.0
+        },
+        "25pct": {
+          "tissue_po2_mean_mmhg": 30.01,
+          "p_cap_in_mmhg": 63.0,
+          "p_cap_out_mmhg": 14.58,
+          "so2_venous_pct": 16.2,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9739,
+          "mb_sat_mean_pct": 0.0
+        },
+        "15pct": {
+          "tissue_po2_mean_mmhg": 19.35,
+          "p_cap_in_mmhg": 63.0,
+          "p_cap_out_mmhg": 0.01,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.3333,
+          "severe_frac_5": 0.2733,
+          "aerobic_viable_frac": 0.6977,
+          "mb_sat_mean_pct": 0.0
+        },
+        "10pct": {
+          "tissue_po2_mean_mmhg": 12.9,
+          "p_cap_in_mmhg": 63.0,
+          "p_cap_out_mmhg": 0.0,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.556,
+          "severe_frac_5": 0.5156,
+          "aerobic_viable_frac": 0.4654,
+          "mb_sat_mean_pct": 0.0
+        }
+      }
+    },
+    "kidney_cortex": {
+      "female_ref": {
+        "100pct": {
+          "tissue_po2_mean_mmhg": 41.17,
+          "p_cap_in_mmhg": 58.0,
+          "p_cap_out_mmhg": 41.39,
+          "so2_venous_pct": 84.7,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9903,
+          "mb_sat_mean_pct": 0.0
+        },
+        "50pct": {
+          "tissue_po2_mean_mmhg": 32.95,
+          "p_cap_in_mmhg": 52.93,
+          "p_cap_out_mmhg": 31.68,
+          "so2_venous_pct": 69.6,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9841,
+          "mb_sat_mean_pct": 0.0
+        },
+        "25pct": {
+          "tissue_po2_mean_mmhg": 24.07,
+          "p_cap_in_mmhg": 48.02,
+          "p_cap_out_mmhg": 20.61,
+          "so2_venous_pct": 41.4,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.965,
+          "mb_sat_mean_pct": 0.0
+        },
+        "15pct": {
+          "tissue_po2_mean_mmhg": 16.06,
+          "p_cap_in_mmhg": 44.56,
+          "p_cap_out_mmhg": 7.6,
+          "so2_venous_pct": 11.5,
+          "hypoxic_frac_10": 0.3177,
+          "severe_frac_5": 0.151,
+          "aerobic_viable_frac": 0.8184,
+          "mb_sat_mean_pct": 0.0
+        },
+        "10pct": {
+          "tissue_po2_mean_mmhg": 9.99,
+          "p_cap_in_mmhg": 41.92,
+          "p_cap_out_mmhg": 0.04,
+          "so2_venous_pct": 8.1,
+          "hypoxic_frac_10": 0.5664,
+          "severe_frac_5": 0.457,
+          "aerobic_viable_frac": 0.5298,
+          "mb_sat_mean_pct": 0.0
+        }
+      },
+      "male_ref": {
+        "100pct": {
+          "tissue_po2_mean_mmhg": 43.31,
+          "p_cap_in_mmhg": 58.0,
+          "p_cap_out_mmhg": 44.73,
+          "so2_venous_pct": 88.2,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9913,
+          "mb_sat_mean_pct": 0.0
+        },
+        "50pct": {
+          "tissue_po2_mean_mmhg": 35.59,
+          "p_cap_in_mmhg": 52.95,
+          "p_cap_out_mmhg": 35.59,
+          "so2_venous_pct": 76.6,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9868,
+          "mb_sat_mean_pct": 0.0
+        },
+        "25pct": {
+          "tissue_po2_mean_mmhg": 27.37,
+          "p_cap_in_mmhg": 48.05,
+          "p_cap_out_mmhg": 25.63,
+          "so2_venous_pct": 55.4,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9758,
+          "mb_sat_mean_pct": 0.0
+        },
+        "15pct": {
+          "tissue_po2_mean_mmhg": 20.61,
+          "p_cap_in_mmhg": 44.6,
+          "p_cap_out_mmhg": 16.38,
+          "so2_venous_pct": 29.2,
+          "hypoxic_frac_10": 0.0547,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9463,
+          "mb_sat_mean_pct": 0.0
+        },
+        "10pct": {
+          "tissue_po2_mean_mmhg": 13.94,
+          "p_cap_in_mmhg": 41.97,
+          "p_cap_out_mmhg": 5.12,
+          "so2_venous_pct": 9.2,
+          "hypoxic_frac_10": 0.3919,
+          "severe_frac_5": 0.2409,
+          "aerobic_viable_frac": 0.7383,
+          "mb_sat_mean_pct": 0.0
+        }
+      }
+    },
+    "heart": {
+      "female_ref": {
+        "100pct": {
+          "tissue_po2_mean_mmhg": 33.83,
+          "p_cap_in_mmhg": 71.39,
+          "p_cap_out_mmhg": 21.15,
+          "so2_venous_pct": 34.5,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9811,
+          "mb_sat_mean_pct": 92.7
+        },
+        "50pct": {
+          "tissue_po2_mean_mmhg": 18.67,
+          "p_cap_in_mmhg": 60.18,
+          "p_cap_out_mmhg": 0.02,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.3281,
+          "severe_frac_5": 0.2482,
+          "aerobic_viable_frac": 0.7209,
+          "mb_sat_mean_pct": 68.7
+        },
+        "25pct": {
+          "tissue_po2_mean_mmhg": 7.89,
+          "p_cap_in_mmhg": 48.46,
+          "p_cap_out_mmhg": 0.01,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.6875,
+          "severe_frac_5": 0.6525,
+          "aerobic_viable_frac": 0.3327,
+          "mb_sat_mean_pct": 31.7
+        },
+        "15pct": {
+          "tissue_po2_mean_mmhg": 3.88,
+          "p_cap_in_mmhg": 40.3,
+          "p_cap_out_mmhg": 0.0,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.8328,
+          "severe_frac_5": 0.812,
+          "aerobic_viable_frac": 0.1794,
+          "mb_sat_mean_pct": 17.1
+        },
+        "10pct": {
+          "tissue_po2_mean_mmhg": 2.06,
+          "p_cap_in_mmhg": 34.33,
+          "p_cap_out_mmhg": 0.0,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.9053,
+          "severe_frac_5": 0.89,
+          "aerobic_viable_frac": 0.1048,
+          "mb_sat_mean_pct": 10.0
+        }
+      },
+      "male_ref": {
+        "100pct": {
+          "tissue_po2_mean_mmhg": 33.36,
+          "p_cap_in_mmhg": 70.88,
+          "p_cap_out_mmhg": 20.64,
+          "so2_venous_pct": 33.1,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9804,
+          "mb_sat_mean_pct": 92.6
+        },
+        "50pct": {
+          "tissue_po2_mean_mmhg": 18.15,
+          "p_cap_in_mmhg": 59.65,
+          "p_cap_out_mmhg": 0.02,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.3451,
+          "severe_frac_5": 0.2677,
+          "aerobic_viable_frac": 0.703,
+          "mb_sat_mean_pct": 67.0
+        },
+        "25pct": {
+          "tissue_po2_mean_mmhg": 7.64,
+          "p_cap_in_mmhg": 47.99,
+          "p_cap_out_mmhg": 0.01,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.7031,
+          "severe_frac_5": 0.6623,
+          "aerobic_viable_frac": 0.3236,
+          "mb_sat_mean_pct": 30.8
+        },
+        "15pct": {
+          "tissue_po2_mean_mmhg": 3.75,
+          "p_cap_in_mmhg": 39.9,
+          "p_cap_out_mmhg": 0.0,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.8333,
+          "severe_frac_5": 0.8172,
+          "aerobic_viable_frac": 0.1743,
+          "mb_sat_mean_pct": 16.6
+        },
+        "10pct": {
+          "tissue_po2_mean_mmhg": 1.99,
+          "p_cap_in_mmhg": 33.96,
+          "p_cap_out_mmhg": 0.0,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.908,
+          "severe_frac_5": 0.8929,
+          "aerobic_viable_frac": 0.1014,
+          "mb_sat_mean_pct": 9.7
+        }
+      }
+    },
+    "brain_cortex": {
+      "female_ref": {
+        "100pct": {
+          "tissue_po2_mean_mmhg": 31.54,
+          "p_cap_in_mmhg": 42.43,
+          "p_cap_out_mmhg": 29.14,
+          "so2_venous_pct": 55.6,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9835,
+          "mb_sat_mean_pct": 0.0
+        },
+        "50pct": {
+          "tissue_po2_mean_mmhg": 20.01,
+          "p_cap_in_mmhg": 32.23,
+          "p_cap_out_mmhg": 15.69,
+          "so2_venous_pct": 19.1,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9551,
+          "mb_sat_mean_pct": 0.0
+        },
+        "25pct": {
+          "tissue_po2_mean_mmhg": 6.01,
+          "p_cap_in_mmhg": 23.47,
+          "p_cap_out_mmhg": 0.01,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.6758,
+          "severe_frac_5": 0.5586,
+          "aerobic_viable_frac": 0.414,
+          "mb_sat_mean_pct": 0.0
+        },
+        "15pct": {
+          "tissue_po2_mean_mmhg": 1.74,
+          "p_cap_in_mmhg": 18.08,
+          "p_cap_out_mmhg": 0.0,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.9128,
+          "severe_frac_5": 0.8447,
+          "aerobic_viable_frac": 0.1463,
+          "mb_sat_mean_pct": 0.0
+        },
+        "10pct": {
+          "tissue_po2_mean_mmhg": 0.61,
+          "p_cap_in_mmhg": 14.79,
+          "p_cap_out_mmhg": 0.0,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.9779,
+          "severe_frac_5": 0.9362,
+          "aerobic_viable_frac": 0.059,
+          "mb_sat_mean_pct": 0.0
+        }
+      },
+      "male_ref": {
+        "100pct": {
+          "tissue_po2_mean_mmhg": 35.81,
+          "p_cap_in_mmhg": 46.56,
+          "p_cap_out_mmhg": 33.57,
+          "so2_venous_pct": 64.7,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9873,
+          "mb_sat_mean_pct": 0.0
+        },
+        "50pct": {
+          "tissue_po2_mean_mmhg": 24.48,
+          "p_cap_in_mmhg": 35.89,
+          "p_cap_out_mmhg": 21.41,
+          "so2_venous_pct": 35.3,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9718,
+          "mb_sat_mean_pct": 0.0
+        },
+        "25pct": {
+          "tissue_po2_mean_mmhg": 10.53,
+          "p_cap_in_mmhg": 26.6,
+          "p_cap_out_mmhg": 0.04,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.4479,
+          "severe_frac_5": 0.3034,
+          "aerobic_viable_frac": 0.6599,
+          "mb_sat_mean_pct": 0.0
+        },
+        "15pct": {
+          "tissue_po2_mean_mmhg": 3.38,
+          "p_cap_in_mmhg": 20.71,
+          "p_cap_out_mmhg": 0.01,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.819,
+          "severe_frac_5": 0.7264,
+          "aerobic_viable_frac": 0.2558,
+          "mb_sat_mean_pct": 0.0
+        },
+        "10pct": {
+          "tissue_po2_mean_mmhg": 1.2,
+          "p_cap_in_mmhg": 16.79,
+          "p_cap_out_mmhg": 0.0,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.9492,
+          "severe_frac_5": 0.8879,
+          "aerobic_viable_frac": 0.1067,
+          "mb_sat_mean_pct": 0.0
+        }
+      }
+    },
+    "skeletal_muscle": {
+      "female_ref": {
+        "100pct": {
+          "tissue_po2_mean_mmhg": 29.57,
+          "p_cap_in_mmhg": 35.35,
+          "p_cap_out_mmhg": 27.02,
+          "so2_venous_pct": 50.6,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9817,
+          "mb_sat_mean_pct": 92.5
+        },
+        "50pct": {
+          "tissue_po2_mean_mmhg": 18.65,
+          "p_cap_in_mmhg": 26.12,
+          "p_cap_out_mmhg": 13.8,
+          "so2_venous_pct": 14.3,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9515,
+          "mb_sat_mean_pct": 88.3
+        },
+        "25pct": {
+          "tissue_po2_mean_mmhg": 4.69,
+          "p_cap_in_mmhg": 18.46,
+          "p_cap_out_mmhg": 0.01,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.7292,
+          "severe_frac_5": 0.6206,
+          "aerobic_viable_frac": 0.3475,
+          "mb_sat_mean_pct": 33.4
+        },
+        "15pct": {
+          "tissue_po2_mean_mmhg": 1.32,
+          "p_cap_in_mmhg": 14.38,
+          "p_cap_out_mmhg": 0.01,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.9375,
+          "severe_frac_5": 0.8711,
+          "aerobic_viable_frac": 0.1165,
+          "mb_sat_mean_pct": 11.5
+        },
+        "10pct": {
+          "tissue_po2_mean_mmhg": 0.58,
+          "p_cap_in_mmhg": 12.64,
+          "p_cap_out_mmhg": 0.0,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.9792,
+          "severe_frac_5": 0.9391,
+          "aerobic_viable_frac": 0.0553,
+          "mb_sat_mean_pct": 5.6
+        }
+      },
+      "male_ref": {
+        "100pct": {
+          "tissue_po2_mean_mmhg": 32.59,
+          "p_cap_in_mmhg": 38.2,
+          "p_cap_out_mmhg": 30.22,
+          "so2_venous_pct": 58.0,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.985,
+          "mb_sat_mean_pct": 93.1
+        },
+        "50pct": {
+          "tissue_po2_mean_mmhg": 21.91,
+          "p_cap_in_mmhg": 28.58,
+          "p_cap_out_mmhg": 18.28,
+          "so2_venous_pct": 26.2,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9661,
+          "mb_sat_mean_pct": 90.0
+        },
+        "25pct": {
+          "tissue_po2_mean_mmhg": 7.59,
+          "p_cap_in_mmhg": 20.45,
+          "p_cap_out_mmhg": 0.02,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.5625,
+          "severe_frac_5": 0.4375,
+          "aerobic_viable_frac": 0.5221,
+          "mb_sat_mean_pct": 49.9
+        },
+        "15pct": {
+          "tissue_po2_mean_mmhg": 2.13,
+          "p_cap_in_mmhg": 15.74,
+          "p_cap_out_mmhg": 0.01,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.8893,
+          "severe_frac_5": 0.8044,
+          "aerobic_viable_frac": 0.1772,
+          "mb_sat_mean_pct": 17.3
+        },
+        "10pct": {
+          "tissue_po2_mean_mmhg": 0.83,
+          "p_cap_in_mmhg": 13.3,
+          "p_cap_out_mmhg": 0.0,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.9701,
+          "severe_frac_5": 0.9139,
+          "aerobic_viable_frac": 0.0773,
+          "mb_sat_mean_pct": 7.8
+        }
+      }
+    },
+    "small_intestine": {
+      "female_ref": {
+        "100pct": {
+          "tissue_po2_mean_mmhg": 52.85,
+          "p_cap_in_mmhg": 69.95,
+          "p_cap_out_mmhg": 45.91,
+          "so2_venous_pct": 83.8,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.994,
+          "mb_sat_mean_pct": 0.0
+        },
+        "50pct": {
+          "tissue_po2_mean_mmhg": 40.84,
+          "p_cap_in_mmhg": 58.92,
+          "p_cap_out_mmhg": 33.79,
+          "so2_venous_pct": 69.2,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9897,
+          "mb_sat_mean_pct": 0.0
+        },
+        "25pct": {
+          "tissue_po2_mean_mmhg": 27.95,
+          "p_cap_in_mmhg": 45.55,
+          "p_cap_out_mmhg": 20.46,
+          "so2_venous_pct": 39.1,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9763,
+          "mb_sat_mean_pct": 0.0
+        },
+        "15pct": {
+          "tissue_po2_mean_mmhg": 15.69,
+          "p_cap_in_mmhg": 35.37,
+          "p_cap_out_mmhg": 0.05,
+          "so2_venous_pct": 9.7,
+          "hypoxic_frac_10": 0.2865,
+          "severe_frac_5": 0.1771,
+          "aerobic_viable_frac": 0.7847,
+          "mb_sat_mean_pct": 0.0
+        },
+        "10pct": {
+          "tissue_po2_mean_mmhg": 6.79,
+          "p_cap_in_mmhg": 27.8,
+          "p_cap_out_mmhg": 0.0,
+          "so2_venous_pct": 12.7,
+          "hypoxic_frac_10": 0.6562,
+          "severe_frac_5": 0.5773,
+          "aerobic_viable_frac": 0.3978,
+          "mb_sat_mean_pct": 0.0
+        }
+      },
+      "male_ref": {
+        "100pct": {
+          "tissue_po2_mean_mmhg": 55.45,
+          "p_cap_in_mmhg": 71.49,
+          "p_cap_out_mmhg": 48.92,
+          "so2_venous_pct": 86.1,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9946,
+          "mb_sat_mean_pct": 0.0
+        },
+        "50pct": {
+          "tissue_po2_mean_mmhg": 43.74,
+          "p_cap_in_mmhg": 61.18,
+          "p_cap_out_mmhg": 36.92,
+          "so2_venous_pct": 73.9,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9911,
+          "mb_sat_mean_pct": 0.0
+        },
+        "25pct": {
+          "tissue_po2_mean_mmhg": 31.17,
+          "p_cap_in_mmhg": 48.32,
+          "p_cap_out_mmhg": 24.25,
+          "so2_venous_pct": 49.0,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9817,
+          "mb_sat_mean_pct": 0.0
+        },
+        "15pct": {
+          "tissue_po2_mean_mmhg": 20.65,
+          "p_cap_in_mmhg": 38.2,
+          "p_cap_out_mmhg": 10.41,
+          "so2_venous_pct": 15.6,
+          "hypoxic_frac_10": 0.0729,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9459,
+          "mb_sat_mean_pct": 0.0
+        },
+        "10pct": {
+          "tissue_po2_mean_mmhg": 9.88,
+          "p_cap_in_mmhg": 30.47,
+          "p_cap_out_mmhg": 0.01,
+          "so2_venous_pct": 11.1,
+          "hypoxic_frac_10": 0.5169,
+          "severe_frac_5": 0.4268,
+          "aerobic_viable_frac": 0.5436,
+          "mb_sat_mean_pct": 0.0
+        }
+      }
+    },
+    "skin": {
+      "female_ref": {
+        "100pct": {
+          "tissue_po2_mean_mmhg": 33.8,
+          "p_cap_in_mmhg": 40.0,
+          "p_cap_out_mmhg": 31.08,
+          "so2_venous_pct": 82.7,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.986,
+          "mb_sat_mean_pct": 0.0
+        },
+        "50pct": {
+          "tissue_po2_mean_mmhg": 27.36,
+          "p_cap_in_mmhg": 35.91,
+          "p_cap_out_mmhg": 22.82,
+          "so2_venous_pct": 61.2,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.978,
+          "mb_sat_mean_pct": 0.0
+        },
+        "25pct": {
+          "tissue_po2_mean_mmhg": 19.18,
+          "p_cap_in_mmhg": 32.17,
+          "p_cap_out_mmhg": 8.55,
+          "so2_venous_pct": 24.8,
+          "hypoxic_frac_10": 0.082,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9406,
+          "mb_sat_mean_pct": 0.0
+        },
+        "15pct": {
+          "tissue_po2_mean_mmhg": 10.17,
+          "p_cap_in_mmhg": 29.64,
+          "p_cap_out_mmhg": 0.0,
+          "so2_venous_pct": 19.0,
+          "hypoxic_frac_10": 0.5,
+          "severe_frac_5": 0.4263,
+          "aerobic_viable_frac": 0.5412,
+          "mb_sat_mean_pct": 0.0
+        },
+        "10pct": {
+          "tissue_po2_mean_mmhg": 5.97,
+          "p_cap_in_mmhg": 27.75,
+          "p_cap_out_mmhg": 0.0,
+          "so2_venous_pct": 17.9,
+          "hypoxic_frac_10": 0.7044,
+          "severe_frac_5": 0.6475,
+          "aerobic_viable_frac": 0.3319,
+          "mb_sat_mean_pct": 0.0
+        }
+      },
+      "male_ref": {
+        "100pct": {
+          "tissue_po2_mean_mmhg": 33.77,
+          "p_cap_in_mmhg": 40.0,
+          "p_cap_out_mmhg": 31.04,
+          "so2_venous_pct": 82.5,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9859,
+          "mb_sat_mean_pct": 0.0
+        },
+        "50pct": {
+          "tissue_po2_mean_mmhg": 27.34,
+          "p_cap_in_mmhg": 35.92,
+          "p_cap_out_mmhg": 22.77,
+          "so2_venous_pct": 60.9,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9779,
+          "mb_sat_mean_pct": 0.0
+        },
+        "25pct": {
+          "tissue_po2_mean_mmhg": 19.12,
+          "p_cap_in_mmhg": 32.19,
+          "p_cap_out_mmhg": 8.35,
+          "so2_venous_pct": 24.5,
+          "hypoxic_frac_10": 0.0885,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9398,
+          "mb_sat_mean_pct": 0.0
+        },
+        "15pct": {
+          "tissue_po2_mean_mmhg": 10.13,
+          "p_cap_in_mmhg": 29.65,
+          "p_cap_out_mmhg": 0.0,
+          "so2_venous_pct": 19.0,
+          "hypoxic_frac_10": 0.5,
+          "severe_frac_5": 0.4289,
+          "aerobic_viable_frac": 0.5387,
+          "mb_sat_mean_pct": 0.0
+        },
+        "10pct": {
+          "tissue_po2_mean_mmhg": 5.95,
+          "p_cap_in_mmhg": 27.77,
+          "p_cap_out_mmhg": 0.0,
+          "so2_venous_pct": 17.9,
+          "hypoxic_frac_10": 0.7057,
+          "severe_frac_5": 0.6484,
+          "aerobic_viable_frac": 0.3304,
+          "mb_sat_mean_pct": 0.0
+        }
+      }
+    },
+    "generic_vascular": {
+      "female_ref": {
+        "100pct": {
+          "tissue_po2_mean_mmhg": 41.98,
+          "p_cap_in_mmhg": 58.99,
+          "p_cap_out_mmhg": 33.75,
+          "so2_venous_pct": 65.1,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9903,
+          "mb_sat_mean_pct": 0.0
+        },
+        "50pct": {
+          "tissue_po2_mean_mmhg": 29.87,
+          "p_cap_in_mmhg": 47.3,
+          "p_cap_out_mmhg": 20.89,
+          "so2_venous_pct": 33.8,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9794,
+          "mb_sat_mean_pct": 0.0
+        },
+        "25pct": {
+          "tissue_po2_mean_mmhg": 14.46,
+          "p_cap_in_mmhg": 36.53,
+          "p_cap_out_mmhg": 0.01,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.3698,
+          "severe_frac_5": 0.2853,
+          "aerobic_viable_frac": 0.6794,
+          "mb_sat_mean_pct": 0.0
+        },
+        "15pct": {
+          "tissue_po2_mean_mmhg": 6.09,
+          "p_cap_in_mmhg": 29.46,
+          "p_cap_out_mmhg": 0.0,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.707,
+          "severe_frac_5": 0.6533,
+          "aerobic_viable_frac": 0.3267,
+          "mb_sat_mean_pct": 0.0
+        },
+        "10pct": {
+          "tissue_po2_mean_mmhg": 2.74,
+          "p_cap_in_mmhg": 24.41,
+          "p_cap_out_mmhg": 0.0,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.8542,
+          "severe_frac_5": 0.8211,
+          "aerobic_viable_frac": 0.1672,
+          "mb_sat_mean_pct": 0.0
+        }
+      },
+      "male_ref": {
+        "100pct": {
+          "tissue_po2_mean_mmhg": 45.17,
+          "p_cap_in_mmhg": 62.0,
+          "p_cap_out_mmhg": 36.97,
+          "so2_venous_pct": 70.4,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9917,
+          "mb_sat_mean_pct": 0.0
+        },
+        "50pct": {
+          "tissue_po2_mean_mmhg": 33.12,
+          "p_cap_in_mmhg": 50.3,
+          "p_cap_out_mmhg": 24.6,
+          "so2_venous_pct": 44.3,
+          "hypoxic_frac_10": 0.0,
+          "severe_frac_5": 0.0,
+          "aerobic_viable_frac": 0.9838,
+          "mb_sat_mean_pct": 0.0
+        },
+        "25pct": {
+          "tissue_po2_mean_mmhg": 19.21,
+          "p_cap_in_mmhg": 39.25,
+          "p_cap_out_mmhg": 0.05,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.1862,
+          "severe_frac_5": 0.0833,
+          "aerobic_viable_frac": 0.8673,
+          "mb_sat_mean_pct": 0.0
+        },
+        "15pct": {
+          "tissue_po2_mean_mmhg": 8.48,
+          "p_cap_in_mmhg": 31.92,
+          "p_cap_out_mmhg": 0.0,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.6029,
+          "severe_frac_5": 0.5436,
+          "aerobic_viable_frac": 0.4319,
+          "mb_sat_mean_pct": 0.0
+        },
+        "10pct": {
+          "tissue_po2_mean_mmhg": 4.01,
+          "p_cap_in_mmhg": 26.65,
+          "p_cap_out_mmhg": 0.0,
+          "so2_venous_pct": 0.0,
+          "hypoxic_frac_10": 0.7917,
+          "severe_frac_5": 0.7549,
+          "aerobic_viable_frac": 0.23,
+          "mb_sat_mean_pct": 0.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "sub": "female_ref",
+    "sid": "retina_l",
+    "tile": [
+      197,
+      9770,
+      60
+    ],
+    "tri": 230,
+    "sites": 5,
+    "sha256": "5ce24395bae6e5d9a8796b9b71945751ff8426061a246b147d934b3d89ceb047"
+  },
+  {
+    "sub": "female_ref",
+    "sid": "retina_r",
+    "tile": [
+      -259,
+      9773,
+      65
+    ],
+    "tri": 1012,
+    "sites": 22,
+    "sha256": "c613f8852b82b44dd061181385a4312ceebc900653a968ca9691bd84cb668560"
+  },
+  {
+    "sub": "male_ref",
+    "sid": "retina_l",
+    "tile": [
+      228,
+      10807,
+      532
+    ],
+    "tri": 320,
+    "sites": 7,
+    "sha256": "8b5bef8decee47f98a597f0c99ba2afac27324d29dfbcb9eea0f5a38595006b2"
+  },
+  {
+    "sub": "male_ref",
+    "sid": "retina_l",
+    "tile": [
+      273,
+      10771,
+      538
+    ],
+    "tri": 92,
+    "sites": 2,
+    "sha256": "650e2be9ff50623c160757c9b347bc0a69a35649f34519482c6d6782e6ec1a07"
+  },
+  {
+    "sub": "male_ref",
+    "sid": "retina_r",
+    "tile": [
+      -217,
+      10811,
+      533
+    ],
+    "tri": 322,
+    "sites": 7,
+    "sha256": "9efa35bccc7cd5b6235fd40b0aaed24a9730e6924a3de7c941bf05cf98e0e640"
+  },
+  {
+    "sub": "male_ref",
+    "sid": "retina_r",
+    "tile": [
+      -172,
+      10774,
+      539
+    ],
+    "tri": 690,
+    "sites": 15,
+    "sha256": "f0aa54eee69c54ab92ba6ae5a5131f01fa3c713968f2effb19c35538a84bd656"
+  },
+  {
+    "sub": "male_ref",
+    "sid": "retina_r",
+    "tile": [
+      -149,
+      10774,
+      582
+    ],
+    "tri": 278,
+    "sites": 6,
+    "sha256": "14838f3e8f5abc9808615c8596cbabd15bfe8b25c0b3b985fe126ecd6ba04866"
+  }
+]

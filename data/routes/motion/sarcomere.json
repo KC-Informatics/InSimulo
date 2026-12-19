@@ -1,0 +1,37 @@
+{
+ "params": {
+  "thick_um": 1.6,
+  "thin_um": 1.2,
+  "bare_half_um": 0.08,
+  "crown_nm": 14.3,
+  "stroke_nm": 8.0,
+  "ca_rest_um": 0.1,
+  "ca_peak_um": 8.0,
+  "ca_rise_s": 0.012,
+  "ca_decay_s": 0.032,
+  "bind_s": 32.0,
+  "release_s": 70.0,
+  "heads_mm": 0.15,
+  "pump_share": 0.35,
+  "pcr_rest_mm": 33.0,
+  "pcr_draw_mm": 6.2,
+  "pi_rest_mm": 4.5,
+  "atp_mm": 8.2,
+  "ph_rest": 7.07,
+  "ph_drop": 0.01,
+  "tau_s": 33.0,
+  "rest_po2": 31.0,
+  "active_po2": 3.0,
+  "mb_p50": 2.39,
+  "cadence": 85.0,
+  "watts": 150.0
+ },
+ "sources": {
+  "geometry": "PMIDs 4202806, 22075691, 3783672. Representative thin length, not a donor-specific lattice.",
+  "kinetics": "PMIDs 4939977, 4258719, 18022371. Reduced two-state model. Stroke scale informed by non-human motors including frog. Weak, swing and release timing illustrative.",
+  "calcium": "PMID 12813151, mouse twitch. Low-pass recruitment envelope per pedal stroke, not single action potentials or a human Ca recording.",
+  "atpase": "PMIDs 8782097 (human skinned fibres), 25880520 (energetics review). Effective mixed fibre pool and rate constants are assumptions. One ATP per head turnover. Pump overhead is a proxy.",
+  "phosphate": "PMID 17628042 and PMC2375627, PMC2290368. Human spectroscopy, reference concentrations and moderate exercise changes from different protocols. Buffered ATP; PCr loss becomes Pi.",
+  "oxygen": "PMIDs 16396926, 7560083. Intracellular PO2 endpoint proxy. Mb P50 matches sim/micro/oxygen_ischaemia.py (PMID 9029202, equine)."
+ }
+}

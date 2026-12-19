@@ -1,0 +1,553 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.csf.l3",
+ "version": 1,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "label": "Ventricular wall and cerebrospinal fluid",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.csf",
+   "UBERON:0002422"
+  ],
+  "structure_ids": [
+   "allen_anterior_horn_of_lateral_ventricle_l",
+   "allen_anterior_horn_of_lateral_ventricle_r",
+   "allen_atrium_of_lateral_ventricle_l",
+   "allen_atrium_of_lateral_ventricle_r",
+   "allen_body_of_lateral_ventricle_l",
+   "allen_body_of_lateral_ventricle_r",
+   "allen_central_canal_of_medulla_oblongata_l",
+   "allen_central_canal_of_medulla_oblongata_r",
+   "allen_cerebral_aqueduct_l",
+   "allen_cerebral_aqueduct_r",
+   "allen_fourth_ventricle_l",
+   "allen_fourth_ventricle_r",
+   "allen_inferior_horn_of_lateral_ventricle_l",
+   "allen_inferior_horn_of_lateral_ventricle_r",
+   "allen_posterior_horn_of_lateral_ventricle_l",
+   "allen_posterior_horn_of_lateral_ventricle_r",
+   "allen_third_ventricle_l",
+   "allen_third_ventricle_r",
+   "anterior_horn_of_lateral_ventricle_l",
+   "anterior_horn_of_lateral_ventricle_r",
+   "atrium_of_lateral_ventricle_l",
+   "atrium_of_lateral_ventricle_r",
+   "body_of_lateral_ventricle_l",
+   "body_of_lateral_ventricle_r",
+   "central_canal_of_medulla_oblongata_l",
+   "central_canal_of_medulla_oblongata_r",
+   "cerebral_aqueduct_l",
+   "cerebral_aqueduct_r",
+   "fourth_ventricle_l",
+   "fourth_ventricle_r",
+   "inferior_horn_of_lateral_ventricle_l",
+   "inferior_horn_of_lateral_ventricle_r",
+   "posterior_horn_of_lateral_ventricle_l",
+   "posterior_horn_of_lateral_ventricle_r",
+   "third_ventricle_l",
+   "third_ventricle_r"
+  ]
+ },
+ "band": {
+  "w_show_m": 0.00012,
+  "w_hide_m": 0.012
+ },
+ "interior": {
+  "fill_rgb": [
+   0.55,
+   0.69,
+   0.77
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)",
+  "uncut_kinds": [
+   "cilium"
+  ],
+  "lumen_depth_m": 0.00016999999999999999
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 4000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "astrocyte": {
+   "file": "templates/astrocyte.glb",
+   "tier": "illustrative"
+  },
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "capsule": {
+   "file": "templates/capsule.glb",
+   "tier": "illustrative"
+  },
+  "cell_box": {
+   "file": "templates/cell_box.glb",
+   "tier": "illustrative"
+  },
+  "cilia_tuft": {
+   "file": "templates/cilia_tuft.glb",
+   "tier": "illustrative"
+  },
+  "finger": {
+   "file": "templates/finger.glb",
+   "tier": "illustrative"
+  },
+  "plate": {
+   "file": "templates/plate.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.csf",
+  "motifs": [
+   {
+    "name": "ependymal_layer",
+    "kind": "sheet",
+    "levels": [
+     3
+    ],
+    "at_m": 0.00014,
+    "facing": "in",
+    "protrude": false,
+    "pitch_m": 9e-05,
+    "size_m": [
+     0.000102,
+     0.000102,
+     1.2e-05
+    ],
+    "template": "plate",
+    "rgb": [
+     0.57,
+     0.79,
+     0.81
+    ],
+    "cell_type": "ependymal_layer",
+    "orient": "random",
+    "tilt": 0.04,
+    "jitter": 0.45
+   },
+   {
+    "name": "ependymal_cell",
+    "kind": "sheet",
+    "levels": [
+     4
+    ],
+    "at_m": 0.00014,
+    "facing": "in",
+    "protrude": false,
+    "pitch_m": 9e-06,
+    "size_m": [
+     9.999999999999999e-06,
+     8e-06,
+     1.1e-05
+    ],
+    "template": "cell_box",
+    "rgb": [
+     0.52,
+     0.77,
+     0.82
+    ],
+    "cell_type": "ependymal_cell",
+    "orient": "random",
+    "tilt": 0.04,
+    "jitter": 0.45,
+    "pack": true,
+    "nucleus": {
+     "template": "ball",
+     "size_m": [
+      4.9999999999999996e-06,
+      4.9999999999999996e-06,
+      6e-06
+     ],
+     "pos": 0.42,
+     "rgb": [
+      0.36,
+      0.26,
+      0.58
+     ]
+    },
+    "dome": 0.1,
+    "cilia": {
+     "template": "cilia_tuft",
+     "length_m": 9.82e-06,
+     "freq_hz": 10.0,
+     "wavelength_m": 3.9999999999999996e-05,
+     "rgb": [
+      0.66,
+      0.92,
+      0.97
+     ]
+    }
+   },
+   {
+    "name": "astrocyte",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     2e-05,
+     9e-05
+    ],
+    "pitch_m": 5.5e-05,
+    "size_m": [
+     4e-05,
+     4e-05,
+     4e-05
+    ],
+    "template": "astrocyte",
+    "rgb": [
+     0.48,
+     0.78,
+     0.65
+    ],
+    "cell_type": "astrocyte",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "neuropil",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0,
+     0.00011
+    ],
+    "pitch_m": 1.9e-05,
+    "size_m": [
+     2.7e-05,
+     1.6e-06,
+     1.6e-06
+    ],
+    "template": "capsule",
+    "rgb": [
+     0.69,
+     0.65,
+     0.82
+    ],
+    "cell_type": "subependymal_neuropil",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "capillary_10um",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     1e-05,
+     0.000108
+    ],
+    "pitch_m": 4e-05,
+    "radius_m": 3.5e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.0006077,
+      "male": 0.0006996
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "brain_grey_matter"
+    }
+   }
+  ],
+  "plexus": {
+   "normals": {
+    "allen_atrium_of_lateral_ventricle_l": [
+     -1,
+     0,
+     0
+    ],
+    "allen_atrium_of_lateral_ventricle_r": [
+     1,
+     0,
+     0
+    ],
+    "allen_body_of_lateral_ventricle_l": [
+     -1,
+     0,
+     0
+    ],
+    "allen_body_of_lateral_ventricle_r": [
+     1,
+     0,
+     0
+    ],
+    "allen_fourth_ventricle_l": [
+     0,
+     0,
+     -1
+    ],
+    "allen_fourth_ventricle_r": [
+     0,
+     0,
+     -1
+    ],
+    "allen_inferior_horn_of_lateral_ventricle_l": [
+     -1,
+     0,
+     0
+    ],
+    "allen_inferior_horn_of_lateral_ventricle_r": [
+     1,
+     0,
+     0
+    ],
+    "allen_third_ventricle_l": [
+     0,
+     1,
+     0
+    ],
+    "allen_third_ventricle_r": [
+     0,
+     1,
+     0
+    ],
+    "atrium_of_lateral_ventricle_l": [
+     -1,
+     0,
+     0
+    ],
+    "atrium_of_lateral_ventricle_r": [
+     1,
+     0,
+     0
+    ],
+    "body_of_lateral_ventricle_l": [
+     -1,
+     0,
+     0
+    ],
+    "body_of_lateral_ventricle_r": [
+     1,
+     0,
+     0
+    ],
+    "fourth_ventricle_l": [
+     0,
+     0,
+     -1
+    ],
+    "fourth_ventricle_r": [
+     0,
+     0,
+     -1
+    ],
+    "inferior_horn_of_lateral_ventricle_l": [
+     -1,
+     0,
+     0
+    ],
+    "inferior_horn_of_lateral_ventricle_r": [
+     1,
+     0,
+     0
+    ],
+    "third_ventricle_l": [
+     0,
+     1,
+     0
+    ],
+    "third_ventricle_r": [
+     0,
+     1,
+     0
+    ]
+   },
+   "motifs": [
+    {
+     "name": "choroid_frond",
+     "kind": "sheet",
+     "levels": [
+      3
+     ],
+     "at_m": 0.00014,
+     "facing": "in",
+     "protrude": true,
+     "pitch_m": 0.000155,
+     "size_m": [
+      8e-05,
+      8e-05,
+      0.000135
+     ],
+     "template": "finger",
+     "rgb": [
+      0.91,
+      0.54,
+      0.54
+     ],
+     "cell_type": "choroid_plexus_villus",
+     "orient": "random",
+     "tilt": 0.08,
+     "jitter": 0.3,
+     "size_jitter": 0.08
+    },
+    {
+     "name": "choroid_epithelium",
+     "kind": "cover",
+     "levels": [
+      4
+     ],
+     "parent": "choroid_frond",
+     "cell_m": [
+      9.999999999999999e-06,
+      9.999999999999999e-06,
+      9.999999999999999e-06
+     ],
+     "template": "cell_box",
+     "rgb": [
+      0.96,
+      0.78,
+      0.6
+     ],
+     "cell_type": "choroid_plexus_epithelial_cell",
+     "shape": "finger",
+     "facing": "out"
+    },
+    {
+     "name": "choroidal_loop",
+     "kind": "network",
+     "levels": [
+      4
+     ],
+     "d_m": [
+      0,
+      0.00014
+     ],
+     "pitch_m": 4e-05,
+     "radius_m": 4e-06,
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "cell_type": "fenestrated_choroidal_capillary",
+     "orient": "random",
+     "along": 1.0,
+     "cross": 1.0,
+     "bend": 0.18,
+     "jitter": 0.35,
+     "size_jitter": 0.15,
+     "rbc": {
+      "template": "rbc",
+      "d_m": 7.5e-06,
+      "t_m": 2.4e-06,
+      "volume_um3": 90.0,
+      "tube_hct": 0.25,
+      "speed_m_s": {
+       "female": 0.0006077,
+       "male": 0.0006996
+      },
+      "rgb": [
+       0.75,
+       0.1,
+       0.12
+      ],
+      "wbc_frac": 0,
+      "platelet_frac": 0,
+      "wbc_rgb": [
+       0.88,
+       0.86,
+       0.96
+      ],
+      "platelet_rgb": [
+       0.78,
+       0.6,
+       0.86
+      ],
+      "speed_class": "brain_grey_matter"
+     },
+     "parent": "choroid_frond"
+    }
+   ]
+  }
+ },
+ "children": [
+  "tissue.csf.l4"
+ ],
+ "source_ids": [
+  "Lorencova et al., human third ventricle SEM, PMID 32484709 (regional apical dimensions)",
+  "Human ventricular SEM, doi:10.11477/mf.1406203648 (mean cilia length 10 um, diameter 0.25 um)",
+  "PMC13640753 Fig S1L, human lateral ventricular E1 cilia 9.82 +/- 0.52 um",
+  "PMID 16320258 (adult human subventricular astrocytes)",
+  "PMC8941821 (plexus distribution, epithelium and fenestrated capillaries)",
+  "PMC8750550 (human ependymal beat rate uncertain)"
+ ],
+ "parameters": {
+  "human_apical_um": {
+   "value": [
+    10,
+    8
+   ]
+  },
+  "human_E1_cilium_um": {
+   "value": 9.82
+  },
+  "human_cilium_diameter_um": {
+   "value": 0.25
+  },
+  "display_beat_hz": {
+   "value": 10
+  },
+  "illustrative_wall_um": {
+   "value": 140
+  }
+ },
+ "notes": "Representative multiciliated patch. Cell height, wall depth, tuft density, 10 Hz display beat, vascular geometry and fronds are illustrative. Brain grey matter RBC speed proxy. Fenestrae below display resolution. No bulk CSF flow, secretion or barrier transport simulated. Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

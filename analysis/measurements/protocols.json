@@ -1,0 +1,2575 @@
+{
+  "cycling": {
+    "windows": [
+      {
+        "session": "A",
+        "label": "A0",
+        "window": [
+          0,
+          300
+        ],
+        "step": 10,
+        "rest": true
+      },
+      {
+        "session": "A",
+        "label": "A1",
+        "window": [
+          600,
+          900
+        ],
+        "step": 10,
+        "rest": false
+      },
+      {
+        "session": "B",
+        "label": "B1",
+        "window": [
+          600,
+          900
+        ],
+        "step": 10,
+        "rest": false
+      },
+      {
+        "session": "B",
+        "label": "B2",
+        "window": [
+          1200,
+          1500
+        ],
+        "step": 10,
+        "rest": false
+      }
+    ],
+    "type": "work",
+    "sessions": {
+      "A": [
+        [
+          0.0,
+          5.0,
+          0
+        ],
+        [
+          5.0,
+          10.0,
+          50
+        ],
+        [
+          15.0,
+          6.0,
+          0
+        ],
+        [
+          21.0,
+          5.0,
+          50
+        ],
+        [
+          26.0,
+          6.0,
+          0
+        ],
+        [
+          32.0,
+          5.0,
+          50
+        ],
+        [
+          37.0,
+          5.0,
+          0
+        ]
+      ],
+      "B": [
+        [
+          0.0,
+          5.0,
+          0
+        ],
+        [
+          5.0,
+          10.0,
+          50
+        ],
+        [
+          15.0,
+          10.0,
+          100
+        ],
+        [
+          25.0,
+          6.0,
+          50
+        ],
+        [
+          31.0,
+          5.0,
+          100
+        ],
+        [
+          36.0,
+          6.0,
+          50
+        ],
+        [
+          42.0,
+          5.0,
+          100
+        ],
+        [
+          47.0,
+          5.0,
+          0
+        ]
+      ]
+    },
+    "temp": 24
+  },
+  "runs": [
+    {
+      "request": {
+        "subject": "male_ref",
+        "elapsed_seconds": 5400,
+        "autonomic": {
+          "enabled": true,
+          "fio2": 0.136,
+          "elapsed_min": 90,
+          "initial_posture_deg": 0,
+          "tilt_angle_deg": 0
+        },
+        "ageing_senescence": {
+          "enabled": true,
+          "baseline_age_years": 31
+        },
+        "height_cm": 180,
+        "weight_kg": 77.1
+      },
+      "response_sha256": "03a819eac960c05e8df24d94f8b650388cf2d1c5d6b697d0cd0120a747244a85"
+    },
+    {
+      "request": {
+        "subject": "male_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 5400,
+        "drugs": []
+      },
+      "response_sha256": "73a02aa06d0a4e5e3b57bacbf92825ee469b9eecd4cb411a4c2858bcfb083220"
+    },
+    {
+      "request": {
+        "subject": "male_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 7200,
+        "drugs": []
+      },
+      "response_sha256": "49871ec74bf90b3a057487f228fa144931ba08bc80b71f1087c035f9334d4f7f"
+    },
+    {
+      "request": {
+        "subject": "male_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 9000,
+        "drugs": []
+      },
+      "response_sha256": "cdf47d834bda8ae7a74f0d28ec278b1049421baf3d17fcf81d8d7c1757416953"
+    },
+    {
+      "request": {
+        "subject": "male_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 10800,
+        "drugs": []
+      },
+      "response_sha256": "2a0e0dc878a74fc04ab925853282b052fbc81e8bc6c4350d397cd3495ce6404f"
+    },
+    {
+      "request": {
+        "subject": "male_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 12600,
+        "drugs": []
+      },
+      "response_sha256": "967f0b3a261519265309a91e20ca940a4a564195ec1654c36b2d267c390ef7c4"
+    },
+    {
+      "request": {
+        "subject": "male_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 14400,
+        "drugs": []
+      },
+      "response_sha256": "d742c882e8c96f867ceb638f44de4b5131115de8f826e63ea58f6cc203efe97b"
+    },
+    {
+      "request": {
+        "subject": "male_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 16200,
+        "drugs": []
+      },
+      "response_sha256": "ba93c55a30d1d3b0a115eeaa30c4aba4a3a4706a27625c061e5be2a05e30791e"
+    },
+    {
+      "request": {
+        "subject": "male_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 18000,
+        "drugs": []
+      },
+      "response_sha256": "301654e977922fd89896d6b04240737fbca68f2ec705cac8f214092a87735e0b"
+    },
+    {
+      "request": {
+        "subject": "male_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 5400,
+        "drugs": [
+          {
+            "id": "furosemide",
+            "dose_scale": 1,
+            "start_day": 0.125
+          }
+        ]
+      },
+      "response_sha256": "73a02aa06d0a4e5e3b57bacbf92825ee469b9eecd4cb411a4c2858bcfb083220"
+    },
+    {
+      "request": {
+        "subject": "male_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 7200,
+        "drugs": [
+          {
+            "id": "furosemide",
+            "dose_scale": 1,
+            "start_day": 0.125
+          }
+        ]
+      },
+      "response_sha256": "49871ec74bf90b3a057487f228fa144931ba08bc80b71f1087c035f9334d4f7f"
+    },
+    {
+      "request": {
+        "subject": "male_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 9000,
+        "drugs": [
+          {
+            "id": "furosemide",
+            "dose_scale": 1,
+            "start_day": 0.125
+          }
+        ]
+      },
+      "response_sha256": "cdf47d834bda8ae7a74f0d28ec278b1049421baf3d17fcf81d8d7c1757416953"
+    },
+    {
+      "request": {
+        "subject": "male_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 10800,
+        "drugs": [
+          {
+            "id": "furosemide",
+            "dose_scale": 1,
+            "start_day": 0.125
+          }
+        ]
+      },
+      "response_sha256": "2a0e0dc878a74fc04ab925853282b052fbc81e8bc6c4350d397cd3495ce6404f"
+    },
+    {
+      "request": {
+        "subject": "male_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 12600,
+        "drugs": [
+          {
+            "id": "furosemide",
+            "dose_scale": 1,
+            "start_day": 0.125
+          }
+        ]
+      },
+      "response_sha256": "70a9d7177788b74d718d3112175640d7e972e694e94d1fffb7ec6282312cc05f"
+    },
+    {
+      "request": {
+        "subject": "male_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 14400,
+        "drugs": [
+          {
+            "id": "furosemide",
+            "dose_scale": 1,
+            "start_day": 0.125
+          }
+        ]
+      },
+      "response_sha256": "b9857917703925c0c9e24eb95916165305bf9fc022a002a2e32637d82b4c524d"
+    },
+    {
+      "request": {
+        "subject": "male_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 16200,
+        "drugs": [
+          {
+            "id": "furosemide",
+            "dose_scale": 1,
+            "start_day": 0.125
+          }
+        ]
+      },
+      "response_sha256": "aadb2ea1a5a40e923c33f7a56a8ea0cb6fa3f1416bb33c38cff0ef38d2bb306e"
+    },
+    {
+      "request": {
+        "subject": "male_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 18000,
+        "drugs": [
+          {
+            "id": "furosemide",
+            "dose_scale": 1,
+            "start_day": 0.125
+          }
+        ]
+      },
+      "response_sha256": "88c909226651a2cee2d615e6137199044f19e35d77df065af3fb5440af804bfc"
+    },
+    {
+      "request": {
+        "subject": "male_ref",
+        "horizon_days": 0,
+        "drugs": [
+          {
+            "id": "metformin",
+            "dose_scale": 0.85
+          }
+        ]
+      },
+      "response_sha256": "217cc763a8735c108aebab72f3210793d275ac2a7f0418e5006229a08f256e1d",
+      "id": "metformin"
+    },
+    {
+      "request": {
+        "subject": "male_ref",
+        "horizon_days": 0,
+        "drugs": [
+          {
+            "id": "metformin",
+            "dose_scale": 1
+          }
+        ]
+      },
+      "response_sha256": "25790342b992b538693f61dfea9f565544dbede92fef9bd9ce9a21f0f210b72e",
+      "id": "metformin"
+    },
+    {
+      "request": {
+        "subject": "female_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 5400,
+        "drugs": []
+      },
+      "response_sha256": "0307a8f7aec91c924289176ceb24377002ae86a971f31d97f708aa1989913813"
+    },
+    {
+      "request": {
+        "subject": "female_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 7200,
+        "drugs": []
+      },
+      "response_sha256": "7379681c1b865e76ce174727249b8bbdb71809aab9cec45b1427c0f8a9de3eaf"
+    },
+    {
+      "request": {
+        "subject": "female_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 9000,
+        "drugs": []
+      },
+      "response_sha256": "8495426be0d6de66081aabfc84bad59777853cc13e970fb4f293fc85fbbadce2"
+    },
+    {
+      "request": {
+        "subject": "female_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 10800,
+        "drugs": []
+      },
+      "response_sha256": "115c89edbfd469db9e08ef8d773f1d7d771b4256ef688721e79525ae0452ef82"
+    },
+    {
+      "request": {
+        "subject": "female_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 12600,
+        "drugs": []
+      },
+      "response_sha256": "661b2b1e7fc0e2b8b0faa9ed38c733beb2278fc45b4ad654722fccc33795d02d"
+    },
+    {
+      "request": {
+        "subject": "female_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 14400,
+        "drugs": []
+      },
+      "response_sha256": "b8289067c1d3b95cf71aae110e5a055dcf530a49d57baa999ff863e87807d216"
+    },
+    {
+      "request": {
+        "subject": "female_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 16200,
+        "drugs": []
+      },
+      "response_sha256": "8b2d503a96eefdcb44fabf58e1cbc071b9f6af8858883497b29c1d7185059aee"
+    },
+    {
+      "request": {
+        "subject": "female_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 18000,
+        "drugs": []
+      },
+      "response_sha256": "42e2cbde20b0fc012dcebf46cc54144f014dfa0486815c94aa50dec2a098a3a3"
+    },
+    {
+      "request": {
+        "subject": "female_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 5400,
+        "drugs": [
+          {
+            "id": "furosemide",
+            "dose_scale": 1,
+            "start_day": 0.125
+          }
+        ]
+      },
+      "response_sha256": "0307a8f7aec91c924289176ceb24377002ae86a971f31d97f708aa1989913813"
+    },
+    {
+      "request": {
+        "subject": "female_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 7200,
+        "drugs": [
+          {
+            "id": "furosemide",
+            "dose_scale": 1,
+            "start_day": 0.125
+          }
+        ]
+      },
+      "response_sha256": "7379681c1b865e76ce174727249b8bbdb71809aab9cec45b1427c0f8a9de3eaf"
+    },
+    {
+      "request": {
+        "subject": "female_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 9000,
+        "drugs": [
+          {
+            "id": "furosemide",
+            "dose_scale": 1,
+            "start_day": 0.125
+          }
+        ]
+      },
+      "response_sha256": "8495426be0d6de66081aabfc84bad59777853cc13e970fb4f293fc85fbbadce2"
+    },
+    {
+      "request": {
+        "subject": "female_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 10800,
+        "drugs": [
+          {
+            "id": "furosemide",
+            "dose_scale": 1,
+            "start_day": 0.125
+          }
+        ]
+      },
+      "response_sha256": "115c89edbfd469db9e08ef8d773f1d7d771b4256ef688721e79525ae0452ef82"
+    },
+    {
+      "request": {
+        "subject": "female_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 12600,
+        "drugs": [
+          {
+            "id": "furosemide",
+            "dose_scale": 1,
+            "start_day": 0.125
+          }
+        ]
+      },
+      "response_sha256": "8a42d22bd036bab58bc112ed60bdb2bd657164d044168a29275ee7ed387cd4d9"
+    },
+    {
+      "request": {
+        "subject": "female_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 14400,
+        "drugs": [
+          {
+            "id": "furosemide",
+            "dose_scale": 1,
+            "start_day": 0.125
+          }
+        ]
+      },
+      "response_sha256": "662f441be9b5f2c375a8a69f107f269dc8dabf260d7d0009f58f5fc68a3bfccd"
+    },
+    {
+      "request": {
+        "subject": "female_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 16200,
+        "drugs": [
+          {
+            "id": "furosemide",
+            "dose_scale": 1,
+            "start_day": 0.125
+          }
+        ]
+      },
+      "response_sha256": "0324b029d30d6ea3171661253e7cc53840a5504a98a3950e3e63fd1e67a075e4"
+    },
+    {
+      "request": {
+        "subject": "female_ref",
+        "conservation_bus": {
+          "maintenance_intake": "adaptive"
+        },
+        "report_renal_interval": true,
+        "systemic_homeostasis_t2": {
+          "heat_loss": {
+            "enabled": true,
+            "posture": "lying",
+            "air_temp_c": 23.5,
+            "history": [
+              {
+                "start_min": 0,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 30,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 60,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 90,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 120,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 150,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 180,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 210,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 240,
+                "duration_min": 1,
+                "drink_ml": 175
+              },
+              {
+                "start_min": 270,
+                "duration_min": 1,
+                "drink_ml": 175
+              }
+            ]
+          }
+        },
+        "elapsed_seconds": 18000,
+        "drugs": [
+          {
+            "id": "furosemide",
+            "dose_scale": 1,
+            "start_day": 0.125
+          }
+        ]
+      },
+      "response_sha256": "49cc9e7e40967c117b2e0ef0984d723fa00c7741cbde64b4e8aa847d459c7ee6"
+    },
+    {
+      "request": {
+        "subject": "female_ref",
+        "horizon_days": 0,
+        "drugs": [
+          {
+            "id": "metformin",
+            "dose_scale": 0.85
+          }
+        ]
+      },
+      "response_sha256": "e9445c124344f2c31b1f51d1f86b81c5ca478af03dab630b5cb98c2bc775fda4",
+      "id": "metformin"
+    },
+    {
+      "request": {
+        "subject": "female_ref",
+        "horizon_days": 0,
+        "drugs": [
+          {
+            "id": "metformin",
+            "dose_scale": 1
+          }
+        ]
+      },
+      "response_sha256": "64f111796e85d866bd9f2c2e97f34f52d127c18f75ea0e45c09ab0ce28914c1d",
+      "id": "metformin"
+    }
+  ]
+}

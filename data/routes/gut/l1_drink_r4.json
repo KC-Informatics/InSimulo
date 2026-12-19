@@ -1,0 +1,59 @@
+{
+  "_description": "Revision 4 independent primary-literature exercise and intestinal glucose parameters for sim/gut/drink.py (opt-in via revision=4). Zero parameters fitted to frozen held-out rows in check_gut.py or check_gut_r3.py.",
+  "moderate_vol_boost": {
+    "value": 1.6314606741573034,
+    "units": "dimensionless",
+    "role": "literature",
+    "source": "PMID 2318087 (Moore et al. 1990, Dig Dis Sci)",
+    "note": "Ratio of resting to moderate treadmill exercise gastric half-emptying time (72.6 / 44.5 min = 1.6315x); corroborated by Horner et al. 2015 meta-analysis (PMID 25398225) and Mitchell et al. 1988 70% VO2max water emptying (PMID 3367744: 1306 +/- 76 mL of 1336 mL)."
+  },
+  "boost_fade_start_frac": {
+    "value": 0.70,
+    "units": "fraction of VO2max",
+    "role": "literature",
+    "source": "PMID 2920722 (Neufer et al. 1989); PMID 2020270 (Rehrer et al. 1991)",
+    "note": "Start of smooth cosine fade-out of the moderate-exercise abdominal-pressure boost as high-intensity sympathetic inhibition rises."
+  },
+  "boost_fade_end_frac": {
+    "value": 0.75,
+    "units": "fraction of VO2max",
+    "role": "literature",
+    "source": "PMID 2920722 (Neufer et al. 1989); PMID 2020270 (Rehrer et al. 1991)",
+    "note": "Intensity by which moderate-exercise emptying acceleration has faded completely into high-intensity sympathetic slowing (preserving exact Rehrer 1991 75%/rest calibration with R3 hard_slope_per_frac)."
+  },
+  "exercise_calorie_vmax_kcal_min": {
+    "value": 7.8291,
+    "units": "kcal/min",
+    "role": "fitted",
+    "source": "PMID 2020269 (Mitchell & Voss 1991, Med Sci Sports Exerc); mechanism PMID 1127608 (Hunt & Stubbs 1975) & PMID 1875801 (Noakes et al. 1991)",
+    "note": "Asymptotic duodenal caloric emptying capacity in smooth Michaelis-Menten feedback E_rate = (k_vol * E * Vmax) / (k_vol * E + Vmax), fitted strictly to the three 7.5% CHO volume trials (LV 1452, MV 1860, HV 2268 mL in 120 min at 70% VO2max) of Mitchell & Voss 1991 (independent of all frozen checks)."
+  },
+  "duodenal_isotonic_mOsm_L": {
+    "value": 290.0,
+    "units": "mOsm/L",
+    "role": "literature",
+    "source": "PMID 7836120 (Gisolfi et al. 1994, J Appl Physiol)",
+    "note": "Plasma / proximal duodenal reference osmolality toward which hypertonic drinks equilibrate during oral passage."
+  },
+  "duodenal_hypertonic_retention": {
+    "value": 0.6017699115044248,
+    "units": "dimensionless",
+    "role": "literature",
+    "source": "PMID 7836120 (Gisolfi et al. 1994, J Appl Physiol); corroborated by PMID 8614315 (Shi et al. 1995)",
+    "note": "Mean fraction of initial hypertonic excess above 290 mOsm/kg retained across the 10-cm duodenal mixing segment: a 403 mOsm/kg drink (+113 excess) drops by 90 mOsm/kg to 313 mOsm/kg, giving mean mixing-segment osmolality 358 mOsm/kg (+68 excess -> 68/113 = 0.6018)."
+  },
+  "glucose_vmax_mg_min": {
+    "value": 743.16,
+    "units": "mg/min",
+    "role": "literature",
+    "source": "PMID 9107630 (Duchman et al. 1997, Med Sci Sports Exerc); proximal segment length PMID 9216965 (Gisolfi et al. 1997)",
+    "note": "Proximal 50 cm duodenojejunal SGLT1 upper limit: mean 4.95 mmol/h/cm (range 4.3-5.6) * 50 cm * 180.16 mg/mmol / 60 min/h = 743.16 mg/min; independently corroborated by Jentjens et al. 2005/2006 (PMID 15877291, 16282436) single-glucose exogenous peak ~770 mg/min."
+  },
+  "glucose_km_mg": {
+    "value": 1591.93,
+    "units": "mg",
+    "role": "literature",
+    "source": "PMID 590846 (Read et al. 1977, Gut)",
+    "note": "Michaelis-Menten half-saturation mass in the 50 cm proximal jejunal absorptive lumen: apparent Km = 36 +/- 6 mM (Read et al. 1977) * 180.16 mg/mmol * 0.24544 L (50 cm cylinder, 2.5 cm diameter)."
+  }
+}

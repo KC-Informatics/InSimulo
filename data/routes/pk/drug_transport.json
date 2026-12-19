@@ -1,0 +1,575 @@
+{
+  "schema": "kc-body.drug_transport.v1",
+  "description": "L1-to-L4 microvascular drug transport parameters for liver sinusoids and kidney cortical peritubular capillaries on male_ref and female_ref, coupled to data/routes/tissue/microcirc.json and data/routes/pk/compounds.json.",
+  "units": {
+    "concentration": "mg/L (identical to ug/mL and g/m^3)",
+    "time": "s",
+    "length": "m",
+    "volumetric_rate": "s^-1 (clearance or PS per unit tissue volume)",
+    "organ_clearance": "mL/min",
+    "organ_flow": "mL/min",
+    "mass": "g",
+    "volume": "mL"
+  },
+  "subjects": {
+    "male_ref": {
+      "body_weight_kg": {
+        "value": 73.0,
+        "unit": "kg",
+        "tier": "statistical",
+        "source": "ICRP Publication 89 (2002) reference adult male"
+      },
+      "haematocrit": {
+        "value": 0.43,
+        "unit": "1",
+        "tier": "statistical",
+        "source": "ICRP 89 / data/routes/tissue/microcirc.json"
+      },
+      "liver_mass_g": {
+        "value": 1800.0,
+        "unit": "g",
+        "tier": "statistical",
+        "source": "ICRP Publication 89 (2002)"
+      },
+      "liver_volume_mL": {
+        "value": 1714.2857,
+        "unit": "mL",
+        "tier": "derived_from_L1",
+        "source": "ICRP 89 liver_mass_g / 1.05 g/mL (matching microcirc.json)"
+      },
+      "liver_blood_flow_mL_min": {
+        "value": 1324.56,
+        "unit": "mL/min",
+        "tier": "derived_from_L1",
+        "source": "L1 circulation ./circ/l1/summary.json (hepatic_artery + portal_vein = 22.076 mL/s)"
+      },
+      "liver_bed_flow_per_vol_s_inv": {
+        "value": 0.012878,
+        "unit": "s^-1",
+        "tier": "derived_from_L1",
+        "source": "data/routes/tissue/microcirc.json (Q_H / V_liver)"
+      },
+      "kidney_mass_g": {
+        "value": 310.0,
+        "unit": "g",
+        "tier": "statistical",
+        "source": "ICRP Publication 89 (2002) both kidneys"
+      },
+      "kidney_volume_mL": {
+        "value": 295.2381,
+        "unit": "mL",
+        "tier": "derived_from_L1",
+        "source": "ICRP 89 kidney_mass_g / 1.05 g/mL (matching microcirc.json)"
+      },
+      "kidney_cortex_volume_mL": {
+        "value": 206.6667,
+        "unit": "mL",
+        "tier": "derived_from_L1",
+        "source": "0.70 * kidney_volume_mL (renal cortex volume fraction; microcirc.json)"
+      },
+      "kidney_blood_flow_mL_min": {
+        "value": 1038.42,
+        "unit": "mL/min",
+        "tier": "derived_from_L1",
+        "source": "L1 circulation ./circ/l1/summary.json (renal = 17.307 mL/s)"
+      },
+      "kidney_plasma_flow_mL_min": {
+        "value": 591.90,
+        "unit": "mL/min",
+        "tier": "derived_from_L1",
+        "source": "kidney_blood_flow_mL_min * (1 - Hct)"
+      },
+      "kidney_cortex_flow_fraction": {
+        "value": 0.90,
+        "unit": "1",
+        "tier": "statistical",
+        "source": "Brenner & Rector / microcirc.json (90% of RBF perfuses cortex)"
+      },
+      "kidney_cortex_bed_flow_per_vol_s_inv": {
+        "value": 0.07537,
+        "unit": "s^-1",
+        "tier": "derived_from_L1",
+        "source": "data/routes/tissue/microcirc.json (0.90 * Q_R / V_cortex)"
+      },
+      "gfr_mL_min": {
+        "value": 115.0,
+        "unit": "mL/min",
+        "tier": "statistical",
+        "source": "Denic et al. (2017) J Am Soc Nephrol 28:313-320 (sim/pk/models.py icrp89_male)"
+      },
+      "filtration_fraction": {
+        "value": 0.19429,
+        "unit": "1",
+        "tier": "derived_from_L1",
+        "source": "gfr_mL_min / kidney_plasma_flow_mL_min"
+      }
+    },
+    "female_ref": {
+      "body_weight_kg": {
+        "value": 60.0,
+        "unit": "kg",
+        "tier": "statistical",
+        "source": "ICRP Publication 89 (2002) reference adult female"
+      },
+      "haematocrit": {
+        "value": 0.38,
+        "unit": "1",
+        "tier": "statistical",
+        "source": "ICRP 89 / data/routes/tissue/microcirc.json"
+      },
+      "liver_mass_g": {
+        "value": 1400.0,
+        "unit": "g",
+        "tier": "statistical",
+        "source": "ICRP Publication 89 (2002)"
+      },
+      "liver_volume_mL": {
+        "value": 1333.3333,
+        "unit": "mL",
+        "tier": "derived_from_L1",
+        "source": "ICRP 89 liver_mass_g / 1.05 g/mL (matching microcirc.json)"
+      },
+      "liver_blood_flow_mL_min": {
+        "value": 1107.48,
+        "unit": "mL/min",
+        "tier": "derived_from_L1",
+        "source": "L1 circulation ./circ/female_v2/summary.json (hepatic_artery + portal_vein = 18.458 mL/s)"
+      },
+      "liver_bed_flow_per_vol_s_inv": {
+        "value": 0.013843,
+        "unit": "s^-1",
+        "tier": "derived_from_L1",
+        "source": "data/routes/tissue/microcirc.json (Q_H / V_liver)"
+      },
+      "kidney_mass_g": {
+        "value": 275.0,
+        "unit": "g",
+        "tier": "statistical",
+        "source": "ICRP Publication 89 (2002) both kidneys"
+      },
+      "kidney_volume_mL": {
+        "value": 261.9048,
+        "unit": "mL",
+        "tier": "derived_from_L1",
+        "source": "ICRP 89 kidney_mass_g / 1.05 g/mL (matching microcirc.json)"
+      },
+      "kidney_cortex_volume_mL": {
+        "value": 183.3333,
+        "unit": "mL",
+        "tier": "derived_from_L1",
+        "source": "0.70 * kidney_volume_mL (renal cortex volume fraction; microcirc.json)"
+      },
+      "kidney_blood_flow_mL_min": {
+        "value": 744.60,
+        "unit": "mL/min",
+        "tier": "derived_from_L1",
+        "source": "L1 circulation ./circ/female_v2/summary.json (renal = 12.410 mL/s)"
+      },
+      "kidney_plasma_flow_mL_min": {
+        "value": 461.65,
+        "unit": "mL/min",
+        "tier": "derived_from_L1",
+        "source": "kidney_blood_flow_mL_min * (1 - Hct)"
+      },
+      "kidney_cortex_flow_fraction": {
+        "value": 0.90,
+        "unit": "1",
+        "tier": "statistical",
+        "source": "Brenner & Rector / microcirc.json (90% of RBF perfuses cortex)"
+      },
+      "kidney_cortex_bed_flow_per_vol_s_inv": {
+        "value": 0.06092,
+        "unit": "s^-1",
+        "tier": "derived_from_L1",
+        "source": "data/routes/tissue/microcirc.json (0.90 * Q_R / V_cortex)"
+      },
+      "gfr_mL_min": {
+        "value": 102.016,
+        "unit": "mL/min",
+        "tier": "statistical",
+        "source": "Denic et al. (2017) scaled by ICRP 89 kidney mass ratio 275/310 (matching sim/pk/models.py icrp89_female)"
+      },
+      "filtration_fraction": {
+        "value": 0.22098,
+        "unit": "1",
+        "tier": "derived_from_L1",
+        "source": "gfr_mL_min / kidney_plasma_flow_mL_min"
+      }
+    }
+  },
+  "organ_barriers": {
+    "liver_sinusoids": {
+      "endothelium_type": "discontinuous_fenestrated",
+      "basement_membrane": false,
+      "fenestration_diameter_nm": {
+        "value": 125.0,
+        "range": [100.0, 150.0],
+        "unit": "nm",
+        "tier": "measured",
+        "source": "Wisse (1970) J Ultrastruct Res 31:125; Braet & Wisse (2002) Comp Hepatol 1:1 (PMID:12437787)"
+      },
+      "endothelial_porosity": {
+        "value": 0.10,
+        "range": [0.06, 0.20],
+        "unit": "1",
+        "tier": "measured",
+        "source": "Braet & Wisse (2002) Comp Hepatol 1:1 (sieve plate fenestration area 6-20%)"
+      },
+      "hpgl_cells_per_g": {
+        "value": 99000000.0,
+        "unit": "cells/g",
+        "tier": "statistical",
+        "source": "Barter et al. (2007) Curr Drug Metab 8:33-45 (data/routes/liver/records.json)"
+      },
+      "tissue_diffusivity_m2_s": {
+        "value": 2.0e-10,
+        "unit": "m^2/s",
+        "tier": "model",
+        "source": "Small-molecule effective tissue diffusivity (~0.3x aqueous D ~ 6e-10 m^2/s; Nugent & Jain 1984)"
+      },
+      "note": "Discontinuous sinusoidal endothelium lacks a basement membrane; small molecules equilibrate almost instantaneously across fenestrae into Space of Disse (Goresky 1963/1983), so hepatocyte basolateral membrane permeability or sinusoidal transporter uptake governs PS_V."
+    },
+    "kidney_cortex": {
+      "endothelium_type": "continuous_fenestrated_diaphragmed",
+      "basement_membrane": true,
+      "fenestration_diameter_nm": {
+        "value": 70.0,
+        "range": [60.0, 80.0],
+        "unit": "nm",
+        "tier": "measured",
+        "source": "Renkin (1959) Am J Physiol 197:1205; Pallone & Edwards / Brenner & Rector (diaphragmed peritubular fenestrae 60-80 nm)"
+      },
+      "endothelial_porosity": {
+        "value": 0.05,
+        "range": [0.02, 0.08],
+        "unit": "1",
+        "tier": "measured",
+        "source": "Brenner & Rector's The Kidney (peritubular capillary fenestral density)"
+      },
+      "ptcpgk_cells_per_g": {
+        "value": 60000000.0,
+        "unit": "cells/g",
+        "tier": "statistical",
+        "source": "Scotcher et al. (2017) J Pharmacol Exp Ther 361:354 (PMC5370399; data/routes/kidney/records.json)"
+      },
+      "tissue_diffusivity_m2_s": {
+        "value": 2.0e-10,
+        "unit": "m^2/s",
+        "tier": "model",
+        "source": "Small-molecule effective renal cortical diffusivity (~0.3x aqueous D; Nugent & Jain 1984)"
+      },
+      "note": "Peritubular capillaries carry post-glomerular blood (plasma flow reduced by filtration fraction FF = GFR / Q_R,p). Small solutes cross diaphragmed fenestrae rapidly (Renkin-Crone), while proximal tubular cell (PTC) basolateral OCT2/OAT transporters mediate active secretion."
+    }
+  },
+  "compounds": {
+    "propranolol": {
+      "name": "Propranolol",
+      "clearance_class": "hepatic_high_extraction",
+      "mw_g_mol": 259.34,
+      "reference_iv_dose_mg": {
+        "value": 10.0,
+        "unit": "mg",
+        "tier": "statistical",
+        "source": "Standard adult IV bolus probe dose (5-10 mg; Wood 2017 / Rowland & Tozer 2011)"
+      },
+      "fu_p": {
+        "value": 0.13,
+        "unit": "1",
+        "tier": "measured",
+        "source": "data/routes/pk/compounds.json (Wood et al. 2017 DMD 45:1178, PMID:28830916; Obach 1999)"
+      },
+      "r_b": {
+        "value": 0.867,
+        "unit": "1",
+        "tier": "measured",
+        "source": "data/routes/pk/compounds.json (Uchimura et al. 2010 Xenobiotica 40:282, PMID:20102298)"
+      },
+      "rbc_fast_equilibration": {
+        "value": true,
+        "tier": "measured",
+        "source": "Lipophilic amine (logP 3.48) equilibrates rapidly across RBC membrane within sinusoidal transit; whole blood carries drug with fu_b = fu_p / R_b (Rowland & Tozer 2011)"
+      },
+      "vdss_L_kg": {
+        "value": 3.1,
+        "unit": "L/kg",
+        "tier": "measured",
+        "source": "data/routes/pk/compounds.json (Lombardo et al. 2018 DMD 46:1466, PMID:30115648)"
+      },
+      "clint_hep_uL_min_1e6": {
+        "value": 19.47,
+        "unit": "uL/min/1e6_cells",
+        "tier": "measured",
+        "source": "data/routes/pk/compounds.json (Wood et al. 2017 Table S1, human hepatocytes)"
+      },
+      "fu_hep": {
+        "value": 0.63,
+        "unit": "1",
+        "tier": "measured",
+        "source": "data/routes/pk/compounds.json (Wood et al. 2017 Table S1)"
+      },
+      "clint_u_liver_invivo_mL_min_per_g": {
+        "value": 7.0613,
+        "unit": "mL/min/g_liver",
+        "tier": "derived_from_L1",
+        "source": "Back-calculated via parallel-tube model from Lombardo 2018 observed CL_iv_p = 12.0 mL/min/kg (CL_b = 1010.4 mL/min on male_ref 73 kg, L1 Q_H = 1324.6 mL/min, E_H = 0.763); 2.31x uncalibrated hepatocyte IVIVE (3.060 mL/min/g), consistent with Wood 2017 systematic hepatocyte IVIVE underprediction."
+      },
+      "clint_u_liver_ivive_mL_min_per_g": {
+        "value": 3.0596,
+        "unit": "mL/min/g_liver",
+        "tier": "measured",
+        "source": "Uncalibrated bottom-up IVIVE: (clint_hep / fu_hep) * (HPGL / 1e6) * 1e-3 = (19.47 / 0.63) * 99 * 1e-3"
+      },
+      "liver": {
+        "kp": {
+          "value": 8.5,
+          "range": [6.0, 12.0],
+          "unit": "1",
+          "tier": "model",
+          "source": "Rodgers, Leahy & Rowland (2005) J Pharm Sci 94:1259 / Rodgers & Rowland (2006) J Pharm Sci 95:1238 basic lipophilic drug partitioning scaled to human fu_p=0.13 (acidic phospholipid + lysosomal binding)"
+        },
+        "ps_per_vol_s_inv": {
+          "value": 2.0,
+          "unit": "s^-1",
+          "tier": "model",
+          "source": "Perfusion-limited sinusoidal + lipophilic hepatocyte basolateral permeation (Goresky 1983; Pang & Rowland 1977; fu_p*PS_V = 0.26 s^-1 >> q_V = 0.013 s^-1)"
+        }
+      },
+      "kidney": {
+        "kp": {
+          "value": 6.2,
+          "range": [4.0, 9.0],
+          "unit": "1",
+          "tier": "model",
+          "source": "Rodgers, Leahy & Rowland (2005) J Pharm Sci 94:1259 basic amine kidney partitioning scaled to human fu_p=0.13"
+        },
+        "ps_per_vol_s_inv": {
+          "value": 0.60,
+          "unit": "s^-1",
+          "tier": "model",
+          "source": "Fenestrated peritubular capillary + lipophilic passive uptake (Renkin-Crone near perfusion-limited)"
+        },
+        "clint_sec_u_mL_min_per_g_kidney": {
+          "value": 0.0,
+          "unit": "mL/min/g_kidney",
+          "tier": "measured",
+          "source": "Propranolol fe_unchanged < 0.01 (negligible renal clearance; Rowland & Tozer 2011)"
+        },
+        "glomerular_filtration_active": false
+      },
+      "observed_human": {
+        "cl_iv_plasma_mL_min_kg": {
+          "value": 12.0,
+          "unit": "mL/min/kg",
+          "source": "Lombardo et al. (2018) DMD 46:1466 (compounds.json)"
+        },
+        "cl_h_blood_mL_min_kg": {
+          "value": 15.0,
+          "unit": "mL/min/kg",
+          "source": "Wood et al. (2017) DMD 45:1178 (compounds.json)"
+        },
+        "hepatic_extraction_ratio_range": {
+          "value": [0.66, 0.78],
+          "unit": "1",
+          "source": "Wilkinson & Shand (1975) Clin Pharmacol Ther 18:377; Rowland & Tozer (2011); Wood et al. (2017)"
+        },
+        "t_half_h": {
+          "value": 3.4,
+          "unit": "h",
+          "source": "Lombardo et al. (2018) DMD 46:1466 (compounds.json)"
+        }
+      }
+    },
+    "metformin": {
+      "name": "Metformin",
+      "clearance_class": "renal_active_secretion",
+      "mw_g_mol": 129.16,
+      "reference_iv_dose_mg": {
+        "value": 500.0,
+        "unit": "mg",
+        "tier": "statistical",
+        "source": "Clinical human IV bolus probe dose (250-500 mg; Tucker et al. 1981 Br J Clin Pharmacol 12:235; Graham et al. 2011)"
+      },
+      "fu_p": {
+        "value": 1.0,
+        "unit": "1",
+        "tier": "measured",
+        "source": "data/routes/pk/compounds.json (Lombardo 2018 / Burt 2016; negligible plasma protein binding)"
+      },
+      "r_b": {
+        "value": 1.04,
+        "unit": "1",
+        "tier": "measured",
+        "source": "data/routes/pk/compounds.json (Uchimura et al. 2010 Xenobiotica 40:282)"
+      },
+      "rbc_fast_equilibration": {
+        "value": false,
+        "tier": "measured",
+        "source": "Hydrophilic cation equilibrates slowly with erythrocytes relative to ~1 s capillary transit (Robert et al. 2003; Zake et al. 2021 PMC8026019); plasma flow carries exchangeable drug in peritubular capillaries."
+      },
+      "vdss_L_kg": {
+        "value": 0.64,
+        "unit": "L/kg",
+        "tier": "measured",
+        "source": "data/routes/pk/compounds.json (Lombardo et al. 2018 DMD 46:1466, PMID:30115648)"
+      },
+      "clint_u_liver_invivo_mL_min_per_g": {
+        "value": 0.0,
+        "unit": "mL/min/g_liver",
+        "tier": "measured",
+        "source": "data/routes/pk/compounds.json (not metabolised; excreted unchanged in urine, fe ~ 1.0)"
+      },
+      "liver": {
+        "kp": {
+          "value": 3.5,
+          "range": [3.0, 5.0],
+          "unit": "1",
+          "tier": "measured",
+          "source": "Human 11C-metformin PET liver-to-plasma partitioning via hepatic OCT1 (Jensen et al. 2016 J Nucl Med 57:1810 / Burt et al. 2016 CPT:PSP 5:543 / Zake et al. 2021 PLoS Comput Biol 17:e1008568)"
+        },
+        "ps_per_vol_s_inv": {
+          "value": 0.018,
+          "unit": "s^-1",
+          "tier": "model",
+          "source": "Permeability/OCT1-limited hepatic uptake giving tau_eq = Kp / PS_V ~ 3.2 min, matching human 11C-metformin PET liver peak at 5-10 min (Jensen 2016; Burt 2016)"
+        }
+      },
+      "kidney": {
+        "kp": {
+          "value": 4.5,
+          "range": [3.5, 8.0],
+          "unit": "1",
+          "tier": "measured",
+          "source": "Human 11C-metformin PET & PBPK renal cortical OCT2 accumulation (Jensen et al. 2016; Burt et al. 2016; Zake et al. 2021 PMC8026019)"
+        },
+        "ps_per_vol_s_inv": {
+          "value": 0.18,
+          "unit": "s^-1",
+          "tier": "model",
+          "source": "Fenestrated peritubular capillary + basolateral OCT2 uptake into PTCs (tau_kid ~ 18 s, matching rapid renal cortex uptake in 11C-metformin PET)"
+        },
+        "clint_sec_u_mL_min_per_g_kidney": {
+          "value": 2.4875,
+          "unit": "mL/min/g_kidney",
+          "tier": "derived_from_L1",
+          "source": "Calibrated on male_ref cortical post-glomerular plasma flow (0.90*(Q_R,p - GFR) = 429.2 mL/min, kidney 310 g, cortex 206.7 mL) with PS_V=0.18 s^-1 so effective peritubular clearance CL_sec = 2.75*GFR = 316.25 mL/min and total CL_R = 3.75*GFR = 431.25 mL/min (Chapron et al. 2017 Clin Pharmacol Ther 102:136, PMC5593164)."
+        },
+        "glomerular_filtration_active": true
+      },
+      "observed_human": {
+        "cl_iv_plasma_mL_min_kg": {
+          "value": 7.4,
+          "unit": "mL/min/kg",
+          "source": "Lombardo et al. (2018) DMD 46:1466 (compounds.json; 540 mL/min at 73 kg)"
+        },
+        "cl_r_plasma_mL_min": {
+          "value": 500.0,
+          "range": [430.0, 560.0],
+          "unit": "mL/min",
+          "source": "Graham et al. (2011) Clin Pharmacokinet 50:81; Chapron et al. (2017) CL_R/(fu*GFR)=3.75 (compounds.json)"
+        },
+        "renal_extraction_ratio_range": {
+          "value": [0.70, 0.88],
+          "unit": "1",
+          "source": "CL_R / Q_R,p = 430-540 / 592-620 mL/min (Chapron 2017; Graham 2011; Rowland & Tozer 2011)"
+        },
+        "t_half_h": {
+          "value": 1.7,
+          "unit": "h",
+          "source": "Lombardo et al. (2018) DMD 46:1466 (compounds.json; IV terminal t1/2)"
+        }
+      }
+    },
+    "iohexol": {
+      "name": "Iohexol",
+      "clearance_class": "renal_filtration",
+      "mw_g_mol": 821.14,
+      "reference_iv_dose_mg": {
+        "value": 3235.0,
+        "unit": "mg",
+        "tier": "statistical",
+        "source": "Standard 5 mL Omnipaque 300 IV bolus for GFR measurement (Delanaye et al. 2016)"
+      },
+      "fu_p": {
+        "value": 1.0,
+        "unit": "1",
+        "tier": "measured",
+        "source": "data/routes/pk/compounds.json (Delanaye et al. 2016; negligible protein binding)"
+      },
+      "r_b": {
+        "value": 0.57,
+        "unit": "1",
+        "tier": "derived_from_L1",
+        "source": "Excluded from RBCs: true R_b = 1 - Hct (0.57 male_ref, 0.62 female_ref; plasma-only carrier)"
+      },
+      "rbc_fast_equilibration": {
+        "value": false,
+        "tier": "measured",
+        "source": "Extracellular marker excluded from erythrocytes; plasma flow carries drug identically to (1 - Hct)*Q"
+      },
+      "vdss_L_kg": {
+        "value": 0.16,
+        "unit": "L/kg",
+        "tier": "measured",
+        "source": "data/routes/pk/compounds.json (Lombardo 2018 / Delanaye 2016; ECF volume)"
+      },
+      "clint_u_liver_invivo_mL_min_per_g": {
+        "value": 0.0,
+        "unit": "mL/min/g_liver",
+        "tier": "measured",
+        "source": "Not metabolised; pure glomerular filtration marker (Delanaye 2016)"
+      },
+      "liver": {
+        "kp": {
+          "value": 0.18,
+          "unit": "1",
+          "tier": "statistical",
+          "source": "Hepatic extracellular fluid (Space of Disse + interstitium) fraction ~0.16-0.20 (ICRP 89 / Rodgers & Rowland)"
+        },
+        "ps_per_vol_s_inv": {
+          "value": 0.15,
+          "unit": "s^-1",
+          "tier": "model",
+          "source": "Rapid passage across open 100-150 nm sinusoidal fenestrae into Space of Disse (Goresky 1963)"
+        }
+      },
+      "kidney": {
+        "kp": {
+          "value": 0.25,
+          "unit": "1",
+          "tier": "statistical",
+          "source": "Renal cortical extracellular fluid + tubular fluid fraction ~0.22-0.28"
+        },
+        "ps_per_vol_s_inv": {
+          "value": 0.25,
+          "unit": "s^-1",
+          "tier": "model",
+          "source": "Rapid passage across 60-80 nm fenestrated peritubular wall into renal interstitium (Renkin-Crone)"
+        },
+        "clint_sec_u_mL_min_per_g_kidney": {
+          "value": 0.0,
+          "unit": "mL/min/g_kidney",
+          "tier": "measured",
+          "source": "Zero tubular secretion or reabsorption; pure glomerular filtration control (Delanaye 2016)"
+        },
+        "glomerular_filtration_active": true
+      },
+      "observed_human": {
+        "cl_iv_plasma_mL_min": {
+          "value": 113.0,
+          "unit": "mL/min",
+          "source": "Delanaye et al. (2016) Nephrol Dial Transplant 31:594 (compounds.json)"
+        },
+        "renal_extraction_ratio_range": {
+          "value": [0.18, 0.23],
+          "unit": "1",
+          "source": "Equals glomerular filtration fraction FF = GFR / Q_R,p"
+        },
+        "t_half_h": {
+          "value": 1.5,
+          "unit": "h",
+          "source": "Lombardo et al. (2018) / Delanaye et al. (2016) (compounds.json)"
+        }
+      }
+    }
+  }
+}

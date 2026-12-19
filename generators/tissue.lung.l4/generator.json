@@ -1,0 +1,341 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.lung.l4",
+ "version": 4,
+ "level": 4,
+ "mode": "tile",
+ "tile_edge_m": 0.00016,
+ "label": "Type I and type II alveolar cells, alveolar macrophages",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.lung"
+  ],
+  "structure_ids": [
+   "anterior_basal_bronchopulmonary_segment_l",
+   "anterior_basal_bronchopulmonary_segment_r",
+   "anterior_bronchopulmonary_segm_r",
+   "anterior_bronchopulmonary_segment_l",
+   "anterior_bronchopulmonary_segment_r",
+   "apical_bronchopulmonary_segment_l",
+   "apical_bronchopulmonary_segment_r",
+   "lateral_basal_bronchopulmonary_segment_l",
+   "lateral_basal_bronchopulmonary_segment_r",
+   "lateral_bronchopulmonary_segmennt_r",
+   "lateral_bronchopulmonary_segment_r",
+   "lingula_inferior_bronchopulmonary_segment",
+   "lingula_inferior_bronchopulmonary_segment_l",
+   "lingula_superior_bronchopulmonary_segment",
+   "lingula_superior_bronchopulmonary_segment_l",
+   "medial_basal_bronchopulmonary_segment_l",
+   "medial_basal_bronchopulmonary_segment_r",
+   "medial_bronchopulmonary_segment_r",
+   "posetrior_basal_bronchopulmonary_segment_l",
+   "posterior_basal_bronchopulmonary_segment_l",
+   "posterior_basal_bronchopulmonary_segment_r",
+   "posterior_bronchopulmonary_segment_l",
+   "posterior_bronchopulmonary_segment_r",
+   "superior_bronchopulmonary_segment_l",
+   "superior_bronchopulmonary_segment_r"
+  ]
+ },
+ "band": {
+  "w_show_m": 1.2e-05,
+  "w_hide_m": 0.0006
+ },
+ "interior": {
+  "fill_rgb": [
+   0.85,
+   0.6,
+   0.62
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)"
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 6000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "alv_macrophage": {
+   "file": "templates/alv_macrophage.glb",
+   "tier": "illustrative"
+  },
+  "alveolar_leaflet": {
+   "file": "templates/alveolar_leaflet.glb",
+   "tier": "illustrative"
+  },
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "pneumocyte_ii": {
+   "file": "templates/pneumocyte_ii.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.lung",
+  "motifs": [
+   {
+    "name": "alveolus",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.05
+    ],
+    "pitch_m": 0.00018,
+    "size_m": [
+     0.0002,
+     0.0002,
+     0.0002
+    ],
+    "template": "ball",
+    "rgb": [
+     0.95,
+     0.7,
+     0.7
+    ],
+    "cell_type": "pulmonary_alveolus",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.2,
+    "lattice": "alveolus",
+    "inside": true
+   },
+   {
+    "name": "alveolar_cell",
+    "kind": "cover",
+    "levels": [
+     4
+    ],
+    "parent": "alveolus",
+    "cell_m": [
+     3.5e-05,
+     3.5e-05,
+     2.4999999999999998e-06
+    ],
+    "template": "alveolar_leaflet",
+    "rgb": [
+     0.95,
+     0.72,
+     0.72
+    ],
+    "cell_type": "type_i_pneumocyte",
+    "shape": "ball",
+    "facing": "out",
+    "mix": [
+     {
+      "frac": 0.35,
+      "template": "pneumocyte_ii",
+      "rgb": [
+       0.85,
+       0.5,
+       0.75
+      ],
+      "cell_type": "type_ii_pneumocyte",
+      "size_mul": [
+       0.28,
+       0.28,
+       3.6
+      ]
+     }
+    ],
+    "walls": "alveolus"
+   },
+   {
+    "name": "alveolar_macrophage",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.05
+    ],
+    "pitch_m": 6e-05,
+    "size_m": [
+     2e-05,
+     1.8e-05,
+     1e-05
+    ],
+    "template": "alv_macrophage",
+    "rgb": [
+     0.8,
+     0.68,
+     0.54
+    ],
+    "cell_type": "alveolar_macrophage",
+    "orient": "random",
+    "prob": 0.2,
+    "tilt": 0.15,
+    "size_jitter": 0.15,
+    "mix": [
+     {
+      "frac": 0.25,
+      "template": "alv_macrophage",
+      "rgb": [
+       0.52,
+       0.42,
+       0.36
+      ],
+      "cell_type": "alveolar_macrophage_dust_laden",
+      "size_mul": [
+       1,
+       1,
+       1
+      ]
+     }
+    ],
+    "lattice": "alveolar_macrophage",
+    "walls": "alveolus"
+   },
+   {
+    "name": "capillary",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.05
+    ],
+    "pitch_m": 2.5e-05,
+    "radius_m": 3.5e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.000308,
+      "male": 0.0003265
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "lung_alveolar"
+    },
+    "walls": "alveolus",
+    "septal_mesh": true,
+    "septal_algorithm": "dual_voronoi"
+   },
+   {
+    "name": "arteriole",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.05
+    ],
+    "pitch_m": 0.0004,
+    "size_m": [
+     0.0016,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.8,
+     0.12,
+     0.14
+    ],
+    "cell_type": "arteriole",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "venule",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.05
+    ],
+    "pitch_m": 0.0004,
+    "size_m": [
+     0.0016,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.42,
+     0.22,
+     0.52
+    ],
+    "cell_type": "venule",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   }
+  ]
+ },
+ "children": [],
+ "source_ids": [
+  "Ochs et al. 2004 Am J Respir Crit Care Med 169:120 (480 million alveoli, 4.2e6 um3 each)",
+  "Crapo et al. 1982 Am Rev Respir Dis 126:332 (type I / type II cell numbers)",
+  "Frontiers in Immunology 2019 review, Table 1 (PMC6370618): about 2.1e9 alveolar macrophages per human lung",
+  "Am J Respir Crit Care Med 2020 (PMC7233346): direct counts, 1.4e9 alveolar macrophages in one right upper lobe"
+ ],
+ "parameters": {
+  "alveoli_per_mm3": {
+   "value": 170
+  },
+  "alveolus_volume_um3": {
+   "value": 4200000.0
+  },
+  "alveoli_total": {
+   "value": 480000000.0
+  }
+ },
+ "notes": "type II cells are 2/3 of the alveolar epithelial cells by number but cover ~5 % of the surface; the mix is by cover slot (35 %) Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

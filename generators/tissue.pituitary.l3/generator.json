@@ -1,0 +1,487 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.pituitary.l3",
+ "version": 1,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "label": "Anterior cords and posterior neural lobe",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.pituitary"
+  ],
+  "structure_ids": [
+   "pituitary_gland"
+  ]
+ },
+ "band": {
+  "w_show_m": 0.00012,
+  "w_hide_m": 0.012
+ },
+ "interior": {
+  "fill_rgb": [
+   0.69,
+   0.43,
+   0.47
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)"
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 4000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "cell_box": {
+   "file": "templates/cell_box.glb",
+   "tier": "illustrative"
+  },
+  "fibro": {
+   "file": "templates/fibro.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.pituitary",
+  "motifs": [
+   {
+    "name": "endocrine_cord",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.02
+    ],
+    "pitch_m": 0.000145,
+    "size_m": [
+     0.00016199999999999998,
+     5.4e-05,
+     4.6e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.85,
+     0.43,
+     0.52
+    ],
+    "cell_type": "adenohypophyseal_cord",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.65,
+    "size_jitter": 0.15,
+    "pituitary": {
+     "posterior": false,
+     "plane_m": {
+      "female": -0.038,
+      "male": 0.03
+     }
+    }
+   },
+   {
+    "name": "neural_tract",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.02
+    ],
+    "pitch_m": 0.000145,
+    "size_m": [
+     0.00033999999999999997,
+     3.6e-05,
+     3.7999999999999995e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.86,
+     0.72,
+     0.61
+    ],
+    "cell_type": "neurohypophyseal_tract",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.24,
+    "size_jitter": 0.15,
+    "pituitary": {
+     "posterior": true,
+     "plane_m": {
+      "female": -0.038,
+      "male": 0.03
+     }
+    }
+   },
+   {
+    "name": "somatotroph",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.02
+    ],
+    "pitch_m": 1.3e-05,
+    "size_m": [
+     1.3e-05,
+     1.2e-05,
+     1.2e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.91,
+     0.42,
+     0.37
+    ],
+    "cell_type": "somatotroph",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.15,
+    "mix": [
+     {
+      "frac": 0.19,
+      "template": "ball",
+      "rgb": [
+       0.94,
+       0.58,
+       0.51
+      ],
+      "cell_type": "lactotroph",
+      "size_mul": [
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "frac": 0.14,
+      "template": "cell_box",
+      "rgb": [
+       0.49,
+       0.39,
+       0.74
+      ],
+      "cell_type": "corticotroph",
+      "size_mul": [
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "frac": 0.1,
+      "template": "ball",
+      "rgb": [
+       0.41,
+       0.49,
+       0.81
+      ],
+      "cell_type": "gonadotroph",
+      "size_mul": [
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "frac": 0.06,
+      "template": "cell_box",
+      "rgb": [
+       0.57,
+       0.4,
+       0.59
+      ],
+      "cell_type": "thyrotroph",
+      "size_mul": [
+       1,
+       1,
+       1
+      ]
+     }
+    ],
+    "pituitary": {
+     "posterior": false,
+     "plane_m": {
+      "female": -0.038,
+      "male": 0.03
+     }
+    }
+   },
+   {
+    "name": "somatotroph_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.02
+    ],
+    "pitch_m": 1.3e-05,
+    "size_m": [
+     4.9999999999999996e-06,
+     4.9999999999999996e-06,
+     4.9999999999999996e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "pituitary_nucleus",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.15,
+    "lattice": "somatotroph",
+    "pituitary": {
+     "posterior": false,
+     "plane_m": {
+      "female": -0.038,
+      "male": 0.03
+     }
+    }
+   },
+   {
+    "name": "pituicyte",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.02
+    ],
+    "pitch_m": 2.2e-05,
+    "size_m": [
+     2.3e-05,
+     9e-06,
+     8e-06
+    ],
+    "template": "fibro",
+    "rgb": [
+     0.74,
+     0.56,
+     0.64
+    ],
+    "cell_type": "pituicyte",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.65,
+    "size_jitter": 0.15,
+    "pituitary": {
+     "posterior": true,
+     "plane_m": {
+      "female": -0.038,
+      "male": 0.03
+     }
+    }
+   },
+   {
+    "name": "neural_axon",
+    "kind": "fibre",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.02
+    ],
+    "pitch_m": 8e-06,
+    "radius_m": 1.1499999999999998e-06,
+    "seg_m": 7.999999999999999e-05,
+    "rgb": [
+     0.96,
+     0.76,
+     0.54
+    ],
+    "cell_type": "neurosecretory_axon",
+    "prob": 1.0,
+    "crimp": {
+     "wavelength_m": 7.999999999999999e-05,
+     "amplitude_m": 2e-06
+    },
+    "pituitary": {
+     "posterior": true,
+     "plane_m": {
+      "female": -0.038,
+      "male": 0.03
+     }
+    }
+   },
+   {
+    "name": "herring_body",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.02
+    ],
+    "pitch_m": 2.4e-05,
+    "size_m": [
+     7e-06,
+     4.9999999999999996e-06,
+     6e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.85,
+     0.39,
+     0.25
+    ],
+    "cell_type": "herring_body",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.15,
+    "pituitary": {
+     "posterior": true,
+     "plane_m": {
+      "female": -0.038,
+      "male": 0.03
+     }
+    }
+   },
+   {
+    "name": "capillary",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.02
+    ],
+    "pitch_m": 4.4999999999999996e-05,
+    "radius_m": 3.5e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.0006246,
+      "male": 0.0006949
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "endocrine_gland"
+    }
+   },
+   {
+    "name": "arteriole",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.02
+    ],
+    "pitch_m": 0.0004,
+    "size_m": [
+     0.0016,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.8,
+     0.12,
+     0.14
+    ],
+    "cell_type": "arteriole",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "venule",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.02
+    ],
+    "pitch_m": 0.0004,
+    "size_m": [
+     0.0016,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.42,
+     0.22,
+     0.52
+    ],
+    "cell_type": "venule",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   }
+  ]
+ },
+ "children": [
+  "tissue.pituitary.l4"
+ ],
+ "source_ids": [
+  "https://www.ncbi.nlm.nih.gov/books/NBK425703/"
+ ],
+ "parameters": {},
+ "notes": "Illustrative anterior/posterior partition and cell mix, not measured lobe boundaries. Thyroid capillary speed proxy. Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

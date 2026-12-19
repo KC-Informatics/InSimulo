@@ -1,0 +1,9 @@
+{
+  "profile": "kidney_l1.default.rest",
+  "baseline_nephrons": 2000000.0,
+  "SNGFR_nL_min": 47.25133496,
+  "pt_out_nL_min": 14.14029795,
+  "dct_nL_min": 6.35036793,
+  "GFR_mL_min": 94.50266992,
+  "urine_mL_min_end": 1.44907356
+}

@@ -1,0 +1,18 @@
+{
+  "files": {
+    "molecular/cascades_static.json": "3be8f2a04b46e907ec4b3f0ad34daab75b64dc921dfedc879199b3b47cf19a36",
+    "molecular/gene_bridge.json": "7cd32c16c057e393892f97f9085c881b137e7549d2768e57f6b304185f712ac7",
+    "molecular/human1_core.json": "c5ba3dd6c462faa69df9ddd409c6475a6aa2b1b4a5ea5081e3b7c51dba83a5bf",
+    "research/ode_bridges.json": "4ce411e01290fa9ba1d0abe373a39ff3331879e20b08ce38dd81cfb952504703",
+    "research/research_graph.json": "c22a0b0436baed15d3e3002b20867e0e06b86840a88a6e114b52791609ca6ad5",
+    "research/signatures_and_drugs.json": "eac46dee1cc1753abd88514e240abf21ea6e6e3e501b59379783b4d484e7f7f7",
+    "stocks.json": "8892724e53f82ae7999f1120c0fe5e6b5766fcc27218df40c28c7f337737ea5a"
+  },
+  "js": "179d080f25d463e0306ca98a660524899c1f314c4878142cf22ea0299ac59f35",
+  "source": "707426b39fbb4738ec5ee4822070975b95ed8d5e",
+  "tree": "a8f96e6501085db86eb257565c9a6ad75b4c9ba7",
+  "wasm": "b8c5d6c449eb2c869bf0193ef2cc5e850ffe06c2ead32eac7a198150946ba527",
+  "wasm_bytes": 17072647,
+  "label": "InSimulo v1.0",
+  "profile": "paper-replay-without-interaction-networks"
+}

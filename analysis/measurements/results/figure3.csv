@@ -1,0 +1,20 @@
+study,endpoint,unit,target,prediction,method,prediction_key,error_pct,displayed_pct,figure_check,formula_target,error_pct_using_formula_target
+Metformin,auc_dw_ng_h_kg_ml_mg,ng h kg / (mL mg),966.4,1155.0917578770445,weighted_metformin,met/*/auc,19.525223290257095,+19.5,matched,,
+Metformin,cmax_dw_ng_kg_ml_mg,ng kg / (mL mg),110.3,109.66741135513752,weighted_metformin,met/*/peak,-0.5735164504646237,-0.6,matched,,
+Metformin,tmax_h,h,4.3,3.287841916767913,weighted_metformin,met/*/tmax,-23.538560075164813,-23.5,matched,,
+Metformin,t_half_h,h,4.2,4.312987847217202,weighted_metformin,met/*/half,2.690186838504802,+2.7,matched,,
+Hypoxia,spo2_pct,%,89.83,88.554,male_matched,male/matched/spo2,-1.4204608705332253,-1.4,matched,,
+Hypoxia,ve_l_min,L/min,7.61,6.9413,male_matched,male/matched/ve,-8.787122207621554,-8.8,matched,,
+Hypoxia,paco2_vs_petco2_mmhg,mmHg,33.38,35.5521,male_matched,male/matched/co2,6.507189934092271,+6.5,matched,,
+Hypoxia,hr_bpm,beats/min,61.81,66.13171,male_matched,male/matched/hr,6.991926872674318,+7.0,matched,,
+Furosemide,delta_ecw_120min_l,L,-1.2,-1.0649563155244204,paired_furosemide,delta/ecw,-11.253640372964966,-11.3,matched,,
+Furosemide,delta_urine_0_120_ml,mL,1281.0,1033.4433381601543,paired_furosemide,delta/urine,-19.32526634190833,-19.3,matched,,
+Furosemide,peak_delta_fena_pct,percentage points,12.15,11.007453332846156,paired_furosemide,delta/fena,-9.403676272871147,-9.4,matched,,
+Furosemide,mean_delta_gfr_0_120_ml_min,mL/min,-10.25,-10.332298852492002,paired_furosemide,delta/gfr,0.802915634068313,+0.8,matched,,
+Dexamethasone,auc_0_inf_ng_h_ml,ng h/mL,415.1066666666667,272.84000452341553,reported_pk,drug/primary/auc_0_inf_ng_h_ml,-34.27231445971746,-34.3,matched,,
+Dexamethasone,cmax_ng_ml,ng/mL,70.5,37.31655205904623,reported_pk,drug/primary/cmax_ng_ml,-47.06872048362237,-47.1,matched,,
+Dexamethasone,tmax_h,h,1.6333333333333333,1.782359614560884,reported_pk,drug/primary/tmax_h,9.124058034339837,+9.1,matched,,
+Dexamethasone,t_half_h,h,4.175,3.5935610967715705,reported_pk,drug/primary/t_half_h,-13.926680316848605,-13.9,matched,,
+Dexamethasone,auc_0_48_ng_h_ml,ng h/mL,409.8516666666667,272.80918817284623,reported_pk,drug/secondary/auc_0_48_ng_h_ml,-33.43709191386,-33.4,matched,,
+Dexamethasone,cl_f_l_h,L/h,19.272154994057743,29.321213412138864,derived_pk,drug/secondary/cl_f_l_h,52.14288916407939,+52.1,matched,19.27215494812578,52.14288952668656
+Dexamethasone,vd_f_l,L,115.95761127591904,152.01327334676583,derived_pk,drug/secondary/vd_f_l,31.093829610764402,+31.1,matched,116.08104189852739,30.95443567748876

@@ -1,0 +1,424 @@
+{
+ "schema": "kc-body-appearance v1",
+ "tones": [
+  {
+   "id": "tone_01",
+   "name": "Very Light (MST 1)",
+   "melanin_level": 0.06,
+   "srgb": [246, 237, 228],
+   "source": "Monk Skin Tone Scale MST 1 (#F6EDE4, Monk 2019 / skintone.google 2022); ITA > 55 deg Very Light category (Del Bino et al. 2018, PMID:30205563, PMC6163216)",
+   "tier": "measured"
+  },
+  {
+   "id": "tone_02",
+   "name": "Light Ivory (MST 2)",
+   "melanin_level": 0.14,
+   "srgb": [243, 231, 219],
+   "source": "Monk Skin Tone Scale MST 2 (#F3E7DB, Monk 2019 / skintone.google 2022); ITA Very Light/Light boundary (Del Bino et al. 2018, PMID:30205563)",
+   "tier": "measured"
+  },
+  {
+   "id": "tone_03",
+   "name": "Light Warm (MST 3)",
+   "melanin_level": 0.23,
+   "srgb": [247, 234, 208],
+   "source": "Monk Skin Tone Scale MST 3 (#F7EAD0, Monk 2019 / skintone.google 2022); ITA 41-55 deg Light category (Del Bino et al. 2018, PMID:30205563)",
+   "tier": "measured"
+  },
+  {
+   "id": "tone_04",
+   "name": "Light-Medium (MST 4)",
+   "melanin_level": 0.33,
+   "srgb": [234, 218, 186],
+   "source": "Monk Skin Tone Scale MST 4 (#EADABA, Monk 2019 / skintone.google 2022); ITA 28-41 deg Intermediate category (Del Bino et al. 2018, PMID:30205563)",
+   "tier": "measured"
+  },
+  {
+   "id": "tone_05",
+   "name": "Medium (MST 5)",
+   "melanin_level": 0.44,
+   "srgb": [215, 189, 150],
+   "source": "Monk Skin Tone Scale MST 5 (#D7BD96, Monk 2019 / skintone.google 2022); ITA Intermediate/Tan boundary (Del Bino et al. 2018, PMID:30205563)",
+   "tier": "measured"
+  },
+  {
+   "id": "tone_06",
+   "name": "Medium Tan (MST 6)",
+   "melanin_level": 0.56,
+   "srgb": [160, 126, 86],
+   "source": "Monk Skin Tone Scale MST 6 (#A07E56, Monk 2019 / skintone.google 2022); ITA 10-28 deg Tan category (Del Bino et al. 2018, PMID:30205563)",
+   "tier": "measured"
+  },
+  {
+   "id": "tone_07",
+   "name": "Brown (MST 7)",
+   "melanin_level": 0.67,
+   "srgb": [130, 92, 67],
+   "source": "Monk Skin Tone Scale MST 7 (#825C43, Monk 2019 / skintone.google 2022); ITA -30 to 10 deg Brown category (Del Bino et al. 2018, PMID:30205563)",
+   "tier": "measured"
+  },
+  {
+   "id": "tone_08",
+   "name": "Dark Brown (MST 8)",
+   "melanin_level": 0.78,
+   "srgb": [96, 65, 52],
+   "source": "Monk Skin Tone Scale MST 8 (#604134, Monk 2019 / skintone.google 2022); ITA Brown/Dark boundary (Del Bino et al. 2018, PMID:30205563)",
+   "tier": "measured"
+  },
+  {
+   "id": "tone_09",
+   "name": "Deep Brown (MST 9)",
+   "melanin_level": 0.87,
+   "srgb": [58, 49, 42],
+   "source": "Monk Skin Tone Scale MST 9 (#3A312A, Monk 2019 / skintone.google 2022); ITA <= -30 deg Dark category (Del Bino et al. 2018, PMID:30205563)",
+   "tier": "measured"
+  },
+  {
+   "id": "tone_10",
+   "name": "Very Deep (MST 10)",
+   "melanin_level": 0.94,
+   "srgb": [41, 36, 32],
+   "source": "Monk Skin Tone Scale MST 10 (#292420, Monk 2019 / skintone.google 2022); ITA <= -30 deg Very Dark category (Del Bino et al. 2018, PMID:30205563)",
+   "tier": "measured"
+  }
+ ],
+ "default_tone": "tone_05",
+ "site_tint": {
+  "1": {
+   "name": "scalp",
+   "melanin_scale": 0.85,
+   "redness": -0.05,
+   "note": "Photoprotected beneath scalp hair; slightly lighter constitutive tone than sun-exposed face",
+   "source": "Constitutive vs facultative pigmentation (Del Bino et al. 2018, PMID:30205563); shader scalar illustrative",
+   "tier": "illustrative"
+  },
+  "2": {
+   "name": "eyebrow",
+   "melanin_scale": 1.00,
+   "redness": 0.05,
+   "note": "Supraorbital skin matches upper face with mild erythema",
+   "source": "Facial regional colorimetry (Del Bino et al. 2018, PMID:30205563); shader scalar illustrative",
+   "tier": "illustrative"
+  },
+  "3": {
+   "name": "eyelid",
+   "melanin_scale": 1.05,
+   "redness": 0.10,
+   "note": "Thinnest dermis (759 um, Ha et al. 2005, PMID:15861088) and thin epidermis (45 um) yield subtle vascular warmth and periorbital darkening",
+   "source": "Ha et al. 2005 (PMID:15861088); shader scalar illustrative",
+   "tier": "illustrative"
+  },
+  "4": {
+   "name": "face",
+   "melanin_scale": 1.02,
+   "redness": 0.14,
+   "note": "Chronically sun-exposed skin with denser superficial microvascular perfusion and higher CIELAB a* erythema than trunk",
+   "source": "Del Bino et al. 2018 (PMID:30205563) & Braverman 2000 (PMID:11048332); shader scalar illustrative",
+   "tier": "illustrative"
+  },
+  "5": {
+   "name": "face_lower",
+   "melanin_scale": 1.02,
+   "redness": 0.10,
+   "note": "Lower cheek, jaw, and chin; slightly higher perfusion than trunk",
+   "source": "Del Bino et al. 2018 (PMID:30205563); shader scalar illustrative",
+   "tier": "illustrative"
+  },
+  "6": {
+   "name": "lip",
+   "melanin_scale": 0.55,
+   "redness": 0.72,
+   "note": "Lip vermilion has very thin stratum corneum (~8 um) and dense superficial capillary loops, giving strong hemoglobin redness modulated by constitutive melanin",
+   "source": "Braverman 2000 (PMID:11048332) & Del Bino et al. 2018 (PMID:30205563); shader scalar illustrative",
+   "tier": "illustrative"
+  },
+  "7": {
+   "name": "ear",
+   "melanin_scale": 1.00,
+   "redness": 0.16,
+   "note": "Thin skin overlying auricular cartilage with superficial vascular blush",
+   "source": "Lintzeri et al. 2022 (PMID:35243683); shader scalar illustrative",
+   "tier": "illustrative"
+  },
+  "8": {
+   "name": "neck",
+   "melanin_scale": 0.98,
+   "redness": 0.04,
+   "note": "Transitional tone between face and photoprotected anterior trunk",
+   "source": "Illustrative anatomical gradient between face and trunk",
+   "tier": "illustrative"
+  },
+  "9": {
+   "name": "trunk_anterior",
+   "melanin_scale": 0.96,
+   "redness": 0.00,
+   "note": "Photoprotected constitutive baseline (note: separate nipple/areola meshes if rendered separately use ~1.35 melanin_scale and +0.25 redness)",
+   "source": "Del Bino et al. 2018 (PMID:30205563) constitutive trunk baseline; shader scalar illustrative",
+   "tier": "illustrative"
+  },
+  "10": {
+   "name": "trunk_posterior",
+   "melanin_scale": 1.00,
+   "redness": -0.02,
+   "note": "Thick dermis (2.4-2.5 mm, Lee & Hwang 2002, PMID:12161073) with neutral erythema",
+   "source": "Lee & Hwang 2002 (PMID:12161073); shader scalar illustrative",
+   "tier": "illustrative"
+  },
+  "11": {
+   "name": "axilla",
+   "melanin_scale": 1.08,
+   "redness": 0.04,
+   "note": "Intertriginous fold with mildly higher constitutive pigmentation",
+   "source": "Illustrative regional pigmentation offset",
+   "tier": "illustrative"
+  },
+  "12": {
+   "name": "upper_arm",
+   "melanin_scale": 1.00,
+   "redness": 0.00,
+   "note": "Reference constitutive upper-limb skin tone",
+   "source": "Del Bino et al. 2018 (PMID:30205563) upper inner arm standard site",
+   "tier": "measured"
+  },
+  "13": {
+   "name": "forearm",
+   "melanin_scale": 1.04,
+   "redness": 0.03,
+   "note": "Mild facultative tanning relative to upper inner arm",
+   "source": "Del Bino et al. 2018 (PMID:30205563); shader scalar illustrative",
+   "tier": "illustrative"
+  },
+  "14": {
+   "name": "hand_dorsum",
+   "melanin_scale": 1.08,
+   "redness": 0.06,
+   "note": "Chronically sun-exposed dorsal hand slightly darker and warmer than upper arm",
+   "source": "Del Bino et al. 2018 (PMID:30205563); shader scalar illustrative",
+   "tier": "illustrative"
+  },
+  "15": {
+   "name": "palm",
+   "melanin_scale": 0.22,
+   "redness": 0.12,
+   "note": "Palmoplantar fibroblasts secrete high DKK1, suppressing Wnt/MITF and PAR-2 so functional melanocyte density is ~5x lower than trunk (~20-25% melanin) across all skin tones; dense palmar capillaries add pink warmth",
+   "source": "Yamaguchi et al. 2004 (J Cell Biol, PMID:15117970, PMC2172049, DOI:10.1083/jcb.200311122) & Yamaguchi et al. 2008",
+   "tier": "measured"
+  },
+  "16": {
+   "name": "thigh",
+   "melanin_scale": 0.96,
+   "redness": -0.02,
+   "note": "Photoprotected constitutive lower-limb skin",
+   "source": "Illustrative constitutive baseline",
+   "tier": "illustrative"
+  },
+  "17": {
+   "name": "lower_leg",
+   "melanin_scale": 1.00,
+   "redness": 0.00,
+   "note": "Neutral baseline tone on lower leg",
+   "source": "Illustrative baseline",
+   "tier": "illustrative"
+  },
+  "18": {
+   "name": "foot_dorsum",
+   "melanin_scale": 1.02,
+   "redness": 0.02,
+   "note": "Neutral dorsal foot skin",
+   "source": "Illustrative baseline",
+   "tier": "illustrative"
+  },
+  "19": {
+   "name": "sole",
+   "melanin_scale": 0.22,
+   "redness": 0.08,
+   "note": "Plantar hypopigmentation driven by fibroblast DKK1 (~5x lower melanocyte density than trunk across all skin tones) under thick ~597 um epidermis",
+   "source": "Yamaguchi et al. 2004 (PMID:15117970, PMC2172049) & Lintzeri et al. 2022 (PMID:35243683)",
+   "tier": "measured"
+  },
+  "20": {
+   "name": "anogenital",
+   "melanin_scale": 1.28,
+   "redness": 0.08,
+   "note": "Anatomically hyperpigmented perineal/genital skin with elevated melanocyte density",
+   "source": "Staricco & Pinkus / Szabo regional melanocyte distribution; shader scalar illustrative",
+   "tier": "illustrative"
+  }
+ },
+ "hair_colours": [
+  {
+   "id": "black",
+   "name": "Black",
+   "eumelanin": 0.96,
+   "pheomelanin": 0.08,
+   "srgb": [24, 21, 19],
+   "source": "Ito & Wakamatsu 2011 (JEADV, PMID:22077870) high PTCA eumelanin with low baseline pheomelanin; sRGB swatch illustrative",
+   "tier": "illustrative"
+  },
+  {
+   "id": "dark_brown",
+   "name": "Dark Brown",
+   "eumelanin": 0.74,
+   "pheomelanin": 0.10,
+   "srgb": [56, 38, 28],
+   "source": "Ito & Wakamatsu 2011 (PMID:22077870) high-moderate eumelanin, low baseline pheomelanin; sRGB swatch illustrative",
+   "tier": "illustrative"
+  },
+  {
+   "id": "brown",
+   "name": "Medium Brown",
+   "eumelanin": 0.52,
+   "pheomelanin": 0.12,
+   "srgb": [94, 64, 42],
+   "source": "Ito & Wakamatsu 2011 (PMID:22077870) moderate eumelanin, low baseline pheomelanin; sRGB swatch illustrative",
+   "tier": "illustrative"
+  },
+  {
+   "id": "light_brown",
+   "name": "Light Brown",
+   "eumelanin": 0.34,
+   "pheomelanin": 0.14,
+   "srgb": [138, 102, 68],
+   "source": "Ito & Wakamatsu 2011 (PMID:22077870) lower eumelanin, low baseline pheomelanin; sRGB swatch illustrative",
+   "tier": "illustrative"
+  },
+  {
+   "id": "blond",
+   "name": "Blond",
+   "eumelanin": 0.14,
+   "pheomelanin": 0.16,
+   "srgb": [202, 174, 118],
+   "source": "Ito & Wakamatsu 2011 (PMID:22077870) very low eumelanin with constant low pheomelanin; sRGB swatch illustrative",
+   "tier": "illustrative"
+  },
+  {
+   "id": "red",
+   "name": "Red / Auburn",
+   "eumelanin": 0.24,
+   "pheomelanin": 0.88,
+   "srgb": [158, 68, 36],
+   "source": "Ito & Wakamatsu 2011 (PMID:22077870) uniquely high pheomelanin (~equal or exceeding eumelanin via MC1R variants); sRGB swatch illustrative",
+   "tier": "illustrative"
+  },
+  {
+   "id": "grey",
+   "name": "Grey",
+   "eumelanin": 0.12,
+   "pheomelanin": 0.04,
+   "srgb": [154, 154, 152],
+   "source": "Age-related follicular melanocyte stem-cell depletion producing mixed pigmented and unpigmented shafts; sRGB swatch illustrative",
+   "tier": "illustrative"
+  },
+  {
+   "id": "white",
+   "name": "White",
+   "eumelanin": 0.01,
+   "pheomelanin": 0.01,
+   "srgb": [228, 226, 222],
+   "source": "Complete absence of shaft melanin (optical keratin scattering); sRGB swatch illustrative",
+   "tier": "illustrative"
+  }
+ ],
+ "default_hair_colour_by_tone": {
+  "tone_01": "blond",
+  "tone_02": "light_brown",
+  "tone_03": "light_brown",
+  "tone_04": "brown",
+  "tone_05": "dark_brown",
+  "tone_06": "dark_brown",
+  "tone_07": "black",
+  "tone_08": "black",
+  "tone_09": "black",
+  "tone_10": "black"
+ },
+ "iris_colours": [
+  {
+   "id": "dark_brown",
+   "srgb": [54, 34, 22],
+   "source": "Sturm & Larsson 2009 (Pigment Cell Melanoma Res, PMID:19619260) heavily pigmented anterior iris stroma; sRGB swatch illustrative",
+   "tier": "illustrative"
+  },
+  {
+   "id": "brown",
+   "srgb": [96, 62, 34],
+   "source": "Sturm & Larsson 2009 (PMID:19619260) brown iris phenotype; sRGB swatch illustrative",
+   "tier": "illustrative"
+  },
+  {
+   "id": "hazel",
+   "srgb": [116, 102, 58],
+   "source": "Sturm & Larsson 2009 (PMID:19619260) intermediate melanin + stromal scattering (mixed brown/green); sRGB swatch illustrative",
+   "tier": "illustrative"
+  },
+  {
+   "id": "green",
+   "srgb": [88, 122, 86],
+   "source": "Sturm & Larsson 2009 (PMID:19619260) low-moderate melanin + Tyndall scattering; sRGB swatch illustrative",
+   "tier": "illustrative"
+  },
+  {
+   "id": "blue",
+   "srgb": [82, 126, 168],
+   "source": "Sturm & Larsson 2009 (PMID:19619260) minimal anterior stromal melanin (HERC2/OCA2 rs12913832) + Rayleigh/Tyndall collagen scattering; sRGB swatch illustrative",
+   "tier": "illustrative"
+  },
+  {
+   "id": "grey",
+   "srgb": [128, 138, 144],
+   "source": "Sturm & Larsson 2009 (PMID:19619260) low pigmentation with denser collagenous iris stroma; sRGB swatch illustrative",
+   "tier": "illustrative"
+  }
+ ],
+ "default_iris_by_tone": {
+  "tone_01": "blue",
+  "tone_02": "blue",
+  "tone_03": "hazel",
+  "tone_04": "brown",
+  "tone_05": "brown",
+  "tone_06": "dark_brown",
+  "tone_07": "dark_brown",
+  "tone_08": "dark_brown",
+  "tone_09": "dark_brown",
+  "tone_10": "dark_brown"
+ },
+ "notes": "Measured vs illustrative: (1) Skin tone sRGB swatches (tone_01..tone_10) are the exact published 10-point Monk Skin Tone Scale values (Monk 2019 / skintone.google 2022, tier 'measured'), paired monotonically with generator melanin_level (0.06..0.94) aligned to Del Bino et al. 2018 (PMID:30205563) ITA categories. No single tone is 'the' human; default_tone ('tone_05') is simply the midpoint of the 10-level scale. (2) Palmar/plantar hypopigmentation (site_tint '15' and '19', melanin_scale 0.22) reflects Yamaguchi et al. 2004 (PMID:15117970) showing ~5x lower melanocyte density via fibroblast DKK1 across all skin tones (tier 'measured'); other site_tint melanin_scale and redness scalars are illustrative viewer blending factors informed by regional vascularity/epidermal thickness literature. (3) Hair eumelanin/pheomelanin trends follow Ito & Wakamatsu 2011 (PMID:22077870) and iris categories follow Sturm & Larsson 2009 (PMID:19619260), while the exact viewer sRGB swatches and default_hair_colour_by_tone / default_iris_by_tone pairings are illustrative generic defaults.",
+ "skin_surface": {
+  "note": "Surface optics of the skin mesh (mesh.wgsl / common.wgsl skin_shade). Per site: relief_spacing_mm = lattice spacing of the drawn furrow network (primary lines; secondary lines at a third of it and a fifth of the height, illustrative), relief_depth_um = relief height of the primary octave, line bottom to plateau top (0.15 in a narrow crease, 0.85 in the rounded plateau), roughness_m = Beckmann roughness of the single Torrance-Sparrow lobe as seen from afar; where the relief is drawn its slopes come off it (common.wgsl relief_slope_var), down to 0.12. Specular scale per site = gloss in appearance.rs (rho_s relative to the cheek, Weyrich 2006); absolute scale pi x 0.234 (cheek rho_s).",
+  "subsurface_ld_mm": {"value": [1.795, 1.026, 0.645], "source": "Weyrich et al. 2006, Analysis of human faces using a measurement-based skin reflectance model, ACM TOG 25(3):1013-1024, Table 1: cheek mean sigma_tr red 0.5572, green 0.9751, blue 1.5494 per mm (149 subjects); l_d ~ 1/sigma_tr (their eq. 15)", "tier": "measured"},
+  "diffusion_profile": {"variances_mm2": [0.0064, 0.0484, 0.187, 0.567, 1.99, 7.41], "weights_r": [0.233, 0.1, 0.118, 0.113, 0.358, 0.078], "weights_g": [0.455, 0.336, 0.198, 0.007, 0.004, 0.0], "weights_b": [0.649, 0.344, 0.0, 0.007, 0.0, 0.0], "source": "d'Eon & Luebke 2007, GPU Gems 3 ch. 14, Figure 14-13: six-Gaussian fit to the three-layer skin model of Donner & Jensen 2005 (used in common.wgsl as the transfer of surface relief into the diffuse light)", "tier": "illustrative"},
+  "fresnel_f0": {"value": 0.028, "source": "d'Eon & Luebke 2007, GPU Gems 3 ch. 14: F0 = 0.028 for skin, refractive index 1.4", "tier": "statistical"},
+  "weyrich_regions": {"m": {"forehead": 0.27, "nose": 0.234, "cheeks": 0.272, "chin": 0.289, "lips": 0.285, "eyelids": 0.263}, "rho_s": {"forehead": 0.272, "nose": 0.304, "cheeks": 0.234, "chin": 0.228, "lips": 0.288, "eyelids": 0.292}, "source": "Weyrich et al. 2006 ACM TOG 25(3) (doi 10.1145/1141911.1141987; MERL TR2006-071 p. 11), Figure 15 ellipse centres (means over 149 subjects), read from the figure's vector geometry by a research agent; the order agrees with the text of section 6 (highest rho_s nose, eyebrows, eyelids, lips, forehead; smallest m nose)", "tier": "measured (digitised from a figure)"},
+  "sites": {
+   "1": {"name": "scalp", "relief_spacing_mm": 0.9, "relief_depth_um": 30, "roughness_m": 0.3, "tier": "illustrative", "source": "no measurement found; between face and forearm"},
+   "2": {"name": "eyebrow", "relief_spacing_mm": 0.365, "relief_depth_um": 24.5, "roughness_m": 0.27, "tier": "illustrative", "source": "as the cheek (face values); roughness of the forehead region (Weyrich 2006)"},
+   "3": {"name": "eyelid", "relief_spacing_mm": 0.3, "relief_depth_um": 15, "roughness_m": 0.263, "tier": "illustrative", "source": "finer than the cheek (thin skin), no measurement found; roughness measured (Weyrich 2006 eyelids)"},
+   "4": {"name": "face", "relief_spacing_mm": 0.365, "relief_depth_um": 24.5, "roughness_m": 0.259, "tier": "measured", "source": "Omotezako et al. 2025 Int J Cosmet Sci (doi 10.1111/ics.13064, PMC12319487): lower cheek replicas, 65 East Asian women 18-30 y, 'average height and width ... 24.5 um (SD = 8.5 um) and 259.5 um (SD = 59.6 um)'; spacing = 0.2595 / 0.711 (mean line-to-line distance of the drawn pattern per lattice spacing, tmp/lead/vor_stats.py), height 24.5 um taken as the relief height of the primary octave; roughness m = mean of forehead 0.270, nose 0.234, cheeks 0.272 (Weyrich 2006)"},
+   "5": {"name": "face_lower", "relief_spacing_mm": 0.365, "relief_depth_um": 24.5, "roughness_m": 0.289, "tier": "measured", "source": "Omotezako et al. 2025 Int J Cosmet Sci (doi 10.1111/ics.13064, PMC12319487): lower cheek replicas, 65 East Asian women 18-30 y, 'average height and width ... 24.5 um (SD = 8.5 um) and 259.5 um (SD = 59.6 um)'; spacing = 0.2595 / 0.711 (mean line-to-line distance of the drawn pattern per lattice spacing, tmp/lead/vor_stats.py), height 24.5 um taken as the relief height of the primary octave; roughness m of the chin 0.289 (Weyrich 2006)"},
+   "6": {"name": "lip", "relief_spacing_mm": 0, "relief_depth_um": 0, "roughness_m": 0.285, "tier": "measured", "source": "vermilion has no polygon network (its vertical folds are not drawn yet); roughness m of the lips 0.285 (Weyrich 2006)"},
+   "7": {"name": "ear", "relief_spacing_mm": 0.4, "relief_depth_um": 20, "roughness_m": 0.28, "tier": "illustrative", "source": "no measurement found; as the face"},
+   "8": {"name": "neck", "relief_spacing_mm": 0.8, "relief_depth_um": 30, "roughness_m": 0.3, "tier": "illustrative", "source": "no measurement found; between face and forearm"},
+   "9": {"name": "trunk_anterior", "relief_spacing_mm": 1.31, "relief_depth_um": 40, "roughness_m": 0.3, "tier": "illustrative", "source": "as the volar forearm (no measurement for this site): Trojahn et al. 2015 Skin Res Technol (doi 10.1111/srt.12158): volar forearm, younger adults (32.9 y, n 12) 1.0 (SD 0.7) closed polygons per mm2; spacing = sqrt(1.73 / 1.0) (1.73 polygons per lattice spacing^2 of the drawn pattern); its secondary lines (a third of the spacing, 0.42 mm) match the 24 lines/cm of Corcuff et al. 1991 J Gerontol (doi 10.1093/geronj/46.6.m223). Depth: primary lines 30-100 um deep (EEMCO, quoted by Gougeon et al. 2023 Skin Res Technol, PMC9838641); 40 um taken for adults"},
+   "10": {"name": "trunk_posterior", "relief_spacing_mm": 1.31, "relief_depth_um": 40, "roughness_m": 0.3, "tier": "illustrative", "source": "as the volar forearm (no measurement for this site): Trojahn et al. 2015 Skin Res Technol (doi 10.1111/srt.12158): volar forearm, younger adults (32.9 y, n 12) 1.0 (SD 0.7) closed polygons per mm2; spacing = sqrt(1.73 / 1.0) (1.73 polygons per lattice spacing^2 of the drawn pattern); its secondary lines (a third of the spacing, 0.42 mm) match the 24 lines/cm of Corcuff et al. 1991 J Gerontol (doi 10.1093/geronj/46.6.m223). Depth: primary lines 30-100 um deep (EEMCO, quoted by Gougeon et al. 2023 Skin Res Technol, PMC9838641); 40 um taken for adults"},
+   "11": {"name": "axilla", "relief_spacing_mm": 1.31, "relief_depth_um": 40, "roughness_m": 0.3, "tier": "illustrative", "source": "as the volar forearm (no measurement for this site): Trojahn et al. 2015 Skin Res Technol (doi 10.1111/srt.12158): volar forearm, younger adults (32.9 y, n 12) 1.0 (SD 0.7) closed polygons per mm2; spacing = sqrt(1.73 / 1.0) (1.73 polygons per lattice spacing^2 of the drawn pattern); its secondary lines (a third of the spacing, 0.42 mm) match the 24 lines/cm of Corcuff et al. 1991 J Gerontol (doi 10.1093/geronj/46.6.m223). Depth: primary lines 30-100 um deep (EEMCO, quoted by Gougeon et al. 2023 Skin Res Technol, PMC9838641); 40 um taken for adults"},
+   "12": {"name": "upper_arm", "relief_spacing_mm": 1.31, "relief_depth_um": 40, "roughness_m": 0.3, "tier": "illustrative", "source": "as the volar forearm (no measurement for this site): Trojahn et al. 2015 Skin Res Technol (doi 10.1111/srt.12158): volar forearm, younger adults (32.9 y, n 12) 1.0 (SD 0.7) closed polygons per mm2; spacing = sqrt(1.73 / 1.0) (1.73 polygons per lattice spacing^2 of the drawn pattern); its secondary lines (a third of the spacing, 0.42 mm) match the 24 lines/cm of Corcuff et al. 1991 J Gerontol (doi 10.1093/geronj/46.6.m223). Depth: primary lines 30-100 um deep (EEMCO, quoted by Gougeon et al. 2023 Skin Res Technol, PMC9838641); 40 um taken for adults"},
+   "13": {"name": "forearm", "relief_spacing_mm": 1.31, "relief_depth_um": 40, "roughness_m": 0.3, "tier": "statistical", "source": "Trojahn et al. 2015 Skin Res Technol (doi 10.1111/srt.12158): volar forearm, younger adults (32.9 y, n 12) 1.0 (SD 0.7) closed polygons per mm2; spacing = sqrt(1.73 / 1.0) (1.73 polygons per lattice spacing^2 of the drawn pattern); its secondary lines (a third of the spacing, 0.42 mm) match the 24 lines/cm of Corcuff et al. 1991 J Gerontol (doi 10.1093/geronj/46.6.m223). Depth: primary lines 30-100 um deep (EEMCO, quoted by Gougeon et al. 2023 Skin Res Technol, PMC9838641); 40 um taken for adults"},
+   "14": {"name": "hand_dorsum", "relief_spacing_mm": 1.6, "relief_depth_um": 60, "roughness_m": 0.3, "tier": "illustrative", "source": "coarser than the forearm (rhomboid pattern), no measurement found"},
+   "15": {"name": "palm", "relief_spacing_mm": 0, "relief_depth_um": 0, "roughness_m": 0.3, "tier": "illustrative", "source": "palm and sole carry friction ridges (breadth 0.45-0.52 mm, Kralik & Novotny 2003 via Davin et al. 2026), not drawn yet"},
+   "16": {"name": "thigh", "relief_spacing_mm": 1.31, "relief_depth_um": 40, "roughness_m": 0.3, "tier": "illustrative", "source": "as the volar forearm (no measurement for this site): Trojahn et al. 2015 Skin Res Technol (doi 10.1111/srt.12158): volar forearm, younger adults (32.9 y, n 12) 1.0 (SD 0.7) closed polygons per mm2; spacing = sqrt(1.73 / 1.0) (1.73 polygons per lattice spacing^2 of the drawn pattern); its secondary lines (a third of the spacing, 0.42 mm) match the 24 lines/cm of Corcuff et al. 1991 J Gerontol (doi 10.1093/geronj/46.6.m223). Depth: primary lines 30-100 um deep (EEMCO, quoted by Gougeon et al. 2023 Skin Res Technol, PMC9838641); 40 um taken for adults"},
+   "17": {"name": "lower_leg", "relief_spacing_mm": 1.31, "relief_depth_um": 40, "roughness_m": 0.3, "tier": "illustrative", "source": "as the volar forearm (no measurement for this site): Trojahn et al. 2015 Skin Res Technol (doi 10.1111/srt.12158): volar forearm, younger adults (32.9 y, n 12) 1.0 (SD 0.7) closed polygons per mm2; spacing = sqrt(1.73 / 1.0) (1.73 polygons per lattice spacing^2 of the drawn pattern); its secondary lines (a third of the spacing, 0.42 mm) match the 24 lines/cm of Corcuff et al. 1991 J Gerontol (doi 10.1093/geronj/46.6.m223). Depth: primary lines 30-100 um deep (EEMCO, quoted by Gougeon et al. 2023 Skin Res Technol, PMC9838641); 40 um taken for adults"},
+   "18": {"name": "foot_dorsum", "relief_spacing_mm": 1.31, "relief_depth_um": 40, "roughness_m": 0.3, "tier": "illustrative", "source": "as the volar forearm (no measurement for this site): Trojahn et al. 2015 Skin Res Technol (doi 10.1111/srt.12158): volar forearm, younger adults (32.9 y, n 12) 1.0 (SD 0.7) closed polygons per mm2; spacing = sqrt(1.73 / 1.0) (1.73 polygons per lattice spacing^2 of the drawn pattern); its secondary lines (a third of the spacing, 0.42 mm) match the 24 lines/cm of Corcuff et al. 1991 J Gerontol (doi 10.1093/geronj/46.6.m223). Depth: primary lines 30-100 um deep (EEMCO, quoted by Gougeon et al. 2023 Skin Res Technol, PMC9838641); 40 um taken for adults"},
+   "19": {"name": "sole", "relief_spacing_mm": 0, "relief_depth_um": 0, "roughness_m": 0.3, "tier": "illustrative", "source": "as the palm"},
+   "20": {"name": "anogenital", "relief_spacing_mm": 1.31, "relief_depth_um": 40, "roughness_m": 0.3, "tier": "illustrative", "source": "as the volar forearm (no measurement for this site): Trojahn et al. 2015 Skin Res Technol (doi 10.1111/srt.12158): volar forearm, younger adults (32.9 y, n 12) 1.0 (SD 0.7) closed polygons per mm2; spacing = sqrt(1.73 / 1.0) (1.73 polygons per lattice spacing^2 of the drawn pattern); its secondary lines (a third of the spacing, 0.42 mm) match the 24 lines/cm of Corcuff et al. 1991 J Gerontol (doi 10.1093/geronj/46.6.m223). Depth: primary lines 30-100 um deep (EEMCO, quoted by Gougeon et al. 2023 Skin Res Technol, PMC9838641); 40 um taken for adults"}
+  },
+  "face_zones": {
+   "note": "Colour of the face by region: CIELAB offsets (dL, da, db) applied to the site colour inside a smooth sphere (weight (1 - (d/r)^2)^2) around a point made from the subject's face landmarks (packages/<subject>/integumentary/skin/face_landmarks.json: weighted mean of the named landmarks (each landmark = mean of its points) + offset_m, body frame, m). mirror = also the right side (_l -> _r, x offset negated). Offsets are relative to the forehead (the site colour). Magnitudes from contact colorimetry where available; photo-based values (VISIA) include shading the renderer draws itself, so they are reduced. Light-skinned young adults.",
+   "zones": [
+    {"name": "nose", "at": [["nose_tip", 1.0]], "offset_m": [0.0, 0.004, -0.006], "radius_mm": 13, "d_lab": [0.0, 1.7, 0.0], "mirror": false, "tier": "statistical", "source": "Ang et al. 2021 Diagnostics (doi 10.3390/diagnostics11030540, PMC8002751) Table 2, 502 normotensive Korean women 43.9 y, calibrated camera CIELAB: forehead a* 9.94, nose a* 11.68, cheek a* 12.59; nose - forehead = +1.7"},
+    {"name": "alar_crease_l", "at": [["nostril_l", 1.0]], "offset_m": [0.01, 0.002, -0.004], "radius_mm": 7, "d_lab": [0.0, 3.0, 0.0], "mirror": true, "tier": "illustrative", "source": "Kim et al. 2023 Skin Res Technol (doi 10.1111/srt.13344, PMC10240184) Table 1, Korean adults in their 20s, VECTRA RBX red-image erythema score 1-5: perinasal 3.30, nasal 2.80, cheek 2.57, buccal 2.49, frontal 2.09, orbital 1.61, mental 1.56, perioral 1.07 (the most erythematous unit). The score is ordinal; the a* offset is set above the nose and cheek in that order (illustrative)"},
+    {"name": "malar_l", "at": [["eye_l_outer_corner", 0.7], ["mouth_corner_l", 0.3]], "offset_m": [0.006, 0.0, 0.0], "radius_mm": 20, "d_lab": [0.0, 2.0, 0.0], "mirror": true, "tier": "statistical", "source": "cheek - forehead a*: +2.65 in Ang et al. 2021 (PMC8002751, 502 Korean women, camera CIELAB) and +0.2 in Xiao et al. 2017 Skin Res Technol (doi 10.1111/srt.12295, 187 UK Caucasians, Minolta CM-2600d: forehead a* 11.6, cheek 11.8); Kim et al. 2023 ranks the cheek (2.57) above the forehead (2.09). +2.0 taken"},
+    {"name": "infraorbital_l", "at": [["eye_l_lower_lid_margin", 1.0]], "offset_m": [0.0, -0.008, -0.002], "radius_mm": 10, "d_lab": [-5.0, -1.5, -2.5], "mirror": true, "tier": "illustrative", "source": "Mac-Mary et al. 2019 Clin Cosmet Investig Dermatol (doi 10.2147/CCID.S217956, PMC6927230), 12 Caucasian women without dark circles, 32.7 y, Table 3 VISIA: cheek control L* 67.1 a* 15.7 b* 20.8; mid infraorbital (Z2) L* 58.4 a* 12.4 b* 18.3 (dL -8.7, da -3.3, db -2.5). At Z2 the photo reads 3.2 L* darker than contact chromametry (Table 2: 61.8 vs VISIA 58.6), shading the renderer draws itself, so dL -5; da halved for the same reason"},
+    {"name": "chin", "at": [["chin", 1.0]], "offset_m": [0.0, 0.0, -0.004], "radius_mm": 16, "d_lab": [-4.0, 1.0, 0.0], "mirror": false, "tier": "statistical", "source": "Pan et al. 2020 Clin Cosmet Investig Dermatol (doi 10.2147/CCID.S286402, PMC7732761) Table 2, 178 Chinese women 20-64 y, contact colorimeter CL400: forehead L* 63.64 a* 9.86, chin L* 59.68 a* 10.83 (dL -4.0, da +1.0)"}
+   ]
+  }
+ }
+}

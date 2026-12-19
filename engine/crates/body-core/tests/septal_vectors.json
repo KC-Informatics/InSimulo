@@ -1,0 +1,92 @@
+[
+ {
+  "sid": "posterior_basal_bronchopulmonary_segment_r",
+  "tile": [
+   0,
+   0,
+   0
+  ],
+  "n": 446,
+  "sha256": "3f7f033b9c4e169ad8c0cdb52f6ee131d9c6ee535636d8a29c1160a5502e35da"
+ },
+ {
+  "sid": "posterior_basal_bronchopulmonary_segment_r",
+  "tile": [
+   1,
+   0,
+   0
+  ],
+  "n": 312,
+  "sha256": "5192e3009b348880506e0fe81d8ea0aff1441013d88a2a2d604c48a6eba468e3"
+ },
+ {
+  "sid": "posterior_basal_bronchopulmonary_segment_r",
+  "tile": [
+   0,
+   0,
+   1
+  ],
+  "n": 659,
+  "sha256": "660c4b4a49bd4baf1fa169f03210f0be720ad0690f0e82ea31651e6b2be7b28a"
+ },
+ {
+  "sid": "posterior_basal_bronchopulmonary_segment_r",
+  "tile": [
+   -1,
+   -1,
+   -1
+  ],
+  "n": 485,
+  "sha256": "84f668f94902d0fae3135b905c11a867baea654f0a906e5106ef8cea59c2b5b0"
+ },
+ {
+  "sid": "apical_bronchopulmonary_segment_l",
+  "tile": [
+   0,
+   0,
+   0
+  ],
+  "n": 658,
+  "sha256": "f8fa01874f2dc3fb818bb3d1cc2356296047ee73bf66a3c3f31f02e3dcd15952"
+ },
+ {
+  "sid": "apical_bronchopulmonary_segment_l",
+  "tile": [
+   1,
+   0,
+   0
+  ],
+  "n": 755,
+  "sha256": "b2081bba5b59f40415b6a559e9d650e64be4176e41d8e65d47cf8a781fe250d8"
+ },
+ {
+  "sid": "apical_bronchopulmonary_segment_l",
+  "tile": [
+   0,
+   0,
+   1
+  ],
+  "n": 597,
+  "sha256": "ccabab45395cbfa6c0f4416737d9bfda7ddd4c15eac9222f3b839af38393c481"
+ },
+ {
+  "sid": "apical_bronchopulmonary_segment_l",
+  "tile": [
+   -1,
+   -1,
+   -1
+  ],
+  "n": 420,
+  "sha256": "923fe6fceb7f7c9b1291416f6941ecac05b2ed2738dfb2eeed4bf33ed0075289"
+ },
+ {
+  "sid": "apical_bronchopulmonary_segment_r",
+  "tile": [
+   -607,
+   8423,
+   -502
+  ],
+  "n": 416,
+  "sha256": "20585ce2039b8a1d1ec4f693ecdcb0b498c1baa8f0f6d4e840d2e57147dc9443"
+ }
+]

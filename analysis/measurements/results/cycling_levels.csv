@@ -1,0 +1,13 @@
+window,metric,unit,observed,predicted,error,source_key
+A0,cardiac_output,L/min,5.9,4.97519999999553,-0.9248000000044705,taboni/subjects/*/active/0/cardiac_output
+A0,heart_rate,beats/min,78,66.6,-11.400000000000006,taboni/subjects/*/active/0/heart_rate
+A0,stroke_volume,mL/beat,75,74.79999999993882,-0.20000000006118057,taboni/subjects/*/active/0/stroke_volume
+A1,cardiac_output,L/min,9.7,8.770586889908081,-0.9294131100919181,taboni/subjects/*/active/1/cardiac_output
+A1,heart_rate,beats/min,96,95.95581412993455,-0.04418587006544783,taboni/subjects/*/active/1/heart_rate
+A1,stroke_volume,mL/beat,102,91.54270140347595,-10.457298596524055,taboni/subjects/*/active/1/stroke_volume
+B1,cardiac_output,L/min,9,8.770586889908081,-0.22941311009191878,taboni/subjects/*/active/2/cardiac_output
+B1,heart_rate,beats/min,96,95.95581412993455,-0.04418587006544783,taboni/subjects/*/active/2/heart_rate
+B1,stroke_volume,mL/beat,94,91.54270140347595,-2.457298596524055,taboni/subjects/*/active/2/stroke_volume
+B2,cardiac_output,L/min,11.6,11.316877451775706,-0.28312254822429317,taboni/subjects/*/active/3/cardiac_output
+B2,heart_rate,beats/min,122,112.7819824728377,-9.218017527162303,taboni/subjects/*/active/3/heart_rate
+B2,stroke_volume,mL/beat,97,100.5059607268772,3.5059607268772055,taboni/subjects/*/active/3/stroke_volume

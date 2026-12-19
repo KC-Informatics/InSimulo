@@ -1,0 +1,39 @@
+{
+ "contract": "0.3",
+ "id": "demo.primitives",
+ "version": 1,
+ "level": 3,
+ "mode": "tile",
+ "label": "Demo primitives (test only)",
+ "tile_edge_m": 0.001,
+ "applies_to": {
+  "ontology": [
+   "UBERON:0002084"
+  ],
+  "structure_ids": [
+   "ventricle_l"
+  ]
+ },
+ "band": {
+  "w_show_m": 1e-05,
+  "w_hide_m": 0.012
+ },
+ "needs": {
+  "fields": [
+   "wall_depth"
+  ],
+  "tissue": false
+ },
+ "budget": {
+  "max_instances": 2500,
+  "max_bytes": 400000,
+  "max_generate_ms": 4
+ },
+ "templates": {
+  "cube": {
+   "file": "templates/cube.glb",
+   "tier": "illustrative"
+  }
+ },
+ "note": "test-only generator of the viewer runtime: random cubes, spheres, tubes and sheets inside the left ventricle; not a body model"
+}

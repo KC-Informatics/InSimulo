@@ -1,0 +1,33 @@
+{
+  "lung": {
+    "parent": "tissue.lung.l4",
+    "layers_nm": [
+      150,
+      100,
+      150
+    ],
+    "labels": [
+      "Type I pneumocyte",
+      "Fused basement membrane",
+      "Capillary endothelium"
+    ],
+    "sources": [
+      "NBK557542",
+      "PMID 39437759"
+    ]
+  },
+  "cortex": {
+    "parent": "tissue.cortex.l4",
+    "cleft_nm": 20,
+    "vesicle_nm": 40,
+    "labels": [
+      "Glutamate",
+      "AMPA",
+      "NMDA"
+    ],
+    "sources": [
+      "PMC3184958",
+      "PMC4947055"
+    ]
+  }
+}

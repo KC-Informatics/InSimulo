@@ -1,0 +1,33 @@
+{
+ "contract": "0.3.2",
+ "id": "kidney.l3.nephrons_and_vessels",
+ "version": 1,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "label": "Kidney tissue: nephrons and tubules",
+ "applies_to": {
+  "ontology": ["UBERON:0002015"],
+  "structure_ids": ["kidney_capsule_l", "kidney_capsule_r"]
+ },
+ "band": {"w_show_m": 0.00012, "w_hide_m": 0.012},
+ "interior": {"fill_rgb": [0.28, 0.13, 0.14], "fog_frac": 0.75, "note": "pale pinkish cortical/medullary interstitium (linear RGB), slightly darker than tubules"},
+ "lattices": [
+  {"id": 0, "spacing_m": 0.002, "margin_cells": 0, "note": "tile grid"},
+  {"id": 1, "spacing_m": 0.0004989, "margin_cells": 0, "seed_generator_id": "kidney.l4.glomerulus_and_tubule_wall", "note": "SHARED nephron-cell lattice of L4: corpuscles and convoluted tubules (kidney_tissue.py)"},
+  {"id": 2, "spacing_m": 0.0001, "margin_cells": 0, "seed_generator_id": "kidney.l4.glomerulus_and_tubule_wall", "note": "SHARED medulla lattice of L4: packed straight medullary tubules and vasa recta bundles"}
+ ],
+ "needs": {"fields": ["signed_distance", "cortico_medullary_depth"], "tissue": true},
+ "budget": {"max_instances": 10000, "max_bytes": 800000, "max_generate_ms": 15,
+  "note": "max_instances raised from 3000 to 10000 so a 2 mm medulla tile packed to 0.75-0.85 volume fraction with real-diameter tubules (18-50 um) and vasa recta (14-18 um) fits without thinning (~8000 two-point tubes = ~450 KB, well inside max_bytes = 800000); max_generate_ms is the target of the Rust/WASM port",
+  "reference_generate_ms": 6000},
+ "parameters": {
+  "draw_dct": {"value": 1, "unit": "1", "record": "data/routes/kidney/records.json#l3.nephron.segment_lengths_and_luminal_diameters", "note": "draw the distal convoluted tubule (last 2 mm of the walk) as its own tube"}
+ },
+ "structural": {},
+ "templates": {
+  "renal_corpuscle": {"file": "templates/renal_corpuscle.glb", "tier": "illustrative"}
+ },
+ "children": ["kidney.l4.glomerulus_and_tubule_wall"],
+ "source_ids": ["PMID:12864872", "PMID:25568174", "PMID:30802242", "PMC6405173", "ICRP89", "PMC13794308", "PMC5932303"]
+}

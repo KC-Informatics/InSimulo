@@ -1,0 +1,142 @@
+[
+ {
+  "subject": "female_ref",
+  "sid": "aqueous_humor_l",
+  "group": "aqueous_humor",
+  "depth_um": 0,
+  "kind": null
+ },
+ {
+  "subject": "female_ref",
+  "sid": "aqueous_humor_r",
+  "group": "aqueous_humor",
+  "depth_um": 0,
+  "kind": null
+ },
+ {
+  "subject": "female_ref",
+  "sid": "vitreous_humor_l",
+  "group": "eye_humor",
+  "depth_um": null,
+  "kind": "vitreous_collagen"
+ },
+ {
+  "subject": "female_ref",
+  "sid": "vitreous_humor_r",
+  "group": "eye_humor",
+  "depth_um": null,
+  "kind": "vitreous_collagen"
+ },
+ {
+  "subject": "female_ref",
+  "sid": "schlemms_canal_l",
+  "group": "schlemms_canal",
+  "depth_um": 20,
+  "kind": "schlemms_canal_endothelial_cell"
+ },
+ {
+  "subject": "female_ref",
+  "sid": "schlemms_canal_r",
+  "group": "schlemms_canal",
+  "depth_um": 20,
+  "kind": "schlemms_canal_endothelial_cell"
+ },
+ {
+  "subject": "female_ref",
+  "sid": "afferent_lymphatic_vessel",
+  "group": "afferent_lymphatic",
+  "depth_um": 60,
+  "kind": "lymphatic_endothelial_cell"
+ },
+ {
+  "subject": "female_ref",
+  "sid": "sphincter_of_heptopancreatic_ampulla",
+  "group": "ampullary_sphincter",
+  "depth_um": 300,
+  "kind": "cholangiocyte"
+ },
+ {
+  "subject": "female_ref",
+  "sid": "urethra",
+  "group": "urethra",
+  "depth_um": 900,
+  "kind": "umbrella_cell"
+ },
+ {
+  "subject": "male_ref",
+  "sid": "aqueous_humor_l",
+  "group": "aqueous_humor",
+  "depth_um": 0,
+  "kind": null
+ },
+ {
+  "subject": "male_ref",
+  "sid": "aqueous_humor_r",
+  "group": "aqueous_humor",
+  "depth_um": 0,
+  "kind": null
+ },
+ {
+  "subject": "male_ref",
+  "sid": "vitreous_humor_l",
+  "group": "eye_humor",
+  "depth_um": null,
+  "kind": "vitreous_collagen"
+ },
+ {
+  "subject": "male_ref",
+  "sid": "vitreous_humor_r",
+  "group": "eye_humor",
+  "depth_um": null,
+  "kind": "vitreous_collagen"
+ },
+ {
+  "subject": "male_ref",
+  "sid": "schlemms_canal_l",
+  "group": "schlemms_canal",
+  "depth_um": 20,
+  "kind": "schlemms_canal_endothelial_cell"
+ },
+ {
+  "subject": "male_ref",
+  "sid": "schlemms_canal_r",
+  "group": "schlemms_canal",
+  "depth_um": 20,
+  "kind": "schlemms_canal_endothelial_cell"
+ },
+ {
+  "subject": "male_ref",
+  "sid": "yao_afferent_lymphatic_vessel",
+  "group": "afferent_lymphatic",
+  "depth_um": 60,
+  "kind": "lymphatic_endothelial_cell"
+ },
+ {
+  "subject": "male_ref",
+  "sid": "sphincter_of_hepatopancreatic_ampulla",
+  "group": "ampullary_sphincter",
+  "depth_um": 300,
+  "kind": "cholangiocyte"
+ },
+ {
+  "subject": "male_ref",
+  "sid": "prostatic_urethra",
+  "group": "urethra",
+  "depth_um": 900,
+  "kind": "umbrella_cell"
+ },
+ {
+  "subject": "male_ref",
+  "sid": "membranous_urethra",
+  "group": "urethra_columnar",
+  "depth_um": 900,
+  "kind": "urethral_columnar_cell"
+ },
+ {
+  "subject": "male_ref",
+  "sid": "spongy_urethra",
+  "group": "urethra_columnar",
+  "depth_um": 900,
+  "kind": "urethral_columnar_cell"
+ }
+]

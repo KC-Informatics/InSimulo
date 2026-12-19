@@ -1,0 +1,562 @@
+[
+  {
+    "subject": "female_ref",
+    "sid": "common_bile_duct",
+    "group": "biliary",
+    "depth_um": 350,
+    "fluid": "bile",
+    "kind": "cholangiocyte"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "common_hepatic_duct",
+    "group": "biliary",
+    "depth_um": 350,
+    "fluid": "bile",
+    "kind": "cholangiocyte"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "cystic_duct",
+    "group": "biliary",
+    "depth_um": 350,
+    "fluid": "bile",
+    "kind": "cholangiocyte"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "gallbladder",
+    "group": "gallbladder",
+    "depth_um": 1500,
+    "fluid": "bile",
+    "kind": "cholangiocyte"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "hepatic_duct_l",
+    "group": "biliary",
+    "depth_um": 350,
+    "fluid": "bile",
+    "kind": "cholangiocyte"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "hepatic_duct_r",
+    "group": "biliary",
+    "depth_um": 350,
+    "fluid": "bile",
+    "kind": "cholangiocyte"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "major_calyx_a_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "major_calyx_a_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "major_calyx_b_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "major_calyx_b_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "major_calyx_c_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "major_calyx_c_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "major_calyx_d_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "minor_calyx_a_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "minor_calyx_a_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "minor_calyx_b_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "minor_calyx_b_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "minor_calyx_c_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "minor_calyx_c_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "minor_calyx_d_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "minor_calyx_d_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "minor_calyx_e_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "minor_calyx_e_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "minor_calyx_f_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "minor_calyx_f_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "minor_calyx_g_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "minor_calyx_g_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "minor_calyx_h_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "minor_calyx_h_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "minor_calyx_i_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "minor_calyx_i_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "minor_calyx_j_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "minor_calyx_j_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "renal_pelvis_l",
+    "group": "renal_pelvis",
+    "depth_um": 450,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "renal_pelvis_r",
+    "group": "renal_pelvis",
+    "depth_um": 450,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "ureter_l",
+    "group": "ureter",
+    "depth_um": 900,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "female_ref",
+    "sid": "ureter_r",
+    "group": "ureter",
+    "depth_um": 900,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "common_bile_duct",
+    "group": "biliary",
+    "depth_um": 350,
+    "fluid": "bile",
+    "kind": "cholangiocyte"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "common_hepatic_duct",
+    "group": "biliary",
+    "depth_um": 350,
+    "fluid": "bile",
+    "kind": "cholangiocyte"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "cystic_duct",
+    "group": "biliary",
+    "depth_um": 350,
+    "fluid": "bile",
+    "kind": "cholangiocyte"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "gallbladder",
+    "group": "gallbladder",
+    "depth_um": 1500,
+    "fluid": "bile",
+    "kind": "cholangiocyte"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "hepatic_duct_l",
+    "group": "biliary",
+    "depth_um": 350,
+    "fluid": "bile",
+    "kind": "cholangiocyte"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "hepatic_duct_r",
+    "group": "biliary",
+    "depth_um": 350,
+    "fluid": "bile",
+    "kind": "cholangiocyte"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "major_calyx_a_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "major_calyx_a_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "major_calyx_b_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "major_calyx_b_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "major_calyx_c_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "minor_calyx_a_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "minor_calyx_a_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "minor_calyx_b_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "minor_calyx_b_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "minor_calyx_c_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "minor_calyx_c_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "minor_calyx_d_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "minor_calyx_d_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "minor_calyx_e_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "minor_calyx_e_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "minor_calyx_f_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "minor_calyx_f_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "minor_calyx_g_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "minor_calyx_g_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "minor_calyx_h_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "minor_calyx_h_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "minor_calyx_i_l",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "minor_calyx_i_r",
+    "group": "renal_calyx",
+    "depth_um": 180,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "renal_pelvis_l",
+    "group": "renal_pelvis",
+    "depth_um": 450,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "renal_pelvis_r",
+    "group": "renal_pelvis",
+    "depth_um": 450,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "ureter_l",
+    "group": "ureter",
+    "depth_um": 900,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  },
+  {
+    "subject": "male_ref",
+    "sid": "ureter_r",
+    "group": "ureter",
+    "depth_um": 900,
+    "fluid": "urine",
+    "kind": "umbrella_cell"
+  }
+]

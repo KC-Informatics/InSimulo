@@ -1,0 +1,236 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "description": "Mixed-evidence literature parameter table (human anatomical/cohort observations, reviews, association studies, and mouse mechanistic references, plus explicitly tagged assumed model kinetic constants) for 4-niche commensal microbiome (9 core guilds) and 12-gene bidirectional host-gene <-> microbiome physiological coupling across female_ref and male_ref.",
+    "provenance_rule": "Every parameter is tagged with role in {sourced, derived, assumed}, separating background mechanism, human observation, non-human/review/male-cohort extrapolation, and chosen model values. Every cited PMID was directly verified via NCBI PubMed XML efetch.",
+    "references": {
+      "ICRP_89": "ICRP Publication 89 (2002) Basic Anatomical and Physiological Data for Use in Radiological Protection (verified in data/reference/reference_values.json)",
+      "PMID_27541692": "Sender R, Fuchs S, Milo R (2016) Revised Estimates for the Number of Human and Bacteria Cells in the Body. PLoS Biol 14(8):e1002533",
+      "PMID_3678950": "Cummings JH et al. (1987) Short chain fatty acids in human large intestine, portal, hepatic and venous blood. Gut 28(10):1221-1227",
+      "PMID_23821742": "den Besten G et al. (2013) The role of short-chain fatty acids in the interplay between diet, gut microbiota, and host energy metabolism. J Lipid Res 54(9):2325-2340 [review]",
+      "PMID_6106826": "Roediger WE (1980) The colonic epithelium in ulcerative colitis: an energy-deficiency disease? Lancet 2(8197):712-715",
+      "PMID_25865369": "Kelly CJ et al. (2015) Crosstalk between Microbiota-Derived Short-Chain Fatty Acids and Intestinal Epithelial HIF Augments Tissue Barrier Function. Cell Host Microbe 17(5):662-671",
+      "PMID_18936492": "Sokol H et al. (2008) Faecalibacterium prausnitzii is an anti-inflammatory commensal bacterium identified by gut microbiota analysis of Crohn disease patients. Proc Natl Acad Sci USA 105(43):16731-16736",
+      "PMID_23671105": "Everard A et al. (2013) Cross-talk between Akkermansia muciniphila and intestinal epithelium controls diet-induced obesity. Proc Natl Acad Sci USA 110(22):9066-9071 [mouse experimental mechanism]",
+      "PMID_21625510": "Wacklin P et al. (2011) Secretor genotype (FUT2 gene) is strongly associated with the composition of Bifidobacteria in the human intestine. PLoS One 6(5):e20113",
+      "PMID_27173935": "Goodrich JK et al. (2016) Genetic Determinants of the Gut Microbiome in UK Twins. Cell Host Microbe 19(5):731-743",
+      "PMID_33462485": "Kurilshikov A et al. (2021) Large-scale association analyses identify host factors influencing human gut microbiome composition (MiBioGen). Nat Genet 53(2):156-165",
+      "PMID_23393266": "Winter SE et al. (2013) Host-derived nitrate boosts growth of E. coli in the inflamed gut. Science 339(6120):708-711 [mouse experimental mechanism]",
+      "PMID_20839241": "Frank DN et al. (2011) Disease phenotype and genotype are associated with shifts in intestinal-associated microbiota in inflammatory bowel diseases (NOD2/ATG16L1). Inflamm Bowel Dis 17(1):179-184 [human association study]",
+      "PMID_19855381": "Salzman NH et al. (2010) Enteric defensins are essential regulators of intestinal microbial ecology (DEFA5). Nat Immunol 11(1):76-83",
+      "PMID_16299351": "Ridlon JM, Kang DJ, Hylemon PB (2006) Bile salt biotransformations by human intestinal bacteria. J Lipid Res 47(2):241-259",
+      "PMID_23869020": "Haiser HJ et al. (2013) Predicting and manipulating cardiac drug inactivation by the human gut bacterium Eggerthella lenta. Science 341(6143):295-298",
+      "PMID_21051639": "Wallace BD et al. (2010) Alleviating cancer drug toxicity by inhibiting a bacterial enzyme (beta-glucuronidase). Science 330(6005):831-835",
+      "PMID_18250365": "Webb AJ et al. (2008) Acute blood pressure lowering, vasoprotective, and antiplatelet properties of dietary nitrate via bioconversion to nitrite. Hypertension 51(3):784-790",
+      "PMID_23183324": "Kapil V et al. (2013) Physiological role for nitrate-reducing oral bacteria in blood pressure control. Free Radic Biol Med 55:93-100",
+      "PMID_18489300": "Lambers H et al. (2006) Natural skin surface pH is on average below 5, which is beneficial for its resident flora. Int J Cosmet Sci 28(5):359-370",
+      "PMID_29332945": "Byrd AL, Belkaid Y, Segre JA (2018) The human skin microbiome. Nat Rev Microbiol 16(3):143-155",
+      "PMID_20534435": "Ravel J et al. (2011) Vaginal microbiome of reproductive-age women. Proc Natl Acad Sci USA 108 Suppl 1:4680-4687",
+      "PMID_30349083": "Palleja A et al. (2018) Recovery of gut microbiota of healthy adults following antibiotic exposure. Nat Microbiol 3(11):1255-1265 [12 healthy adult men; transfer to female_ref is an extrapolation]",
+      "PMID_30940523": "Pittayanon R et al. (2019) Gut Microbiota in Patients With Irritable Bowel Syndrome-A Systematic Review. Gastroenterology 157(1):97-108",
+      "PMID_32916129": "Mars RAT et al. (2020) Longitudinal Multi-omics Reveals Subset-Specific Mechanisms Underlying Irritable Bowel Syndrome. Cell 182(6):1460-1473.e17 [published erratum noted]",
+      "PMID_25918262": "Camilleri M (2015) Bile Acid diarrhea: prevalence, pathogenesis, and therapy. Gut Liver 9(3):332-339",
+      "PMID_19426836": "Walters JRF et al. (2009) A new mechanism for bile acid diarrhea: defective feedback inhibition of bile acid biosynthesis. Clin Gastroenterol Hepatol 7(11):1189-1194"
+    }
+  },
+  "subjects": {
+    "male_ref": {
+      "sex": "male",
+      "has_vaginal_niche": false,
+      "colon_contents_g": {"value": 225.0, "unit": "g", "role": "derived", "pmid": "ICRP_89", "note": "ICRP 89 right colon (150 g) + left colon (75 g) contents"},
+      "bsa_m2": {"value": 1.90, "unit": "m2", "role": "sourced", "pmid": "ICRP_89", "note": "ICRP 89 Table 2.26 adult male BSA"},
+      "salivary_glands_g": {"value": 85.0, "unit": "g", "role": "sourced", "pmid": "ICRP_89", "note": "ICRP 89 Table 2.8 salivary glands mass"},
+      "colon_bacteria_total": {"value": 3.8e13, "unit": "cells", "role": "sourced", "pmid": "PMID_27541692", "note": "Sender, Fuchs & Milo 2016 reference male total bacterial load (~3.8e13, >99% colonic)"},
+      "oral_bacteria_total": {"value": 2.0e10, "unit": "cells", "role": "sourced", "pmid": "PMID_27541692", "note": "Sender et al. 2016 dental plaque + saliva oral bacterial pool"},
+      "skin_bacteria_total": {"value": 1.0e11, "unit": "cells", "role": "sourced", "pmid": "PMID_27541692", "note": "Sender et al. 2016 skin bacterial pool (~1e11 across 1.90 m2)"},
+      "vaginal_bacteria_total": {"value": 0.0, "unit": "cells", "role": "sourced", "pmid": "PMID_20534435", "note": "Absent on male_ref (strictly 0.0)"}
+    },
+    "female_ref": {
+      "sex": "female",
+      "has_vaginal_niche": true,
+      "colon_contents_g": {"value": 240.0, "unit": "g", "role": "derived", "pmid": "ICRP_89", "note": "ICRP 89 right colon (160 g) + left colon (80 g) contents"},
+      "bsa_m2": {"value": 1.66, "unit": "m2", "role": "sourced", "pmid": "ICRP_89", "note": "ICRP 89 Table 2.26 adult female BSA"},
+      "salivary_glands_g": {"value": 70.0, "unit": "g", "role": "sourced", "pmid": "ICRP_89", "note": "ICRP 89 Table 2.8 salivary glands mass"},
+      "colon_bacteria_total": {"value": 4.0533333333333336e13, "unit": "cells", "role": "derived", "pmid": "PMID_27541692", "note": "Scaled by ICRP 89 colon content mass ratio (240 / 225) x 3.8e13"},
+      "oral_bacteria_total": {"value": 1.6470588235294118e10, "unit": "cells", "role": "derived", "pmid": "PMID_27541692", "note": "Scaled by ICRP 89 salivary gland ratio (70 / 85) x 2.0e10"},
+      "skin_bacteria_total": {"value": 8.736842105263158e10, "unit": "cells", "role": "derived", "pmid": "PMID_27541692", "note": "Scaled by ICRP 89 BSA ratio (1.66 / 1.90) x 1.0e11"},
+      "vaginal_bacteria_total": {"value": 1.0e10, "unit": "cells", "role": "derived", "pmid": "PMID_20534435", "note": "Healthy reproductive-age Lactobacillus-dominated vaginal niche (~1e10 cells)"}
+    }
+  },
+  "genes": [
+    {"id": "FUT2", "name": "Fucosyltransferase 2 (Secretor)", "organ": "colon", "pmid": "PMID_21625510", "role": "sourced", "effect": "Alpha(1,2)-fucosylated mucin glycans supporting Bifidobacterium & Bacteroides"},
+    {"id": "LCT", "name": "Lactase", "organ": "small_intestine", "pmid": "PMID_33462485", "role": "sourced", "effect": "Lactase non-persistence increases colonic lactose, expanding Bifidobacterium (PMID_27173935)"},
+    {"id": "MUC2", "name": "Mucin 2", "organ": "colon", "pmid": "PMID_23671105", "role": "sourced", "effect": "Secreted colonic mucus barrier supporting Akkermansia & blocking LPS translocation (mouse mechanistic background; coupling strengths are model choices)"},
+    {"id": "NOD2", "name": "Nucleotide-binding oligomerization domain 2", "organ": "colon", "pmid": "PMID_20839241", "role": "sourced", "effect": "Intracellular muramyl dipeptide sensor associated with restraining Enterobacteriaceae bloom (human genotype-microbiota association; coupling strengths are model choices)"},
+    {"id": "ATG16L1", "name": "Autophagy related 16 like 1", "organ": "colon", "pmid": "PMID_20839241", "role": "sourced", "effect": "Paneth cell antimicrobial autophagy associated with restraining facultative anaerobes (human genotype-microbiota association; coupling strengths are model choices)"},
+    {"id": "DEFA5", "name": "Alpha-defensin 5", "organ": "colon", "pmid": "PMID_19855381", "role": "sourced", "effect": "Paneth cell antimicrobial peptide shaping mucosal ecology"},
+    {"id": "TLR4", "name": "Toll-like receptor 4", "organ": "colon", "pmid": "PMID_23393266", "role": "sourced", "effect": "Endotoxin (LPS) innate immune sensor driving mucosal IL-6/TNF-alpha (mouse mechanistic background; coupling strengths are model choices)"},
+    {"id": "NOS2", "name": "Inducible nitric oxide synthase (iNOS)", "organ": "colon", "pmid": "PMID_23393266", "role": "sourced", "effect": "Inflammatory nitrate generation fueling Enterobacteriaceae nitrate respiration (mouse mechanistic background; coupling strengths are model choices)"},
+    {"id": "SLC16A1", "name": "Monocarboxylate transporter 1 (MCT1)", "organ": "colon", "pmid": "PMID_25865369", "role": "sourced", "effect": "Apical colonocyte butyrate uptake driving beta-oxidation & physiological hypoxia"},
+    {"id": "NR1H4", "name": "Farnesoid X receptor (FXR)", "organ": "liver_ileum", "pmid": "PMID_16299351", "role": "sourced", "effect": "Bile acid nuclear receptor regulating FGF19 and hepatic CYP7A1 repression"},
+    {"id": "CYP3A4", "name": "Cytochrome P450 3A4", "organ": "liver_gut", "pmid": "PMID_23869020", "role": "derived", "effect": "First-pass drug oxidation suppressed by mucosal cytokine elevation"},
+    {"id": "UGT1A1", "name": "UDP-glucuronosyltransferase 1A1", "organ": "liver", "pmid": "PMID_21051639", "role": "sourced", "effect": "Hepatic glucuronidation supplying biliary glucuronides for bacterial gus recycling"}
+  ],
+  "guilds": [
+    {
+      "id": "bacteroides",
+      "label": "Bacteroides spp.",
+      "niche": "colon",
+      "baseline_share": {"value": 0.38, "unit": "fraction", "role": "derived", "pmid": "PMID_27541692"},
+      "growth_rate_per_day": {"value": 0.26, "unit": "1/day", "role": "assumed", "pmid": "PMID_30349083"},
+      "abx_kill_per_day": {"value": 0.85, "unit": "1/day", "role": "assumed", "pmid": "PMID_30349083"},
+      "pmids": ["PMID_27541692", "PMID_3678950", "PMID_21051639", "PMID_21625510"]
+    },
+    {
+      "id": "butyrate_producers",
+      "label": "Faecalibacterium prausnitzii / Roseburia / Eubacterium",
+      "niche": "colon",
+      "baseline_share": {"value": 0.26, "unit": "fraction", "role": "derived", "pmid": "PMID_18936492"},
+      "growth_rate_per_day": {"value": 0.24, "unit": "1/day", "role": "assumed", "pmid": "PMID_30349083"},
+      "abx_kill_per_day": {"value": 0.92, "unit": "1/day", "role": "assumed", "pmid": "PMID_30349083"},
+      "pmids": ["PMID_18936492", "PMID_6106826", "PMID_25865369", "PMID_23821742"]
+    },
+    {
+      "id": "bile_clostridia",
+      "label": "Clostridium scindens (Cluster XIVa) & Eggerthella lenta",
+      "niche": "colon",
+      "baseline_share": {"value": 0.16, "unit": "fraction", "role": "derived", "pmid": "PMID_16299351"},
+      "growth_rate_per_day": {"value": 0.22, "unit": "1/day", "role": "assumed", "pmid": "PMID_30349083"},
+      "abx_kill_per_day": {"value": 0.88, "unit": "1/day", "role": "assumed", "pmid": "PMID_30349083"},
+      "pmids": ["PMID_16299351", "PMID_23869020"]
+    },
+    {
+      "id": "bifidobacterium",
+      "label": "Bifidobacterium spp.",
+      "niche": "colon",
+      "baseline_share": {"value": 0.11, "unit": "fraction", "role": "derived", "pmid": "PMID_21625510"},
+      "growth_rate_per_day": {"value": 0.25, "unit": "1/day", "role": "assumed", "pmid": "PMID_30349083"},
+      "abx_kill_per_day": {"value": 0.88, "unit": "1/day", "role": "assumed", "pmid": "PMID_30349083"},
+      "pmids": ["PMID_21625510", "PMID_27173935", "PMID_33462485"]
+    },
+    {
+      "id": "akkermansia",
+      "label": "Akkermansia muciniphila",
+      "niche": "colon",
+      "baseline_share": {"value": 0.06, "unit": "fraction", "role": "derived", "pmid": "PMID_23671105"},
+      "growth_rate_per_day": {"value": 0.21, "unit": "1/day", "role": "assumed", "pmid": "PMID_30349083"},
+      "abx_kill_per_day": {"value": 0.85, "unit": "1/day", "role": "assumed", "pmid": "PMID_30349083"},
+      "pmids": ["PMID_23671105"]
+    },
+    {
+      "id": "enterobacteriaceae",
+      "label": "Enterobacteriaceae (Escherichia sentinel)",
+      "niche": "colon",
+      "baseline_share": {"value": 0.03, "unit": "fraction", "role": "derived", "pmid": "PMID_23393266"},
+      "growth_rate_per_day": {"value": 0.55, "unit": "1/day", "role": "assumed", "pmid": "PMID_30349083"},
+      "abx_kill_per_day": {"value": 0.18, "unit": "1/day", "role": "assumed", "pmid": "PMID_30349083"},
+      "pmids": ["PMID_23393266", "PMID_20839241", "PMID_19855381", "PMID_30349083"]
+    },
+    {
+      "id": "oral_nitrate_reducers",
+      "label": "Oral nitrate reducers (Veillonella / Rothia / Streptococcus)",
+      "niche": "oral",
+      "baseline_share": {"value": 1.0, "unit": "fraction", "role": "derived", "pmid": "PMID_23183324"},
+      "growth_rate_per_day": {"value": 0.25, "unit": "1/day", "role": "assumed", "pmid": "PMID_23183324"},
+      "abx_kill_per_day": {"value": 0.35, "unit": "1/day", "role": "assumed", "pmid": "PMID_30349083"},
+      "pmids": ["PMID_18250365", "PMID_23183324"]
+    },
+    {
+      "id": "skin_commensals",
+      "label": "Skin commensals (Staphylococcus epidermidis / Cutibacterium acnes)",
+      "niche": "skin",
+      "baseline_share": {"value": 1.0, "unit": "fraction", "role": "derived", "pmid": "PMID_29332945"},
+      "growth_rate_per_day": {"value": 0.22, "unit": "1/day", "role": "assumed", "pmid": "PMID_29332945"},
+      "abx_kill_per_day": {"value": 0.30, "unit": "1/day", "role": "assumed", "pmid": "PMID_30349083"},
+      "pmids": ["PMID_18489300", "PMID_29332945"]
+    },
+    {
+      "id": "vaginal_lactobacillus",
+      "label": "Vaginal Lactobacillus (L. crispatus / L. iners)",
+      "niche": "vaginal",
+      "baseline_share": {"value": 1.0, "unit": "fraction", "role": "derived", "pmid": "PMID_20534435"},
+      "growth_rate_per_day": {"value": 0.20, "unit": "1/day", "role": "assumed", "pmid": "PMID_20534435"},
+      "abx_kill_per_day": {"value": 0.45, "unit": "1/day", "role": "assumed", "pmid": "PMID_30349083"},
+      "pmids": ["PMID_20534435"]
+    }
+  ],
+  "physiology": {
+    "baseline_diet_fiber_g_day": {"value": 20.0, "unit": "g/day", "role": "sourced", "pmid": "PMID_23821742", "note": "Typical Western adult dietary fiber intake"},
+    "baseline_acetate_mmol_day_male": {"value": 240.0, "unit": "mmol/day", "role": "derived", "pmid": "PMID_3678950", "note": "60% of 400 mmol/day human colonic SCFA production (Cummings 1987; den Besten 2013)"},
+    "baseline_propionate_mmol_day_male": {"value": 80.0, "unit": "mmol/day", "role": "derived", "pmid": "PMID_3678950", "note": "20% of 400 mmol/day human colonic SCFA production"},
+    "baseline_butyrate_mmol_day_male": {"value": 80.0, "unit": "mmol/day", "role": "derived", "pmid": "PMID_3678950", "note": "20% of 400 mmol/day human colonic SCFA production"},
+    "baseline_colonocyte_butyrate_atp_pct": {"value": 65.0, "unit": "%", "role": "sourced", "pmid": "PMID_6106826", "note": "Roediger 1980: butyrate supplies ~60-70% of colonocyte oxidative energy"},
+    "baseline_luminal_po2_mmhg": {"value": 3.0, "unit": "mmHg", "role": "sourced", "pmid": "PMID_25865369", "note": "Kelly et al. 2015: physiological colonic mucosal hypoxia (<10 mmHg)"},
+    "baseline_secondary_bile_fraction": {"value": 0.35, "unit": "fraction", "role": "sourced", "pmid": "PMID_16299351", "note": "Ridlon et al. 2006: DCA+LCA fraction of human bile acid pool"},
+    "baseline_oral_nitrite_umol_day_male": {"value": 600.0, "unit": "umol/day", "role": "derived", "pmid": "PMID_23183324", "note": "Entero-salivary NO3- -> NO2- reduction (~0.6 mmol/day resting)"},
+    "mouthwash_sbp_rise_max_mmhg": {"value": 3.05, "unit": "mmHg", "role": "sourced", "pmid": "PMID_23183324", "note": "Kapil et al. 2013: antiseptic mouthwash raises resting SBP +2.0 to +3.5 mmHg (0.08 oral guild -> +2.81 mmHg)"},
+    "nitrate_sbp_drop_max_mmhg": {"value": 4.0, "unit": "mmHg", "role": "sourced", "pmid": "PMID_18250365", "note": "Webb et al. 2008: dietary nitrate bioconversion lowers resting SBP"},
+    "baseline_skin_ph": {"value": 4.90, "unit": "pH", "role": "sourced", "pmid": "PMID_18489300", "note": "Lambers et al. 2006: natural human skin surface pH 4.7-5.1"},
+    "baseline_vaginal_ph": {"value": 4.10, "unit": "pH", "role": "sourced", "pmid": "PMID_20534435", "note": "Ravel et al. 2011: Lactobacillus-dominated vaginal pH 3.8-4.5"},
+    "baseline_digoxin_inactivation_frac": {"value": 0.10, "unit": "fraction", "role": "sourced", "pmid": "PMID_23869020", "note": "Haiser et al. 2013: ~10% oral digoxin inactivated by Eggerthella lenta cgr operon in colonized hosts"},
+    "antibiotic_duration_days": {"value": 4.0, "unit": "days", "role": "sourced", "pmid": "PMID_30349083", "note": "Palleja et al. 2018: 4-day broad-spectrum meropenem/gentamicin/vancomycin course"}
+  },
+  "presets": {
+    "healthy": {
+      "label": "Healthy Commensal Baseline",
+      "description": "Balanced 4-niche commensal baseline at 20 g/day dietary fiber with wild-type host genes.",
+      "role": "sourced",
+      "pmids": ["PMID_27541692", "PMID_3678950"],
+      "diet_fiber_g_day": 20.0,
+      "mouthwash": false,
+      "gene_scales": {},
+      "guild_scales": {}
+    },
+    "ibs_d": {
+      "label": "IBS-D / Post-Infectious Dysbiosis (Microbiome-Barrier-Bile Axis)",
+      "description": "Diarrhea-predominant IBS dysbiosis: depleted Faecalibacterium/Bifidobacterium, expanded Enterobacteriaceae, altered bile-acid Clostridia and impaired ileal FXR/FGF19 feedback driving hepatic CYP7A1 bile-acid spillover, lower butyrate, thinned MUC2 barrier, low-grade mucosal IL6/TNF, and elevated colonic secretory/motility risk.",
+      "scope_caveat": "Models the microbiome, mucosal barrier, and bile-acid secretory axis of IBS-D only; central gut-brain visceral hypersensitivity and enteric neuro-motility reflexes are outside v1 scope.",
+      "role": "derived",
+      "pmids": ["PMID_30940523", "PMID_32916129", "PMID_25918262", "PMID_19426836"],
+      "diet_fiber_g_day": 16.0,
+      "mouthwash": false,
+      "gene_scales": {"NR1H4": 0.45, "MUC2": 0.72, "NOD2": 0.75},
+      "guild_scales": {"butyrate_producers": 0.45, "bifidobacterium": 0.50, "enterobacteriaceae": 2.40, "bile_clostridia": 1.45}
+    },
+    "high_fiber": {
+      "label": "High-Fiber Prebiotic Diet (40 g/day)",
+      "description": "Doubled fermentable fiber intake boosting SCFA output, butyrate producers, and GLP-1/insulin sensitivity.",
+      "role": "sourced",
+      "pmids": ["PMID_23821742", "PMID_3678950"],
+      "diet_fiber_g_day": 40.0,
+      "mouthwash": false,
+      "gene_scales": {},
+      "guild_scales": {}
+    },
+    "mouthwash": {
+      "label": "Antiseptic Mouthwash (Oral Nitrate-Reducer Ablation)",
+      "description": "Suppression of oral nitrate-reducing commensals raising resting systolic BP (+2.8 mmHg; Kapil 2013).",
+      "role": "sourced",
+      "pmids": ["PMID_23183324", "PMID_18250365"],
+      "diet_fiber_g_day": 20.0,
+      "mouthwash": true,
+      "gene_scales": {},
+      "guild_scales": {}
+    },
+    "fut2_nonsecretor": {
+      "label": "FUT2 Non-Secretor Genotype (LOF)",
+      "description": "Loss of alpha(1,2)-fucosylated mucin glycans reducing Bifidobacterium and Bacteroides.",
+      "role": "sourced",
+      "pmids": ["PMID_21625510"],
+      "diet_fiber_g_day": 20.0,
+      "mouthwash": false,
+      "gene_scales": {"FUT2": 0.0},
+      "guild_scales": {}
+    },
+    "nod2_risk": {
+      "label": "NOD2 Loss-of-Function Risk Allele",
+      "description": "Impaired muramyl dipeptide sensing permitting Enterobacteriaceae expansion and mucosal IL6/TNF elevation.",
+      "role": "sourced",
+      "pmids": ["PMID_20839241", "PMID_23393266"],
+      "diet_fiber_g_day": 20.0,
+      "mouthwash": false,
+      "gene_scales": {"NOD2": 0.0},
+      "guild_scales": {}
+    }
+  }
+}

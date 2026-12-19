@@ -1,0 +1,4 @@
+* -text
+*.wasm binary
+*.glb binary
+*.bin binary

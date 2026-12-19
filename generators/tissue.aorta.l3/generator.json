@@ -1,0 +1,590 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.aorta.l3",
+ "version": 2,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "label": "Elastic artery wall: intima, media, adventitia",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.aorta",
+   "UBERON:0001496",
+   "UBERON:0001508",
+   "UBERON:0001514",
+   "UBERON:0001536",
+   "UBERON:0002333"
+  ],
+  "structure_ids": [
+   "aortic_arch",
+   "ascending_aorta",
+   "common_carotid_artery_a_l",
+   "common_carotid_artery_b_l",
+   "descending_aorta_a",
+   "descending_aorta_b",
+   "pulmonary_trunk"
+  ]
+ },
+ "band": {
+  "w_show_m": 0.00012,
+  "w_hide_m": 0.012
+ },
+ "interior": {
+  "fill_rgb": [
+   0.85,
+   0.6,
+   0.5
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)",
+  "lumen_depth_m": 0.0018
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 4000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "capsule": {
+   "file": "templates/capsule.glb",
+   "tier": "illustrative"
+  },
+  "fibro": {
+   "file": "templates/fibro.glb",
+   "tier": "illustrative"
+  },
+  "plate": {
+   "file": "templates/plate.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  },
+  "spindle": {
+   "file": "templates/spindle.glb",
+   "tier": "illustrative"
+  },
+  "squame": {
+   "file": "templates/squame.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.aorta",
+  "motifs": [
+   {
+    "name": "endothelial_cell",
+    "kind": "sheet",
+    "levels": [
+     4
+    ],
+    "at_m": 0.0018,
+    "facing": "in",
+    "protrude": false,
+    "pitch_m": 1.5e-05,
+    "size_m": [
+     4e-05,
+     1.3e-05,
+     3e-06
+    ],
+    "template": "squame",
+    "rgb": [
+     0.95,
+     0.6,
+     0.58
+    ],
+    "cell_type": "endothelial_cell",
+    "orient": "axis",
+    "tilt": 0.04,
+    "jitter": 0.45,
+    "pack": true,
+    "nucleus": {
+     "template": "ball",
+     "size_m": [
+      7e-06,
+      7e-06,
+      2e-06
+     ],
+     "pos": 0.5,
+     "rgb": [
+      0.36,
+      0.26,
+      0.58
+     ]
+    },
+    "dome": 0.3
+   },
+   {
+    "name": "elastic_lamella_0",
+    "kind": "sheet",
+    "levels": [
+     3,
+     4
+    ],
+    "at_m": 0.00175,
+    "facing": "in",
+    "protrude": false,
+    "pitch_m": 0.00011,
+    "size_m": [
+     0.00022,
+     0.00022,
+     3e-06
+    ],
+    "template": "plate",
+    "rgb": [
+     0.95,
+     0.78,
+     0.45
+    ],
+    "cell_type": "elastic_lamella",
+    "orient": "axis",
+    "tilt": 0.03,
+    "jitter": 0.45,
+    "lattice": "lam0"
+   },
+   {
+    "name": "elastic_lamella_1",
+    "kind": "sheet",
+    "levels": [
+     4
+    ],
+    "at_m": 0.00159,
+    "facing": "in",
+    "protrude": false,
+    "pitch_m": 0.00011,
+    "size_m": [
+     0.00022,
+     0.00022,
+     3e-06
+    ],
+    "template": "plate",
+    "rgb": [
+     0.95,
+     0.78,
+     0.45
+    ],
+    "cell_type": "elastic_lamella",
+    "orient": "axis",
+    "tilt": 0.03,
+    "jitter": 0.45,
+    "lattice": "lam1"
+   },
+   {
+    "name": "elastic_lamella_2",
+    "kind": "sheet",
+    "levels": [
+     4
+    ],
+    "at_m": 0.00143,
+    "facing": "in",
+    "protrude": false,
+    "pitch_m": 0.00011,
+    "size_m": [
+     0.00022,
+     0.00022,
+     3e-06
+    ],
+    "template": "plate",
+    "rgb": [
+     0.95,
+     0.78,
+     0.45
+    ],
+    "cell_type": "elastic_lamella",
+    "orient": "axis",
+    "tilt": 0.03,
+    "jitter": 0.45,
+    "lattice": "lam2"
+   },
+   {
+    "name": "elastic_lamella_3",
+    "kind": "sheet",
+    "levels": [
+     3,
+     4
+    ],
+    "at_m": 0.0012699999999999999,
+    "facing": "in",
+    "protrude": false,
+    "pitch_m": 0.00011,
+    "size_m": [
+     0.00022,
+     0.00022,
+     3e-06
+    ],
+    "template": "plate",
+    "rgb": [
+     0.95,
+     0.78,
+     0.45
+    ],
+    "cell_type": "elastic_lamella",
+    "orient": "axis",
+    "tilt": 0.03,
+    "jitter": 0.45,
+    "lattice": "lam3"
+   },
+   {
+    "name": "elastic_lamella_4",
+    "kind": "sheet",
+    "levels": [
+     4
+    ],
+    "at_m": 0.0011099999999999999,
+    "facing": "in",
+    "protrude": false,
+    "pitch_m": 0.00011,
+    "size_m": [
+     0.00022,
+     0.00022,
+     3e-06
+    ],
+    "template": "plate",
+    "rgb": [
+     0.95,
+     0.78,
+     0.45
+    ],
+    "cell_type": "elastic_lamella",
+    "orient": "axis",
+    "tilt": 0.03,
+    "jitter": 0.45,
+    "lattice": "lam4"
+   },
+   {
+    "name": "elastic_lamella_5",
+    "kind": "sheet",
+    "levels": [
+     4
+    ],
+    "at_m": 0.00095,
+    "facing": "in",
+    "protrude": false,
+    "pitch_m": 0.00011,
+    "size_m": [
+     0.00022,
+     0.00022,
+     3e-06
+    ],
+    "template": "plate",
+    "rgb": [
+     0.95,
+     0.78,
+     0.45
+    ],
+    "cell_type": "elastic_lamella",
+    "orient": "axis",
+    "tilt": 0.03,
+    "jitter": 0.45,
+    "lattice": "lam5"
+   },
+   {
+    "name": "elastic_lamella_6",
+    "kind": "sheet",
+    "levels": [
+     3,
+     4
+    ],
+    "at_m": 0.0007899999999999999,
+    "facing": "in",
+    "protrude": false,
+    "pitch_m": 0.00011,
+    "size_m": [
+     0.00022,
+     0.00022,
+     3e-06
+    ],
+    "template": "plate",
+    "rgb": [
+     0.95,
+     0.78,
+     0.45
+    ],
+    "cell_type": "elastic_lamella",
+    "orient": "axis",
+    "tilt": 0.03,
+    "jitter": 0.45,
+    "lattice": "lam6"
+   },
+   {
+    "name": "elastic_lamella_7",
+    "kind": "sheet",
+    "levels": [
+     4
+    ],
+    "at_m": 0.0006299999999999999,
+    "facing": "in",
+    "protrude": false,
+    "pitch_m": 0.00011,
+    "size_m": [
+     0.00022,
+     0.00022,
+     3e-06
+    ],
+    "template": "plate",
+    "rgb": [
+     0.95,
+     0.78,
+     0.45
+    ],
+    "cell_type": "elastic_lamella",
+    "orient": "axis",
+    "tilt": 0.03,
+    "jitter": 0.45,
+    "lattice": "lam7"
+   },
+   {
+    "name": "elastic_lamella_8",
+    "kind": "sheet",
+    "levels": [
+     4
+    ],
+    "at_m": 0.00046999999999999993,
+    "facing": "in",
+    "protrude": false,
+    "pitch_m": 0.00011,
+    "size_m": [
+     0.00022,
+     0.00022,
+     3e-06
+    ],
+    "template": "plate",
+    "rgb": [
+     0.95,
+     0.78,
+     0.45
+    ],
+    "cell_type": "elastic_lamella",
+    "orient": "axis",
+    "tilt": 0.03,
+    "jitter": 0.45,
+    "lattice": "lam8"
+   },
+   {
+    "name": "media_cell",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00035,
+     0.0017
+    ],
+    "pitch_m": 1.2e-05,
+    "size_m": [
+     0.00015,
+     6e-06,
+     6e-06
+    ],
+    "template": "spindle",
+    "rgb": [
+     0.8,
+     0.42,
+     0.4
+    ],
+    "cell_type": "smooth_muscle_cell",
+    "orient": "circ",
+    "prob": 1.0,
+    "tilt": 0.05,
+    "size_jitter": 0.15,
+    "lattice": "media_smc"
+   },
+   {
+    "name": "media_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00035,
+     0.0017
+    ],
+    "pitch_m": 1.2e-05,
+    "size_m": [
+     1.5e-05,
+     3e-06,
+     3e-06
+    ],
+    "template": "capsule",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "smooth_muscle_cell_nucleus",
+    "orient": "circ",
+    "prob": 1.0,
+    "tilt": 0.05,
+    "size_jitter": 0.1,
+    "lattice": "media_smc"
+   },
+   {
+    "name": "fibroblast",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.00035
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     5e-05,
+     1e-05,
+     2.4999999999999998e-06
+    ],
+    "template": "fibro",
+    "rgb": [
+     0.92,
+     0.88,
+     0.8
+    ],
+    "cell_type": "fibroblast",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.3,
+    "lattice": "fibroblast_fb"
+   },
+   {
+    "name": "fibroblast_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.00035
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     1.2e-05,
+     4e-06,
+     3.3999999999999996e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "fibroblast_nucleus",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.1,
+    "lattice": "fibroblast_fb"
+   },
+   {
+    "name": "capillary",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.0003
+    ],
+    "pitch_m": 0.00012,
+    "radius_m": 3.5e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.00042,
+      "male": 0.00038
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "dental_pulp_and_connective"
+    }
+   },
+   {
+    "name": "outer_coat_collagen",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.0007869999999999999
+    ],
+    "pitch_m": 0.00025,
+    "size_m": [
+     0.0012,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.92,
+     0.88,
+     0.8
+    ],
+    "cell_type": "collagen_bundle",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.1,
+    "size_jitter": 0.15
+   }
+  ]
+ },
+ "children": [
+  "tissue.aorta.l4"
+ ],
+ "source_ids": [
+  "Wolinsky & Glagov 1967 Circ Res 20:99 (aortic lamellar units)"
+ ],
+ "parameters": {
+  "wall_mm": {
+   "value": 1.8
+  },
+  "lamellar_units": {
+   "value": "50-60 in the thoracic aorta (9 drawn, spaced 160 um)"
+  }
+ },
+ "notes": "Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

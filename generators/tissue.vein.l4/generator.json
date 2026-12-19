@@ -1,0 +1,423 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.vein.l4",
+ "version": 2,
+ "level": 4,
+ "mode": "tile",
+ "tile_edge_m": 0.00016,
+ "label": "Endothelium and smooth muscle cells",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.vein",
+   "UBERON:0001138",
+   "UBERON:0001141",
+   "UBERON:0001142",
+   "UBERON:0001215",
+   "UBERON:0001218",
+   "UBERON:0001219",
+   "UBERON:0001316",
+   "UBERON:0001317",
+   "UBERON:0001639",
+   "UBERON:0003713",
+   "UBERON:0005438",
+   "UBERON:0006687",
+   "UBERON:0006958",
+   "UBERON:0009687",
+   "UBERON:0018252",
+   "UBERON:0035374",
+   "UBERON:0035392"
+  ],
+  "structure_ids": [
+   "anterior_cardiac_vein",
+   "brachiocephalic_vein_l",
+   "brachiocephalic_vein_r",
+   "branch_of_portal_vein_l",
+   "branch_of_portal_vein_r",
+   "colic_vein_l",
+   "colic_vein_r",
+   "common_iliac_vein_l",
+   "common_iliac_vein_r",
+   "coronary_sinus",
+   "cystic_vein",
+   "external_iliac_vein_l",
+   "external_iliac_vein_r",
+   "great_cardiac_vein",
+   "hepatic_portal_vein",
+   "hepatic_vein_l",
+   "hepatic_vein_r",
+   "ileocolic_vein",
+   "inferior_mesenteric_vein",
+   "inferior_pancreaticoduodenal_vein",
+   "inferior_rectal_vein_l",
+   "inferior_rectal_vein_r",
+   "inferior_vena_cava_a",
+   "inferior_vena_cava_b",
+   "internal_iliac_vein_l",
+   "internal_iliac_vein_r",
+   "internal_pudendal_vein_l",
+   "internal_pudendal_vein_r",
+   "marginal_vein_l",
+   "median_sacral_vein",
+   "middle_cardiac_vein",
+   "middle_colic_vein",
+   "middle_hepatic_vein",
+   "middle_rectal_vein_l",
+   "middle_rectal_vein_r",
+   "oblique_vein_of_atrium_l",
+   "portal_vein",
+   "posterior_vein_of_ventricle_l",
+   "pulmonary_vein_inf_l",
+   "pulmonary_vein_inf_r",
+   "pulmonary_vein_sup_l",
+   "pulmonary_vein_sup_r",
+   "renal_vein_l",
+   "renal_vein_r",
+   "sigmoid_vein",
+   "sigmoid_vein_a",
+   "sigmoid_vein_b",
+   "sigmoid_vein_c",
+   "small_cardiac_vein",
+   "splenic_vein",
+   "superior_mesenteric_vein",
+   "superior_rectal_vein",
+   "superior_vena_cava",
+   "uterine_vein_l",
+   "uterine_vein_r"
+  ]
+ },
+ "band": {
+  "w_show_m": 1.2e-05,
+  "w_hide_m": 0.0006
+ },
+ "interior": {
+  "fill_rgb": [
+   0.55,
+   0.4,
+   0.55
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)",
+  "lumen_depth_m": 0.0004
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 6000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "capsule": {
+   "file": "templates/capsule.glb",
+   "tier": "illustrative"
+  },
+  "fibro": {
+   "file": "templates/fibro.glb",
+   "tier": "illustrative"
+  },
+  "plate": {
+   "file": "templates/plate.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  },
+  "spindle": {
+   "file": "templates/spindle.glb",
+   "tier": "illustrative"
+  },
+  "squame": {
+   "file": "templates/squame.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.vein",
+  "motifs": [
+   {
+    "name": "endothelial_cell",
+    "kind": "sheet",
+    "levels": [
+     4
+    ],
+    "at_m": 0.0004,
+    "facing": "in",
+    "protrude": false,
+    "pitch_m": 1.5e-05,
+    "size_m": [
+     4e-05,
+     1.3e-05,
+     3e-06
+    ],
+    "template": "squame",
+    "rgb": [
+     0.95,
+     0.6,
+     0.58
+    ],
+    "cell_type": "endothelial_cell",
+    "orient": "axis",
+    "tilt": 0.04,
+    "jitter": 0.45,
+    "pack": true,
+    "nucleus": {
+     "template": "ball",
+     "size_m": [
+      7e-06,
+      7e-06,
+      2e-06
+     ],
+     "pos": 0.5,
+     "rgb": [
+      0.36,
+      0.26,
+      0.58
+     ]
+    },
+    "dome": 0.3
+   },
+   {
+    "name": "endothelium",
+    "kind": "sheet",
+    "levels": [
+     3
+    ],
+    "at_m": 0.0004,
+    "facing": "in",
+    "protrude": false,
+    "pitch_m": 0.00013,
+    "size_m": [
+     0.000136,
+     0.000136,
+     3e-06
+    ],
+    "template": "plate",
+    "rgb": [
+     0.95,
+     0.6,
+     0.58
+    ],
+    "cell_type": "endothelium",
+    "orient": "random",
+    "tilt": 0.15,
+    "jitter": 0.45
+   },
+   {
+    "name": "media_bundle",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0001,
+     0.00035
+    ],
+    "pitch_m": 0.0005,
+    "size_m": [
+     0.003,
+     0.00035,
+     0.00035
+    ],
+    "rgb": [
+     0.8,
+     0.42,
+     0.4
+    ],
+    "cell_type": "smooth_muscle_tissue",
+    "orient": "circ",
+    "prob": 1.0,
+    "tilt": 0.1,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "media_cell",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0001,
+     0.00035
+    ],
+    "pitch_m": 1.2e-05,
+    "size_m": [
+     0.00015,
+     6e-06,
+     6e-06
+    ],
+    "template": "spindle",
+    "rgb": [
+     0.8,
+     0.42,
+     0.4
+    ],
+    "cell_type": "smooth_muscle_cell",
+    "orient": "circ",
+    "prob": 1.0,
+    "tilt": 0.05,
+    "size_jitter": 0.15,
+    "lattice": "media_smc"
+   },
+   {
+    "name": "media_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0001,
+     0.00035
+    ],
+    "pitch_m": 1.2e-05,
+    "size_m": [
+     1.5e-05,
+     3e-06,
+     3e-06
+    ],
+    "template": "capsule",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "smooth_muscle_cell_nucleus",
+    "orient": "circ",
+    "prob": 1.0,
+    "tilt": 0.05,
+    "size_jitter": 0.1,
+    "lattice": "media_smc"
+   },
+   {
+    "name": "fibroblast",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.0002
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     5e-05,
+     1e-05,
+     2.4999999999999998e-06
+    ],
+    "template": "fibro",
+    "rgb": [
+     0.92,
+     0.88,
+     0.8
+    ],
+    "cell_type": "fibroblast",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.3,
+    "lattice": "fibroblast_fb"
+   },
+   {
+    "name": "fibroblast_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.0002
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     1.2e-05,
+     4e-06,
+     3.3999999999999996e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "fibroblast_nucleus",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.1,
+    "lattice": "fibroblast_fb"
+   },
+   {
+    "name": "capillary",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.0001
+    ],
+    "pitch_m": 0.00012,
+    "radius_m": 3.5e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.00042,
+      "male": 0.00038
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "dental_pulp_and_connective"
+    }
+   }
+  ]
+ },
+ "children": [],
+ "source_ids": [],
+ "parameters": {
+  "wall_mm": {
+   "value": 0.4
+  }
+ },
+ "notes": "Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

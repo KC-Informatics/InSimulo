@@ -1,0 +1,539 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.skeletal_muscle.l3",
+ "version": 1,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "label": "Skeletal muscle: fascicles and perimysium",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.skeletal_muscle",
+   "UBERON:0000303",
+   "UBERON:0000368",
+   "UBERON:0000370",
+   "UBERON:0000950",
+   "UBERON:0001110",
+   "UBERON:0001112",
+   "UBERON:0001128",
+   "UBERON:0001129",
+   "UBERON:0001220",
+   "UBERON:0001244",
+   "UBERON:0001327",
+   "UBERON:0001339",
+   "UBERON:0001367",
+   "UBERON:0001368",
+   "UBERON:0001370",
+   "UBERON:0001371",
+   "UBERON:0001373",
+   "UBERON:0001375",
+   "UBERON:0001376",
+   "UBERON:0001378",
+   "UBERON:0001379",
+   "UBERON:0001380",
+   "UBERON:0001381",
+   "UBERON:0001382",
+   "UBERON:0001385",
+   "UBERON:0001387",
+   "UBERON:0001389",
+   "UBERON:0001391",
+   "UBERON:0001392",
+   "UBERON:0001476",
+   "UBERON:0001477",
+   "UBERON:0001570",
+   "UBERON:0001597",
+   "UBERON:0001598",
+   "UBERON:0001666",
+   "UBERON:0001667",
+   "UBERON:0001999",
+   "UBERON:0002380",
+   "UBERON:0002381",
+   "UBERON:0002382",
+   "UBERON:0002383",
+   "UBERON:0005461",
+   "UBERON:0005467",
+   "UBERON:0006329",
+   "UBERON:0006654",
+   "UBERON:0006718",
+   "UBERON:0006719",
+   "UBERON:0008521",
+   "UBERON:0008529",
+   "UBERON:0008549",
+   "UBERON:0010749",
+   "UBERON:0011048",
+   "UBERON:0011389",
+   "UBERON:0011511",
+   "UBERON:0011512",
+   "UBERON:0011528",
+   "UBERON:0011905",
+   "UBERON:0014847",
+   "UBERON:0035099"
+  ],
+  "structure_ids": [
+   "abductor_digiti_minimi_of_hand_l",
+   "abductor_digiti_minimi_of_hand_r",
+   "abductor_pollicis_brevis_l",
+   "abductor_pollicis_brevis_r",
+   "abductor_pollicis_longus_l",
+   "abductor_pollicis_longus_r",
+   "adductor_brevis_l",
+   "adductor_brevis_r",
+   "adductor_longus_l",
+   "adductor_longus_r",
+   "adductor_magnus_l",
+   "adductor_magnus_r",
+   "anconeus_l",
+   "anconeus_r",
+   "anterior_scalene_l",
+   "anterior_scalene_r",
+   "biceps_femoris_long_head_l",
+   "biceps_femoris_long_head_r",
+   "biceps_femoris_short_head_l",
+   "biceps_femoris_short_head_r",
+   "brachialis_l",
+   "brachialis_r",
+   "brachioradialis_l",
+   "brachioradialis_r",
+   "bulbospongiosus_l",
+   "bulbospongiosus_r",
+   "coccygeus_l",
+   "coccygeus_r",
+   "coracobrachialis_l",
+   "coracobrachialis_r",
+   "deep_transverse_perineal_l",
+   "deep_transverse_perineal_r",
+   "deltoid_l",
+   "deltoid_r",
+   "digastric_l",
+   "digastric_r",
+   "dorsal_interossei_of_hand_l",
+   "dorsal_interossei_of_hand_r",
+   "erector_spinae_group_l",
+   "erector_spinae_group_r",
+   "extensor_carpi_radialis_brevis_l",
+   "extensor_carpi_radialis_brevis_r",
+   "extensor_carpi_radialis_longus_l",
+   "extensor_carpi_radialis_longus_r",
+   "extensor_carpi_ulnaris_l",
+   "extensor_carpi_ulnaris_r",
+   "extensor_digiti_minimi_l",
+   "extensor_digiti_minimi_r",
+   "extensor_digitorum_and_hallucis_longus_l",
+   "extensor_digitorum_and_hallucis_longus_r",
+   "extensor_digitorum_l",
+   "extensor_digitorum_r",
+   "extensor_indicis_l",
+   "extensor_indicis_r",
+   "extensor_pollicis_brevis_l",
+   "extensor_pollicis_brevis_r",
+   "extensor_pollicis_longus_l",
+   "extensor_pollicis_longus_r",
+   "external_anal_sphincter",
+   "external_oblique_l",
+   "external_oblique_r",
+   "flexor_carpi_radialis_l",
+   "flexor_carpi_radialis_r",
+   "flexor_digiti_minimi_brevis_of_hand_l",
+   "flexor_digiti_minimi_brevis_of_hand_r",
+   "flexor_digitorum_longus_l",
+   "flexor_digitorum_longus_r",
+   "flexor_digitorum_profundus_l",
+   "flexor_digitorum_profundus_r",
+   "flexor_digitorum_superficialis_l",
+   "flexor_digitorum_superficialis_r",
+   "flexor_hallucis_longus_l",
+   "flexor_hallucis_longus_r",
+   "flexor_pollicis_brevis_l",
+   "flexor_pollicis_brevis_r",
+   "flexor_pollicis_longus_l",
+   "flexor_pollicis_longus_r",
+   "gemelli_and_quadratus_femoris_l",
+   "gemelli_and_quadratus_femoris_r",
+   "gluteus_maximus_l",
+   "gluteus_maximus_r",
+   "gluteus_medius_l",
+   "gluteus_medius_r",
+   "gluteus_minimus_l",
+   "gluteus_minimus_r",
+   "gracilis_l",
+   "gracilis_r",
+   "humeral_head_of_flexor_carpi_ulnaris_l",
+   "humeral_head_of_flexor_carpi_ulnaris_r",
+   "humeral_head_of_pronator_teres_l",
+   "humeral_head_of_pronator_teres_r",
+   "iliococcygeus_l",
+   "iliococcygeus_r",
+   "iliopsoas_l",
+   "iliopsoas_r",
+   "inferior_pharyngeal_constrictor",
+   "infraspinatus_l",
+   "infraspinatus_r",
+   "internal_anal_sphincter",
+   "internal_oblique_l",
+   "internal_oblique_r",
+   "ischiocavernosus_l",
+   "ischiocavernosus_r",
+   "lateral_gastrocnemius_l",
+   "lateral_gastrocnemius_r",
+   "lateral_head_of_triceps_brachii_l",
+   "lateral_head_of_triceps_brachii_r",
+   "lateral_pterygoid_l",
+   "lateral_pterygoid_r",
+   "latissimus_dorsi_l",
+   "latissimus_dorsi_r",
+   "levator_scapulae_l",
+   "levator_scapulae_r",
+   "long_head_of_biceps_brachii_l",
+   "long_head_of_biceps_brachii_r",
+   "long_head_of_triceps_brachii_l",
+   "long_head_of_triceps_brachii_r",
+   "lumbricals_of_hand_l",
+   "lumbricals_of_hand_r",
+   "masseter_l",
+   "masseter_r",
+   "medial_gastrocnemius_l",
+   "medial_gastrocnemius_r",
+   "medial_head_of_triceps_brachii_l",
+   "medial_head_of_triceps_brachii_r",
+   "medial_pterygoid_l",
+   "medial_pterygoid_r",
+   "middle_pharyngeal_constrictor",
+   "middle_scalene_l",
+   "middle_scalene_r",
+   "oblique_head_of_adductor_pollicis_l",
+   "oblique_head_of_adductor_pollicis_r",
+   "obturator_externus_l",
+   "obturator_externus_r",
+   "obturator_internus_l",
+   "obturator_internus_r",
+   "opponens_digiti_minimi_of_hand_l",
+   "opponens_digiti_minimi_of_hand_r",
+   "opponens_pollicis_l",
+   "opponens_pollicis_r",
+   "palmar_interossei_of_hand_l",
+   "palmar_interossei_of_hand_r",
+   "palmaris_longus_l",
+   "palmaris_longus_r",
+   "pectineus_l",
+   "pectineus_r",
+   "pectoralis_major_l",
+   "pectoralis_major_r",
+   "perineal_body",
+   "peroneus_longus_l",
+   "peroneus_longus_r",
+   "piriformis_l",
+   "piriformis_r",
+   "plantaris_l",
+   "plantaris_r",
+   "platysma_l",
+   "platysma_r",
+   "popliteus_l",
+   "popliteus_r",
+   "posterior_scalene_l",
+   "posterior_scalene_r",
+   "prevertebral_l",
+   "prevertebral_r",
+   "pronator_quadratus_l",
+   "pronator_quadratus_r",
+   "pubococcygeus_l",
+   "pubococcygeus_r",
+   "puborectalis_l",
+   "puborectalis_r",
+   "quadratus_lumborum_l",
+   "quadratus_lumborum_r",
+   "rectus_abdominis_l",
+   "rectus_abdominis_r",
+   "rectus_femoris_l",
+   "rectus_femoris_r",
+   "rhomboid_l",
+   "rhomboid_r",
+   "sartorius_l",
+   "sartorius_r",
+   "semimembranosus_l",
+   "semimembranosus_r",
+   "semitendinosus_l",
+   "semitendinosus_r",
+   "serratus_anterior_l",
+   "serratus_anterior_r",
+   "short_head_of_biceps_brachii_l",
+   "short_head_of_biceps_brachii_r",
+   "soleus_l",
+   "soleus_r",
+   "sterno_thyroid_l",
+   "sterno_thyroid_r",
+   "sternocleidomastoid_l",
+   "sternocleidomastoid_r",
+   "subscapularis_l",
+   "subscapularis_r",
+   "superficial_transverse_perineal_l",
+   "superficial_transverse_perineal_r",
+   "superior_pharyngeal_constrictor",
+   "supinator_l",
+   "supinator_r",
+   "supraspinatus_l",
+   "supraspinatus_r",
+   "temporalis_l",
+   "temporalis_r",
+   "tensor_fasciae_latae_l",
+   "tensor_fasciae_latae_r",
+   "teres_major_l",
+   "teres_major_r",
+   "teres_minor_l",
+   "teres_minor_r",
+   "thyrohyoid_l",
+   "thyrohyoid_r",
+   "tibialis_anterior_l",
+   "tibialis_anterior_r",
+   "tibialis_posterior_l",
+   "tibialis_posterior_r",
+   "transverse_head_of_adductor_pollicis_l",
+   "transverse_head_of_adductor_pollicis_r",
+   "transversospinalis_l",
+   "transversospinalis_r",
+   "trapezius_l",
+   "trapezius_r",
+   "ulnar_head_of_flexor_carpi_ulnaris_l",
+   "ulnar_head_of_flexor_carpi_ulnaris_r",
+   "ulnar_head_of_pronator_teres_l",
+   "ulnar_head_of_pronator_teres_r",
+   "vastus_intermedius_l",
+   "vastus_intermedius_r",
+   "vastus_lateralis_l",
+   "vastus_lateralis_r",
+   "vastus_medialis_l",
+   "vastus_medialis_r"
+  ]
+ },
+ "band": {
+  "w_show_m": 0.00012,
+  "w_hide_m": 0.012
+ },
+ "interior": {
+  "fill_rgb": [
+   0.62,
+   0.2,
+   0.22
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)"
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 4000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.skeletal_muscle",
+  "motifs": [
+   {
+    "name": "fascicle",
+    "kind": "fibre",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.06
+    ],
+    "pitch_m": 0.001,
+    "radius_m": 0.00048,
+    "seg_m": 0.004,
+    "rgb": [
+     0.7,
+     0.2,
+     0.22
+    ],
+    "cell_type": "muscle_fascicle",
+    "prob": 1.0,
+    "continuous": true,
+    "lattice": "fascicle"
+   },
+   {
+    "name": "muscle_fibre",
+    "kind": "fibre",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.06
+    ],
+    "pitch_m": 5.9e-05,
+    "radius_m": 2.85e-05,
+    "seg_m": 0.0015,
+    "rgb": [
+     0.7,
+     0.2,
+     0.22
+    ],
+    "cell_type": "skeletal_muscle_fibre",
+    "prob": 1.0,
+    "continuous": true,
+    "sarcomere_m": 2.4e-06,
+    "within": {
+     "lattice": "fascicle",
+     "pitch_m": 0.001,
+     "radius_m": 0.00048,
+     "jitter": 0.35
+    }
+   },
+   {
+    "name": "capillary",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.06
+    ],
+    "pitch_m": 6e-05,
+    "radius_m": 3.5e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "axis",
+    "along": 2.5,
+    "cross": 0.3,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.0002043,
+      "male": 0.0002204
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "skeletal_muscle"
+    }
+   },
+   {
+    "name": "arteriole",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.06
+    ],
+    "pitch_m": 0.00048,
+    "size_m": [
+     0.0016,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.8,
+     0.12,
+     0.14
+    ],
+    "cell_type": "arteriole",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "venule",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.06
+    ],
+    "pitch_m": 0.00048,
+    "size_m": [
+     0.0016,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.42,
+     0.22,
+     0.52
+    ],
+    "cell_type": "venule",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   }
+  ]
+ },
+ "children": [
+  "tissue.skeletal_muscle.l4"
+ ],
+ "source_ids": [
+  "Brodal, Ingjer & Hermansen 1977 Am J Physiol 232:H705-H712 PMID 879309 (VL fibre diameter 48.8-67.8 um, 305-585 cap/mm2, cap/fibre 1.77+/-0.10)",
+  "Ingjer 1979 J Physiol 294:419-432 PMID 159945 (female untrained VL cap/fibre 1.39)"
+ ],
+ "parameters": {
+  "fibre_diameter_um": {
+   "value": [
+    48.8,
+    67.8
+   ]
+  },
+  "capillaries_per_mm2": {
+   "value": [
+    305,
+    585
+   ]
+  },
+  "capillary_to_fibre_ratio": {
+   "value": [
+    1.39,
+    1.77
+   ]
+  },
+  "fascicle_diameter_mm": {
+   "value": 0.96
+  }
+ },
+ "notes": "fibres and capillaries run along the muscle's global long axis (tissue_axis0); pennation is not drawn Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

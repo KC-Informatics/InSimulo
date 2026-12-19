@@ -1,0 +1,1162 @@
+{
+  "endpoints": [
+    {
+      "bias_ci": {
+        "ci95_high": 3.533465363794629,
+        "ci95_low": -3.294605469116565,
+        "estimate": 0.21796190830204906,
+        "n_clusters": 10,
+        "replicates": 2000,
+        "seed": 20261217
+      },
+      "comparisons": {
+        "heldt_2002_ingroup_reference": {
+          "comparator_mae": 5.487528380011202,
+          "delta_mae_model_minus_comp": -0.38225491374235415,
+          "interval": {
+            "ci95_high": 0.9797283106006774,
+            "ci95_low": -1.588256398008241,
+            "estimate": -0.38225491374235415,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 5.105273466268849,
+          "n_matched_rows": 20,
+          "n_participants": 10,
+          "n_total_rows": 20
+        },
+        "hydrostatic_baroreflex": {
+          "comparator_mae": 6.353777908710268,
+          "delta_mae_model_minus_comp": -1.248504442441421,
+          "interval": {
+            "ci95_high": -0.4595240932906669,
+            "ci95_low": -2.005588698036848,
+            "estimate": -1.248504442441421,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 5.105273466268849,
+          "n_matched_rows": 20,
+          "n_participants": 10,
+          "n_total_rows": 20
+        },
+        "null_baseline": {
+          "comparator_mae": 11.701774917368668,
+          "delta_mae_model_minus_comp": -6.596501451099821,
+          "interval": {
+            "ci95_high": -2.4717787854049256,
+            "ci95_low": -10.3799314740416,
+            "estimate": -6.596501451099821,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 5.105273466268849,
+          "n_matched_rows": 20,
+          "n_participants": 10,
+          "n_total_rows": 20
+        }
+      },
+      "counts": {
+        "n_missing_obs": 0,
+        "n_missing_pred": 0,
+        "n_participants": 10,
+        "n_total_participants": 10,
+        "n_total_rows": 20,
+        "n_valid_rows": 20
+      },
+      "estimates": {
+        "mae": 5.105273466268849,
+        "mean_obs": 11.701774917368668,
+        "mean_pred": 11.91973682567072,
+        "signed_bias": 0.21796190830204906
+      },
+      "expected": 20,
+      "group": "fast_tilt_primary_steady_60_180s",
+      "limits": {
+        "bias_band": 5,
+        "mae_band": 8
+      },
+      "measure": "delta_hr_bpm",
+      "status": "PASS"
+    },
+    {
+      "bias_ci": {
+        "ci95_high": 4.300053524392267,
+        "ci95_low": -0.7216984340556866,
+        "estimate": 1.8629669160823856,
+        "n_clusters": 10,
+        "replicates": 2000,
+        "seed": 20261217
+      },
+      "comparisons": {
+        "heldt_2002_ingroup_reference": {
+          "comparator_mae": 4.371855890000309,
+          "delta_mae_model_minus_comp": -0.025350076412368437,
+          "interval": {
+            "ci95_high": 2.3377533522448757,
+            "ci95_low": -2.3524287801289563,
+            "estimate": -0.025350076412368437,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 4.34650581358794,
+          "n_matched_rows": 20,
+          "n_participants": 10,
+          "n_total_rows": 20
+        },
+        "hydrostatic_baroreflex": {
+          "comparator_mae": 4.663834851097921,
+          "delta_mae_model_minus_comp": -0.3173290375099812,
+          "interval": {
+            "ci95_high": 2.3619103684536595,
+            "ci95_low": -2.9783299281072377,
+            "estimate": -0.3173290375099812,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 4.34650581358794,
+          "n_matched_rows": 20,
+          "n_participants": 10,
+          "n_total_rows": 20
+        },
+        "null_baseline": {
+          "comparator_mae": 4.83374348121895,
+          "delta_mae_model_minus_comp": -0.4872376676310104,
+          "interval": {
+            "ci95_high": 2.2777933369224126,
+            "ci95_low": -3.2139119539609697,
+            "estimate": -0.4872376676310104,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 4.34650581358794,
+          "n_matched_rows": 20,
+          "n_participants": 10,
+          "n_total_rows": 20
+        }
+      },
+      "counts": {
+        "n_missing_obs": 0,
+        "n_missing_pred": 0,
+        "n_participants": 10,
+        "n_total_participants": 10,
+        "n_total_rows": 20,
+        "n_valid_rows": 20
+      },
+      "estimates": {
+        "mae": 4.34650581358794,
+        "mean_obs": 4.225331900330315,
+        "mean_pred": 6.088298816412701,
+        "signed_bias": 1.8629669160823856
+      },
+      "expected": 20,
+      "group": "fast_tilt_primary_steady_60_180s",
+      "limits": {
+        "bias_band": 6,
+        "mae_band": 10
+      },
+      "measure": "delta_map_mmhg",
+      "status": "PASS"
+    },
+    {
+      "bias_ci": {
+        "ci95_high": 6.934578856396364,
+        "ci95_low": -0.716484164553514,
+        "estimate": 3.4109842962165273,
+        "n_clusters": 10,
+        "replicates": 2000,
+        "seed": 20261217
+      },
+      "comparisons": {
+        "heldt_2002_ingroup_reference": {
+          "comparator_mae": 10.42945817956228,
+          "delta_mae_model_minus_comp": -3.966857547460691,
+          "interval": {
+            "ci95_high": -2.5081311140397986,
+            "ci95_low": -5.120865141250818,
+            "estimate": -3.966857547460691,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 6.462600632101589,
+          "n_matched_rows": 19,
+          "n_participants": 10,
+          "n_total_rows": 20
+        },
+        "hydrostatic_baroreflex": {
+          "comparator_mae": 7.798166644915338,
+          "delta_mae_model_minus_comp": -1.3355660128137479,
+          "interval": {
+            "ci95_high": -0.25370558865005194,
+            "ci95_low": -2.4066401293709636,
+            "estimate": -1.3355660128137479,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 6.462600632101589,
+          "n_matched_rows": 19,
+          "n_participants": 10,
+          "n_total_rows": 20
+        },
+        "null_baseline": {
+          "comparator_mae": 7.8093401839214325,
+          "delta_mae_model_minus_comp": -1.346739551819843,
+          "interval": {
+            "ci95_high": 3.2603537071241044,
+            "ci95_low": -6.009440053870671,
+            "estimate": -1.346739551819843,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 6.462600632101589,
+          "n_matched_rows": 19,
+          "n_participants": 10,
+          "n_total_rows": 20
+        }
+      },
+      "counts": {
+        "n_missing_obs": 1,
+        "n_missing_pred": 0,
+        "n_participants": 10,
+        "n_total_participants": 10,
+        "n_total_rows": 20,
+        "n_valid_rows": 19
+      },
+      "estimates": {
+        "mae": 6.462600632101589,
+        "mean_obs": 7.576505287116808,
+        "mean_pred": 10.987489583333335,
+        "signed_bias": 3.4109842962165273
+      },
+      "expected": 20,
+      "group": "fast_tilt_primary_early_15_45s",
+      "limits": {
+        "bias_band": 5,
+        "mae_band": 8
+      },
+      "measure": "delta_hr_bpm",
+      "status": "PASS"
+    },
+    {
+      "bias_ci": {
+        "ci95_high": 7.085477754688638,
+        "ci95_low": 1.4137283843186506,
+        "estimate": 4.105051443483814,
+        "n_clusters": 10,
+        "replicates": 2000,
+        "seed": 20261217
+      },
+      "comparisons": {
+        "heldt_2002_ingroup_reference": {
+          "comparator_mae": 6.995603153199264,
+          "delta_mae_model_minus_comp": -1.892492759981526,
+          "interval": {
+            "ci95_high": 1.7018556898771768,
+            "ci95_low": -5.595652579746101,
+            "estimate": -1.892492759981526,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 5.103110393217739,
+          "n_matched_rows": 20,
+          "n_participants": 10,
+          "n_total_rows": 20
+        },
+        "hydrostatic_baroreflex": {
+          "comparator_mae": 4.6283023574455395,
+          "delta_mae_model_minus_comp": 0.4748080357722005,
+          "interval": {
+            "ci95_high": 3.2012953782846654,
+            "ci95_low": -2.4628862267994904,
+            "estimate": 0.4748080357722005,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 5.103110393217739,
+          "n_matched_rows": 20,
+          "n_participants": 10,
+          "n_total_rows": 20
+        },
+        "null_baseline": {
+          "comparator_mae": 4.685695298681972,
+          "delta_mae_model_minus_comp": 0.417415094535766,
+          "interval": {
+            "ci95_high": 3.2186755928266706,
+            "ci95_low": -2.5599709048091612,
+            "estimate": 0.417415094535766,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 5.103110393217739,
+          "n_matched_rows": 20,
+          "n_participants": 10,
+          "n_total_rows": 20
+        }
+      },
+      "counts": {
+        "n_missing_obs": 0,
+        "n_missing_pred": 0,
+        "n_participants": 10,
+        "n_total_participants": 10,
+        "n_total_rows": 20,
+        "n_valid_rows": 20
+      },
+      "estimates": {
+        "mae": 5.103110393217739,
+        "mean_obs": 1.8960529315161854,
+        "mean_pred": 6.001104374999999,
+        "signed_bias": 4.105051443483814
+      },
+      "expected": 20,
+      "group": "fast_tilt_primary_early_15_45s",
+      "limits": {
+        "bias_band": 6,
+        "mae_band": 10
+      },
+      "measure": "delta_map_mmhg",
+      "status": "PASS"
+    },
+    {
+      "bias_ci": {
+        "ci95_high": 1.453116518561985,
+        "ci95_low": -6.89686253473404,
+        "estimate": -2.623849948198143,
+        "n_clusters": 10,
+        "replicates": 2000,
+        "seed": 20261217
+      },
+      "comparisons": {
+        "heldt_2002_ingroup_reference": {
+          "comparator_mae": 5.7947334639914985,
+          "delta_mae_model_minus_comp": 0.24754058669857004,
+          "interval": {
+            "ci95_high": 1.7249448042993591,
+            "ci95_low": -1.1549700549566593,
+            "estimate": 0.24754058669857004,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 6.042274050690069,
+          "n_matched_rows": 20,
+          "n_participants": 10,
+          "n_total_rows": 20
+        },
+        "hydrostatic_baroreflex": {
+          "comparator_mae": 7.405378581247362,
+          "delta_mae_model_minus_comp": -1.3631045305572935,
+          "interval": {
+            "ci95_high": -0.26400353106329044,
+            "ci95_low": -2.482800064011291,
+            "estimate": -1.3631045305572935,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 6.042274050690069,
+          "n_matched_rows": 20,
+          "n_participants": 10,
+          "n_total_rows": 20
+        },
+        "null_baseline": {
+          "comparator_mae": 14.48802398426121,
+          "delta_mae_model_minus_comp": -8.44574993357114,
+          "interval": {
+            "ci95_high": -4.307614181160036,
+            "ci95_low": -11.835546308735402,
+            "estimate": -8.44574993357114,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 6.042274050690069,
+          "n_matched_rows": 20,
+          "n_participants": 10,
+          "n_total_rows": 20
+        }
+      },
+      "counts": {
+        "n_missing_obs": 0,
+        "n_missing_pred": 0,
+        "n_participants": 10,
+        "n_total_participants": 10,
+        "n_total_rows": 20,
+        "n_valid_rows": 20
+      },
+      "estimates": {
+        "mae": 6.042274050690069,
+        "mean_obs": 14.48802398426121,
+        "mean_pred": 11.864174036063064,
+        "signed_bias": -2.623849948198143
+      },
+      "expected": 20,
+      "group": "slow_tilt_secondary_steady_60_180s",
+      "limits": {
+        "bias_band": 5,
+        "mae_band": 8
+      },
+      "measure": "delta_hr_bpm",
+      "status": "PASS"
+    },
+    {
+      "bias_ci": {
+        "ci95_high": 4.1173984866946505,
+        "ci95_low": -2.5906222713471223,
+        "estimate": 0.7568583753375485,
+        "n_clusters": 10,
+        "replicates": 2000,
+        "seed": 20261217
+      },
+      "comparisons": {
+        "heldt_2002_ingroup_reference": {
+          "comparator_mae": 5.8382392883192065,
+          "delta_mae_model_minus_comp": -0.93971579793364,
+          "interval": {
+            "ci95_high": 1.899439974026393,
+            "ci95_low": -3.55451367237175,
+            "estimate": -0.93971579793364,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 4.898523490385566,
+          "n_matched_rows": 20,
+          "n_participants": 10,
+          "n_total_rows": 20
+        },
+        "hydrostatic_baroreflex": {
+          "comparator_mae": 6.235129865673015,
+          "delta_mae_model_minus_comp": -1.3366063752874484,
+          "interval": {
+            "ci95_high": 1.814578317388877,
+            "ci95_low": -4.202653415392599,
+            "estimate": -1.3366063752874484,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 4.898523490385566,
+          "n_matched_rows": 20,
+          "n_participants": 10,
+          "n_total_rows": 20
+        },
+        "null_baseline": {
+          "comparator_mae": 6.349580503966807,
+          "delta_mae_model_minus_comp": -1.4510570135812408,
+          "interval": {
+            "ci95_high": 1.7980143140503748,
+            "ci95_low": -4.456140577253448,
+            "estimate": -1.4510570135812408,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 4.898523490385566,
+          "n_matched_rows": 20,
+          "n_participants": 10,
+          "n_total_rows": 20
+        }
+      },
+      "counts": {
+        "n_missing_obs": 0,
+        "n_missing_pred": 0,
+        "n_participants": 10,
+        "n_total_participants": 10,
+        "n_total_rows": 20,
+        "n_valid_rows": 20
+      },
+      "estimates": {
+        "mae": 4.898523490385566,
+        "mean_obs": 5.314560102803108,
+        "mean_pred": 6.0714184781406555,
+        "signed_bias": 0.7568583753375485
+      },
+      "expected": 20,
+      "group": "slow_tilt_secondary_steady_60_180s",
+      "limits": {
+        "bias_band": 6,
+        "mae_band": 10
+      },
+      "measure": "delta_map_mmhg",
+      "status": "PASS"
+    },
+    {
+      "bias_ci": {
+        "ci95_high": 2.2053696217733045,
+        "ci95_low": -5.291012354835886,
+        "estimate": -1.3889410449591637,
+        "n_clusters": 10,
+        "replicates": 2000,
+        "seed": 20261217
+      },
+      "comparisons": {
+        "heldt_2002_ingroup_reference": {
+          "comparator_mae": 5.695129078399246,
+          "delta_mae_model_minus_comp": 0.09963565141501558,
+          "interval": {
+            "ci95_high": 0.8248275249397591,
+            "ci95_low": -0.6583480117313243,
+            "estimate": 0.09963565141501558,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 5.79476472981426,
+          "n_matched_rows": 20,
+          "n_participants": 10,
+          "n_total_rows": 20
+        },
+        "hydrostatic_baroreflex": {
+          "comparator_mae": 7.138558895103699,
+          "delta_mae_model_minus_comp": -1.3437941652894378,
+          "interval": {
+            "ci95_high": -0.35607133292775234,
+            "ci95_low": -2.2892502209174546,
+            "estimate": -1.3437941652894378,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 5.79476472981426,
+          "n_matched_rows": 20,
+          "n_participants": 10,
+          "n_total_rows": 20
+        },
+        "null_baseline": {
+          "comparator_mae": 13.382846313682027,
+          "delta_mae_model_minus_comp": -7.588081583867766,
+          "interval": {
+            "ci95_high": -3.8529550664906442,
+            "ci95_low": -11.071939606925204,
+            "estimate": -7.588081583867766,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 5.79476472981426,
+          "n_matched_rows": 20,
+          "n_participants": 10,
+          "n_total_rows": 20
+        }
+      },
+      "counts": {
+        "n_missing_obs": 0,
+        "n_missing_pred": 0,
+        "n_participants": 10,
+        "n_total_participants": 10,
+        "n_total_rows": 20,
+        "n_valid_rows": 20
+      },
+      "estimates": {
+        "mae": 5.79476472981426,
+        "mean_obs": 13.382846313682027,
+        "mean_pred": 11.993905268722864,
+        "signed_bias": -1.3889410449591637
+      },
+      "expected": 20,
+      "group": "active_stand_secondary_steady_60_180s",
+      "limits": {
+        "bias_band": 5,
+        "mae_band": 8
+      },
+      "measure": "delta_hr_bpm",
+      "status": "PASS"
+    },
+    {
+      "bias_ci": {
+        "ci95_high": 4.756544370258826,
+        "ci95_low": -2.892007578435807,
+        "estimate": 0.9344624568566153,
+        "n_clusters": 10,
+        "replicates": 2000,
+        "seed": 20261217
+      },
+      "comparisons": {
+        "heldt_2002_ingroup_reference": {
+          "comparator_mae": 6.7492455562881135,
+          "delta_mae_model_minus_comp": -1.0923961366019888,
+          "interval": {
+            "ci95_high": 1.9609828490846761,
+            "ci95_low": -4.165793787996995,
+            "estimate": -1.0923961366019888,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 5.656849419686126,
+          "n_matched_rows": 20,
+          "n_participants": 10,
+          "n_total_rows": 20
+        },
+        "hydrostatic_baroreflex": {
+          "comparator_mae": 6.989696568015748,
+          "delta_mae_model_minus_comp": -1.332847148329624,
+          "interval": {
+            "ci95_high": 2.097485416712831,
+            "ci95_low": -4.725249255333846,
+            "estimate": -1.332847148329624,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 5.656849419686126,
+          "n_matched_rows": 20,
+          "n_participants": 10,
+          "n_total_rows": 20
+        },
+        "null_baseline": {
+          "comparator_mae": 7.132349554379442,
+          "delta_mae_model_minus_comp": -1.475500134693317,
+          "interval": {
+            "ci95_high": 2.1320526902069203,
+            "ci95_low": -5.014410832663332,
+            "estimate": -1.475500134693317,
+            "n_clusters": 10,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 5.656849419686126,
+          "n_matched_rows": 20,
+          "n_participants": 10,
+          "n_total_rows": 20
+        }
+      },
+      "counts": {
+        "n_missing_obs": 0,
+        "n_missing_pred": 0,
+        "n_participants": 10,
+        "n_total_participants": 10,
+        "n_total_rows": 20,
+        "n_valid_rows": 20
+      },
+      "estimates": {
+        "mae": 5.656849419686126,
+        "mean_obs": 5.438514889766608,
+        "mean_pred": 6.372977346623223,
+        "signed_bias": 0.9344624568566153
+      },
+      "expected": 20,
+      "group": "active_stand_secondary_steady_60_180s",
+      "limits": {
+        "bias_band": 6,
+        "mae_band": 10
+      },
+      "measure": "delta_map_mmhg",
+      "status": "PASS"
+    },
+    {
+      "bias_ci": {
+        "ci95_high": 0.9633410172460863,
+        "ci95_low": 0.7044627368913072,
+        "df": 15,
+        "mean": 0.8339018770686968,
+        "n_design": 1691,
+        "n_domain": 1691,
+        "n_psus": 30,
+        "n_strata": 15,
+        "se": 0.06072822152632876,
+        "t_crit_95": 2.1314495456
+      },
+      "comparisons": {
+        "dalla_man_2007": {
+          "comparator_mae": 1.9158220367658343,
+          "comparator_n": 1691,
+          "interval": {
+            "ci95_high": -0.10209996286829506,
+            "ci95_low": -0.1836887572214738,
+            "df": 15,
+            "mean": -0.14289436004488443,
+            "n_design": 1691,
+            "n_domain": 1691,
+            "n_psus": 30,
+            "n_strata": 15,
+            "se": 0.019139274143646592,
+            "t_crit_95": 2.1314495456
+          }
+        },
+        "null_baseline": {
+          "comparator_mae": 1.4940486431682511,
+          "comparator_n": 1691,
+          "interval": {
+            "ci95_high": 0.32021165085927716,
+            "ci95_low": 0.23754641624611894,
+            "df": 15,
+            "mean": 0.27887903355269805,
+            "n_design": 1691,
+            "n_domain": 1691,
+            "n_psus": 30,
+            "n_strata": 15,
+            "se": 0.019391787805581873,
+            "t_crit_95": 2.1314495456
+          }
+        },
+        "one_compartment_linear": {
+          "comparator_mae": 7.177846230104797,
+          "comparator_n": 1691,
+          "interval": {
+            "ci95_high": -5.156629261079006,
+            "ci95_low": -5.6532078456887,
+            "df": 15,
+            "mean": -5.404918553383853,
+            "n_design": 1691,
+            "n_domain": 1691,
+            "n_psus": 30,
+            "n_strata": 15,
+            "se": 0.11648846805564599,
+            "t_crit_95": 2.1314495456
+          }
+        }
+      },
+      "counts": {
+        "n": 1691,
+        "n_missing_obs": 0,
+        "n_missing_pred": 0,
+        "n_total": 1691
+      },
+      "estimates": {
+        "mae": 1.772927676720948,
+        "mean_obs": 0.754819221531648,
+        "mean_pred": 1.5887210986003464,
+        "signed_bias": 0.8339018770686968
+      },
+      "group": "stratum_b_combined",
+      "limits": {
+        "bias_band": 0.75,
+        "mae_band": null
+      },
+      "measure": "delta_glucose_mmol_l",
+      "observed_n": 1691,
+      "status": "FAIL"
+    },
+    {
+      "bias_ci": {
+        "ci95_high": 1.5913881747764718,
+        "ci95_low": 1.1480779049051297,
+        "df": 15,
+        "mean": 1.3697330398408007,
+        "n_design": 1691,
+        "n_domain": 322,
+        "n_psus": 30,
+        "n_strata": 15,
+        "se": 0.1039926726828879,
+        "t_crit_95": 2.1314495456
+      },
+      "comparisons": {
+        "dalla_man_2007": {
+          "comparator_mae": 2.0625519802818153,
+          "comparator_n": 322,
+          "interval": {
+            "ci95_high": -0.3732734072006038,
+            "ci95_low": -0.47181278700823176,
+            "df": 15,
+            "mean": -0.4225430971044178,
+            "n_design": 1691,
+            "n_domain": 322,
+            "n_psus": 30,
+            "n_strata": 15,
+            "se": 0.023115578787929796,
+            "t_crit_95": 2.1314495456
+          }
+        },
+        "null_baseline": {
+          "comparator_mae": 0.9460813985965372,
+          "comparator_n": 322,
+          "interval": {
+            "ci95_high": 0.8605773861616791,
+            "ci95_low": 0.5272775830000437,
+            "df": 15,
+            "mean": 0.6939274845808614,
+            "n_design": 1691,
+            "n_domain": 322,
+            "n_psus": 30,
+            "n_strata": 15,
+            "se": 0.07818618175824846,
+            "t_crit_95": 2.1314495456
+          }
+        },
+        "one_compartment_linear": {
+          "comparator_mae": 9.193945692307407,
+          "comparator_n": 322,
+          "interval": {
+            "ci95_high": -7.297628012760829,
+            "ci95_low": -7.810245605499195,
+            "df": 15,
+            "mean": -7.553936809130012,
+            "n_design": 1691,
+            "n_domain": 322,
+            "n_psus": 30,
+            "n_strata": 15,
+            "se": 0.12025093293823763,
+            "t_crit_95": 2.1314495456
+          }
+        }
+      },
+      "counts": {
+        "n": 322,
+        "n_missing_obs": 0,
+        "n_missing_pred": 0,
+        "n_total": 322
+      },
+      "estimates": {
+        "mae": 1.640008883177398,
+        "mean_obs": -0.0362960613020688,
+        "mean_pred": 1.333436978538731,
+        "signed_bias": 1.3697330398408007
+      },
+      "group": "stratum_a_combined",
+      "limits": {
+        "bias_band": 0.75,
+        "mae_band": null
+      },
+      "measure": "delta_glucose_mmol_l",
+      "observed_n": 322,
+      "status": "FAIL"
+    },
+    {
+      "bias_ci": {
+        "ci95_high": 10.807557057127433,
+        "ci95_low": 7.788094631649411,
+        "estimate": 9.330959984701908,
+        "n_clusters": 157,
+        "replicates": 2000,
+        "seed": 20261217
+      },
+      "comparisons": {
+        "acsm_swain": {
+          "comparator_mae": 37.90167594189623,
+          "delta_mae_model_minus_comp": -26.175501113600987,
+          "interval": {
+            "ci95_high": -24.891614608450475,
+            "ci95_low": -27.365151120223153,
+            "estimate": -26.175501113600987,
+            "n_clusters": 157,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 11.726174828295283,
+          "n_matched_rows": 758,
+          "n_participants": 157,
+          "n_total_rows": 758
+        },
+        "null_baseline": {
+          "comparator_mae": 65.99646648468307,
+          "delta_mae_model_minus_comp": -54.27029165638774,
+          "interval": {
+            "ci95_high": -51.85678884442196,
+            "ci95_low": -56.69708039114828,
+            "estimate": -54.27029165638774,
+            "n_clusters": 157,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 11.726174828295283,
+          "n_matched_rows": 758,
+          "n_participants": 157,
+          "n_total_rows": 758
+        },
+        "wasserman_whipp": {
+          "comparator_mae": 37.30086502221897,
+          "delta_mae_model_minus_comp": -25.574690193923693,
+          "interval": {
+            "ci95_high": -24.256611311605848,
+            "ci95_low": -26.82951029369886,
+            "estimate": -25.574690193923693,
+            "n_clusters": 157,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 11.726174828295283,
+          "n_matched_rows": 758,
+          "n_participants": 157,
+          "n_total_rows": 758
+        }
+      },
+      "counts": {
+        "n_missing_obs": 0,
+        "n_missing_pred": 0,
+        "n_participants": 157,
+        "n_total_participants": 157,
+        "n_total_rows": 758,
+        "n_valid_rows": 758
+      },
+      "estimates": {
+        "mae": 11.726174828295283,
+        "mean_obs": 65.99646648468307,
+        "mean_pred": 75.3274264693848,
+        "signed_bias": 9.330959984701908
+      },
+      "expected": 758,
+      "group": "submax_le_240w_completed",
+      "limits": {
+        "bias_band": 10,
+        "mae_band": 15
+      },
+      "measure": "delta_hr_bpm",
+      "status": "PASS"
+    },
+    {
+      "bias_ci": {
+        "ci95_high": 0.015859954566590864,
+        "ci95_low": -0.040909734874324075,
+        "estimate": -0.012282702351709964,
+        "n_clusters": 156,
+        "replicates": 2000,
+        "seed": 20261217
+      },
+      "comparisons": {
+        "acsm_swain": {
+          "comparator_mae": 0.12949366422466413,
+          "delta_mae_model_minus_comp": 0.01174242147068915,
+          "interval": {
+            "ci95_high": 0.017081647049648246,
+            "ci95_low": 0.006602366463052582,
+            "estimate": 0.01174242147068915,
+            "n_clusters": 156,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 0.1412360856953534,
+          "n_matched_rows": 753,
+          "n_participants": 156,
+          "n_total_rows": 758
+        },
+        "null_baseline": {
+          "comparator_mae": 2.2019174537545783,
+          "delta_mae_model_minus_comp": -2.0606813680592255,
+          "interval": {
+            "ci95_high": -2.0341707199743304,
+            "ci95_low": -2.084857837771268,
+            "estimate": -2.0606813680592255,
+            "n_clusters": 156,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 0.1412360856953534,
+          "n_matched_rows": 753,
+          "n_participants": 156,
+          "n_total_rows": 758
+        },
+        "wasserman_whipp": {
+          "comparator_mae": 0.12962464569283752,
+          "delta_mae_model_minus_comp": 0.011611440002515834,
+          "interval": {
+            "ci95_high": 0.017546312285743118,
+            "ci95_low": 0.006115689230317634,
+            "estimate": 0.011611440002515834,
+            "n_clusters": 156,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 0.1412360856953534,
+          "n_matched_rows": 753,
+          "n_participants": 156,
+          "n_total_rows": 758
+        }
+      },
+      "counts": {
+        "n_missing_obs": 5,
+        "n_missing_pred": 0,
+        "n_participants": 156,
+        "n_total_participants": 157,
+        "n_total_rows": 758,
+        "n_valid_rows": 753
+      },
+      "estimates": {
+        "mae": 0.1412360856953534,
+        "mean_obs": 2.2019174537545783,
+        "mean_pred": 2.189634751402869,
+        "signed_bias": -0.012282702351709964
+      },
+      "expected": 758,
+      "group": "submax_le_240w_completed",
+      "limits": {
+        "bias_band": 0.2,
+        "mae_band": 0.3
+      },
+      "measure": "delta_vo2_l_min",
+      "status": "PASS"
+    },
+    {
+      "bias_ci": {
+        "ci95_high": 13.598300599074165,
+        "ci95_low": 10.235299724339784,
+        "estimate": 11.955317157414829,
+        "n_clusters": 157,
+        "replicates": 2000,
+        "seed": 20261217
+      },
+      "comparisons": {
+        "acsm_swain": {
+          "comparator_mae": 31.8461929328508,
+          "delta_mae_model_minus_comp": -17.72620819962905,
+          "interval": {
+            "ci95_high": -16.63369366052233,
+            "ci95_low": -18.775995555124236,
+            "estimate": -17.72620819962905,
+            "n_clusters": 157,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 14.11998473322174,
+          "n_matched_rows": 1164,
+          "n_participants": 157,
+          "n_total_rows": 1169
+        },
+        "null_baseline": {
+          "comparator_mae": 80.3001507339087,
+          "delta_mae_model_minus_comp": -66.18016600068698,
+          "interval": {
+            "ci95_high": -63.84510715163421,
+            "ci95_low": -68.49209097235627,
+            "estimate": -66.18016600068698,
+            "n_clusters": 157,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 14.11998473322174,
+          "n_matched_rows": 1164,
+          "n_participants": 157,
+          "n_total_rows": 1169
+        },
+        "wasserman_whipp": {
+          "comparator_mae": 31.480727382640882,
+          "delta_mae_model_minus_comp": -17.360742649419134,
+          "interval": {
+            "ci95_high": -16.221028884011496,
+            "ci95_low": -18.443592982600997,
+            "estimate": -17.360742649419134,
+            "n_clusters": 157,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 14.11998473322174,
+          "n_matched_rows": 1164,
+          "n_participants": 157,
+          "n_total_rows": 1169
+        }
+      },
+      "counts": {
+        "n_missing_obs": 0,
+        "n_missing_pred": 5,
+        "n_participants": 157,
+        "n_total_participants": 157,
+        "n_total_rows": 1169,
+        "n_valid_rows": 1164
+      },
+      "estimates": {
+        "mae": 14.11998473322174,
+        "mean_obs": 80.3001507339087,
+        "mean_pred": 92.25546789132362,
+        "signed_bias": 11.955317157414829
+      },
+      "expected": 1169,
+      "group": "all_completed_work_stages",
+      "limits": {
+        "bias_band": 10,
+        "mae_band": 15
+      },
+      "measure": "delta_hr_bpm",
+      "status": "FAIL"
+    },
+    {
+      "bias_ci": {
+        "ci95_high": 0.08867614096975529,
+        "ci95_low": 0.02449629740642427,
+        "estimate": 0.056218502233063634,
+        "n_clusters": 156,
+        "replicates": 2000,
+        "seed": 20261217
+      },
+      "comparisons": {
+        "acsm_swain": {
+          "comparator_mae": 0.1547282545695046,
+          "delta_mae_model_minus_comp": 0.04004705520000028,
+          "interval": {
+            "ci95_high": 0.052257605495082085,
+            "ci95_low": 0.02870758250544211,
+            "estimate": 0.04004705520000028,
+            "n_clusters": 156,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 0.19477530976950488,
+          "n_matched_rows": 1158,
+          "n_participants": 156,
+          "n_total_rows": 1169
+        },
+        "null_baseline": {
+          "comparator_mae": 2.7190653770535023,
+          "delta_mae_model_minus_comp": -2.5242900672839976,
+          "interval": {
+            "ci95_high": -2.46637864831325,
+            "ci95_low": -2.5769297483516573,
+            "estimate": -2.5242900672839976,
+            "n_clusters": 156,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 0.19477530976950488,
+          "n_matched_rows": 1158,
+          "n_participants": 156,
+          "n_total_rows": 1169
+        },
+        "wasserman_whipp": {
+          "comparator_mae": 0.160376027822271,
+          "delta_mae_model_minus_comp": 0.03439928194723373,
+          "interval": {
+            "ci95_high": 0.05062391609432084,
+            "ci95_low": 0.018783704112633217,
+            "estimate": 0.03439928194723373,
+            "n_clusters": 156,
+            "replicates": 2000,
+            "seed": 20261217
+          },
+          "model_mae": 0.19477530976950488,
+          "n_matched_rows": 1158,
+          "n_participants": 156,
+          "n_total_rows": 1169
+        }
+      },
+      "counts": {
+        "n_missing_obs": 6,
+        "n_missing_pred": 5,
+        "n_participants": 156,
+        "n_total_participants": 157,
+        "n_total_rows": 1169,
+        "n_valid_rows": 1158
+      },
+      "estimates": {
+        "mae": 0.19477530976950488,
+        "mean_obs": 2.7190653770535023,
+        "mean_pred": 2.7752838792865657,
+        "signed_bias": 0.056218502233063634
+      },
+      "expected": 1169,
+      "group": "all_completed_work_stages",
+      "limits": {
+        "bias_band": 0.2,
+        "mae_band": 0.3
+      },
+      "measure": "delta_vo2_l_min",
+      "status": "PASS"
+    }
+  ],
+  "incomplete": 8,
+  "non_ok": 5,
+  "source_sha256": "41de34e907f8c7b5ce1c0b9d6df6bbccc40416cbc53808493b686a9498acc6bd",
+  "weights": [
+    "wtsog2yr"
+  ]
+}

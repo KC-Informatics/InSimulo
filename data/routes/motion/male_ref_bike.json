@@ -1,0 +1,4266 @@
+{
+"schema": "kc-body.motion.bike.v3",
+"subject": "male_ref",
+"made_by": "tools/motion/bike.py",
+"made_utc": "2026-12-12T14:10:49Z",
+"generic_bike": {
+"crank_m": 0.16981,
+"seat_tube_deg": 73.0,
+"bottom_bracket_height_m": 0.28,
+"shoe_sole_m": 0.01,
+"pedal_surface_to_spindle_m": 0.012,
+"note": "a generic upright exercise bike, not a measured machine"
+},
+"cadence_rpm": 85.0,
+"ankle_curve": {
+"formula": "shank-to-sole = mean + amp cos(theta - phase)",
+"mean_deg": 83.75,
+"amp_deg": 11.25,
+"phase_deg": 200.0,
+"status": "illustrative, not measured"
+},
+"knee_min_target_deg": 35.0,
+"crank_centre_zy": [
+0.226582,
+0.186642
+],
+"saddle_height_mid_hip_to_crank_centre_m": 0.789908,
+"body_raise_m": 0.093358,
+"right_leg_crank_offset_deg": 180.0,
+"samples_per_cycle": 72,
+"trunk": {
+"lean_deg": 15.0,
+"axis_point": [
+0.00263,
+0.942035,
+-0.004365
+],
+"axis_dir": [
+0.999773,
+-0.006223,
+-0.0204
+],
+"R_lean": [
+[
+0.999984,
+0.005068,
+-0.002306
+],
+[
+-0.005492,
+0.965927,
+-0.258756
+],
+[
+0.000916,
+0.258764,
+0.96594
+]
+],
+"raise_m": 0.093358,
+"status": "lean to verify (upright ergometer)"
+},
+"arm_posture": {
+"shoulder_angle_deg": 38.0,
+"elbow_flexion_deg": 48.0,
+"status": "to verify"
+},
+"arms": {
+"l": {
+"shoulder": [
+0.18015,
+1.47624,
+-0.0025
+],
+"elbow": [
+0.318357,
+1.184239,
+-0.030796
+],
+"wrist": [
+0.425106,
+0.958473,
+0.00226
+],
+"grip": [
+0.450517,
+0.876894,
+0.00613
+],
+"tip": [
+0.510551,
+0.807428,
+0.031534
+],
+"forearm_axis": [
+0.423758,
+-0.896219,
+0.131225
+],
+"upper_arm_m": 0.324294,
+"upper_arm_over_height": 0.179824,
+"winter_upper_arm_over_height": 0.186,
+"elbow_vs_axis_crossing_estimate_mm": 31.7,
+"status": "PROVISIONAL: shoulder = humeral head sphere fit; elbow = 10 mm above the radial head top along the forearm axis (the distal humerus is cut off by the CT field of view; not fitted); hand rigid with the forearm",
+"R_upper": [
+[
+0.759575,
+0.240189,
+-0.604447
+],
+[
+0.130635,
+0.854043,
+0.503533
+],
+[
+0.637166,
+-0.461433,
+0.617332
+]
+],
+"R_fore": [
+[
+0.748357,
+0.269142,
+-0.606238
+],
+[
+0.488261,
+0.395108,
+0.778133
+],
+[
+0.448958,
+-0.878323,
+0.16427
+]
+],
+"elbow_posed": [
+0.232097,
+1.230665,
+0.202832
+],
+"grip_posed": [
+0.225894,
+1.202493,
+0.53818
+],
+"shoulder_angle_deg": 44.089459,
+"elbow_flexion_deg": 46.269541,
+"forearm_to_grip_m": 0.336587,
+"grip_world": [
+0.22596,
+1.145363,
+0.587302
+],
+"elbow_world": [
+0.233079,
+1.259315,
+0.270672
+],
+"shoulder_world": [
+0.18285,
+1.549939,
+0.135832
+]
+},
+"r": {
+"shoulder": [
+-0.18096,
+1.48303,
+-0.01026
+],
+"elbow": [
+-0.32194,
+1.189636,
+-0.031082
+],
+"wrist": [
+-0.439512,
+0.952077,
+0.000274
+],
+"grip": [
+-0.462784,
+0.868335,
+0.005261
+],
+"tip": [
+-0.524895,
+0.80171,
+0.030247
+],
+"forearm_axis": [
+-0.440494,
+-0.890036,
+0.117479
+],
+"upper_arm_m": 0.326173,
+"upper_arm_over_height": 0.180866,
+"winter_upper_arm_over_height": 0.186,
+"elbow_vs_axis_crossing_estimate_mm": 24.5,
+"status": "PROVISIONAL: shoulder = humeral head sphere fit; elbow = 10 mm above the radial head top along the forearm axis (the distal humerus is cut off by the CT field of view; not fitted); hand rigid with the forearm",
+"R_upper": [
+[
+0.768527,
+-0.23042,
+0.596886
+],
+[
+-0.098979,
+0.878853,
+0.466712
+],
+[
+-0.632115,
+-0.41776,
+0.652616
+]
+],
+"R_fore": [
+[
+0.743023,
+-0.282321,
+0.606804
+],
+[
+-0.487529,
+0.392833,
+0.779742
+],
+[
+-0.45851,
+-0.875201,
+0.154245
+]
+],
+"elbow_posed": [
+-0.234131,
+1.229416,
+0.187835
+],
+"grip_posed": [
+-0.226019,
+1.200202,
+0.539222
+],
+"shoulder_angle_deg": 41.572408,
+"elbow_flexion_deg": 48.261076,
+"forearm_to_grip_m": 0.352693,
+"grip_world": [
+-0.22596,
+1.145363,
+0.587302
+],
+"elbow_world": [
+-0.233114,
+1.26455,
+0.255436
+],
+"shoulder_world": [
+-0.178202,
+1.560488,
+0.129763
+]
+}
+},
+"handlebar": {
+"centre_world": [
+0.0,
+1.145363,
+0.587302
+],
+"half_width_m": 0.27596,
+"grips_world": {
+"l": [
+0.22596,
+1.145363,
+0.587302
+],
+"r": [
+-0.22596,
+1.145363,
+0.587302
+]
+},
+"note": "generic straight bar placed at the grip points of the posed hands"
+},
+"method": "    python -I tools/motion/bike.py --subject female_ref --packages ./packages [--joints data/routes/motion]\n        [--out data/routes/motion] [--previous old_bike.json]\n\nVersion 3. A sagittal-plane model of each limb from the body's own joint centres\n(<subject>_joints.json). Lengths are joint-to-joint distances PROJECTED on the sagittal (z, y) plane, so the planar\nmodel and the rigid rotations about the x axis that pose the meshes (tools/motion/pose.py) agree exactly.\n\nGeneric upright exercise bike (said so; not a measured machine): seat-tube angle 73 deg, bottom bracket 0.28 m above\nthe floor, cadence 85 rpm (freely chosen cadence of trained cyclists 80-90 rpm, Marsh & Martin 1997 Med Sci Sports\nExerc 29:1225, to verify). Crank length is 20% of the bilateral mean projected hip-knee plus knee-ankle span.\nThis is a geometric scaling rule for the generic machine, not a prescription for optimum power at 85 rpm.\nMartin & Spirduso 2001 (PMID 11417428) studied maximal cycling power, not these riders or this workload.\n\nFoot on the pedal: fit a common supporting line under heel and forefoot on each CT skin mesh, then project\nthe first metatarsal head onto that plane. The generic shoe sole (10 mm) and pedal (12 mm above the spindle)\nare measured normal to that plane. Pedal pitch is relative to the floor, not the CT coordinate system.\n\nThe shank-to-sole angle uses a provisional cosine, not recorded motion: 83.75 + 11.25 cos(theta - 200 deg).\nThe CT sole substitutes for the heel-foot marker line. Scoz et al. fitting targets are not an independent\nvalidation of that curve. Changes in ankle rotation are reported separately relative to the CT pose.\nKnee by the two-link closure hip -> knee -> (knee-to-spindle line, set by the ankle angle); the ankle lies behind it.\nSaddle height (hip centre to crank centre along the seat tube) fitted per leg for a least knee flexion of 35 deg (Scoz\n2021: 32-42 at the most extended; Squadrone: 34 on the Ergoline), then ONE crank centre for both legs on the seat-tube\nline from the mid-hip point at the shorter leg's height, both legs solved to it.\n\nTrunk: leaned forward by LEAN_DEG about the line through both hip centres (the pelvis tilts with it). The legs are\nsolved in the world frame, so hip flexion relative to the trunk = the thigh's turn from standing + the lean.\nArms, static through the stroke, PROVISIONAL CENTRES: the shoulder centre is the sphere fitted on the humeral head\n(<subject>_joints.json); the elbow centre cannot be fitted (the distal humerus is cut off by the CT field of view on\n3 of 4 arms), so it is put 10 mm above the top of the radial head along the forearm axis (about the capitulum centre)\nand checked against Winter's upper-arm length 0.186 H. Posture (to verify): shoulder angle (trunk line to upper arm,\nsagittal) SHOULDER_DEG, elbow flexion ELBOW_DEG, the arm in the sagittal plane through the shoulder. Reference ranges\nfor road bikes: Scoz et al. 2021 (back angle 50-65 deg above horizontal, shoulder angle to elbow 60-70, to wrist\n65-75); an upright ergometer is more upright than a road bike (Squadrone et al.), hence the 15 deg lean. The grip point\nof the hand (centroid of the heads of metacarpals 2-5) goes on the handlebar, which is placed there (generic bar).\nAngles are checked against normal range of motion (Soucie et al. 2011 Haemophilia 17:500, to verify) and against the\npublished cycling ranges above. Failures stay visible; nothing is tuned to pass.",
+"published_ranges": {
+"knee_flexion_least_deg": [
+32,
+42,
+"Scoz et al. 2021 Sensors 21:4473 Table 2 (maximum knee extension), to verify"
+],
+"knee_flexion_most_deg": [
+107,
+113,
+"Scoz et al. 2021 Table 2 (maximum knee flexion), to verify"
+],
+"ankle_angle_least_deg": [
+65,
+75,
+"Scoz et al. 2021 Table 2, to verify"
+],
+"ankle_angle_most_deg": [
+90,
+100,
+"Scoz et al. 2021 Table 2, to verify"
+],
+"ankle_range_deg": [
+18,
+30,
+"Squadrone et al. (Ergoline) 18 +- 2; Scoz et al. 2021 20-30; to verify"
+],
+"ankle_angle_bottom_deg": [
+90,
+100,
+"Scoz et al. 2021 Table 2, to verify"
+],
+"pedal_toe_down_deg": [
+-15,
+35,
+"working range from the qualitative description in Mercer 1970 (toe up at the top, level at 90 deg, toe down at the bottom); no digitised source found, to verify"
+],
+"ergometer_knee_flexion_deg": [
+34,
+100,
+"Squadrone et al. Ergoline: knee angle 146 +- 4 (most open) to 80 +- 6, i.e. flexion about 34 to 100, to verify"
+]
+},
+"legs": {
+"l": {
+"hip": [
+0.09501,
+0.94146,
+-0.00625
+],
+"knee": [
+0.13567,
+0.51251,
+-0.03194
+],
+"ankle": [
+0.21331,
+0.097,
+-0.08294
+],
+"ball_of_foot": [
+0.181131,
+0.030562,
+0.046138
+],
+"spindle_rest": [
+0.181131,
+-0.025478,
+0.038795
+],
+"sole_pitch_deg": 7.465509,
+"sole_contacts": [
+[
+0.186188,
+0.018495,
+-0.12745
+],
+[
+0.192868,
+0.000454,
+0.01023
+]
+],
+"plantar_soft_tissue_m": 0.034519,
+"stack_below_metatarsal_head_m": 0.056519,
+"thigh_zy_m": 0.429719,
+"shank_zy_m": 0.418628,
+"foot_ankle_to_spindle_zy_m": 0.172685,
+"own_fit_saddle_height_m": 0.790036,
+"own_fit_knee_min_deg": 35.0,
+"rows": [
+{
+"crank_deg": 0.0,
+"own_crank_deg": 0.0,
+"d_thigh_deg": 78.285723,
+"d_shank_deg": -32.625756,
+"d_foot_deg": -15.336232,
+"thigh_turn_deg": 78.285723,
+"knee_flexion_deg": 114.48163,
+"ankle_dorsiflexion_deg": 17.289525,
+"ankle_angle_pub_deg": 73.178458,
+"ankle_input_deg": 73.178458,
+"pedal_toe_down_deg": 22.80174,
+"knee_zy": [
+0.40855,
+0.829215
+],
+"ankle_zy": [
+0.141575,
+0.506765
+],
+"pedal_zy": [
+0.226582,
+0.356452
+]
+},
+{
+"crank_deg": 5.0,
+"own_crank_deg": 5.0,
+"d_thigh_deg": 78.797857,
+"d_shank_deg": -31.052008,
+"d_foot_deg": -13.46736,
+"thigh_turn_deg": 78.797857,
+"knee_flexion_deg": 113.420016,
+"ankle_dorsiflexion_deg": 17.584648,
+"ankle_angle_pub_deg": 72.883334,
+"ankle_input_deg": 72.883334,
+"pedal_toe_down_deg": 20.932868,
+"knee_zy": [
+0.409537,
+0.832927
+],
+"ankle_zy": [
+0.151518,
+0.503266
+],
+"pedal_zy": [
+0.241382,
+0.355806
+]
+},
+{
+"crank_deg": 10.0,
+"own_crank_deg": 10.0,
+"d_thigh_deg": 79.112096,
+"d_shank_deg": -29.431278,
+"d_foot_deg": -11.634208,
+"thigh_turn_deg": 79.112096,
+"knee_flexion_deg": 112.113525,
+"ankle_dorsiflexion_deg": 17.79707,
+"ankle_angle_pub_deg": 72.670913,
+"ankle_input_deg": 72.670913,
+"pedal_toe_down_deg": 19.099717,
+"knee_zy": [
+0.410126,
+0.835209
+],
+"ankle_zy": [
+0.161535,
+0.498383
+],
+"pedal_zy": [
+0.256069,
+0.353872
+]
+},
+{
+"crank_deg": 15.0,
+"own_crank_deg": 15.0,
+"d_thigh_deg": 79.224032,
+"d_shank_deg": -27.779396,
+"d_foot_deg": -9.854222,
+"thigh_turn_deg": 79.224032,
+"knee_flexion_deg": 110.573579,
+"ankle_dorsiflexion_deg": 17.925173,
+"ankle_angle_pub_deg": 72.54281,
+"ankle_input_deg": 72.54281,
+"pedal_toe_down_deg": 17.319731,
+"knee_zy": [
+0.410333,
+0.836023
+],
+"ankle_zy": [
+0.171554,
+0.49217
+],
+"pedal_zy": [
+0.270532,
+0.350666
+]
+},
+{
+"crank_deg": 20.0,
+"own_crank_deg": 20.0,
+"d_thigh_deg": 79.132383,
+"d_shank_deg": -26.110571,
+"d_foot_deg": -8.142589,
+"thigh_turn_deg": 79.132383,
+"knee_flexion_deg": 108.813105,
+"ankle_dorsiflexion_deg": 17.967983,
+"ankle_angle_pub_deg": 72.5,
+"ankle_input_deg": 72.5,
+"pedal_toe_down_deg": 15.608097,
+"knee_zy": [
+0.410163,
+0.835356
+],
+"ankle_zy": [
+0.1815,
+0.484696
+],
+"pedal_zy": [
+0.28466,
+0.346211
+]
+},
+{
+"crank_deg": 25.0,
+"own_crank_deg": 25.0,
+"d_thigh_deg": 78.838722,
+"d_shank_deg": -24.437266,
+"d_foot_deg": -6.512093,
+"thigh_turn_deg": 78.838722,
+"knee_flexion_deg": 106.846139,
+"ankle_dorsiflexion_deg": 17.925173,
+"ankle_angle_pub_deg": 72.54281,
+"ankle_input_deg": 72.54281,
+"pedal_toe_down_deg": 13.977601,
+"knee_zy": [
+0.409614,
+0.833223
+],
+"ankle_zy": [
+0.191288,
+0.476036
+],
+"pedal_zy": [
+0.298346,
+0.340542
+]
+},
+{
+"crank_deg": 30.0,
+"own_crank_deg": 30.0,
+"d_thigh_deg": 78.347121,
+"d_shank_deg": -22.770173,
+"d_foot_deg": -4.973103,
+"thigh_turn_deg": 78.347121,
+"knee_flexion_deg": 104.687445,
+"ankle_dorsiflexion_deg": 17.79707,
+"ankle_angle_pub_deg": 72.670913,
+"ankle_input_deg": 72.670913,
+"pedal_toe_down_deg": 12.438612,
+"knee_zy": [
+0.40867,
+0.829659
+],
+"ankle_zy": [
+0.200828,
+0.466271
+],
+"pedal_zy": [
+0.311487,
+0.333702
+]
+},
+{
+"crank_deg": 35.0,
+"own_crank_deg": 35.0,
+"d_thigh_deg": 77.663736,
+"d_shank_deg": -21.118298,
+"d_foot_deg": -3.533649,
+"thigh_turn_deg": 77.663736,
+"knee_flexion_deg": 102.352185,
+"ankle_dorsiflexion_deg": 17.584648,
+"ankle_angle_pub_deg": 72.883334,
+"ankle_input_deg": 72.883334,
+"pedal_toe_down_deg": 10.999158,
+"knee_zy": [
+0.407307,
+0.824719
+],
+"ankle_zy": [
+0.210026,
+0.45549
+],
+"pedal_zy": [
+0.323981,
+0.325742
+]
+},
+{
+"crank_deg": 40.0,
+"own_crank_deg": 40.0,
+"d_thigh_deg": 76.796399,
+"d_shank_deg": -19.489092,
+"d_foot_deg": -2.199567,
+"thigh_turn_deg": 76.796399,
+"knee_flexion_deg": 99.855641,
+"ankle_dorsiflexion_deg": 17.289525,
+"ankle_angle_pub_deg": 73.178458,
+"ankle_input_deg": 73.178458,
+"pedal_toe_down_deg": 9.665076,
+"knee_zy": [
+0.405493,
+0.818472
+],
+"ankle_zy": [
+0.218789,
+0.443783
+],
+"pedal_zy": [
+0.335733,
+0.316724
+]
+},
+{
+"crank_deg": 45.0,
+"own_crank_deg": 45.0,
+"d_thigh_deg": 75.754209,
+"d_shank_deg": -17.888634,
+"d_foot_deg": -0.974688,
+"thigh_turn_deg": 75.754209,
+"knee_flexion_deg": 97.212994,
+"ankle_dorsiflexion_deg": 16.913945,
+"ankle_angle_pub_deg": 73.554037,
+"ankle_input_deg": 73.554037,
+"pedal_toe_down_deg": 8.440197,
+"knee_zy": [
+0.403188,
+0.811003
+],
+"ankle_zy": [
+0.227022,
+0.431246
+],
+"pedal_zy": [
+0.346655,
+0.306716
+]
+},
+{
+"crank_deg": 50.0,
+"own_crank_deg": 50.0,
+"d_thigh_deg": 74.54719,
+"d_shank_deg": -16.321824,
+"d_foot_deg": 0.138945,
+"thigh_turn_deg": 74.54719,
+"knee_flexion_deg": 94.439165,
+"ankle_dorsiflexion_deg": 16.460769,
+"ankle_angle_pub_deg": 74.007214,
+"ankle_input_deg": 74.007214,
+"pedal_toe_down_deg": 7.326564,
+"knee_zy": [
+0.400349,
+0.802407
+],
+"ankle_zy": [
+0.234632,
+0.417976
+],
+"pedal_zy": [
+0.356664,
+0.295794
+]
+},
+{
+"crank_deg": 55.0,
+"own_crank_deg": 55.0,
+"d_thigh_deg": 73.185981,
+"d_shank_deg": -14.792586,
+"d_foot_deg": 1.140858,
+"thigh_turn_deg": 73.185981,
+"knee_flexion_deg": 91.548717,
+"ankle_dorsiflexion_deg": 15.933443,
+"ankle_angle_pub_deg": 74.53454,
+"ankle_input_deg": 74.53454,
+"pedal_toe_down_deg": 6.324651,
+"knee_zy": [
+0.396931,
+0.792788
+],
+"ankle_zy": [
+0.241533,
+0.40407
+],
+"pedal_zy": [
+0.365682,
+0.284041
+]
+},
+{
+"crank_deg": 60.0,
+"own_crank_deg": 60.0,
+"d_thigh_deg": 71.681597,
+"d_shank_deg": -13.304058,
+"d_foot_deg": 2.031925,
+"thigh_turn_deg": 71.681597,
+"knee_flexion_deg": 88.555806,
+"ankle_dorsiflexion_deg": 15.335983,
+"ankle_angle_pub_deg": 75.132,
+"ankle_input_deg": 75.132,
+"pedal_toe_down_deg": 5.433584,
+"knee_zy": [
+0.392888,
+0.782254
+],
+"ankle_zy": [
+0.247641,
+0.389631
+],
+"pedal_zy": [
+0.373641,
+0.271547
+]
+},
+{
+"crank_deg": 65.0,
+"own_crank_deg": 65.0,
+"d_thigh_deg": 70.045251,
+"d_shank_deg": -11.858782,
+"d_foot_deg": 2.814153,
+"thigh_turn_deg": 70.045251,
+"knee_flexion_deg": 85.474183,
+"ankle_dorsiflexion_deg": 14.672934,
+"ankle_angle_pub_deg": 75.795049,
+"ankle_input_deg": 75.795049,
+"pedal_toe_down_deg": 4.651356,
+"knee_zy": [
+0.388179,
+0.770921
+],
+"ankle_zy": [
+0.252881,
+0.37476
+],
+"pedal_zy": [
+0.380482,
+0.258407
+]
+},
+{
+"crank_deg": 70.0,
+"own_crank_deg": 70.0,
+"d_thigh_deg": 68.28823,
+"d_shank_deg": -10.458867,
+"d_foot_deg": 3.490477,
+"thigh_turn_deg": 68.28823,
+"knee_flexion_deg": 82.317247,
+"ankle_dorsiflexion_deg": 13.949343,
+"ankle_angle_pub_deg": 76.518639,
+"ankle_input_deg": 76.518639,
+"pedal_toe_down_deg": 3.975032,
+"knee_zy": [
+0.382765,
+0.758908
+],
+"ankle_zy": [
+0.257185,
+0.359559
+],
+"pedal_zy": [
+0.386151,
+0.24472
+]
+},
+{
+"crank_deg": 75.0,
+"own_crank_deg": 75.0,
+"d_thigh_deg": 66.421831,
+"d_shank_deg": -9.106158,
+"d_foot_deg": 4.06456,
+"thigh_turn_deg": 66.421831,
+"knee_flexion_deg": 79.098141,
+"ankle_dorsiflexion_deg": 13.170718,
+"ankle_angle_pub_deg": 77.297265,
+"ankle_input_deg": 77.297265,
+"pedal_toe_down_deg": 3.400949,
+"knee_zy": [
+0.376613,
+0.746335
+],
+"ankle_zy": [
+0.260496,
+0.344133
+],
+"pedal_zy": [
+0.390605,
+0.230592
+]
+},
+{
+"crank_deg": 80.0,
+"own_crank_deg": 80.0,
+"d_thigh_deg": 64.457354,
+"d_shank_deg": -7.802391,
+"d_foot_deg": 4.540592,
+"thigh_turn_deg": 64.457354,
+"knee_flexion_deg": 75.829895,
+"ankle_dorsiflexion_deg": 12.342983,
+"ankle_angle_pub_deg": 78.125,
+"ankle_input_deg": 78.125,
+"pedal_toe_down_deg": 2.924917,
+"knee_zy": [
+0.369699,
+0.733325
+],
+"ankle_zy": [
+0.262763,
+0.328585
+],
+"pedal_zy": [
+0.393812,
+0.216129
+]
+},
+{
+"crank_deg": 85.0,
+"own_crank_deg": 85.0,
+"d_thigh_deg": 62.406138,
+"d_shank_deg": -6.549345,
+"d_foot_deg": 4.923093,
+"thigh_turn_deg": 62.406138,
+"knee_flexion_deg": 72.525635,
+"ankle_dorsiflexion_deg": 11.472438,
+"ankle_angle_pub_deg": 78.995545,
+"ankle_input_deg": 78.995545,
+"pedal_toe_down_deg": 2.542416,
+"knee_zy": [
+0.362009,
+0.720002
+],
+"ankle_zy": [
+0.263949,
+0.313021
+],
+"pedal_zy": [
+0.395745,
+0.201442
+]
+},
+{
+"crank_deg": 90.0,
+"own_crank_deg": 90.0,
+"d_thigh_deg": 60.279673,
+"d_shank_deg": -5.349019,
+"d_foot_deg": 5.216691,
+"thigh_turn_deg": 60.279673,
+"knee_flexion_deg": 69.198843,
+"ankle_dorsiflexion_deg": 10.565709,
+"ankle_angle_pub_deg": 79.902273,
+"ankle_input_deg": 79.902273,
+"pedal_toe_down_deg": 2.248818,
+"knee_zy": [
+0.353538,
+0.70649
+],
+"ankle_zy": [
+0.264025,
+0.297544
+],
+"pedal_zy": [
+0.396391,
+0.186642
+]
+},
+{
+"crank_deg": 95.0,
+"own_crank_deg": 95.0,
+"d_thigh_deg": 58.08976,
+"d_shank_deg": -4.203812,
+"d_foot_deg": 5.425885,
+"thigh_turn_deg": 58.08976,
+"knee_flexion_deg": 65.863723,
+"ankle_dorsiflexion_deg": 9.629697,
+"ankle_angle_pub_deg": 80.838286,
+"ankle_input_deg": 80.838286,
+"pedal_toe_down_deg": 2.039624,
+"knee_zy": [
+0.344296,
+0.692914
+],
+"ankle_zy": [
+0.262975,
+0.28226
+],
+"pedal_zy": [
+0.395745,
+0.171842
+]
+},
+{
+"crank_deg": 100.0,
+"own_crank_deg": 100.0,
+"d_thigh_deg": 55.848757,
+"d_shank_deg": -3.116762,
+"d_foot_deg": 5.554763,
+"thigh_turn_deg": 55.848757,
+"knee_flexion_deg": 62.53567,
+"ankle_dorsiflexion_deg": 8.671525,
+"ankle_angle_pub_deg": 81.796458,
+"ankle_input_deg": 81.796458,
+"pedal_toe_down_deg": 1.910745,
+"knee_zy": [
+0.334309,
+0.679396
+],
+"ankle_zy": [
+0.260793,
+0.267274
+],
+"pedal_zy": [
+0.393812,
+0.157155
+]
+},
+{
+"crank_deg": 105.0,
+"own_crank_deg": 105.0,
+"d_thigh_deg": 53.569927,
+"d_shank_deg": -2.091824,
+"d_foot_deg": 5.606661,
+"thigh_turn_deg": 53.569927,
+"knee_flexion_deg": 59.231902,
+"ankle_dorsiflexion_deg": 7.698485,
+"ankle_angle_pub_deg": 82.769498,
+"ankle_input_deg": 82.769498,
+"pedal_toe_down_deg": 1.858847,
+"knee_zy": [
+0.32362,
+0.666062
+],
+"ankle_zy": [
+0.257487,
+0.252691
+],
+"pedal_zy": [
+0.390605,
+0.142692
+]
+},
+{
+"crank_deg": 110.0,
+"own_crank_deg": 110.0,
+"d_thigh_deg": 51.267913,
+"d_shank_deg": -1.134255,
+"d_foot_deg": 5.583728,
+"thigh_turn_deg": 51.267913,
+"knee_flexion_deg": 55.972319,
+"ankle_dorsiflexion_deg": 6.717983,
+"ankle_angle_pub_deg": 83.75,
+"ankle_input_deg": 83.75,
+"pedal_toe_down_deg": 1.881781,
+"knee_zy": [
+0.312292,
+0.653034
+],
+"ankle_zy": [
+0.253077,
+0.238615
+],
+"pedal_zy": [
+0.386151,
+0.128564
+]
+},
+{
+"crank_deg": 115.0,
+"own_crank_deg": 115.0,
+"d_thigh_deg": 48.95939,
+"d_shank_deg": -0.251109,
+"d_foot_deg": 5.486372,
+"thigh_turn_deg": 48.95939,
+"knee_flexion_deg": 52.78065,
+"ankle_dorsiflexion_deg": 5.737481,
+"ankle_angle_pub_deg": 84.730502,
+"ankle_input_deg": 84.730502,
+"pedal_toe_down_deg": 1.979137,
+"knee_zy": [
+0.300415,
+0.640438
+],
+"ankle_zy": [
+0.247595,
+0.225155
+],
+"pedal_zy": [
+0.380482,
+0.114877
+]
+},
+{
+"crank_deg": 120.0,
+"own_crank_deg": 120.0,
+"d_thigh_deg": 46.663943,
+"d_shank_deg": 0.548093,
+"d_foot_deg": 5.312534,
+"thigh_turn_deg": 46.663943,
+"knee_flexion_deg": 49.686,
+"ankle_dorsiflexion_deg": 4.764441,
+"ankle_angle_pub_deg": 85.703542,
+"ankle_input_deg": 85.703542,
+"pedal_toe_down_deg": 2.152975,
+"knee_zy": [
+0.288112,
+0.628396
+],
+"ankle_zy": [
+0.24109,
+0.212418
+],
+"pedal_zy": [
+0.373641,
+0.101737
+]
+},
+{
+"crank_deg": 125.0,
+"own_crank_deg": 125.0,
+"d_thigh_deg": 44.405213,
+"d_shank_deg": 1.250501,
+"d_foot_deg": 5.05677,
+"thigh_turn_deg": 44.405213,
+"knee_flexion_deg": 46.724863,
+"ankle_dorsiflexion_deg": 3.806269,
+"ankle_angle_pub_deg": 86.661714,
+"ankle_input_deg": 86.661714,
+"pedal_toe_down_deg": 2.408739,
+"knee_zy": [
+0.275545,
+0.617038
+],
+"ankle_zy": [
+0.233625,
+0.200514
+],
+"pedal_zy": [
+0.365682,
+0.089243
+]
+},
+{
+"crank_deg": 130.0,
+"own_crank_deg": 130.0,
+"d_thigh_deg": 42.212315,
+"d_shank_deg": 1.83887,
+"d_foot_deg": 4.709126,
+"thigh_turn_deg": 42.212315,
+"knee_flexion_deg": 43.943596,
+"ankle_dorsiflexion_deg": 2.870256,
+"ankle_angle_pub_deg": 87.597727,
+"ankle_input_deg": 87.597727,
+"pedal_toe_down_deg": 2.756383,
+"knee_zy": [
+0.262925,
+0.606493
+],
+"ankle_zy": [
+0.225285,
+0.189561
+],
+"pedal_zy": [
+0.356664,
+0.077491
+]
+},
+{
+"crank_deg": 135.0,
+"own_crank_deg": 135.0,
+"d_thigh_deg": 40.121337,
+"d_shank_deg": 2.290445,
+"d_foot_deg": 4.253973,
+"thigh_turn_deg": 40.121337,
+"knee_flexion_deg": 41.401042,
+"ankle_dorsiflexion_deg": 1.963527,
+"ankle_angle_pub_deg": 88.504455,
+"ankle_input_deg": 88.504455,
+"pedal_toe_down_deg": 3.211536,
+"knee_zy": [
+0.250524,
+0.596895
+],
+"ankle_zy": [
+0.216171,
+0.179679
+],
+"pedal_zy": [
+0.346655,
+0.066569
+]
+},
+{
+"crank_deg": 140.0,
+"own_crank_deg": 140.0,
+"d_thigh_deg": 38.176394,
+"d_shank_deg": 2.576217,
+"d_foot_deg": 3.6692,
+"thigh_turn_deg": 38.176394,
+"knee_flexion_deg": 39.170328,
+"ankle_dorsiflexion_deg": 1.092983,
+"ankle_angle_pub_deg": 89.375,
+"ankle_input_deg": 89.375,
+"pedal_toe_down_deg": 3.796309,
+"knee_zy": [
+0.238682,
+0.588379
+],
+"ankle_zy": [
+0.20641,
+0.170996
+],
+"pedal_zy": [
+0.335733,
+0.05656
+]
+},
+{
+"crank_deg": 145.0,
+"own_crank_deg": 145.0,
+"d_thigh_deg": 36.429019,
+"d_shank_deg": 2.661498,
+"d_foot_deg": 2.926746,
+"thigh_turn_deg": 36.429019,
+"knee_flexion_deg": 37.337672,
+"ankle_dorsiflexion_deg": 0.265248,
+"ankle_angle_pub_deg": 90.202735,
+"ankle_input_deg": 90.202735,
+"pedal_toe_down_deg": 4.538762,
+"knee_zy": [
+0.227802,
+0.581074
+],
+"ankle_zy": [
+0.196151,
+0.163644
+],
+"pedal_zy": [
+0.323981,
+0.047542
+]
+},
+{
+"crank_deg": 150.0,
+"own_crank_deg": 150.0,
+"d_thigh_deg": 34.93399,
+"d_shank_deg": 2.509293,
+"d_foot_deg": 1.995915,
+"thigh_turn_deg": 34.93399,
+"knee_flexion_deg": 35.994847,
+"ankle_dorsiflexion_deg": -0.513378,
+"ankle_angle_pub_deg": 90.981361,
+"ankle_input_deg": 90.981361,
+"pedal_toe_down_deg": 5.469593,
+"knee_zy": [
+0.21832,
+0.575091
+],
+"ankle_zy": [
+0.18556,
+0.157746
+],
+"pedal_zy": [
+0.311487,
+0.039583
+]
+},
+{
+"crank_deg": 155.0,
+"own_crank_deg": 155.0,
+"d_thigh_deg": 33.740172,
+"d_shank_deg": 2.087536,
+"d_foot_deg": 0.850568,
+"thigh_turn_deg": 33.740172,
+"knee_flexion_deg": 35.222787,
+"ankle_dorsiflexion_deg": -1.236968,
+"ankle_angle_pub_deg": 91.704951,
+"ankle_input_deg": 91.704951,
+"pedal_toe_down_deg": 6.614941,
+"knee_zy": [
+0.210638,
+0.570491
+],
+"ankle_zy": [
+0.174807,
+0.153399
+],
+"pedal_zy": [
+0.298346,
+0.032742
+]
+},
+{
+"crank_deg": 160.0,
+"own_crank_deg": 160.0,
+"d_thigh_deg": 32.878077,
+"d_shank_deg": 1.378814,
+"d_foot_deg": -0.521203,
+"thigh_turn_deg": 32.878077,
+"knee_flexion_deg": 35.069414,
+"ankle_dorsiflexion_deg": -1.900017,
+"ankle_angle_pub_deg": 92.368,
+"ankle_input_deg": 92.368,
+"pedal_toe_down_deg": 7.986712,
+"knee_zy": [
+0.205032,
+0.56727
+],
+"ankle_zy": [
+0.164045,
+0.150653
+],
+"pedal_zy": [
+0.28466,
+0.027073
+]
+},
+{
+"crank_deg": 165.0,
+"own_crank_deg": 165.0,
+"d_thigh_deg": 32.350519,
+"d_shank_deg": 0.387538,
+"d_foot_deg": -2.10994,
+"thigh_turn_deg": 32.350519,
+"knee_flexion_deg": 35.533132,
+"ankle_dorsiflexion_deg": -2.497478,
+"ankle_angle_pub_deg": 92.96546,
+"ankle_input_deg": 92.96546,
+"pedal_toe_down_deg": 9.575448,
+"knee_zy": [
+0.201577,
+0.565341
+],
+"ankle_zy": [
+0.153389,
+0.149495
+],
+"pedal_zy": [
+0.270532,
+0.022619
+]
+},
+{
+"crank_deg": 170.0,
+"own_crank_deg": 170.0,
+"d_thigh_deg": 32.133026,
+"d_shank_deg": -0.860569,
+"d_foot_deg": -3.885372,
+"thigh_turn_deg": 32.133026,
+"knee_flexion_deg": 36.563746,
+"ankle_dorsiflexion_deg": -3.024803,
+"ankle_angle_pub_deg": 93.492786,
+"ankle_input_deg": 93.492786,
+"pedal_toe_down_deg": 11.350881,
+"knee_zy": [
+0.200148,
+0.564554
+],
+"ankle_zy": [
+0.142913,
+0.149857
+],
+"pedal_zy": [
+0.256069,
+0.019412
+]
+},
+{
+"crank_deg": 175.0,
+"own_crank_deg": 175.0,
+"d_thigh_deg": 32.183662,
+"d_shank_deg": -2.326303,
+"d_foot_deg": -5.804283,
+"thigh_turn_deg": 32.183662,
+"knee_flexion_deg": 38.080116,
+"ankle_dorsiflexion_deg": -3.47798,
+"ankle_angle_pub_deg": 93.945963,
+"ankle_input_deg": 93.945963,
+"pedal_toe_down_deg": 13.269792,
+"knee_zy": [
+0.200481,
+0.564737
+],
+"ankle_zy": [
+0.132657,
+0.151639
+],
+"pedal_zy": [
+0.241382,
+0.017479
+]
+},
+{
+"crank_deg": 180.0,
+"own_crank_deg": 180.0,
+"d_thigh_deg": 32.455383,
+"d_shank_deg": -3.966659,
+"d_foot_deg": -7.820218,
+"thigh_turn_deg": 32.455383,
+"knee_flexion_deg": 39.992194,
+"ankle_dorsiflexion_deg": -3.853559,
+"ankle_angle_pub_deg": 94.321542,
+"ankle_input_deg": 94.321542,
+"pedal_toe_down_deg": 15.285727,
+"knee_zy": [
+0.202265,
+0.565722
+],
+"ankle_zy": [
+0.122644,
+0.154735
+],
+"pedal_zy": [
+0.226582,
+0.016832
+]
+},
+{
+"crank_deg": 185.0,
+"own_crank_deg": 185.0,
+"d_thigh_deg": 32.904836,
+"d_shank_deg": -5.741629,
+"d_foot_deg": -9.890311,
+"thigh_turn_deg": 32.904836,
+"knee_flexion_deg": 42.216616,
+"ankle_dorsiflexion_deg": -4.148683,
+"ankle_angle_pub_deg": 94.616666,
+"ankle_input_deg": 94.616666,
+"pedal_toe_down_deg": 17.35582,
+"knee_zy": [
+0.205206,
+0.567369
+],
+"ankle_zy": [
+0.112894,
+0.159045
+],
+"pedal_zy": [
+0.211782,
+0.017479
+]
+},
+{
+"crank_deg": 190.0,
+"own_crank_deg": 190.0,
+"d_thigh_deg": 33.496232,
+"d_shank_deg": -7.617105,
+"d_foot_deg": -11.978209,
+"thigh_turn_deg": 33.496232,
+"knee_flexion_deg": 44.683488,
+"ankle_dorsiflexion_deg": -4.361104,
+"ankle_angle_pub_deg": 94.829087,
+"ankle_input_deg": 94.829087,
+"pedal_toe_down_deg": 19.443718,
+"knee_zy": [
+0.209056,
+0.569571
+],
+"ankle_zy": [
+0.10343,
+0.164488
+],
+"pedal_zy": [
+0.197095,
+0.019412
+]
+},
+{
+"crank_deg": 195.0,
+"own_crank_deg": 195.0,
+"d_thigh_deg": 34.201837,
+"d_shank_deg": -9.565145,
+"d_foot_deg": -14.054353,
+"thigh_turn_deg": 34.201837,
+"knee_flexion_deg": 47.337133,
+"ankle_dorsiflexion_deg": -4.489207,
+"ankle_angle_pub_deg": 94.95719,
+"ankle_input_deg": 94.95719,
+"pedal_toe_down_deg": 21.519862,
+"knee_zy": [
+0.21362,
+0.572251
+],
+"ankle_zy": [
+0.094284,
+0.170992
+],
+"pedal_zy": [
+0.182632,
+0.022619
+]
+},
+{
+"crank_deg": 200.0,
+"own_crank_deg": 200.0,
+"d_thigh_deg": 35.000924,
+"d_shank_deg": -11.563046,
+"d_foot_deg": -16.095063,
+"thigh_turn_deg": 35.000924,
+"knee_flexion_deg": 50.134121,
+"ankle_dorsiflexion_deg": -4.532017,
+"ankle_angle_pub_deg": 95.0,
+"ankle_input_deg": 95.0,
+"pedal_toe_down_deg": 23.560572,
+"knee_zy": [
+0.218748,
+0.575353
+],
+"ankle_zy": [
+0.085495,
+0.178499
+],
+"pedal_zy": [
+0.168503,
+0.027073
+]
+},
+{
+"crank_deg": 205.0,
+"own_crank_deg": 205.0,
+"d_thigh_deg": 35.878322,
+"d_shank_deg": -13.592132,
+"d_foot_deg": -18.081339,
+"thigh_turn_deg": 35.878322,
+"knee_flexion_deg": 53.040604,
+"ankle_dorsiflexion_deg": -4.489207,
+"ankle_angle_pub_deg": 94.95719,
+"ankle_input_deg": 94.95719,
+"pedal_toe_down_deg": 25.546848,
+"knee_zy": [
+0.224327,
+0.578841
+],
+"ankle_zy": [
+0.077107,
+0.186954
+],
+"pedal_zy": [
+0.154817,
+0.032742
+]
+},
+{
+"crank_deg": 210.0,
+"own_crank_deg": 210.0,
+"d_thigh_deg": 36.823075,
+"d_shank_deg": -15.636649,
+"d_foot_deg": -19.997753,
+"thigh_turn_deg": 36.823075,
+"knee_flexion_deg": 56.029875,
+"ankle_dorsiflexion_deg": -4.361104,
+"ankle_angle_pub_deg": 94.829087,
+"ankle_input_deg": 94.829087,
+"pedal_toe_down_deg": 27.463262,
+"knee_zy": [
+0.230275,
+0.582693
+],
+"ankle_zy": [
+0.069168,
+0.196307
+],
+"pedal_zy": [
+0.141677,
+0.039583
+]
+},
+{
+"crank_deg": 215.0,
+"own_crank_deg": 215.0,
+"d_thigh_deg": 37.82737,
+"d_shank_deg": -17.682879,
+"d_foot_deg": -21.831561,
+"thigh_turn_deg": 37.82737,
+"knee_flexion_deg": 59.080399,
+"ankle_dorsiflexion_deg": -4.148683,
+"ankle_angle_pub_deg": 94.616666,
+"ankle_input_deg": 94.616666,
+"pedal_toe_down_deg": 29.29707,
+"knee_zy": [
+0.236527,
+0.586893
+],
+"ankle_zy": [
+0.061726,
+0.206506
+],
+"pedal_zy": [
+0.129183,
+0.047542
+]
+},
+{
+"crank_deg": 220.0,
+"own_crank_deg": 220.0,
+"d_thigh_deg": 38.885704,
+"d_shank_deg": -19.718461,
+"d_foot_deg": -23.57202,
+"thigh_turn_deg": 38.885704,
+"knee_flexion_deg": 62.174317,
+"ankle_dorsiflexion_deg": -3.853559,
+"ankle_angle_pub_deg": 94.321542,
+"ankle_input_deg": 94.321542,
+"pedal_toe_down_deg": 31.037529,
+"knee_zy": [
+0.243034,
+0.591438
+],
+"ankle_zy": [
+0.054832,
+0.2175
+],
+"pedal_zy": [
+0.11743,
+0.05656
+]
+},
+{
+"crank_deg": 225.0,
+"own_crank_deg": 225.0,
+"d_thigh_deg": 39.994287,
+"d_shank_deg": -21.731902,
+"d_foot_deg": -25.209882,
+"thigh_turn_deg": 39.994287,
+"knee_flexion_deg": 65.29634,
+"ankle_dorsiflexion_deg": -3.47798,
+"ankle_angle_pub_deg": 93.945963,
+"ankle_input_deg": 93.945963,
+"pedal_toe_down_deg": 32.675391,
+"knee_zy": [
+0.24976,
+0.596326
+],
+"ankle_zy": [
+0.048536,
+0.229232
+],
+"pedal_zy": [
+0.106508,
+0.066569
+]
+},
+{
+"crank_deg": 230.0,
+"own_crank_deg": 230.0,
+"d_thigh_deg": 41.15058,
+"d_shank_deg": -23.712209,
+"d_foot_deg": -26.737012,
+"thigh_turn_deg": 41.15058,
+"knee_flexion_deg": 68.43294,
+"ankle_dorsiflexion_deg": -3.024803,
+"ankle_angle_pub_deg": 93.492786,
+"ankle_input_deg": 93.492786,
+"pedal_toe_down_deg": 34.202521,
+"knee_zy": [
+0.256672,
+0.601563
+],
+"ankle_zy": [
+0.042883,
+0.241641
+],
+"pedal_zy": [
+0.0965,
+0.077491
+]
+},
+{
+"crank_deg": 235.0,
+"own_crank_deg": 235.0,
+"d_thigh_deg": 42.352962,
+"d_shank_deg": -25.648631,
+"d_foot_deg": -28.146109,
+"thigh_turn_deg": 42.352962,
+"knee_flexion_deg": 71.571744,
+"ankle_dorsiflexion_deg": -2.497478,
+"ankle_angle_pub_deg": 92.96546,
+"ankle_input_deg": 92.96546,
+"pedal_toe_down_deg": 35.611618,
+"knee_zy": [
+0.263747,
+0.607155
+],
+"ankle_zy": [
+0.037918,
+0.254662
+],
+"pedal_zy": [
+0.087482,
+0.089243
+]
+},
+{
+"crank_deg": 240.0,
+"own_crank_deg": 240.0,
+"d_thigh_deg": 43.600464,
+"d_shank_deg": -27.530474,
+"d_foot_deg": -29.430491,
+"thigh_turn_deg": 43.600464,
+"knee_flexion_deg": 74.701089,
+"ankle_dorsiflexion_deg": -1.900017,
+"ankle_angle_pub_deg": 92.368,
+"ankle_input_deg": 92.368,
+"pedal_toe_down_deg": 36.896,
+"knee_zy": [
+0.270961,
+0.613112
+],
+"ankle_zy": [
+0.033679,
+0.268226
+],
+"pedal_zy": [
+0.079522,
+0.101737
+]
+},
+{
+"crank_deg": 245.0,
+"own_crank_deg": 245.0,
+"d_thigh_deg": 44.892562,
+"d_shank_deg": -29.346974,
+"d_foot_deg": -30.583942,
+"thigh_turn_deg": 44.892562,
+"knee_flexion_deg": 77.809686,
+"ankle_dorsiflexion_deg": -1.236968,
+"ankle_angle_pub_deg": 91.704951,
+"ankle_input_deg": 91.704951,
+"pedal_toe_down_deg": 38.049451,
+"knee_zy": [
+0.278295,
+0.619447
+],
+"ankle_zy": [
+0.030199,
+0.282255
+],
+"pedal_zy": [
+0.072682,
+0.114877
+]
+},
+{
+"crank_deg": 250.0,
+"own_crank_deg": 250.0,
+"d_thigh_deg": 46.22899,
+"d_shank_deg": -31.087215,
+"d_foot_deg": -31.600592,
+"thigh_turn_deg": 46.22899,
+"knee_flexion_deg": 80.886355,
+"ankle_dorsiflexion_deg": -0.513378,
+"ankle_angle_pub_deg": 90.981361,
+"ankle_input_deg": 90.981361,
+"pedal_toe_down_deg": 39.066101,
+"knee_zy": [
+0.285727,
+0.626171
+],
+"ankle_zy": [
+0.027507,
+0.296669
+],
+"pedal_zy": [
+0.067013,
+0.128564
+]
+},
+{
+"crank_deg": 255.0,
+"own_crank_deg": 255.0,
+"d_thigh_deg": 47.609582,
+"d_shank_deg": -32.740094,
+"d_foot_deg": -32.474846,
+"thigh_turn_deg": 47.609582,
+"knee_flexion_deg": 83.919827,
+"ankle_dorsiflexion_deg": 0.265248,
+"ankle_angle_pub_deg": 90.202735,
+"ankle_input_deg": 90.202735,
+"pedal_toe_down_deg": 39.940355,
+"knee_zy": [
+0.293239,
+0.633297
+],
+"ankle_zy": [
+0.025621,
+0.31138
+],
+"pedal_zy": [
+0.062558,
+0.142692
+]
+},
+{
+"crank_deg": 260.0,
+"own_crank_deg": 260.0,
+"d_thigh_deg": 49.034107,
+"d_shank_deg": -34.294321,
+"d_foot_deg": -33.201338,
+"thigh_turn_deg": 49.034107,
+"knee_flexion_deg": 86.898579,
+"ankle_dorsiflexion_deg": 1.092983,
+"ankle_angle_pub_deg": 89.375,
+"ankle_input_deg": 89.375,
+"pedal_toe_down_deg": 40.666847,
+"knee_zy": [
+0.300808,
+0.640838
+],
+"ankle_zy": [
+0.024557,
+0.326298
+],
+"pedal_zy": [
+0.059352,
+0.157155
+]
+},
+{
+"crank_deg": 265.0,
+"own_crank_deg": 265.0,
+"d_thigh_deg": 50.502108,
+"d_shank_deg": -35.738455,
+"d_foot_deg": -33.774927,
+"thigh_turn_deg": 50.502108,
+"knee_flexion_deg": 89.810714,
+"ankle_dorsiflexion_deg": 1.963527,
+"ankle_angle_pub_deg": 88.504455,
+"ankle_input_deg": 88.504455,
+"pedal_toe_down_deg": 41.240436,
+"knee_zy": [
+0.308408,
+0.648803
+],
+"ankle_zy": [
+0.024318,
+0.341325
+],
+"pedal_zy": [
+0.057418,
+0.171842
+]
+},
+{
+"crank_deg": 270.0,
+"own_crank_deg": 270.0,
+"d_thigh_deg": 52.012723,
+"d_shank_deg": -37.060989,
+"d_foot_deg": -34.190733,
+"thigh_turn_deg": 52.012723,
+"knee_flexion_deg": 92.643862,
+"ankle_dorsiflexion_deg": 2.870256,
+"ankle_angle_pub_deg": 87.597727,
+"ankle_input_deg": 87.597727,
+"pedal_toe_down_deg": 41.656241,
+"knee_zy": [
+0.316014,
+0.6572
+],
+"ankle_zy": [
+0.024903,
+0.356361
+],
+"pedal_zy": [
+0.056772,
+0.186642
+]
+},
+{
+"crank_deg": 275.0,
+"own_crank_deg": 275.0,
+"d_thigh_deg": 53.564496,
+"d_shank_deg": -38.250472,
+"d_foot_deg": -34.444203,
+"thigh_turn_deg": 53.564496,
+"knee_flexion_deg": 95.385119,
+"ankle_dorsiflexion_deg": 3.806269,
+"ankle_angle_pub_deg": 86.661714,
+"ankle_input_deg": 86.661714,
+"pedal_toe_down_deg": 41.909712,
+"knee_zy": [
+0.323594,
+0.666031
+],
+"ankle_zy": [
+0.0263,
+0.3713
+],
+"pedal_zy": [
+0.057418,
+0.201442
+]
+},
+{
+"crank_deg": 280.0,
+"own_crank_deg": 280.0,
+"d_thigh_deg": 55.15517,
+"d_shank_deg": -39.295684,
+"d_foot_deg": -34.531243,
+"thigh_turn_deg": 55.15517,
+"knee_flexion_deg": 98.021005,
+"ankle_dorsiflexion_deg": 4.764441,
+"ankle_angle_pub_deg": 85.703542,
+"ankle_input_deg": 85.703542,
+"pedal_toe_down_deg": 41.996752,
+"knee_zy": [
+0.331112,
+0.675293
+],
+"ankle_zy": [
+0.028492,
+0.386034
+],
+"pedal_zy": [
+0.059352,
+0.216129
+]
+},
+{
+"crank_deg": 285.0,
+"own_crank_deg": 285.0,
+"d_thigh_deg": 56.781459,
+"d_shank_deg": -40.18586,
+"d_foot_deg": -34.448379,
+"thigh_turn_deg": 56.781459,
+"knee_flexion_deg": 100.53747,
+"ankle_dorsiflexion_deg": 5.737481,
+"ankle_angle_pub_deg": 84.730502,
+"ankle_input_deg": 84.730502,
+"pedal_toe_down_deg": 41.913887,
+"knee_zy": [
+0.33853,
+0.684975
+],
+"ankle_zy": [
+0.031453,
+0.400452
+],
+"pedal_zy": [
+0.062558,
+0.230592
+]
+},
+{
+"crank_deg": 290.0,
+"own_crank_deg": 290.0,
+"d_thigh_deg": 58.438812,
+"d_shank_deg": -40.910966,
+"d_foot_deg": -34.192983,
+"thigh_turn_deg": 58.438812,
+"knee_flexion_deg": 102.919929,
+"ankle_dorsiflexion_deg": 6.717983,
+"ankle_angle_pub_deg": 83.75,
+"ankle_input_deg": 83.75,
+"pedal_toe_down_deg": 41.658492,
+"knee_zy": [
+0.345804,
+0.695054
+],
+"ankle_zy": [
+0.03515,
+0.41444
+],
+"pedal_zy": [
+0.067013,
+0.24472
+]
+},
+{
+"crank_deg": 295.0,
+"own_crank_deg": 295.0,
+"d_thigh_deg": 60.121175,
+"d_shank_deg": -41.462027,
+"d_foot_deg": -33.763542,
+"thigh_turn_deg": 60.121175,
+"knee_flexion_deg": 105.153353,
+"ankle_dorsiflexion_deg": 7.698485,
+"ankle_angle_pub_deg": 82.769498,
+"ankle_input_deg": 82.769498,
+"pedal_toe_down_deg": 41.22905,
+"knee_zy": [
+0.352886,
+0.705496
+],
+"ankle_zy": [
+0.039548,
+0.427883
+],
+"pedal_zy": [
+0.072682,
+0.258407
+]
+},
+{
+"crank_deg": 300.0,
+"own_crank_deg": 300.0,
+"d_thigh_deg": 61.820764,
+"d_shank_deg": -41.831489,
+"d_foot_deg": -33.159964,
+"thigh_turn_deg": 61.820764,
+"knee_flexion_deg": 107.222403,
+"ankle_dorsiflexion_deg": 8.671525,
+"ankle_angle_pub_deg": 81.796458,
+"ankle_input_deg": 81.796458,
+"pedal_toe_down_deg": 40.625472,
+"knee_zy": [
+0.359727,
+0.716251
+],
+"ankle_zy": [
+0.044605,
+0.440665
+],
+"pedal_zy": [
+0.079522,
+0.271547
+]
+},
+{
+"crank_deg": 305.0,
+"own_crank_deg": 305.0,
+"d_thigh_deg": 63.527871,
+"d_shank_deg": -42.013613,
+"d_foot_deg": -32.383916,
+"thigh_turn_deg": 63.527871,
+"knee_flexion_deg": 109.111635,
+"ankle_dorsiflexion_deg": 9.629697,
+"ankle_angle_pub_deg": 80.838286,
+"ankle_input_deg": 80.838286,
+"pedal_toe_down_deg": 39.849424,
+"knee_zy": [
+0.366274,
+0.727254
+],
+"ankle_zy": [
+0.050277,
+0.45267
+],
+"pedal_zy": [
+0.087482,
+0.284041
+]
+},
+{
+"crank_deg": 310.0,
+"own_crank_deg": 310.0,
+"d_thigh_deg": 65.230737,
+"d_shank_deg": -42.004866,
+"d_foot_deg": -31.439157,
+"thigh_turn_deg": 65.230737,
+"knee_flexion_deg": 110.805754,
+"ankle_dorsiflexion_deg": 10.565709,
+"ankle_angle_pub_deg": 79.902273,
+"ankle_input_deg": 79.902273,
+"pedal_toe_down_deg": 38.904665,
+"knee_zy": [
+0.372474,
+0.738418
+],
+"ankle_zy": [
+0.05652,
+0.463787
+],
+"pedal_zy": [
+0.0965,
+0.295794
+]
+},
+{
+"crank_deg": 315.0,
+"own_crank_deg": 315.0,
+"d_thigh_deg": 66.915502,
+"d_shank_deg": -41.804283,
+"d_foot_deg": -30.331845,
+"thigh_turn_deg": 66.915502,
+"knee_flexion_deg": 112.289937,
+"ankle_dorsiflexion_deg": 11.472438,
+"ankle_angle_pub_deg": 78.995545,
+"ankle_input_deg": 78.995545,
+"pedal_toe_down_deg": 37.797354,
+"knee_zy": [
+0.37828,
+0.749641
+],
+"ankle_zy": [
+0.063289,
+0.473905
+],
+"pedal_zy": [
+0.106508,
+0.306716
+]
+},
+{
+"crank_deg": 320.0,
+"own_crank_deg": 320.0,
+"d_thigh_deg": 68.566293,
+"d_shank_deg": -41.41376,
+"d_foot_deg": -29.070777,
+"thigh_turn_deg": 68.566293,
+"knee_flexion_deg": 113.550204,
+"ankle_dorsiflexion_deg": 12.342983,
+"ankle_angle_pub_deg": 78.125,
+"ankle_input_deg": 78.125,
+"pedal_toe_down_deg": 36.536286,
+"knee_zy": [
+0.383646,
+0.760798
+],
+"ankle_zy": [
+0.070542,
+0.482921
+],
+"pedal_zy": [
+0.11743,
+0.316724
+]
+},
+{
+"crank_deg": 325.0,
+"own_crank_deg": 325.0,
+"d_thigh_deg": 70.165436,
+"d_shank_deg": -40.838239,
+"d_foot_deg": -27.667521,
+"thigh_turn_deg": 70.165436,
+"knee_flexion_deg": 114.573825,
+"ankle_dorsiflexion_deg": 13.170718,
+"ankle_angle_pub_deg": 77.297265,
+"ankle_input_deg": 77.297265,
+"pedal_toe_down_deg": 35.13303,
+"knee_zy": [
+0.388536,
+0.771749
+],
+"ankle_zy": [
+0.078239,
+0.490741
+],
+"pedal_zy": [
+0.129183,
+0.325742
+]
+},
+{
+"crank_deg": 330.0,
+"own_crank_deg": 330.0,
+"d_thigh_deg": 71.693842,
+"d_shank_deg": -40.085749,
+"d_foot_deg": -26.136405,
+"thigh_turn_deg": 71.693842,
+"knee_flexion_deg": 115.349742,
+"ankle_dorsiflexion_deg": 13.949343,
+"ankle_angle_pub_deg": 76.518639,
+"ankle_input_deg": 76.518639,
+"pedal_toe_down_deg": 33.601914,
+"knee_zy": [
+0.392922,
+0.782339
+],
+"ankle_zy": [
+0.086343,
+0.497281
+],
+"pedal_zy": [
+0.141677,
+0.333702
+]
+},
+{
+"crank_deg": 335.0,
+"own_crank_deg": 335.0,
+"d_thigh_deg": 73.131537,
+"d_shank_deg": -39.167277,
+"d_foot_deg": -24.494343,
+"thigh_turn_deg": 73.131537,
+"knee_flexion_deg": 115.868964,
+"ankle_dorsiflexion_deg": 14.672934,
+"ankle_angle_pub_deg": 75.795049,
+"ankle_input_deg": 75.795049,
+"pedal_toe_down_deg": 31.959851,
+"knee_zy": [
+0.396789,
+0.792405
+],
+"ankle_zy": [
+0.094818,
+0.502468
+],
+"pedal_zy": [
+0.154817,
+0.340542
+]
+},
+{
+"crank_deg": 340.0,
+"own_crank_deg": 340.0,
+"d_thigh_deg": 74.458319,
+"d_shank_deg": -38.09646,
+"d_foot_deg": -22.760477,
+"thigh_turn_deg": 74.458319,
+"knee_flexion_deg": 116.12493,
+"ankle_dorsiflexion_deg": 15.335983,
+"ankle_angle_pub_deg": 75.132,
+"ankle_input_deg": 75.132,
+"pedal_toe_down_deg": 30.225986,
+"knee_zy": [
+0.400132,
+0.801777
+],
+"ankle_zy": [
+0.103632,
+0.506248
+],
+"pedal_zy": [
+0.168503,
+0.346211
+]
+},
+{
+"crank_deg": 345.0,
+"own_crank_deg": 345.0,
+"d_thigh_deg": 75.6545,
+"d_shank_deg": -36.889115,
+"d_foot_deg": -20.955671,
+"thigh_turn_deg": 75.6545,
+"knee_flexion_deg": 116.113766,
+"ankle_dorsiflexion_deg": 15.933443,
+"ankle_angle_pub_deg": 74.53454,
+"ankle_input_deg": 74.53454,
+"pedal_toe_down_deg": 28.42118,
+"knee_zy": [
+0.40296,
+0.810291
+],
+"ankle_zy": [
+0.112753,
+0.50858
+],
+"pedal_zy": [
+0.182632,
+0.350666
+]
+},
+{
+"crank_deg": 350.0,
+"own_crank_deg": 350.0,
+"d_thigh_deg": 76.701662,
+"d_shank_deg": -35.56264,
+"d_foot_deg": -19.101871,
+"thigh_turn_deg": 76.701662,
+"knee_flexion_deg": 115.834453,
+"ankle_dorsiflexion_deg": 16.460769,
+"ankle_angle_pub_deg": 74.007214,
+"ankle_input_deg": 74.007214,
+"pedal_toe_down_deg": 26.56738,
+"knee_zy": [
+0.405289,
+0.817791
+],
+"ankle_zy": [
+0.122144,
+0.509443
+],
+"pedal_zy": [
+0.197095,
+0.353872
+]
+},
+{
+"crank_deg": 355.0,
+"own_crank_deg": 355.0,
+"d_thigh_deg": 77.583362,
+"d_shank_deg": -34.135342,
+"d_foot_deg": -17.221397,
+"thigh_turn_deg": 77.583362,
+"knee_flexion_deg": 115.288855,
+"ankle_dorsiflexion_deg": 16.913945,
+"ankle_angle_pub_deg": 73.554037,
+"ankle_input_deg": 73.554037,
+"pedal_toe_down_deg": 24.686905,
+"knee_zy": [
+0.407143,
+0.824139
+],
+"ankle_zy": [
+0.131766,
+0.508834
+],
+"pedal_zy": [
+0.211782,
+0.355806
+]
+}
+]
+},
+"r": {
+"hip": [
+-0.08975,
+0.94261,
+-0.00248
+],
+"knee": [
+-0.13042,
+0.51366,
+-0.02816
+],
+"ankle": [
+-0.20759,
+0.09681,
+-0.07976
+],
+"ball_of_foot": [
+-0.201465,
+0.032125,
+0.051597
+],
+"spindle_rest": [
+-0.201465,
+-0.023348,
+0.044358
+],
+"sole_pitch_deg": 7.434841,
+"sole_contacts": [
+[
+-0.202075,
+0.021534,
+-0.129557
+],
+[
+-0.210522,
+0.003382,
+0.009542
+]
+],
+"plantar_soft_tissue_m": 0.033943,
+"stack_below_metatarsal_head_m": 0.055943,
+"thigh_zy_m": 0.429718,
+"shank_zy_m": 0.420032,
+"foot_ankle_to_spindle_zy_m": 0.172751,
+"own_fit_saddle_height_m": 0.789908,
+"own_fit_knee_min_deg": 35.0,
+"rows": [
+{
+"crank_deg": 0.0,
+"own_crank_deg": 180.0,
+"d_thigh_deg": 32.028307,
+"d_shank_deg": -4.253381,
+"d_foot_deg": -8.196575,
+"thigh_turn_deg": 32.028307,
+"knee_flexion_deg": 39.912137,
+"ankle_dorsiflexion_deg": -3.943194,
+"ankle_angle_pub_deg": 94.321542,
+"ankle_input_deg": 94.321542,
+"pedal_toe_down_deg": 15.631416,
+"knee_zy": [
+0.203237,
+0.565333
+],
+"ankle_zy": [
+0.120863,
+0.153458
+],
+"pedal_zy": [
+0.226582,
+0.016832
+]
+},
+{
+"crank_deg": 5.0,
+"own_crank_deg": 185.0,
+"d_thigh_deg": 32.478232,
+"d_shank_deg": -6.031897,
+"d_foot_deg": -10.270214,
+"thigh_turn_deg": 32.478232,
+"knee_flexion_deg": 42.140577,
+"ankle_dorsiflexion_deg": -4.238317,
+"ankle_angle_pub_deg": 94.616666,
+"ankle_input_deg": 94.616666,
+"pedal_toe_down_deg": 17.705055,
+"knee_zy": [
+0.206194,
+0.56696
+],
+"ankle_zy": [
+0.111076,
+0.15784
+],
+"pedal_zy": [
+0.211782,
+0.017479
+]
+},
+{
+"crank_deg": 10.0,
+"own_crank_deg": 190.0,
+"d_thigh_deg": 33.070307,
+"d_shank_deg": -7.911418,
+"d_foot_deg": -12.362157,
+"thigh_turn_deg": 33.070307,
+"knee_flexion_deg": 44.612174,
+"ankle_dorsiflexion_deg": -4.450739,
+"ankle_angle_pub_deg": 94.829087,
+"ankle_input_deg": 94.829087,
+"pedal_toe_down_deg": 19.796998,
+"knee_zy": [
+0.210064,
+0.569136
+],
+"ankle_zy": [
+0.101579,
+0.163356
+],
+"pedal_zy": [
+0.197095,
+0.019412
+]
+},
+{
+"crank_deg": 15.0,
+"own_crank_deg": 195.0,
+"d_thigh_deg": 33.776374,
+"d_shank_deg": -9.86368,
+"d_foot_deg": -14.442522,
+"thigh_turn_deg": 33.776374,
+"knee_flexion_deg": 47.270503,
+"ankle_dorsiflexion_deg": -4.578842,
+"ankle_angle_pub_deg": 94.95719,
+"ankle_input_deg": 94.95719,
+"pedal_toe_down_deg": 21.877363,
+"knee_zy": [
+0.21465,
+0.571784
+],
+"ankle_zy": [
+0.092405,
+0.169935
+],
+"pedal_zy": [
+0.182632,
+0.022619
+]
+},
+{
+"crank_deg": 20.0,
+"own_crank_deg": 200.0,
+"d_thigh_deg": 34.575471,
+"d_shank_deg": -11.865819,
+"d_foot_deg": -16.487471,
+"thigh_turn_deg": 34.575471,
+"knee_flexion_deg": 50.071739,
+"ankle_dorsiflexion_deg": -4.621652,
+"ankle_angle_pub_deg": 95.0,
+"ankle_input_deg": 95.0,
+"pedal_toe_down_deg": 23.922312,
+"knee_zy": [
+0.219801,
+0.574848
+],
+"ankle_zy": [
+0.083591,
+0.177516
+],
+"pedal_zy": [
+0.168503,
+0.027073
+]
+},
+{
+"crank_deg": 25.0,
+"own_crank_deg": 205.0,
+"d_thigh_deg": 35.452315,
+"d_shank_deg": -13.899105,
+"d_foot_deg": -18.477947,
+"thigh_turn_deg": 35.452315,
+"knee_flexion_deg": 52.981868,
+"ankle_dorsiflexion_deg": -4.578842,
+"ankle_angle_pub_deg": 94.95719,
+"ankle_input_deg": 94.95719,
+"pedal_toe_down_deg": 25.912788,
+"knee_zy": [
+0.225403,
+0.578293
+],
+"ankle_zy": [
+0.075181,
+0.186043
+],
+"pedal_zy": [
+0.154817,
+0.032742
+]
+},
+{
+"crank_deg": 30.0,
+"own_crank_deg": 210.0,
+"d_thigh_deg": 36.39591,
+"d_shank_deg": -15.947789,
+"d_foot_deg": -20.398528,
+"thigh_turn_deg": 36.39591,
+"knee_flexion_deg": 55.974148,
+"ankle_dorsiflexion_deg": -4.450739,
+"ankle_angle_pub_deg": 94.829087,
+"ankle_input_deg": 94.829087,
+"pedal_toe_down_deg": 27.833369,
+"knee_zy": [
+0.231372,
+0.582095
+],
+"ankle_zy": [
+0.067223,
+0.195466
+],
+"pedal_zy": [
+0.141677,
+0.039583
+]
+},
+{
+"crank_deg": 35.0,
+"own_crank_deg": 215.0,
+"d_thigh_deg": 37.39844,
+"d_shank_deg": -17.99819,
+"d_foot_deg": -22.236508,
+"thigh_turn_deg": 37.39844,
+"knee_flexion_deg": 59.027079,
+"ankle_dorsiflexion_deg": -4.238317,
+"ankle_angle_pub_deg": 94.616666,
+"ankle_input_deg": 94.616666,
+"pedal_toe_down_deg": 29.671349,
+"knee_zy": [
+0.237644,
+0.586242
+],
+"ankle_zy": [
+0.059767,
+0.205734
+],
+"pedal_zy": [
+0.129183,
+0.047542
+]
+},
+{
+"crank_deg": 40.0,
+"own_crank_deg": 220.0,
+"d_thigh_deg": 38.45442,
+"d_shank_deg": -20.038006,
+"d_foot_deg": -23.9812,
+"thigh_turn_deg": 38.45442,
+"knee_flexion_deg": 62.122875,
+"ankle_dorsiflexion_deg": -3.943194,
+"ankle_angle_pub_deg": 94.321542,
+"ankle_input_deg": 94.321542,
+"pedal_toe_down_deg": 31.416041,
+"knee_zy": [
+0.24417,
+0.590728
+],
+"ankle_zy": [
+0.052863,
+0.216792
+],
+"pedal_zy": [
+0.11743,
+0.05656
+]
+},
+{
+"crank_deg": 45.0,
+"own_crank_deg": 225.0,
+"d_thigh_deg": 39.560086,
+"d_shank_deg": -22.055806,
+"d_foot_deg": -25.62342,
+"thigh_turn_deg": 39.560086,
+"knee_flexion_deg": 65.246341,
+"ankle_dorsiflexion_deg": -3.567614,
+"ankle_angle_pub_deg": 93.945963,
+"ankle_input_deg": 93.945963,
+"pedal_toe_down_deg": 33.058262,
+"knee_zy": [
+0.250915,
+0.595553
+],
+"ankle_zy": [
+0.04656,
+0.228585
+],
+"pedal_zy": [
+0.106508,
+0.066569
+]
+},
+{
+"crank_deg": 50.0,
+"own_crank_deg": 230.0,
+"d_thigh_deg": 40.712931,
+"d_shank_deg": -24.040666,
+"d_foot_deg": -27.155103,
+"thigh_turn_deg": 40.712931,
+"knee_flexion_deg": 68.384046,
+"ankle_dorsiflexion_deg": -3.114438,
+"ankle_angle_pub_deg": 93.492786,
+"ankle_input_deg": 93.492786,
+"pedal_toe_down_deg": 34.589944,
+"knee_zy": [
+0.257846,
+0.600721
+],
+"ankle_zy": [
+0.040903,
+0.241051
+],
+"pedal_zy": [
+0.0965,
+0.077491
+]
+},
+{
+"crank_deg": 55.0,
+"own_crank_deg": 235.0,
+"d_thigh_deg": 41.911368,
+"d_shank_deg": -25.981901,
+"d_foot_deg": -28.569013,
+"thigh_turn_deg": 41.911368,
+"knee_flexion_deg": 71.523718,
+"ankle_dorsiflexion_deg": -2.587112,
+"ankle_angle_pub_deg": 92.96546,
+"ankle_input_deg": 92.96546,
+"pedal_toe_down_deg": 36.003854,
+"knee_zy": [
+0.26494,
+0.606241
+],
+"ankle_zy": [
+0.035938,
+0.254126
+],
+"pedal_zy": [
+0.087482,
+0.089243
+]
+},
+{
+"crank_deg": 60.0,
+"own_crank_deg": 240.0,
+"d_thigh_deg": 43.154463,
+"d_shank_deg": -27.868883,
+"d_foot_deg": -29.858534,
+"thigh_turn_deg": 43.154463,
+"knee_flexion_deg": 74.653794,
+"ankle_dorsiflexion_deg": -1.989652,
+"ankle_angle_pub_deg": 92.368,
+"ankle_input_deg": 92.368,
+"pedal_toe_down_deg": 37.293375,
+"knee_zy": [
+0.272174,
+0.612121
+],
+"ankle_zy": [
+0.031702,
+0.267738
+],
+"pedal_zy": [
+0.079522,
+0.101737
+]
+},
+{
+"crank_deg": 65.0,
+"own_crank_deg": 245.0,
+"d_thigh_deg": 44.441726,
+"d_shank_deg": -29.690907,
+"d_foot_deg": -31.01751,
+"thigh_turn_deg": 44.441726,
+"knee_flexion_deg": 77.763082,
+"ankle_dorsiflexion_deg": -1.326603,
+"ankle_angle_pub_deg": 91.704951,
+"ankle_input_deg": 91.704951,
+"pedal_toe_down_deg": 38.452351,
+"knee_zy": [
+0.279529,
+0.618375
+],
+"ankle_zy": [
+0.028229,
+0.281812
+],
+"pedal_zy": [
+0.072682,
+0.114877
+]
+},
+{
+"crank_deg": 70.0,
+"own_crank_deg": 250.0,
+"d_thigh_deg": 45.772933,
+"d_shank_deg": -31.437114,
+"d_foot_deg": -32.040126,
+"thigh_turn_deg": 45.772933,
+"knee_flexion_deg": 80.840496,
+"ankle_dorsiflexion_deg": -0.603012,
+"ankle_angle_pub_deg": 90.981361,
+"ankle_input_deg": 90.981361,
+"pedal_toe_down_deg": 39.474967,
+"knee_zy": [
+0.286986,
+0.625014
+],
+"ankle_zy": [
+0.025547,
+0.296265
+],
+"pedal_zy": [
+0.067013,
+0.128564
+]
+},
+{
+"crank_deg": 75.0,
+"own_crank_deg": 255.0,
+"d_thigh_deg": 47.147961,
+"d_shank_deg": -33.096449,
+"d_foot_deg": -32.920836,
+"thigh_turn_deg": 47.147961,
+"knee_flexion_deg": 83.874859,
+"ankle_dorsiflexion_deg": 0.175613,
+"ankle_angle_pub_deg": 90.202735,
+"ankle_input_deg": 90.202735,
+"pedal_toe_down_deg": 40.355677,
+"knee_zy": [
+0.294523,
+0.632052
+],
+"ankle_zy": [
+0.023674,
+0.311011
+],
+"pedal_zy": [
+0.062558,
+0.142692
+]
+},
+{
+"crank_deg": 80.0,
+"own_crank_deg": 260.0,
+"d_thigh_deg": 48.566628,
+"d_shank_deg": -34.657661,
+"d_foot_deg": -33.654313,
+"thigh_turn_deg": 48.566628,
+"knee_flexion_deg": 86.854738,
+"ankle_dorsiflexion_deg": 1.003348,
+"ankle_angle_pub_deg": 89.375,
+"ankle_input_deg": 89.375,
+"pedal_toe_down_deg": 41.089154,
+"knee_zy": [
+0.302121,
+0.6395
+],
+"ankle_zy": [
+0.022626,
+0.325957
+],
+"pedal_zy": [
+0.059352,
+0.157155
+]
+},
+{
+"crank_deg": 85.0,
+"own_crank_deg": 265.0,
+"d_thigh_deg": 50.028535,
+"d_shank_deg": -36.109339,
+"d_foot_deg": -34.235446,
+"thigh_turn_deg": 50.028535,
+"knee_flexion_deg": 89.768322,
+"ankle_dorsiflexion_deg": 1.873893,
+"ankle_angle_pub_deg": 88.504455,
+"ankle_input_deg": 88.504455,
+"pedal_toe_down_deg": 41.670287,
+"knee_zy": [
+0.309755,
+0.64737
+],
+"ankle_zy": [
+0.022406,
+0.341008
+],
+"pedal_zy": [
+0.057418,
+0.171842
+]
+},
+{
+"crank_deg": 90.0,
+"own_crank_deg": 270.0,
+"d_thigh_deg": 51.532886,
+"d_shank_deg": -37.439991,
+"d_foot_deg": -34.659369,
+"thigh_turn_deg": 51.532886,
+"knee_flexion_deg": 92.603325,
+"ankle_dorsiflexion_deg": 2.780622,
+"ankle_angle_pub_deg": 87.597727,
+"ankle_input_deg": 87.597727,
+"pedal_toe_down_deg": 42.09421,
+"knee_zy": [
+0.317398,
+0.655669
+],
+"ankle_zy": [
+0.023013,
+0.356063
+],
+"pedal_zy": [
+0.056772,
+0.186642
+]
+},
+{
+"crank_deg": 95.0,
+"own_crank_deg": 275.0,
+"d_thigh_deg": 53.078306,
+"d_shank_deg": -38.638165,
+"d_foot_deg": -34.921531,
+"thigh_turn_deg": 53.078306,
+"knee_flexion_deg": 95.346921,
+"ankle_dorsiflexion_deg": 3.716634,
+"ankle_angle_pub_deg": 86.661714,
+"ankle_input_deg": 86.661714,
+"pedal_toe_down_deg": 42.356373,
+"knee_zy": [
+0.325021,
+0.6644
+],
+"ankle_zy": [
+0.024434,
+0.371015
+],
+"pedal_zy": [
+0.057418,
+0.201442
+]
+},
+{
+"crank_deg": 100.0,
+"own_crank_deg": 280.0,
+"d_thigh_deg": 54.662632,
+"d_shank_deg": -39.692624,
+"d_foot_deg": -35.017818,
+"thigh_turn_deg": 54.662632,
+"knee_flexion_deg": 97.985705,
+"ankle_dorsiflexion_deg": 4.674806,
+"ankle_angle_pub_deg": 85.703542,
+"ankle_input_deg": 85.703542,
+"pedal_toe_down_deg": 42.452659,
+"knee_zy": [
+0.332587,
+0.673561
+],
+"ankle_zy": [
+0.026653,
+0.385758
+],
+"pedal_zy": [
+0.059352,
+0.216129
+]
+},
+{
+"crank_deg": 105.0,
+"own_crank_deg": 285.0,
+"d_thigh_deg": 56.282686,
+"d_shank_deg": -40.59256,
+"d_foot_deg": -34.944714,
+"thigh_turn_deg": 56.282686,
+"knee_flexion_deg": 100.505695,
+"ankle_dorsiflexion_deg": 5.647846,
+"ankle_angle_pub_deg": 84.730502,
+"ankle_input_deg": 84.730502,
+"pedal_toe_down_deg": 42.379555,
+"knee_zy": [
+0.34006,
+0.683141
+],
+"ankle_zy": [
+0.029643,
+0.400179
+],
+"pedal_zy": [
+0.062558,
+0.230592
+]
+},
+{
+"crank_deg": 110.0,
+"own_crank_deg": 290.0,
+"d_thigh_deg": 57.934045,
+"d_shank_deg": -41.327875,
+"d_foot_deg": -34.699526,
+"thigh_turn_deg": 57.934045,
+"knee_flexion_deg": 102.892369,
+"ankle_dorsiflexion_deg": 6.628348,
+"ankle_angle_pub_deg": 83.75,
+"ankle_input_deg": 83.75,
+"pedal_toe_down_deg": 42.134368,
+"knee_zy": [
+0.347395,
+0.69312
+],
+"ankle_zy": [
+0.033372,
+0.414165
+],
+"pedal_zy": [
+0.067013,
+0.24472
+]
+},
+{
+"crank_deg": 115.0,
+"own_crank_deg": 295.0,
+"d_thigh_deg": 59.6108,
+"d_shank_deg": -41.889497,
+"d_foot_deg": -34.280647,
+"thigh_turn_deg": 59.6108,
+"knee_flexion_deg": 105.130746,
+"ankle_dorsiflexion_deg": 7.60885,
+"ankle_angle_pub_deg": 82.769498,
+"ankle_input_deg": 82.769498,
+"pedal_toe_down_deg": 41.715488,
+"knee_zy": [
+0.354545,
+0.703465
+],
+"ankle_zy": [
+0.037803,
+0.427601
+],
+"pedal_zy": [
+0.072682,
+0.258407
+]
+},
+{
+"crank_deg": 120.0,
+"own_crank_deg": 300.0,
+"d_thigh_deg": 61.305326,
+"d_shank_deg": -42.26975,
+"d_foot_deg": -33.68786,
+"thigh_turn_deg": 61.305326,
+"knee_flexion_deg": 107.205525,
+"ankle_dorsiflexion_deg": 8.58189,
+"ankle_angle_pub_deg": 81.796458,
+"ankle_input_deg": 81.796458,
+"pedal_toe_down_deg": 41.122701,
+"knee_zy": [
+0.361461,
+0.714127
+],
+"ankle_zy": [
+0.042895,
+0.440371
+],
+"pedal_zy": [
+0.079522,
+0.271547
+]
+},
+{
+"crank_deg": 125.0,
+"own_crank_deg": 305.0,
+"d_thigh_deg": 63.00809,
+"d_shank_deg": -42.462742,
+"d_foot_deg": -32.92268,
+"thigh_turn_deg": 63.00809,
+"knee_flexion_deg": 109.101281,
+"ankle_dorsiflexion_deg": 9.540063,
+"ankle_angle_pub_deg": 80.838286,
+"ankle_input_deg": 80.838286,
+"pedal_toe_down_deg": 40.357521,
+"knee_zy": [
+0.368089,
+0.725042
+],
+"ankle_zy": [
+0.048603,
+0.452361
+],
+"pedal_zy": [
+0.087482,
+0.284041
+]
+},
+{
+"crank_deg": 130.0,
+"own_crank_deg": 310.0,
+"d_thigh_deg": 64.707513,
+"d_shank_deg": -42.46476,
+"d_foot_deg": -31.988685,
+"thigh_turn_deg": 64.707513,
+"knee_flexion_deg": 110.802722,
+"ankle_dorsiflexion_deg": 10.476075,
+"ankle_angle_pub_deg": 79.902273,
+"ankle_input_deg": 79.902273,
+"pedal_toe_down_deg": 39.423526,
+"knee_zy": [
+0.374379,
+0.736127
+],
+"ankle_zy": [
+0.054883,
+0.463457
+],
+"pedal_zy": [
+0.0965,
+0.295794
+]
+},
+{
+"crank_deg": 135.0,
+"own_crank_deg": 315.0,
+"d_thigh_deg": 66.38992,
+"d_shank_deg": -42.274634,
+"d_foot_deg": -30.89183,
+"thigh_turn_deg": 66.38992,
+"knee_flexion_deg": 112.295003,
+"ankle_dorsiflexion_deg": 11.382804,
+"ankle_angle_pub_deg": 78.995545,
+"ankle_input_deg": 78.995545,
+"pedal_toe_down_deg": 38.326671,
+"knee_zy": [
+0.380278,
+0.747281
+],
+"ankle_zy": [
+0.061689,
+0.473552
+],
+"pedal_zy": [
+0.106508,
+0.306716
+]
+},
+{
+"crank_deg": 140.0,
+"own_crank_deg": 320.0,
+"d_thigh_deg": 68.039607,
+"d_shank_deg": -41.894042,
+"d_foot_deg": -29.640693,
+"thigh_turn_deg": 68.039607,
+"knee_flexion_deg": 113.564098,
+"ankle_dorsiflexion_deg": 12.253348,
+"ankle_angle_pub_deg": 78.125,
+"ankle_input_deg": 78.125,
+"pedal_toe_down_deg": 37.075535,
+"knee_zy": [
+0.385743,
+0.758381
+],
+"ankle_zy": [
+0.068979,
+0.482542
+],
+"pedal_zy": [
+0.11743,
+0.316724
+]
+},
+{
+"crank_deg": 145.0,
+"own_crank_deg": 325.0,
+"d_thigh_deg": 69.639057,
+"d_shank_deg": -41.327702,
+"d_foot_deg": -28.246618,
+"thigh_turn_deg": 69.639057,
+"knee_flexion_deg": 114.597207,
+"ankle_dorsiflexion_deg": 13.081083,
+"ankle_angle_pub_deg": 77.297265,
+"ankle_input_deg": 77.297265,
+"pedal_toe_down_deg": 35.68146,
+"knee_zy": [
+0.390734,
+0.769289
+],
+"ankle_zy": [
+0.076712,
+0.490332
+],
+"pedal_zy": [
+0.129183,
+0.325742
+]
+},
+{
+"crank_deg": 150.0,
+"own_crank_deg": 330.0,
+"d_thigh_deg": 71.169299,
+"d_shank_deg": -40.583427,
+"d_foot_deg": -26.723718,
+"thigh_turn_deg": 71.169299,
+"knee_flexion_deg": 115.383174,
+"ankle_dorsiflexion_deg": 13.859709,
+"ankle_angle_pub_deg": 76.518639,
+"ankle_input_deg": 76.518639,
+"pedal_toe_down_deg": 34.158559,
+"knee_zy": [
+0.395222,
+0.779851
+],
+"ankle_zy": [
+0.08485,
+0.496839
+],
+"pedal_zy": [
+0.141677,
+0.333702
+]
+},
+{
+"crank_deg": 155.0,
+"own_crank_deg": 335.0,
+"d_thigh_deg": 72.610435,
+"d_shank_deg": -39.672009,
+"d_foot_deg": -25.08871,
+"thigh_turn_deg": 72.610435,
+"knee_flexion_deg": 115.912893,
+"ankle_dorsiflexion_deg": 14.5833,
+"ankle_angle_pub_deg": 75.795049,
+"ankle_input_deg": 75.795049,
+"pedal_toe_down_deg": 32.523551,
+"knee_zy": [
+0.39919,
+0.789905
+],
+"ankle_zy": [
+0.093359,
+0.501991
+],
+"pedal_zy": [
+0.154817,
+0.340542
+]
+},
+{
+"crank_deg": 160.0,
+"own_crank_deg": 340.0,
+"d_thigh_deg": 73.942289,
+"d_shank_deg": -38.606926,
+"d_foot_deg": -23.360577,
+"thigh_turn_deg": 73.942289,
+"knee_flexion_deg": 116.179664,
+"ankle_dorsiflexion_deg": 15.246348,
+"ankle_angle_pub_deg": 75.132,
+"ankle_input_deg": 75.132,
+"pedal_toe_down_deg": 30.795419,
+"knee_zy": [
+0.402631,
+0.799282
+],
+"ankle_zy": [
+0.102205,
+0.505734
+],
+"pedal_zy": [
+0.168503,
+0.346211
+]
+},
+{
+"crank_deg": 165.0,
+"own_crank_deg": 345.0,
+"d_thigh_deg": 75.145138,
+"d_shank_deg": -37.403878,
+"d_foot_deg": -21.56007,
+"thigh_turn_deg": 75.145138,
+"knee_flexion_deg": 116.179466,
+"ankle_dorsiflexion_deg": 15.843809,
+"ankle_angle_pub_deg": 74.53454,
+"ankle_input_deg": 74.53454,
+"pedal_toe_down_deg": 28.994911,
+"knee_zy": [
+0.40555,
+0.807818
+],
+"ankle_zy": [
+0.111353,
+0.508027
+],
+"pedal_zy": [
+0.182632,
+0.350666
+]
+},
+{
+"crank_deg": 170.0,
+"own_crank_deg": 350.0,
+"d_thigh_deg": 76.200472,
+"d_shank_deg": -36.080204,
+"d_foot_deg": -19.70907,
+"thigh_turn_deg": 76.200472,
+"knee_flexion_deg": 115.911126,
+"ankle_dorsiflexion_deg": 16.371134,
+"ankle_angle_pub_deg": 74.007214,
+"ankle_input_deg": 74.007214,
+"pedal_toe_down_deg": 27.143911,
+"knee_zy": [
+0.407964,
+0.815356
+],
+"ankle_zy": [
+0.120771,
+0.508848
+],
+"pedal_zy": [
+0.197095,
+0.353872
+]
+},
+{
+"crank_deg": 175.0,
+"own_crank_deg": 355.0,
+"d_thigh_deg": 77.091704,
+"d_shank_deg": -34.654206,
+"d_foot_deg": -17.829895,
+"thigh_turn_deg": 77.091704,
+"knee_flexion_deg": 115.376359,
+"ankle_dorsiflexion_deg": 16.824311,
+"ankle_angle_pub_deg": 73.554037,
+"ankle_input_deg": 73.554037,
+"pedal_toe_down_deg": 25.264736,
+"knee_zy": [
+0.409893,
+0.821755
+],
+"ankle_zy": [
+0.130417,
+0.508196
+],
+"pedal_zy": [
+0.211782,
+0.355806
+]
+},
+{
+"crank_deg": 180.0,
+"own_crank_deg": 0.0,
+"d_thigh_deg": 77.804766,
+"d_shank_deg": -33.144466,
+"d_foot_deg": -15.944576,
+"thigh_turn_deg": 77.804766,
+"knee_flexion_deg": 114.579682,
+"ankle_dorsiflexion_deg": 17.19989,
+"ankle_angle_pub_deg": 73.178458,
+"ankle_input_deg": 73.178458,
+"pedal_toe_down_deg": 23.379417,
+"knee_zy": [
+0.411365,
+0.826897
+],
+"ankle_zy": [
+0.140247,
+0.506083
+],
+"pedal_zy": [
+0.226582,
+0.356452
+]
+},
+{
+"crank_deg": 185.0,
+"own_crank_deg": 5.0,
+"d_thigh_deg": 78.328551,
+"d_shank_deg": -31.569208,
+"d_foot_deg": -14.074194,
+"thigh_turn_deg": 78.328551,
+"knee_flexion_deg": 113.528208,
+"ankle_dorsiflexion_deg": 17.495014,
+"ankle_angle_pub_deg": 72.883334,
+"ankle_input_deg": 72.883334,
+"pedal_toe_down_deg": 21.509035,
+"knee_zy": [
+0.412406,
+0.830685
+],
+"ankle_zy": [
+0.15021,
+0.502539
+],
+"pedal_zy": [
+0.241382,
+0.355806
+]
+},
+{
+"crank_deg": 190.0,
+"own_crank_deg": 10.0,
+"d_thigh_deg": 78.655152,
+"d_shank_deg": -29.945747,
+"d_foot_deg": -12.238311,
+"thigh_turn_deg": 78.655152,
+"knee_flexion_deg": 112.231348,
+"ankle_dorsiflexion_deg": 17.707436,
+"ankle_angle_pub_deg": 72.670913,
+"ankle_input_deg": 72.670913,
+"pedal_toe_down_deg": 19.673152,
+"knee_zy": [
+0.413037,
+0.833051
+],
+"ankle_zy": [
+0.160243,
+0.497609
+],
+"pedal_zy": [
+0.256069,
+0.353872
+]
+},
+{
+"crank_deg": 195.0,
+"own_crank_deg": 15.0,
+"d_thigh_deg": 78.77992,
+"d_shank_deg": -28.290072,
+"d_foot_deg": -10.454533,
+"thigh_turn_deg": 78.77992,
+"knee_flexion_deg": 110.700441,
+"ankle_dorsiflexion_deg": 17.835539,
+"ankle_angle_pub_deg": 72.54281,
+"ankle_input_deg": 72.54281,
+"pedal_toe_down_deg": 17.889374,
+"knee_zy": [
+0.413275,
+0.833957
+],
+"ankle_zy": [
+0.170278,
+0.49135
+],
+"pedal_zy": [
+0.270532,
+0.350666
+]
+},
+{
+"crank_deg": 200.0,
+"own_crank_deg": 20.0,
+"d_thigh_deg": 78.701339,
+"d_shank_deg": -26.616569,
+"d_foot_deg": -8.73822,
+"thigh_turn_deg": 78.701339,
+"knee_flexion_deg": 108.948356,
+"ankle_dorsiflexion_deg": 17.878348,
+"ankle_angle_pub_deg": 72.5,
+"ankle_input_deg": 72.5,
+"pedal_toe_down_deg": 16.173062,
+"knee_zy": [
+0.413125,
+0.833386
+],
+"ankle_zy": [
+0.180237,
+0.48383
+],
+"pedal_zy": [
+0.28466,
+0.346211
+]
+},
+{
+"crank_deg": 205.0,
+"own_crank_deg": 25.0,
+"d_thigh_deg": 78.420767,
+"d_shank_deg": -24.937877,
+"d_foot_deg": -7.102338,
+"thigh_turn_deg": 78.420767,
+"knee_flexion_deg": 106.989092,
+"ankle_dorsiflexion_deg": 17.835539,
+"ankle_angle_pub_deg": 72.54281,
+"ankle_input_deg": 72.54281,
+"pedal_toe_down_deg": 14.537179,
+"knee_zy": [
+0.412585,
+0.831353
+],
+"ankle_zy": [
+0.190038,
+0.475124
+],
+"pedal_zy": [
+0.298346,
+0.340542
+]
+},
+{
+"crank_deg": 210.0,
+"own_crank_deg": 30.0,
+"d_thigh_deg": 77.942083,
+"d_shank_deg": -23.264863,
+"d_foot_deg": -5.557428,
+"thigh_turn_deg": 77.942083,
+"knee_flexion_deg": 104.837395,
+"ankle_dorsiflexion_deg": 17.707436,
+"ankle_angle_pub_deg": 72.670913,
+"ankle_input_deg": 72.670913,
+"pedal_toe_down_deg": 12.992269,
+"knee_zy": [
+0.411641,
+0.827889
+],
+"ankle_zy": [
+0.199589,
+0.465314
+],
+"pedal_zy": [
+0.311487,
+0.333702
+]
+},
+{
+"crank_deg": 215.0,
+"own_crank_deg": 35.0,
+"d_thigh_deg": 77.271281,
+"d_shank_deg": -21.606692,
+"d_foot_deg": -4.111678,
+"thigh_turn_deg": 77.271281,
+"knee_flexion_deg": 102.508422,
+"ankle_dorsiflexion_deg": 17.495014,
+"ankle_angle_pub_deg": 72.883334,
+"ankle_input_deg": 72.883334,
+"pedal_toe_down_deg": 11.546519,
+"knee_zy": [
+0.41027,
+0.823048
+],
+"ankle_zy": [
+0.208798,
+0.45449
+],
+"pedal_zy": [
+0.323981,
+0.325742
+]
+},
+{
+"crank_deg": 220.0,
+"own_crank_deg": 40.0,
+"d_thigh_deg": 76.416054,
+"d_shank_deg": -19.970957,
+"d_foot_deg": -2.771067,
+"thigh_turn_deg": 76.416054,
+"knee_flexion_deg": 100.01746,
+"ankle_dorsiflexion_deg": 17.19989,
+"ankle_angle_pub_deg": 73.178458,
+"ankle_input_deg": 73.178458,
+"pedal_toe_down_deg": 10.205908,
+"knee_zy": [
+0.408439,
+0.816901
+],
+"ankle_zy": [
+0.21757,
+0.442742
+],
+"pedal_zy": [
+0.335733,
+0.316724
+]
+},
+{
+"crank_deg": 225.0,
+"own_crank_deg": 45.0,
+"d_thigh_deg": 75.385393,
+"d_shank_deg": -18.36386,
+"d_foot_deg": -1.539549,
+"thigh_turn_deg": 75.385393,
+"knee_flexion_deg": 97.379702,
+"ankle_dorsiflexion_deg": 16.824311,
+"ankle_angle_pub_deg": 73.554037,
+"ankle_input_deg": 73.554037,
+"pedal_toe_down_deg": 8.97439,
+"knee_zy": [
+0.406112,
+0.80953
+],
+"ankle_zy": [
+0.225811,
+0.430165
+],
+"pedal_zy": [
+0.346655,
+0.306716
+]
+},
+{
+"crank_deg": 230.0,
+"own_crank_deg": 50.0,
+"d_thigh_deg": 74.189233,
+"d_shank_deg": -16.7904,
+"d_foot_deg": -0.419266,
+"thigh_turn_deg": 74.189233,
+"knee_flexion_deg": 94.610083,
+"ankle_dorsiflexion_deg": 16.371134,
+"ankle_angle_pub_deg": 74.007214,
+"ankle_input_deg": 74.007214,
+"pedal_toe_down_deg": 7.854108,
+"knee_zy": [
+0.403245,
+0.801029
+],
+"ankle_zy": [
+0.233428,
+0.416856
+],
+"pedal_zy": [
+0.356664,
+0.295794
+]
+},
+{
+"crank_deg": 235.0,
+"own_crank_deg": 55.0,
+"d_thigh_deg": 72.838147,
+"d_shank_deg": -15.25458,
+"d_foot_deg": 0.589229,
+"thigh_turn_deg": 72.838147,
+"knee_flexion_deg": 91.723177,
+"ankle_dorsiflexion_deg": 15.843809,
+"ankle_angle_pub_deg": 74.53454,
+"ankle_input_deg": 74.53454,
+"pedal_toe_down_deg": 6.845613,
+"knee_zy": [
+0.399794,
+0.791502
+],
+"ankle_zy": [
+0.240335,
+0.402916
+],
+"pedal_zy": [
+0.365682,
+0.284041
+]
+},
+{
+"crank_deg": 240.0,
+"own_crank_deg": 60.0,
+"d_thigh_deg": 71.343099,
+"d_shank_deg": -13.759596,
+"d_foot_deg": 1.486753,
+"thigh_turn_deg": 71.343099,
+"knee_flexion_deg": 88.733144,
+"ankle_dorsiflexion_deg": 15.246348,
+"ankle_angle_pub_deg": 75.132,
+"ankle_input_deg": 75.132,
+"pedal_toe_down_deg": 5.948089,
+"knee_zy": [
+0.395714,
+0.781058
+],
+"ankle_zy": [
+0.246448,
+0.388444
+],
+"pedal_zy": [
+0.373641,
+0.271547
+]
+},
+{
+"crank_deg": 245.0,
+"own_crank_deg": 65.0,
+"d_thigh_deg": 69.71526,
+"d_shank_deg": -12.308023,
+"d_foot_deg": 2.275276,
+"thigh_turn_deg": 69.71526,
+"knee_flexion_deg": 85.653732,
+"ankle_dorsiflexion_deg": 14.5833,
+"ankle_angle_pub_deg": 75.795049,
+"ankle_input_deg": 75.795049,
+"pedal_toe_down_deg": 5.159565,
+"knee_zy": [
+0.390964,
+0.769812
+],
+"ankle_zy": [
+0.251691,
+0.373542
+],
+"pedal_zy": [
+0.380482,
+0.258407
+]
+},
+{
+"crank_deg": 250.0,
+"own_crank_deg": 70.0,
+"d_thigh_deg": 67.965883,
+"d_shank_deg": -10.901991,
+"d_foot_deg": 2.957718,
+"thigh_turn_deg": 67.965883,
+"knee_flexion_deg": 82.498323,
+"ankle_dorsiflexion_deg": 13.859709,
+"ankle_angle_pub_deg": 76.518639,
+"ankle_input_deg": 76.518639,
+"pedal_toe_down_deg": 4.477123,
+"knee_zy": [
+0.385506,
+0.757881
+],
+"ankle_zy": [
+0.255998,
+0.358314
+],
+"pedal_zy": [
+0.386151,
+0.24472
+]
+},
+{
+"crank_deg": 255.0,
+"own_crank_deg": 75.0,
+"d_thigh_deg": 66.106235,
+"d_shank_deg": -9.543342,
+"d_foot_deg": 3.537741,
+"thigh_turn_deg": 66.106235,
+"knee_flexion_deg": 79.280026,
+"ankle_dorsiflexion_deg": 13.081083,
+"ankle_angle_pub_deg": 77.297265,
+"ankle_input_deg": 77.297265,
+"pedal_toe_down_deg": 3.8971,
+"knee_zy": [
+0.379307,
+0.745388
+],
+"ankle_zy": [
+0.25931,
+0.342862
+],
+"pedal_zy": [
+0.390605,
+0.230592
+]
+},
+{
+"crank_deg": 260.0,
+"own_crank_deg": 80.0,
+"d_thigh_deg": 64.147577,
+"d_shank_deg": -8.233791,
+"d_foot_deg": 4.019557,
+"thigh_turn_deg": 64.147577,
+"knee_flexion_deg": 76.011818,
+"ankle_dorsiflexion_deg": 12.253348,
+"ankle_angle_pub_deg": 78.125,
+"ankle_input_deg": 78.125,
+"pedal_toe_down_deg": 3.415284,
+"knee_zy": [
+0.372343,
+0.732454
+],
+"ankle_zy": [
+0.261577,
+0.327291
+],
+"pedal_zy": [
+0.393812,
+0.216129
+]
+},
+{
+"crank_deg": 265.0,
+"own_crank_deg": 85.0,
+"d_thigh_deg": 62.101212,
+"d_shank_deg": -6.975083,
+"d_foot_deg": 4.40772,
+"thigh_turn_deg": 62.101212,
+"knee_flexion_deg": 72.706744,
+"ankle_dorsiflexion_deg": 11.382804,
+"ankle_angle_pub_deg": 78.995545,
+"ankle_input_deg": 78.995545,
+"pedal_toe_down_deg": 3.027121,
+"knee_zy": [
+0.3646,
+0.719204
+],
+"ankle_zy": [
+0.26276,
+0.311705
+],
+"pedal_zy": [
+0.395745,
+0.201442
+]
+},
+{
+"crank_deg": 270.0,
+"own_crank_deg": 90.0,
+"d_thigh_deg": 59.978576,
+"d_shank_deg": -5.769158,
+"d_foot_deg": 4.706917,
+"thigh_turn_deg": 59.978576,
+"knee_flexion_deg": 69.378183,
+"ankle_dorsiflexion_deg": 10.476075,
+"ankle_angle_pub_deg": 79.902273,
+"ankle_input_deg": 79.902273,
+"pedal_toe_down_deg": 2.727924,
+"knee_zy": [
+0.356073,
+0.705761
+],
+"ankle_zy": [
+0.262832,
+0.29621
+],
+"pedal_zy": [
+0.396391,
+0.186642
+]
+},
+{
+"crank_deg": 275.0,
+"own_crank_deg": 95.0,
+"d_thigh_deg": 57.791401,
+"d_shank_deg": -4.618342,
+"d_foot_deg": 4.921721,
+"thigh_turn_deg": 57.791401,
+"knee_flexion_deg": 66.040191,
+"ankle_dorsiflexion_deg": 9.540063,
+"ankle_angle_pub_deg": 80.838286,
+"ankle_input_deg": 80.838286,
+"pedal_toe_down_deg": 2.51312,
+"knee_zy": [
+0.346773,
+0.69225
+],
+"ankle_zy": [
+0.261776,
+0.280908
+],
+"pedal_zy": [
+0.395745,
+0.171842
+]
+},
+{
+"crank_deg": 280.0,
+"own_crank_deg": 100.0,
+"d_thigh_deg": 55.551957,
+"d_shank_deg": -3.525571,
+"d_foot_deg": 5.056319,
+"thigh_turn_deg": 55.551957,
+"knee_flexion_deg": 62.707977,
+"ankle_dorsiflexion_deg": 8.58189,
+"ankle_angle_pub_deg": 81.796458,
+"ankle_input_deg": 81.796458,
+"pedal_toe_down_deg": 2.378522,
+"knee_zy": [
+0.336723,
+0.678794
+],
+"ankle_zy": [
+0.259587,
+0.265906
+],
+"pedal_zy": [
+0.393812,
+0.157155
+]
+},
+{
+"crank_deg": 285.0,
+"own_crank_deg": 105.0,
+"d_thigh_deg": 53.27339,
+"d_shank_deg": -2.494682,
+"d_foot_deg": 5.114168,
+"thigh_turn_deg": 53.27339,
+"knee_flexion_deg": 59.398521,
+"ankle_dorsiflexion_deg": 7.60885,
+"ankle_angle_pub_deg": 82.769498,
+"ankle_input_deg": 82.769498,
+"pedal_toe_down_deg": 2.320673,
+"knee_zy": [
+0.325966,
+0.665517
+],
+"ankle_zy": [
+0.256271,
+0.251308
+],
+"pedal_zy": [
+0.390605,
+0.142692
+]
+},
+{
+"crank_deg": 290.0,
+"own_crank_deg": 110.0,
+"d_thigh_deg": 50.970191,
+"d_shank_deg": -1.530781,
+"d_foot_deg": 5.097567,
+"thigh_turn_deg": 50.970191,
+"knee_flexion_deg": 56.131421,
+"ankle_dorsiflexion_deg": 6.628348,
+"ankle_angle_pub_deg": 83.75,
+"ankle_input_deg": 83.75,
+"pedal_toe_down_deg": 2.337274,
+"knee_zy": [
+0.314565,
+0.652541
+],
+"ankle_zy": [
+0.251848,
+0.237218
+],
+"pedal_zy": [
+0.386151,
+0.128564
+]
+},
+{
+"crank_deg": 295.0,
+"own_crank_deg": 115.0,
+"d_thigh_deg": 48.658847,
+"d_shank_deg": -0.640743,
+"d_foot_deg": 5.007103,
+"thigh_turn_deg": 48.658847,
+"knee_flexion_deg": 52.930038,
+"ankle_dorsiflexion_deg": 5.647846,
+"ankle_angle_pub_deg": 84.730502,
+"ankle_input_deg": 84.730502,
+"pedal_toe_down_deg": 2.427738,
+"knee_zy": [
+0.302609,
+0.639991
+],
+"ankle_zy": [
+0.24635,
+0.223744
+],
+"pedal_zy": [
+0.380482,
+0.114877
+]
+},
+{
+"crank_deg": 300.0,
+"own_crank_deg": 120.0,
+"d_thigh_deg": 46.358713,
+"d_shank_deg": 0.16612,
+"d_foot_deg": 4.840927,
+"thigh_turn_deg": 46.358713,
+"knee_flexion_deg": 49.823042,
+"ankle_dorsiflexion_deg": 4.674806,
+"ankle_angle_pub_deg": 85.703542,
+"ankle_input_deg": 85.703542,
+"pedal_toe_down_deg": 2.593915,
+"knee_zy": [
+0.290217,
+0.62799
+],
+"ankle_zy": [
+0.239826,
+0.210992
+],
+"pedal_zy": [
+0.373641,
+0.101737
+]
+},
+{
+"crank_deg": 305.0,
+"own_crank_deg": 125.0,
+"d_thigh_deg": 44.093177,
+"d_shank_deg": 0.877183,
+"d_foot_deg": 4.593817,
+"thigh_turn_deg": 44.093177,
+"knee_flexion_deg": 46.846443,
+"ankle_dorsiflexion_deg": 3.716634,
+"ankle_angle_pub_deg": 86.661714,
+"ankle_input_deg": 86.661714,
+"pedal_toe_down_deg": 2.841024,
+"knee_zy": [
+0.277551,
+0.616665
+],
+"ankle_zy": [
+0.232339,
+0.199074
+],
+"pedal_zy": [
+0.365682,
+0.089243
+]
+},
+{
+"crank_deg": 310.0,
+"own_crank_deg": 130.0,
+"d_thigh_deg": 41.891099,
+"d_shank_deg": 1.475419,
+"d_foot_deg": 4.256041,
+"thigh_turn_deg": 41.891099,
+"knee_flexion_deg": 44.046129,
+"ankle_dorsiflexion_deg": 2.780622,
+"ankle_angle_pub_deg": 87.597727,
+"ankle_input_deg": 87.597727,
+"pedal_toe_down_deg": 3.178801,
+"knee_zy": [
+0.264821,
+0.606146
+],
+"ankle_zy": [
+0.223971,
+0.188106
+],
+"pedal_zy": [
+0.356664,
+0.077491
+]
+},
+{
+"crank_deg": 315.0,
+"own_crank_deg": 135.0,
+"d_thigh_deg": 39.7884,
+"d_shank_deg": 1.938217,
+"d_foot_deg": 3.81211,
+"thigh_turn_deg": 39.7884,
+"knee_flexion_deg": 41.480632,
+"ankle_dorsiflexion_deg": 1.873893,
+"ankle_angle_pub_deg": 88.504455,
+"ankle_input_deg": 88.504455,
+"pedal_toe_down_deg": 3.622732,
+"knee_zy": [
+0.252295,
+0.596565
+],
+"ankle_zy": [
+0.214824,
+0.178208
+],
+"pedal_zy": [
+0.346655,
+0.066569
+]
+},
+{
+"crank_deg": 320.0,
+"own_crank_deg": 140.0,
+"d_thigh_deg": 37.829257,
+"d_shank_deg": 2.236523,
+"d_foot_deg": 3.239871,
+"thigh_turn_deg": 37.829257,
+"knee_flexion_deg": 39.223184,
+"ankle_dorsiflexion_deg": 1.003348,
+"ankle_angle_pub_deg": 89.375,
+"ankle_input_deg": 89.375,
+"pedal_toe_down_deg": 4.19497,
+"knee_zy": [
+0.240316,
+0.588057
+],
+"ankle_zy": [
+0.205023,
+0.169511
+],
+"pedal_zy": [
+0.335733,
+0.05656
+]
+},
+{
+"crank_deg": 325.0,
+"own_crank_deg": 145.0,
+"d_thigh_deg": 36.065713,
+"d_shank_deg": 2.335248,
+"d_foot_deg": 2.510862,
+"thigh_turn_deg": 36.065713,
+"knee_flexion_deg": 37.360913,
+"ankle_dorsiflexion_deg": 0.175613,
+"ankle_angle_pub_deg": 90.202735,
+"ankle_input_deg": 90.202735,
+"pedal_toe_down_deg": 4.923979,
+"knee_zy": [
+0.22929,
+0.580753
+],
+"ankle_zy": [
+0.194718,
+0.162147
+],
+"pedal_zy": [
+0.323981,
+0.047542
+]
+},
+{
+"crank_deg": 330.0,
+"own_crank_deg": 150.0,
+"d_thigh_deg": 34.553703,
+"d_shank_deg": 2.196488,
+"d_foot_deg": 1.593476,
+"thigh_turn_deg": 34.553703,
+"knee_flexion_deg": 35.987663,
+"ankle_dorsiflexion_deg": -0.603012,
+"ankle_angle_pub_deg": 90.981361,
+"ankle_input_deg": 90.981361,
+"pedal_toe_down_deg": 5.841365,
+"knee_zy": [
+0.219661,
+0.574764
+],
+"ankle_zy": [
+0.184076,
+0.156242
+],
+"pedal_zy": [
+0.311487,
+0.039583
+]
+},
+{
+"crank_deg": 335.0,
+"own_crank_deg": 155.0,
+"d_thigh_deg": 33.343849,
+"d_shank_deg": 1.786811,
+"d_foot_deg": 0.460208,
+"thigh_turn_deg": 33.343849,
+"knee_flexion_deg": 35.187487,
+"ankle_dorsiflexion_deg": -1.326603,
+"ankle_angle_pub_deg": 91.704951,
+"ankle_input_deg": 91.704951,
+"pedal_toe_down_deg": 6.974634,
+"knee_zy": [
+0.211845,
+0.570155
+],
+"ankle_zy": [
+0.173268,
+0.151899
+],
+"pedal_zy": [
+0.298346,
+0.032742
+]
+},
+{
+"crank_deg": 340.0,
+"own_crank_deg": 160.0,
+"d_thigh_deg": 32.468504,
+"d_shank_deg": 1.087391,
+"d_foot_deg": -0.90226,
+"thigh_turn_deg": 32.468504,
+"knee_flexion_deg": 35.011562,
+"ankle_dorsiflexion_deg": -1.989652,
+"ankle_angle_pub_deg": 92.368,
+"ankle_input_deg": 92.368,
+"pedal_toe_down_deg": 8.337101,
+"knee_zy": [
+0.20613,
+0.566925
+],
+"ankle_zy": [
+0.16245,
+0.14917
+],
+"pedal_zy": [
+0.28466,
+0.027073
+]
+},
+{
+"crank_deg": 345.0,
+"own_crank_deg": 165.0,
+"d_thigh_deg": 31.931621,
+"d_shank_deg": 0.101809,
+"d_foot_deg": -2.485303,
+"thigh_turn_deg": 31.931621,
+"knee_flexion_deg": 35.460261,
+"ankle_dorsiflexion_deg": -2.587112,
+"ankle_angle_pub_deg": 92.96546,
+"ankle_input_deg": 92.96546,
+"pedal_toe_down_deg": 9.920144,
+"knee_zy": [
+0.2026,
+0.564986
+],
+"ankle_zy": [
+0.151741,
+0.148045
+],
+"pedal_zy": [
+0.270532,
+0.022619
+]
+},
+{
+"crank_deg": 350.0,
+"own_crank_deg": 170.0,
+"d_thigh_deg": 31.708728,
+"d_shank_deg": -1.144146,
+"d_foot_deg": -4.258584,
+"thigh_turn_deg": 31.708728,
+"knee_flexion_deg": 36.483323,
+"ankle_dorsiflexion_deg": -3.114438,
+"ankle_angle_pub_deg": 93.492786,
+"ankle_input_deg": 93.492786,
+"pedal_toe_down_deg": 11.693425,
+"knee_zy": [
+0.20113,
+0.564191
+],
+"ankle_zy": [
+0.141217,
+0.148455
+],
+"pedal_zy": [
+0.256069,
+0.019412
+]
+},
+{
+"crank_deg": 355.0,
+"own_crank_deg": 175.0,
+"d_thigh_deg": 31.757021,
+"d_shank_deg": -2.610527,
+"d_foot_deg": -6.178141,
+"thigh_turn_deg": 31.757021,
+"knee_flexion_deg": 37.997997,
+"ankle_dorsiflexion_deg": -3.567614,
+"ankle_angle_pub_deg": 93.945963,
+"ankle_input_deg": 93.945963,
+"pedal_toe_down_deg": 13.612982,
+"knee_zy": [
+0.201449,
+0.564363
+],
+"ankle_zy": [
+0.130916,
+0.150296
+],
+"pedal_zy": [
+0.241382,
+0.017479
+]
+}
+]
+}
+},
+"ranges": {
+"l": {
+"hip_flexion_rel_trunk_deg": [
+47.133026,
+94.224032
+],
+"thigh_turn_from_standing_deg": [
+32.133026,
+79.224032
+],
+"knee_flexion_deg": [
+35.069414,
+116.12493
+],
+"ankle_dorsiflexion_deg": [
+-4.532017,
+17.967983
+],
+"ankle_angle_pub_deg": [
+72.5,
+95.0
+],
+"ankle_angle_at_bottom_deg": 94.321542,
+"pedal_toe_down_deg": [
+1.858847,
+41.996752
+]
+},
+"r": {
+"hip_flexion_rel_trunk_deg": [
+46.708728,
+93.77992
+],
+"thigh_turn_from_standing_deg": [
+31.708728,
+78.77992
+],
+"knee_flexion_deg": [
+35.011562,
+116.179664
+],
+"ankle_dorsiflexion_deg": [
+-4.621652,
+17.878348
+],
+"ankle_angle_pub_deg": [
+72.5,
+95.0
+],
+"ankle_angle_at_bottom_deg": 94.321542,
+"pedal_toe_down_deg": [
+2.320673,
+42.452659
+]
+}
+},
+"knee_to_arm_clearance_min_m": 0.278849,
+"before": null,
+"checks": [
+{
+"check": "l: hip flexion (relative to the trunk) within 0..120.0 deg (ROM)",
+"value": [
+47.133026,
+94.224032
+],
+"ok": true
+},
+{
+"check": "l: knee flexion within 0..140.0 deg (ROM)",
+"value": [
+35.069414,
+116.12493
+],
+"ok": true
+},
+{
+"check": "l: ankle within -50.0..+20.0 deg of standing (ROM)",
+"value": [
+-4.532017,
+17.967983
+],
+"ok": true
+},
+{
+"check": "l: least knee flexion 32-42 deg (published)",
+"value": 35.069414,
+"ok": true,
+"source": "Scoz et al. 2021 Sensors 21:4473 Table 2 (maximum knee extension), to verify"
+},
+{
+"check": "l: peak knee flexion 107-113 deg (fit target)",
+"value": 116.12493,
+"ok": false,
+"source": "Scoz et al. 2021 Table 2 (maximum knee flexion), to verify"
+},
+{
+"check": "l: peak knee flexion in observed sample range",
+"value": 116.12493,
+"ok": true,
+"source": "Yum et al. 2021, PMC8675512, stationary cycling 102.7-118.5 deg; different setup"
+},
+{
+"check": "l: least ankle angle 65-75 deg (published)",
+"value": 72.5,
+"ok": true,
+"source": "Scoz et al. 2021 Table 2, to verify"
+},
+{
+"check": "l: most ankle angle 90-100 deg (published)",
+"value": 95.0,
+"ok": true,
+"source": "Scoz et al. 2021 Table 2, to verify"
+},
+{
+"check": "l: ankle angle at the bottom 90-100 deg (published)",
+"value": 94.321542,
+"ok": true,
+"source": "Scoz et al. 2021 Table 2, to verify"
+},
+{
+"check": "l: pedal (sole) angle -15..35 deg toe down (working range)",
+"value": [
+1.858847,
+41.996752
+],
+"ok": false,
+"source": "working range from the qualitative description in Mercer 1970 (toe up at the top, level at 90 deg, toe down at the bottom); no digitised source found, to verify"
+},
+{
+"check": "l: shoulder angle within 0..180.0 deg (ROM)",
+"value": 44.089459,
+"ok": true
+},
+{
+"check": "l: elbow flexion within 0..145.0 deg (ROM)",
+"value": 46.269541,
+"ok": true
+},
+{
+"check": "l: provisional upper arm / height within 0.15-0.22 (Winter 0.186)",
+"value": 0.179824,
+"ok": true
+},
+{
+"check": "r: hip flexion (relative to the trunk) within 0..120.0 deg (ROM)",
+"value": [
+46.708728,
+93.77992
+],
+"ok": true
+},
+{
+"check": "r: knee flexion within 0..140.0 deg (ROM)",
+"value": [
+35.011562,
+116.179664
+],
+"ok": true
+},
+{
+"check": "r: ankle within -50.0..+20.0 deg of standing (ROM)",
+"value": [
+-4.621652,
+17.878348
+],
+"ok": true
+},
+{
+"check": "r: least knee flexion 32-42 deg (published)",
+"value": 35.011562,
+"ok": true,
+"source": "Scoz et al. 2021 Sensors 21:4473 Table 2 (maximum knee extension), to verify"
+},
+{
+"check": "r: peak knee flexion 107-113 deg (fit target)",
+"value": 116.179664,
+"ok": false,
+"source": "Scoz et al. 2021 Table 2 (maximum knee flexion), to verify"
+},
+{
+"check": "r: peak knee flexion in observed sample range",
+"value": 116.179664,
+"ok": true,
+"source": "Yum et al. 2021, PMC8675512, stationary cycling 102.7-118.5 deg; different setup"
+},
+{
+"check": "r: least ankle angle 65-75 deg (published)",
+"value": 72.5,
+"ok": true,
+"source": "Scoz et al. 2021 Table 2, to verify"
+},
+{
+"check": "r: most ankle angle 90-100 deg (published)",
+"value": 95.0,
+"ok": true,
+"source": "Scoz et al. 2021 Table 2, to verify"
+},
+{
+"check": "r: ankle angle at the bottom 90-100 deg (published)",
+"value": 94.321542,
+"ok": true,
+"source": "Scoz et al. 2021 Table 2, to verify"
+},
+{
+"check": "r: pedal (sole) angle -15..35 deg toe down (working range)",
+"value": [
+2.320673,
+42.452659
+],
+"ok": false,
+"source": "working range from the qualitative description in Mercer 1970 (toe up at the top, level at 90 deg, toe down at the bottom); no digitised source found, to verify"
+},
+{
+"check": "r: shoulder angle within 0..180.0 deg (ROM)",
+"value": 41.572408,
+"ok": true
+},
+{
+"check": "r: elbow flexion within 0..145.0 deg (ROM)",
+"value": 48.261076,
+"ok": true
+},
+{
+"check": "r: provisional upper arm / height within 0.15-0.22 (Winter 0.186)",
+"value": 0.180866,
+"ok": true
+},
+{
+"check": "knee centre to forearm / handlebar >= 0.10 m over the whole cycle",
+"value": 0.278849,
+"ok": true
+}
+],
+"all_checks_ok": false
+}

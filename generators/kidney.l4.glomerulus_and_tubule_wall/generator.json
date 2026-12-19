@@ -1,0 +1,358 @@
+{
+ "contract": "0.3.2",
+ "id": "kidney.l4.glomerulus_and_tubule_wall",
+ "version": 3,
+ "level": 4,
+ "mode": "tile",
+ "tile_edge_m": 0.00016,
+ "label": "Glomeruli and kidney tubules",
+ "applies_to": {
+  "ontology": [
+   "UBERON:0002015"
+  ],
+  "structure_ids": [
+   "kidney_capsule_l",
+   "kidney_capsule_r"
+  ]
+ },
+ "band": {
+  "w_show_m": 1.2e-05,
+  "w_hide_m": 0.0006
+ },
+ "interior": {
+  "fill_rgb": [0.28, 0.13, 0.14],
+  "fog_frac": 0.55,
+  "uncut_kinds": ["glomerular_endothelial_cell", "glomerular_arteriole", "podocyte"],
+  "note": "The podocytes, tuft loops and arteriole stems share a cut plane inside the open capsule. Cell shapes and coverage are illustrative. No filtration slit geometry is inferred."
+ },
+ "lattices": [
+  {
+   "id": 0,
+   "spacing_m": 0.00016,
+   "margin_cells": 0,
+   "note": "tile grid"
+  },
+  {
+   "id": 1,
+   "spacing_m": 0.0004989,
+   "margin_cells": 0,
+   "note": "SHARED nephron-cell lattice (edge = nephron_cell_mm): one candidate renal corpuscle per cell and its convoluted tubule, confined to the cell"
+  },
+  {
+   "id": 2,
+   "spacing_m": 0.0001,
+   "margin_cells": 0,
+   "note": "SHARED medulla lattice (edge = medulla_spacing_mm): packed straight medullary tubules and vasa recta bundles"
+  }
+ ],
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "cortico_medullary_depth"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 3000,
+  "max_bytes": 500000,
+  "max_generate_ms": 8,
+  "note": "max_generate_ms is the target of the production (Rust/WASM) port; the Python reference is checked against reference_generate_ms",
+  "reference_generate_ms": 3000
+ },
+ "parameters": {
+  "ptc_radius_um": {"value": 4.0, "unit": "um", "record": "data/routes/tissue/microcirc.json#organs.kidney_cortex.capillary_radius_m", "note": "cortical peritubular capillary lumen diameter 7-12 um (Yamamoto 2002, PMID 11997332)"},
+  "ptc_per_tubule": {"value": 3, "unit": "1", "note": "capillaries drawn alongside each convoluted tubule (model; the plexus wraps each tubule, Krogh radius ~12 um per microcirc.json)"},
+  "ptc_gap_um": {"value": 1.5, "unit": "um", "note": "tubular basement membrane plus interstitium between tubule and capillary (model)"},
+  "ptc_twist_um": {"value": 400.0, "unit": "um", "note": "length over which a capillary winds once round its tubule (model)"},
+  "ptc_piece_um": {"value": 48.0, "unit": "um", "note": "drawing piece length (tile ownership)"},
+  "ptc_link_prob": {"value": 0.35, "unit": "1", "note": "chance per piece of a cross-link arc to the next capillary (model)"},
+  "ptc_tube_hct": {"value": 0.25, "unit": "1", "note": "tube haematocrit for red cell spacing (Pries 1990 Fahraeus ratio at 8 um; as the liver sinusoids)"},
+  "ptc_rbc_speed_female_mm_s": {"value": 0.58, "unit": "mm/s", "record": "docs/MICROFLOW_L4.md (kidney PTC Q-weighted RBC speed, female_ref)", "note": "solved from the L1 cortical perfusion; Yamamoto 2002 range 0.4-1.0 mm/s"},
+  "ptc_rbc_speed_male_mm_s": {"value": 0.68, "unit": "mm/s", "record": "docs/MICROFLOW_L4.md (kidney PTC Q-weighted RBC speed, male_ref)", "note": "solved from the L1 cortical perfusion; Yamamoto 2002 range 0.4-1.0 mm/s"},
+  "rbc_d_um": {"value": 7.5, "unit": "um"},
+  "rbc_t_um": {"value": 2.4, "unit": "um"},
+  "rbc_volume_um3": {"value": 90.0, "unit": "um3", "note": "MCV"},
+  "nephrons_per_kidney": {
+   "value": 784909,
+   "unit": "1",
+   "record": "data/routes/kidney/records.json#l3.nephron.count_birthweight_and_variation",
+   "note": "Hoy 2003 mean (SD 314686); sets the glomerular density"
+  },
+  "kidney_mass_g": {
+   "value": 146.25,
+   "unit": "g",
+   "record": "data/reference/reference_values.json#organ_mass.kidneys",
+   "note": "ICRP 89: both kidneys 310 g (male) and 275 g (female); one kidney = mean / 2"
+  },
+  "kidney_density_g_cm3": {
+   "value": 1.05,
+   "unit": "g/cm3",
+   "record": "data/reference/reference_values.json#tissue_density.kidney"
+  },
+  "cortex_volume_fraction": {
+   "value": 0.7,
+   "unit": "1",
+   "record": "data/routes/kidney/records.json#l2.zones.cortex_medulla_pyramids_icrp"
+  },
+  "tuft_volume_um3_iqr": {
+   "value": [
+    1540000.0,
+    3270000.0
+   ],
+   "unit": "um3",
+   "record": "data/routes/cells/records.json#kidney.podocytes_per_glomerulus",
+   "note": "Puelles 2015 adult glomerular volume, median 2.42e6"
+  },
+  "podocytes_iqr": {
+   "value": [
+    431,
+    746
+   ],
+   "unit": "per glomerulus",
+   "record": "data/routes/kidney/records.json#l3.glomerulus.adult_cells_and_volume_puelles2015",
+   "note": "median 558"
+  },
+  "podocyte_gap_um": {
+   "value": 0.35,
+   "note": "Illustrative unresolved standoff based on the order of the basement membrane estimates in data/routes/kidney/records.json#l3.glomerulus.gbm_thickness_and_surface_est. Not a measured membrane or sex-specific value."
+  },
+  "podocyte_clearance_um": {
+   "value": 0.12,
+   "note": "Illustrative numeric separation between support bodies and adjacent vessels or cells."
+  },
+  "podocyte_support_radii_um": {
+   "value": [6.5, 5.5, 4.5, 3.5, 3.0, 2.5, 2.0, 1.5],
+   "note": "Geometric fitting tiers, largest first. These are not stereological measurements. Small cells in crowded regions and cell volume remain limitations."
+  },
+  "parietal_cells_iqr": {
+   "value": [
+    309,
+    673
+   ],
+   "unit": "per glomerulus",
+   "record": "data/routes/cells/records.json#kidney.podocytes_per_glomerulus",
+   "note": "median 367"
+  },
+  "capillary_loops_per_glomerulus": {
+   "value": 35,
+   "unit": "1",
+   "record": "data/routes/kidney/records.json#l3.glomerulus.gbm_thickness_and_surface_est"
+  },
+  "filtration_area_mm2": {
+   "value": 0.25,
+   "unit": "mm2 per glomerulus",
+   "record": "data/routes/kidney/records.json#l3.glomerulus.gbm_thickness_and_surface_est",
+   "note": "sets the capillary radius: the drawn loops carry this area"
+  },
+  "pt_outer_diam_um": {
+   "value": 58.0,
+   "unit": "um",
+   "record": "data/routes/kidney/records.json#l3.nephron.outer_diameters_and_brush_border_est"
+  },
+  "pt_wall_um": {
+   "value": 10.5,
+   "unit": "um",
+   "record": "data/routes/kidney/records.json#l3.nephron.outer_diameters_and_brush_border_est"
+  },
+  "microvillus_length_um": {
+   "value": 2.5,
+   "unit": "um",
+   "record": "data/routes/kidney/records.json#l3.nephron.segment_lengths_and_luminal_diameters"
+  },
+  "pt_length_mm": {
+   "value": 17.0,
+   "unit": "mm",
+   "record": "data/routes/kidney/records.json#l3.nephron.segment_lengths_and_luminal_diameters"
+  },
+  "dct_length_mm": {
+   "value": 2.0,
+   "unit": "mm",
+   "record": "data/routes/kidney/records.json#l3.nephron.segment_lengths_and_luminal_diameters"
+  },
+  "dct_outer_diam_um": {
+   "value": 40.0,
+   "unit": "um",
+   "record": "data/routes/kidney/records.json#l3.nephron.outer_diameters_and_brush_border_est"
+  },
+  "dct_wall_um": {
+   "value": 9.0,
+   "unit": "um",
+   "record": "data/routes/kidney/records.json#l3.nephron.outer_diameters_and_brush_border_est"
+  },
+  "thin_limb_outer_diam_um": {
+   "value": 18.0,
+   "unit": "um",
+   "record": "data/routes/kidney/records.json#l3.nephron.outer_diameters_and_brush_border_est"
+  },
+  "tal_outer_diam_um": {
+   "value": 36.0,
+   "unit": "um",
+   "record": "data/routes/kidney/records.json#l3.nephron.outer_diameters_and_brush_border_est"
+  },
+  "cd_lumen_diam_um": {
+   "value": 45.0,
+   "unit": "um",
+   "record": "data/routes/kidney/records.json#l3.nephron.segment_lengths_and_luminal_diameters",
+   "note": "outer-medullary collecting duct lumen (Layton 2019 PMC6405173); drawn outer diameter adds illustrative wall (cd_outer_diam_um = 50 um)"
+  },
+  "afferent_diam_um": {
+   "value": 18.0,
+   "unit": "um",
+   "record": "data/routes/kidney/records.json#l3.vessels.renal_arterial_tree_morphometry",
+   "note": "ILLUSTRATIVE: human afferent arteriole diameter estimate (range 15-22 um; Nordsletten 2006 / renal morphometry)"
+  },
+  "efferent_diam_um": {
+   "value": 13.0,
+   "unit": "um",
+   "record": "data/routes/kidney/records.json#l3.vessels.renal_arterial_tree_morphometry",
+   "note": "ILLUSTRATIVE: human efferent arteriole diameter estimate (range 10-16 um, slightly narrower than afferent)"
+  },
+  "pt_cells_per_g_kidney": {
+   "value": 60000000.0,
+   "unit": "cells/g",
+   "record": "data/routes/kidney/records.json#l5.pbpk.ptcpgk_and_mpgk_scaling_est",
+   "note": "with nephrons_per_kidney, kidney_mass_g and pt_length_mm gives 658 PT cells per mm of tubule"
+  },
+  "tuft_to_capsule_volume_ratio": {
+   "value": 0.63,
+   "range": [
+    0.58,
+    0.68
+   ],
+   "unit": "1",
+   "record": "PMC5932303",
+   "note": "Kidney Int Rep 2018, 37 normal adult living donors: Bowman capsule 6.10e6 um3, tuft 3.83e6 um3, ratio 0.63 +- 0.05 (number passed on by the parallel session, abstract not re-read here)"
+  }
+ },
+ "structural": {
+  "nephron_cell_mm": {
+   "value": 0.4989,
+   "note": "DERIVED: glomerular density = nephrons_per_kidney / (cortex_volume_fraction x kidney_mass_g / kidney_density) = 8.05 per mm3; one nephron cell per glomerulus, edge = density^(-1/3)"
+  },
+  "tuft_radius_um_lo": {
+   "value": 71.64,
+   "note": "DERIVED: sphere of the lower quartile tuft volume 1.54e6 um3"
+  },
+  "tuft_radius_um_hi": {
+   "value": 92.07,
+   "note": "DERIVED: sphere of the upper quartile tuft volume 3.27e6 um3 (median 2.42e6 -> 83.3 um)"
+  },
+  "capsule_radius_ratio": {
+   "value": 1.1666,
+   "note": "DERIVED: (1 / 0.63)^(1/3); median tuft 83.3 um -> Bowman capsule 97.2 um"
+  },
+  "corpuscle_jitter": {
+   "value": 0.3,
+   "note": "glomerulus offset from the nephron-cell centre, fraction of the cell edge (+-0.15 cell)"
+  },
+  "sub_cells": {
+   "value": 7,
+   "note": "the convoluted tubule walks a 7 x 7 x 7 grid of the nephron cell (71.3 um steps: PT 58 um across + 13 um interstitium); the fields are sampled at the 8 corners of the nephron cell and interpolated (trilinear) to the sub-cells"
+  },
+  "walk_tries": {
+   "value": 4,
+   "note": "the longest of this many seeded walks is kept (a single walk on the 6^3 grid gave PT 10 mm against the cited 17 mm; 7^3 with 4 tries reaches about 18 mm of raw path before smoothing, tools/test_kidney_generators.py obeys section)"
+  },
+  "path_jitter": {
+   "value": 0.5,
+   "note": "interior tubule walk point offset from the sub-cell centre, fraction of the sub-cell (+-0.25 sub-cell before 2x Chaikin smoothing and resampling)"
+  },
+  "cortex_max_depth": {
+   "value": 0.5,
+   "note": "cortico_medullary_depth at the medulla envelope (tools/organ_field.py --medulla: 0 capsule, 0.5 medulla surface, 1 papilla tip)"
+  },
+  "capsule_margin_um": {
+   "value": 30.0,
+   "note": "corpuscles keep this distance from the capsule"
+  },
+  "pt_cells_per_ring": {
+   "value": 8,
+   "note": "cells around the PT circumference (mid-wall circumference 149 um / 8 = 18.7 um wide cells)"
+  },
+  "ring_pitch_um": {
+   "value": 12.16,
+   "note": "DERIVED: pt_cells_per_ring / 658 PT cells per mm (60e6 cells/g x 146.25 g / 784909 nephrons / 17 mm)"
+  },
+  "dct_cells_per_ring": {
+   "value": 5,
+   "note": "ILLUSTRATIVE: DCT mid-wall circumference 97 um / PT cell width 18.7 um"
+  },
+  "capillary_radius_um": {
+   "value": 5.5,
+   "note": "DERIVED (kidney_tissue.py --loops): 35 rounded C1 capillary loops branching smoothly between the afferent and efferent arteriole stems (two meandering legs joined by an 8-segment semicircular U-turn of radius hw = 1.6*cap_r) carry ~0.25 mm2 of filtration area at radius 5.50 um"
+  },
+  "loop_points": {
+   "value": 10,
+   "note": "points per leg of a capillary loop (joined by an 8-segment semicircular U-turn at the far end)"
+  },
+  "medulla_spacing_mm": {
+   "value": 0.10,
+   "note": "ILLUSTRATIVE packing: 100 um 3D ray-origin spacing with 2.0 mm segments packs medulla tubules + vasa recta bundles to ~0.78-0.82 true 3D union volume fraction (matching packed mammalian renal medulla, Kriz & Kaissling; ICRP 2026 PMC13794308 medullary blood fraction 33.5-37.2%)"
+  },
+  "medulla_seg_len_mm": {
+   "value": 1.95,
+   "note": "ILLUSTRATIVE: centered radial ray length (+-0.975 mm along grad(cortico_medullary_depth), clipped per tile at L4 so L3 and L4 draw the exact same tubules and vasa recta)"
+  },
+  "medulla_bundle_mm": {
+   "value": 0.30,
+   "note": "ILLUSTRATIVE: vascular-bundle spacing across the plane perpendicular to grad(cortico_medullary_depth) (~300 um between medullary vascular bundles)"
+  },
+  "medulla_bundle_thresh": {
+   "value": 0.75,
+   "note": "ILLUSTRATIVE: cosine bundle-field threshold separating vasa recta vascular bundles (~25-30% cross-section) from surrounding tubular rays"
+  },
+  "cd_outer_diam_um": {
+   "value": 50.0,
+   "note": "ILLUSTRATIVE wall on cited lumen: Layton 2019 (PMC6405173) OMCD 45 um / IMCD 50 um lumen + ~2.5 um epithelial wall"
+  },
+  "dvr_outer_diam_um": {
+   "value": 14.0,
+   "note": "ILLUSTRATIVE: descending vasa recta diameter (capillary-scale 8-15 um per Pallone / Kriz renal medullary microcirculation)"
+  },
+  "avr_outer_diam_um": {
+   "value": 18.0,
+   "note": "ILLUSTRATIVE: ascending vasa recta diameter (wider fenestrated vessels returning in vascular bundles alongside DVR)"
+  },
+  "medulla_kind_cdf": {
+   "value": [
+    0.25,
+    0.68,
+    1.0
+   ],
+   "note": "ILLUSTRATIVE: interbundle tubular ray share of thin limb (25%) / thick ascending limb (43%) / collecting duct (32%); vascular bundle cores carry 44% DVR, 44% AVR, 12% thin limb"
+  },
+  "gradient_step_mm": {
+   "value": 0.25,
+   "note": "central-difference step for the direction of cortico_medullary_depth (the radial tubule direction)"
+  }
+ },
+ "templates": {
+  "rbc": {"file": "templates/rbc.glb", "tier": "illustrative", "note": "Evans-Fung biconcave disc (tools/make_recipes.py t_rbc), unit size"},
+  "tubule_cell": {
+   "file": "templates/tubule_cell.glb",
+   "tier": "illustrative"
+  },
+  "brush_border": {
+   "file": "templates/brush_border.glb",
+   "tier": "illustrative"
+  },
+  "podocyte": {
+   "file": "templates/podocyte.glb",
+   "tier": "illustrative"
+  },
+  "parietal_cell": {
+   "file": "templates/parietal_cell.glb",
+   "tier": "illustrative"
+  }
+ },
+ "children": [],
+ "source_ids": [
+  "PMID:12864872",
+  "PMID:25568174",
+  "PMID:30802242",
+  "PMC6405173",
+  "ICRP89",
+  "PMC13794308",
+  "PMC5932303"
+ ]
+}

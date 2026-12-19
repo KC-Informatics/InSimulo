@@ -1,0 +1,1294 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.bone.l3",
+ "version": 1,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "label": "Bone: cortical osteons and trabeculae",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.bone",
+   "UBERON:0000975",
+   "UBERON:0000976",
+   "UBERON:0001350",
+   "UBERON:0001423",
+   "UBERON:0001424",
+   "UBERON:0001427",
+   "UBERON:0001428",
+   "UBERON:0001429",
+   "UBERON:0001430",
+   "UBERON:0001431",
+   "UBERON:0001432",
+   "UBERON:0001433",
+   "UBERON:0001450",
+   "UBERON:0001451",
+   "UBERON:0001452",
+   "UBERON:0001453",
+   "UBERON:0001454",
+   "UBERON:0001455",
+   "UBERON:0001684",
+   "UBERON:0002395",
+   "UBERON:0002445",
+   "UBERON:0003129",
+   "UBERON:0003645",
+   "UBERON:0003646",
+   "UBERON:0003647",
+   "UBERON:0003648",
+   "UBERON:0003649",
+   "UBERON:0003650",
+   "UBERON:0003651",
+   "UBERON:0003652",
+   "UBERON:0003653",
+   "UBERON:0003654",
+   "UBERON:0003690",
+   "UBERON:0004311",
+   "UBERON:0004312",
+   "UBERON:0004313",
+   "UBERON:0004314",
+   "UBERON:0004315",
+   "UBERON:0004316",
+   "UBERON:0004317",
+   "UBERON:0004318",
+   "UBERON:0004319",
+   "UBERON:0004320",
+   "UBERON:0004321",
+   "UBERON:0004322",
+   "UBERON:0004323",
+   "UBERON:0004324",
+   "UBERON:0004325",
+   "UBERON:0004326",
+   "UBERON:0004327",
+   "UBERON:0004328",
+   "UBERON:0004329",
+   "UBERON:0004330",
+   "UBERON:0004331",
+   "UBERON:0004332",
+   "UBERON:0004333",
+   "UBERON:0004334",
+   "UBERON:0004335",
+   "UBERON:0004336",
+   "UBERON:0004337",
+   "UBERON:0004338",
+   "UBERON:0004601",
+   "UBERON:0004602",
+   "UBERON:0004603",
+   "UBERON:0004604",
+   "UBERON:0004605",
+   "UBERON:0004606",
+   "UBERON:0004607",
+   "UBERON:0004608",
+   "UBERON:0004609",
+   "UBERON:0004610",
+   "UBERON:0004611",
+   "UBERON:0004617",
+   "UBERON:0004618",
+   "UBERON:0004619",
+   "UBERON:0004620",
+   "UBERON:0004621",
+   "UBERON:0004626",
+   "UBERON:0004627",
+   "UBERON:0004628",
+   "UBERON:0004629",
+   "UBERON:0004630",
+   "UBERON:0004631",
+   "UBERON:0004632",
+   "UBERON:0004633",
+   "UBERON:0004634",
+   "UBERON:0004635",
+   "UBERON:0004636",
+   "UBERON:0006849",
+   "UBERON:0008255",
+   "UBERON:0008256",
+   "UBERON:0010757",
+   "UBERON:0011050",
+   "UBERON:2001553",
+   "UBERON:7500033"
+  ],
+  "structure_ids": [
+   "calcaneus_l",
+   "calcaneus_r",
+   "capitate_l",
+   "capitate_r",
+   "clavicle_l",
+   "clavicle_r",
+   "coccyx",
+   "cuboid_l",
+   "cuboid_r",
+   "distal_most_point_of_medial_condyle_l",
+   "distal_most_point_of_medial_condyle_of_femur_l",
+   "distal_most_point_of_medial_condyle_of_femur_r",
+   "distal_most_point_of_medial_condyle_r",
+   "femur_l",
+   "femur_r",
+   "fibula_l",
+   "fibula_r",
+   "foot_distal_phalanx_1_l",
+   "foot_distal_phalanx_1_r",
+   "foot_distal_phalanx_2_l",
+   "foot_distal_phalanx_2_r",
+   "foot_distal_phalanx_3_l",
+   "foot_distal_phalanx_3_r",
+   "foot_distal_phalanx_4_l",
+   "foot_distal_phalanx_4_r",
+   "foot_distal_phalanx_5_l",
+   "foot_distal_phalanx_5_r",
+   "foot_middle_phalanx_2_l",
+   "foot_middle_phalanx_2_r",
+   "foot_middle_phalanx_3_l",
+   "foot_middle_phalanx_3_r",
+   "foot_middle_phalanx_4_l",
+   "foot_middle_phalanx_4_r",
+   "foot_middle_phalanx_5_l",
+   "foot_middle_phalanx_5_r",
+   "foot_proximal_phalanx_1_l",
+   "foot_proximal_phalanx_1_r",
+   "foot_proximal_phalanx_2_l",
+   "foot_proximal_phalanx_2_r",
+   "foot_proximal_phalanx_3_l",
+   "foot_proximal_phalanx_3_r",
+   "foot_proximal_phalanx_4_l",
+   "foot_proximal_phalanx_4_r",
+   "foot_proximal_phalanx_5_l",
+   "foot_proximal_phalanx_5_r",
+   "hamate_l",
+   "hamate_r",
+   "hand_distal_phalanx_1_l",
+   "hand_distal_phalanx_1_r",
+   "hand_distal_phalanx_2_l",
+   "hand_distal_phalanx_2_r",
+   "hand_distal_phalanx_3_l",
+   "hand_distal_phalanx_3_r",
+   "hand_distal_phalanx_4_l",
+   "hand_distal_phalanx_4_r",
+   "hand_distal_phalanx_5_l",
+   "hand_distal_phalanx_5_r",
+   "hand_middle_phalanx_2_l",
+   "hand_middle_phalanx_2_r",
+   "hand_middle_phalanx_3_l",
+   "hand_middle_phalanx_3_r",
+   "hand_middle_phalanx_4_l",
+   "hand_middle_phalanx_4_r",
+   "hand_middle_phalanx_5_l",
+   "hand_middle_phalanx_5_r",
+   "hand_proximal_phalanx_1_l",
+   "hand_proximal_phalanx_1_r",
+   "hand_proximal_phalanx_2_l",
+   "hand_proximal_phalanx_2_r",
+   "hand_proximal_phalanx_3_l",
+   "hand_proximal_phalanx_3_r",
+   "hand_proximal_phalanx_4_l",
+   "hand_proximal_phalanx_4_r",
+   "hand_proximal_phalanx_5_l",
+   "hand_proximal_phalanx_5_r",
+   "humerus_elbow_l",
+   "humerus_elbow_r",
+   "humerus_l",
+   "humerus_r",
+   "hyoid",
+   "intercondylar_fossa_l",
+   "intercondylar_fossa_r",
+   "intermediate_cuneiform_l",
+   "intermediate_cuneiform_r",
+   "lateral_condyle_of_femur_frontal_l",
+   "lateral_condyle_of_femur_frontal_r",
+   "lateral_condyle_of_femur_inf_l",
+   "lateral_condyle_of_femur_inf_r",
+   "lateral_condyle_of_femur_sup_l",
+   "lateral_condyle_of_femur_sup_r",
+   "lateral_cuneiform_l",
+   "lateral_cuneiform_r",
+   "lunate_l",
+   "lunate_r",
+   "mandible",
+   "manubrium",
+   "medial_condyle_of_femur_inf_l",
+   "medial_condyle_of_femur_inf_r",
+   "medial_condyle_of_femur_sup_l",
+   "medial_condyle_of_femur_sup_r",
+   "medial_cuneiform_and_lateral_cuneiform_r",
+   "medial_cuneiform_l",
+   "medial_cuneiform_r",
+   "metacarpal_1_l",
+   "metacarpal_1_r",
+   "metacarpal_2_l",
+   "metacarpal_2_r",
+   "metacarpal_3_l",
+   "metacarpal_3_r",
+   "metacarpal_4_l",
+   "metacarpal_4_r",
+   "metacarpal_5_l",
+   "metacarpal_5_r",
+   "metatarsal_1_l",
+   "metatarsal_1_r",
+   "metatarsal_2_l",
+   "metatarsal_2_r",
+   "metatarsal_3_l",
+   "metatarsal_3_r",
+   "metatarsal_4_l",
+   "metatarsal_4_r",
+   "metatarsal_5_l",
+   "metatarsal_5_r",
+   "navicular_l",
+   "navicular_r",
+   "patella_l",
+   "patella_r",
+   "pisiform_l",
+   "pisiform_r",
+   "radius_elbow_l",
+   "radius_elbow_r",
+   "radius_l",
+   "radius_r",
+   "rib_10_l",
+   "rib_10_r",
+   "rib_11_l",
+   "rib_11_r",
+   "rib_12_l",
+   "rib_12_r",
+   "rib_1_l",
+   "rib_1_r",
+   "rib_2_l",
+   "rib_2_r",
+   "rib_3_l",
+   "rib_3_r",
+   "rib_4_l",
+   "rib_4_r",
+   "rib_5_l",
+   "rib_5_r",
+   "rib_6_l",
+   "rib_6_r",
+   "rib_7_l",
+   "rib_7_r",
+   "rib_8_l",
+   "rib_8_r",
+   "rib_9_l",
+   "rib_9_r",
+   "sacrum",
+   "scaphoid_l",
+   "scaphoid_r",
+   "scapula_l",
+   "scapula_r",
+   "skull",
+   "sternum",
+   "styloid_process_l",
+   "styloid_process_r",
+   "talus_and_navicular_r",
+   "talus_l",
+   "talus_r",
+   "tibia_l",
+   "tibia_r",
+   "trapezium_l",
+   "trapezium_r",
+   "trapezoid_l",
+   "trapezoid_r",
+   "triquetrum_l",
+   "triquetrum_r",
+   "trochlear_groove_l",
+   "trochlear_groove_r",
+   "ulna_elbow_l",
+   "ulna_elbow_r",
+   "ulna_l",
+   "ulna_r",
+   "vertebra_c1",
+   "vertebra_c2",
+   "vertebra_c3",
+   "vertebra_c4",
+   "vertebra_c5",
+   "vertebra_c6",
+   "vertebra_c7",
+   "vertebra_l1",
+   "vertebra_l2",
+   "vertebra_l3",
+   "vertebra_l4",
+   "vertebra_l5",
+   "vertebra_t1",
+   "vertebra_t10",
+   "vertebra_t11",
+   "vertebra_t12",
+   "vertebra_t2",
+   "vertebra_t3",
+   "vertebra_t4",
+   "vertebra_t5",
+   "vertebra_t6",
+   "vertebra_t7",
+   "vertebra_t8",
+   "vertebra_t9"
+  ]
+ },
+ "band": {
+  "w_show_m": 0.00012,
+  "w_hide_m": 0.012
+ },
+ "interior": {
+  "fill_rgb": [
+   0.9,
+   0.86,
+   0.76
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)"
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 4000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "fibro": {
+   "file": "templates/fibro.glb",
+   "tier": "illustrative"
+  },
+  "nuc_eccentric": {
+   "file": "templates/nuc_eccentric.glb",
+   "tier": "illustrative"
+  },
+  "nuc_kidney": {
+   "file": "templates/nuc_kidney.glb",
+   "tier": "illustrative"
+  },
+  "nuc_megakaryocyte": {
+   "file": "templates/nuc_megakaryocyte.glb",
+   "tier": "illustrative"
+  },
+  "nuc_round_l": {
+   "file": "templates/nuc_round_l.glb",
+   "tier": "illustrative"
+  },
+  "nuc_round_m": {
+   "file": "templates/nuc_round_m.glb",
+   "tier": "illustrative"
+  },
+  "nuc_segmented": {
+   "file": "templates/nuc_segmented.glb",
+   "tier": "illustrative"
+  },
+  "osteocyte": {
+   "file": "templates/osteocyte.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.bone",
+  "motifs": [
+   {
+    "name": "osteon",
+    "kind": "fibre",
+    "levels": [
+     3,
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 0.00047,
+    "radius_m": 0.000102,
+    "seg_m": 0.003,
+    "rgb": [
+     0.93,
+     0.9,
+     0.8
+    ],
+    "cell_type": "osteon",
+    "prob": 1.0,
+    "lattice": "osteon"
+   },
+   {
+    "name": "osteon_lamella_outer",
+    "kind": "fibre",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 0.00047,
+    "radius_m": 7.4e-05,
+    "seg_m": 0.003,
+    "rgb": [
+     0.85,
+     0.8,
+     0.68
+    ],
+    "cell_type": "osteon_lamella",
+    "prob": 1.0,
+    "lattice": "osteon"
+   },
+   {
+    "name": "osteon_lamella_inner",
+    "kind": "fibre",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 0.00047,
+    "radius_m": 4.6e-05,
+    "seg_m": 0.003,
+    "rgb": [
+     0.92,
+     0.88,
+     0.77
+    ],
+    "cell_type": "osteon_lamella",
+    "prob": 1.0,
+    "lattice": "osteon"
+   },
+   {
+    "name": "haversian_canal_l3",
+    "kind": "fibre",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 0.00047,
+    "radius_m": 2.25e-05,
+    "seg_m": 0.003,
+    "rgb": [
+     0.46,
+     0.27,
+     0.27
+    ],
+    "cell_type": "haversian_canal",
+    "prob": 1.0,
+    "lattice": "osteon"
+   },
+   {
+    "name": "haversian_canal",
+    "kind": "fibre",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 0.00047,
+    "radius_m": 2.25e-05,
+    "seg_m": 0.003,
+    "rgb": [
+     0.8,
+     0.6,
+     0.54
+    ],
+    "cell_type": "haversian_canal",
+    "prob": 1.0,
+    "lattice": "osteon"
+   },
+   {
+    "name": "canal_capillary",
+    "kind": "fibre",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 0.00047,
+    "radius_m": 4e-06,
+    "seg_m": 0.003,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "prob": 1.0,
+    "lattice": "osteon"
+   },
+   {
+    "name": "trabecula",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.003,
+     0.06
+    ],
+    "pitch_m": 0.00072,
+    "size_m": [
+     0.0011,
+     0.0002,
+     0.0002
+    ],
+    "rgb": [
+     0.93,
+     0.9,
+     0.8
+    ],
+    "cell_type": "trabecula",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "osteocyte",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 3.2e-05,
+    "size_m": [
+     2.5e-05,
+     1.67e-05,
+     9.999999999999999e-06
+    ],
+    "template": "osteocyte",
+    "rgb": [
+     0.66,
+     0.5,
+     0.42
+    ],
+    "cell_type": "osteocyte",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.2,
+    "size_jitter": 0.1,
+    "lattice": "osteocyte",
+    "around": {
+     "lattice": "osteon",
+     "pitch_m": 0.00047,
+     "r0_m": 3.2e-05,
+     "r1_m": 0.000102,
+     "ring_m": 1.8e-05
+    }
+   },
+   {
+    "name": "osteocyte_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 3.2e-05,
+    "size_m": [
+     8e-06,
+     5.4e-06,
+     4.9999999999999996e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "osteocyte_nucleus",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.2,
+    "size_jitter": 0.1,
+    "lattice": "osteocyte",
+    "around": {
+     "lattice": "osteon",
+     "pitch_m": 0.00047,
+     "r0_m": 3.2e-05,
+     "r1_m": 0.000102,
+     "ring_m": 1.8e-05
+    }
+   },
+   {
+    "name": "canal_lining",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 1.5e-05,
+    "size_m": [
+     2.4e-05,
+     1.4e-05,
+     1.5e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.9,
+     0.78,
+     0.7
+    ],
+    "cell_type": "bone_lining_cell",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.05,
+    "size_jitter": 0.15,
+    "lattice": "canal_lining",
+    "around": {
+     "lattice": "osteon",
+     "pitch_m": 0.00047,
+     "r0_m": 2e-05,
+     "r1_m": 3e-05,
+     "ring_m": 0.001,
+     "only": true
+    }
+   },
+   {
+    "name": "canal_lining_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 1.5e-05,
+    "size_m": [
+     9e-06,
+     4.9999999999999996e-06,
+     2.2e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "bone_lining_cell_nucleus",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.05,
+    "size_jitter": 0.15,
+    "lattice": "canal_lining",
+    "around": {
+     "lattice": "osteon",
+     "pitch_m": 0.00047,
+     "r0_m": 2e-05,
+     "r1_m": 3e-05,
+     "ring_m": 0.001,
+     "only": true
+    }
+   },
+   {
+    "name": "osteoblast",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 2.2e-05,
+    "size_m": [
+     1.4e-05,
+     1.1e-05,
+     6e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.6,
+     0.56,
+     0.82
+    ],
+    "cell_type": "osteoblast",
+    "orient": "axis",
+    "prob": 0.25,
+    "tilt": 0.1,
+    "size_jitter": 0.15,
+    "lattice": "osteoblast",
+    "around": {
+     "lattice": "osteon",
+     "pitch_m": 0.00047,
+     "r0_m": 1.75e-05,
+     "r1_m": 3e-05,
+     "ring_m": 0.001,
+     "only": true
+    },
+    "inside": true
+   },
+   {
+    "name": "osteoblast_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 2.2e-05,
+    "size_m": [
+     6e-06,
+     4.9999999999999996e-06,
+     4e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "osteoblast_nucleus",
+    "orient": "axis",
+    "prob": 0.25,
+    "tilt": 0.1,
+    "size_jitter": 0.15,
+    "lattice": "osteoblast",
+    "around": {
+     "lattice": "osteon",
+     "pitch_m": 0.00047,
+     "r0_m": 1.75e-05,
+     "r1_m": 3e-05,
+     "ring_m": 0.001,
+     "only": true
+    }
+   },
+   {
+    "name": "osteoclast",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 6e-05,
+    "size_m": [
+     3.9999999999999996e-05,
+     1.8e-05,
+     1.2e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.86,
+     0.34,
+     0.44
+    ],
+    "cell_type": "osteoclast",
+    "orient": "axis",
+    "prob": 0.1,
+    "tilt": 0.05,
+    "size_jitter": 0.1,
+    "lattice": "osteoclast",
+    "around": {
+     "lattice": "osteon",
+     "pitch_m": 0.00047,
+     "r0_m": 1.6e-05,
+     "r1_m": 3e-05,
+     "ring_m": 0.001,
+     "only": true
+    },
+    "inside": true
+   },
+   {
+    "name": "osteoclast_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 6e-05,
+    "size_m": [
+     4.9999999999999996e-06,
+     4e-06,
+     3e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "osteoclast_nucleus",
+    "orient": "axis",
+    "prob": 0.1,
+    "tilt": 0.05,
+    "size_jitter": 0.1,
+    "lattice": "osteoclast",
+    "group": {
+     "n": [
+      3,
+      8
+     ],
+     "step_m": 4.5e-06
+    },
+    "around": {
+     "lattice": "osteon",
+     "pitch_m": 0.00047,
+     "r0_m": 1.6e-05,
+     "r1_m": 3e-05,
+     "ring_m": 0.001,
+     "only": true
+    }
+   },
+   {
+    "name": "marrow_adipocyte",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.003,
+     0.06
+    ],
+    "pitch_m": 7e-05,
+    "size_m": [
+     7e-05,
+     7e-05,
+     7e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.98,
+     0.88,
+     0.55
+    ],
+    "cell_type": "adipocyte",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.15,
+    "size_jitter": 0.2,
+    "lattice": "marrow_adipocyte"
+   },
+   {
+    "name": "marrow_megakaryocyte",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.003,
+     0.06
+    ],
+    "pitch_m": 0.00016,
+    "size_m": [
+     5e-05,
+     4.4e-05,
+     4e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.84,
+     0.66,
+     0.84
+    ],
+    "cell_type": "megakaryocyte",
+    "orient": "random",
+    "prob": 0.35,
+    "tilt": 0.15,
+    "size_jitter": 0.15,
+    "lattice": "marrow_megakaryocyte",
+    "inside": true,
+    "avoid": {
+     "motifs": [
+      "marrow_adipocyte"
+     ],
+     "margin_m": 2.2e-05
+    }
+   },
+   {
+    "name": "marrow_megakaryocyte_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.003,
+     0.06
+    ],
+    "pitch_m": 0.00016,
+    "size_m": [
+     5e-05,
+     4.4e-05,
+     4e-05
+    ],
+    "template": "nuc_megakaryocyte",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "megakaryocyte_nucleus",
+    "orient": "random",
+    "prob": 0.35,
+    "tilt": 0.15,
+    "size_jitter": 0.15,
+    "lattice": "marrow_megakaryocyte",
+    "avoid": {
+     "motifs": [
+      "marrow_adipocyte"
+     ],
+     "margin_m": 2.2e-05
+    }
+   },
+   {
+    "name": "marrow_cell",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.003,
+     0.06
+    ],
+    "pitch_m": 1.5e-05,
+    "size_m": [
+     1.2e-05,
+     1.2e-05,
+     1.2e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.88,
+     0.64,
+     0.66
+    ],
+    "cell_type": "myelocyte",
+    "orient": "random",
+    "prob": 0.7,
+    "tilt": 0.15,
+    "size_jitter": 0.12,
+    "mix": [
+     {
+      "frac": 0.27,
+      "template": "ball",
+      "rgb": [
+       0.7,
+       0.44,
+       0.52
+      ],
+      "cell_type": "erythroblast",
+      "size_mul": [
+       0.85,
+       0.85,
+       0.85
+      ]
+     },
+     {
+      "frac": 0.14,
+      "template": "ball",
+      "rgb": [
+       0.9,
+       0.76,
+       0.78
+      ],
+      "cell_type": "neutrophil",
+      "size_mul": [
+       1.15,
+       1.15,
+       1.15
+      ]
+     },
+     {
+      "frac": 0.12,
+      "template": "ball",
+      "rgb": [
+       0.66,
+       0.68,
+       0.9
+      ],
+      "cell_type": "lymphocyte",
+      "size_mul": [
+       0.75,
+       0.75,
+       0.75
+      ]
+     },
+     {
+      "frac": 0.02,
+      "template": "ball",
+      "rgb": [
+       0.56,
+       0.46,
+       0.8
+      ],
+      "cell_type": "plasma_cell",
+      "size_mul": [
+       1.3,
+       1.0,
+       1.0
+      ]
+     }
+    ],
+    "lattice": "marrow_cell",
+    "inside": true,
+    "avoid": {
+     "motifs": [
+      "marrow_adipocyte",
+      "marrow_megakaryocyte"
+     ],
+     "margin_m": 6e-06
+    }
+   },
+   {
+    "name": "marrow_cell_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.003,
+     0.06
+    ],
+    "pitch_m": 1.5e-05,
+    "size_m": [
+     1.2e-05,
+     1.2e-05,
+     1.2e-05
+    ],
+    "template": "nuc_kidney",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "myelocyte_nucleus",
+    "orient": "random",
+    "prob": 0.7,
+    "tilt": 0.15,
+    "size_jitter": 0.12,
+    "mix": [
+     {
+      "frac": 0.27,
+      "template": "nuc_round_m",
+      "rgb": [
+       0.36,
+       0.26,
+       0.58
+      ],
+      "cell_type": "erythroblast_nucleus",
+      "size_mul": [
+       0.85,
+       0.85,
+       0.85
+      ]
+     },
+     {
+      "frac": 0.14,
+      "template": "nuc_segmented",
+      "rgb": [
+       0.36,
+       0.26,
+       0.58
+      ],
+      "cell_type": "neutrophil_nucleus",
+      "size_mul": [
+       1.15,
+       1.15,
+       1.15
+      ]
+     },
+     {
+      "frac": 0.12,
+      "template": "nuc_round_l",
+      "rgb": [
+       0.36,
+       0.26,
+       0.58
+      ],
+      "cell_type": "lymphocyte_nucleus",
+      "size_mul": [
+       0.75,
+       0.75,
+       0.75
+      ]
+     },
+     {
+      "frac": 0.02,
+      "template": "nuc_eccentric",
+      "rgb": [
+       0.36,
+       0.26,
+       0.58
+      ],
+      "cell_type": "plasma_cell_nucleus",
+      "size_mul": [
+       1.3,
+       1.0,
+       1.0
+      ]
+     }
+    ],
+    "lattice": "marrow_cell",
+    "avoid": {
+     "motifs": [
+      "marrow_adipocyte",
+      "marrow_megakaryocyte"
+     ],
+     "margin_m": 6e-06
+    }
+   },
+   {
+    "name": "marrow_sinusoid",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.003,
+     0.06
+    ],
+    "pitch_m": 5e-05,
+    "radius_m": 6e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "sinusoid",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.0001513,
+      "male": 0.0001469
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "bone_marrow"
+    },
+    "avoid": {
+     "motifs": [
+      "marrow_adipocyte",
+      "marrow_megakaryocyte"
+     ],
+     "margin_m": 6e-06
+    }
+   },
+   {
+    "name": "outer_coat_fibroblast",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.00015
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     5e-05,
+     1e-05,
+     2.4999999999999998e-06
+    ],
+    "template": "fibro",
+    "rgb": [
+     0.92,
+     0.88,
+     0.8
+    ],
+    "cell_type": "fibroblast",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.3,
+    "lattice": "outer_coat_fibroblast_fb"
+   },
+   {
+    "name": "outer_coat_fibroblast_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.00015
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     1.2e-05,
+     4e-06,
+     3.3999999999999996e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "fibroblast_nucleus",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.1,
+    "lattice": "outer_coat_fibroblast_fb"
+   }
+  ]
+ },
+ "children": [
+  "tissue.bone.l4"
+ ],
+ "source_ids": [
+  "data/routes/bone records: osteon 205 um, canal 45.1 um, 4.46 osteons/mm2, 29 800 lacunae/mm3, cortex 5.86 mm"
+ ],
+ "parameters": {
+  "osteon_diameter_um": {
+   "value": 205
+  },
+  "haversian_canal_um": {
+   "value": 45.1
+  },
+  "osteons_per_mm2": {
+   "value": 4.46
+  },
+  "lacunae_per_mm3": {
+   "value": 29800
+  },
+  "cortical_thickness_mm": {
+   "value": "2.5 drawn (femoral shaft 5.86)"
+  }
+ },
+ "notes": "osteon pitch from 4.46 /mm2 (1/sqrt = 0.47 mm); osteons run along the bone's global long axis Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

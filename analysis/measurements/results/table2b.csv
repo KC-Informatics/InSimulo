@@ -1,0 +1,7 @@
+start,end,metric,unit,observed_change,predicted_change,error,observed_display,predicted_display,source,check
+A0,A1,cardiac_output,L/min,3.799999999999999,3.7953868899125514,-0.0046131100874475806,+3.8,+3.80,cycling_levels.csv,matched
+A0,A1,heart_rate,beats/min,18.0,29.355814129934558,11.355814129934558,+18,+29.4,cycling_levels.csv,matched
+A0,A1,stroke_volume,mL/beat,27.0,16.742701403537126,-10.257298596462874,+27,+16.7,cycling_levels.csv,matched
+B1,B2,cardiac_output,L/min,2.5999999999999996,2.5462905618676253,-0.05370943813237439,+2.6,+2.55,cycling_levels.csv,matched
+B1,B2,heart_rate,beats/min,26.0,16.826168342903145,-9.173831657096855,+26,+16.8,cycling_levels.csv,matched
+B1,B2,stroke_volume,mL/beat,3.0,8.96325932340126,5.96325932340126,+3,+9.0,cycling_levels.csv,matched

@@ -1,0 +1,358 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.tooth.l3",
+ "version": 1,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "label": "Tooth: enamel, dentine and pulp",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.tooth",
+   "UBERON:0009679",
+   "UBERON:0009680"
+  ],
+  "structure_ids": [
+   "set_of_lower_jaw_teeth",
+   "set_of_upper_jaw_teeth"
+  ]
+ },
+ "band": {
+  "w_show_m": 0.00012,
+  "w_hide_m": 0.012
+ },
+ "interior": {
+  "fill_rgb": [
+   0.93,
+   0.86,
+   0.68
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)"
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 4000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "cell_box": {
+   "file": "templates/cell_box.glb",
+   "tier": "illustrative"
+  },
+  "fibro": {
+   "file": "templates/fibro.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.tooth",
+  "motifs": [
+   {
+    "name": "enamel_rod_group",
+    "kind": "fibre",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.0012
+    ],
+    "pitch_m": 0.00015,
+    "radius_m": 6e-05,
+    "seg_m": 0.0012,
+    "rgb": [
+     0.97,
+     0.96,
+     0.9
+    ],
+    "cell_type": "enamel",
+    "prob": 1.0
+   },
+   {
+    "name": "enamel_rod",
+    "kind": "fibre",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.0012
+    ],
+    "pitch_m": 9e-06,
+    "radius_m": 2.4e-06,
+    "seg_m": 0.0003,
+    "rgb": [
+     0.97,
+     0.96,
+     0.9
+    ],
+    "cell_type": "enamel_rod",
+    "prob": 1.0
+   },
+   {
+    "name": "dentine_band",
+    "kind": "fibre",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0012,
+     0.0034
+    ],
+    "pitch_m": 0.00015,
+    "radius_m": 5e-05,
+    "seg_m": 0.0012,
+    "rgb": [
+     0.93,
+     0.86,
+     0.68
+    ],
+    "cell_type": "dentine",
+    "prob": 1.0
+   },
+   {
+    "name": "dentinal_tubule",
+    "kind": "fibre",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0012,
+     0.0034
+    ],
+    "pitch_m": 1.1e-05,
+    "radius_m": 1.2e-06,
+    "seg_m": 0.0003,
+    "rgb": [
+     0.7,
+     0.55,
+     0.35
+    ],
+    "cell_type": "dentinal_tubule",
+    "prob": 1.0
+   },
+   {
+    "name": "odontoblast",
+    "kind": "sheet",
+    "levels": [
+     4
+    ],
+    "at_m": 0.00345,
+    "facing": "out",
+    "protrude": false,
+    "pitch_m": 1e-05,
+    "size_m": [
+     1e-05,
+     1e-05,
+     3e-05
+    ],
+    "template": "cell_box",
+    "rgb": [
+     0.85,
+     0.7,
+     0.75
+    ],
+    "cell_type": "odontoblast",
+    "orient": "random",
+    "tilt": 0.15,
+    "jitter": 0.45
+   },
+   {
+    "name": "fibroblast",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0035,
+     0.03
+    ],
+    "pitch_m": 5e-05,
+    "size_m": [
+     5e-05,
+     1e-05,
+     2.4999999999999998e-06
+    ],
+    "template": "fibro",
+    "rgb": [
+     0.92,
+     0.88,
+     0.8
+    ],
+    "cell_type": "fibroblast",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.3,
+    "lattice": "fibroblast_fb"
+   },
+   {
+    "name": "fibroblast_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0035,
+     0.03
+    ],
+    "pitch_m": 5e-05,
+    "size_m": [
+     1.2e-05,
+     4e-06,
+     3.3999999999999996e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "fibroblast_nucleus",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.1,
+    "lattice": "fibroblast_fb"
+   },
+   {
+    "name": "capillary_3500um",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0035,
+     0.03
+    ],
+    "pitch_m": 8e-05,
+    "radius_m": 3.5e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.00042,
+      "male": 0.00038
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "dental_pulp_and_connective"
+    }
+   },
+   {
+    "name": "arteriole_3500um",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0035,
+     0.03
+    ],
+    "pitch_m": 0.00064,
+    "size_m": [
+     0.0016,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.8,
+     0.12,
+     0.14
+    ],
+    "cell_type": "arteriole",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "venule_3500um",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0035,
+     0.03
+    ],
+    "pitch_m": 0.00064,
+    "size_m": [
+     0.0016,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.42,
+     0.22,
+     0.52
+    ],
+    "cell_type": "venule",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   }
+  ]
+ },
+ "children": [
+  "tissue.tooth.l4"
+ ],
+ "source_ids": [],
+ "parameters": {
+  "enamel_rod_um": {
+   "value": 5
+  },
+  "dentinal_tubule_um": {
+   "value": "1-2.5"
+  }
+ },
+ "notes": "illustrative: enamel 1.2 mm and dentine 2.2 mm everywhere; rods 9 um and tubules 11 um apart (thinned from ~5-7 um for the tile budget); rods and tubules follow the local long axis, not the true radial course Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

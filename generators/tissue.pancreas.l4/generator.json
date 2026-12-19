@@ -1,0 +1,503 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.pancreas.l4",
+ "version": 4,
+ "level": 4,
+ "mode": "tile",
+ "tile_edge_m": 0.00016,
+ "label": "Acini and pancreatic islet cells",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.pancreas",
+   "UBERON:0001069",
+   "UBERON:0001150",
+   "UBERON:0001151",
+   "UBERON:0010373"
+  ],
+  "structure_ids": [
+   "body_of_pancreas",
+   "head_of_pancreas",
+   "neck_of_pancreas",
+   "tail_of_pancreas",
+   "ucinate_process1",
+   "uncinate_process_of_the_pancreas"
+  ]
+ },
+ "band": {
+  "w_show_m": 1.2e-05,
+  "w_hide_m": 0.0006
+ },
+ "interior": {
+  "fill_rgb": [
+   0.32,
+   0.18,
+   0.31
+  ],
+  "fog_frac": 0.86,
+  "note": "cut face colour of the organ (linear RGB)"
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 6000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  },
+  "wedge": {
+   "file": "templates/wedge.glb",
+   "tier": "illustrative"
+  },
+  "islet_cell_0": {
+   "file": "templates/islet_cell_0.glb",
+   "tier": "illustrative"
+  },
+  "islet_cell_1": {
+   "file": "templates/islet_cell_1.glb",
+   "tier": "illustrative"
+  },
+  "islet_cell_2": {
+   "file": "templates/islet_cell_2.glb",
+   "tier": "illustrative"
+  },
+  "islet_cell_3": {
+   "file": "templates/islet_cell_3.glb",
+   "tier": "illustrative"
+  },
+  "islet_cell_4": {
+   "file": "templates/islet_cell_4.glb",
+   "tier": "illustrative"
+  },
+  "islet_cell_5": {
+   "file": "templates/islet_cell_5.glb",
+   "tier": "illustrative"
+  },
+  "islet_cell_6": {
+   "file": "templates/islet_cell_6.glb",
+   "tier": "illustrative"
+  },
+  "islet_cell_7": {
+   "file": "templates/islet_cell_7.glb",
+   "tier": "illustrative"
+  },
+  "islet_of_langerhans_core": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.pancreas",
+  "motifs": [
+   {
+    "name": "lobule",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0003,
+     0.05
+    ],
+    "pitch_m": 0.0016,
+    "size_m": [
+     0.0014,
+     0.0014,
+     0.0014
+    ],
+    "template": "ball",
+    "rgb": [
+     0.85,
+     0.55,
+     0.7
+    ],
+    "cell_type": "gland_lobule",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.25
+   },
+   {
+    "name": "islet",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0003,
+     0.05
+    ],
+    "pitch_m": 0.0009,
+    "size_m": [
+     0.000176,
+     0.00015999999999999999,
+     0.00014545454545454543
+    ],
+    "template": "ball",
+    "rgb": [
+     0.98,
+     0.85,
+     0.45
+    ],
+    "cell_type": "islet_of_langerhans",
+    "orient": "random",
+    "prob": 0.35,
+    "tilt": 0.15,
+    "size_jitter": 0.15,
+    "islet_cells": {
+     "exclude_structures": [
+      "sphincter_of_heptopancreatic_ampulla"
+     ],
+     "pitch_m": 1.3899920934410954e-05,
+     "spacing": [
+      1.0,
+      1.0,
+      0.5
+     ],
+     "shapes": [
+      {
+       "template": "islet_cell_0",
+       "offset": [
+        -0.18094007649183488,
+        -0.27796418545233953,
+        0.04965527894841498
+       ],
+       "extent": [
+        1.0276741001677743,
+        1.0315518069428307,
+        0.9758803043637451
+       ],
+       "support": 0.5443042585378143,
+       "inner": 0.3189050539921294,
+       "volume": 0.3784408459083641,
+       "nucleus": 0.39568570396570224
+      },
+      {
+       "template": "islet_cell_1",
+       "offset": [
+        0.36779258266314263,
+        0.19702778937663862,
+        0.08283839838382392
+       ],
+       "extent": [
+        1.1201267920442166,
+        1.062210587974587,
+        0.9923098930917533
+       ],
+       "support": 0.5600633960221083,
+       "inner": 0.39080718867912634,
+       "volume": 0.4399068772358703,
+       "nucleus": 0.39568570396570224
+      },
+      {
+       "template": "islet_cell_2",
+       "offset": [
+        -0.22581383521995302,
+        -0.24479182724974016,
+        0.10847687672018738
+       ],
+       "extent": [
+        1.0573210097249979,
+        1.0239267599603805,
+        0.9928180488339101
+       ],
+       "support": 0.5615616469278902,
+       "inner": 0.3876089358820167,
+       "volume": 0.48114939363755527,
+       "nucleus": 0.39568570396570224
+      },
+      {
+       "template": "islet_cell_3",
+       "offset": [
+        0.13398065179381768,
+        0.3492666208683974,
+        -0.03463497420369693
+       ],
+       "extent": [
+        1.0272562161336682,
+        1.0496612041116533,
+        0.9831246554412555
+       ],
+       "support": 0.5559470553520799,
+       "inner": 0.31891395310052617,
+       "volume": 0.3739462696934111,
+       "nucleus": 0.39568570396570224
+      },
+      {
+       "template": "islet_cell_4",
+       "offset": [
+        -0.26018521797060873,
+        -0.3678003634330119,
+        0.04693149263690194
+       ],
+       "extent": [
+        1.037847992867726,
+        1.0691078066988193,
+        0.9911665471308079
+       ],
+       "support": 0.5497908104104305,
+       "inner": 0.3903254210322655,
+       "volume": 0.4122623041221742,
+       "nucleus": 0.39568570396570224
+      },
+      {
+       "template": "islet_cell_5",
+       "offset": [
+        0.2423411509299831,
+        0.10787464841621366,
+        -0.04734625008642117
+       ],
+       "extent": [
+        1.0569076549739516,
+        1.123830559507399,
+        0.9938052137415265
+       ],
+       "support": 0.5699715188109583,
+       "inner": 0.3911327213999828,
+       "volume": 0.4735126853424873,
+       "nucleus": 0.39568570396570224
+      },
+      {
+       "template": "islet_cell_6",
+       "offset": [
+        -0.28167568472457055,
+        -0.24084337460318833,
+        0.0056876016076204405
+       ],
+       "extent": [
+        1.0510048901479578,
+        1.0369805510308594,
+        0.9935950403436934
+       ],
+       "support": 0.560697743383398,
+       "inner": 0.3909150263234645,
+       "volume": 0.4933282682586368,
+       "nucleus": 0.39568570396570224
+      },
+      {
+       "template": "islet_cell_7",
+       "offset": [
+        0.3453868824574231,
+        0.25846525457029673,
+        0.09096943528280974
+       ],
+       "extent": [
+        1.0981250344130675,
+        1.1384047439170182,
+        0.9906601023196292
+       ],
+       "support": 0.5692023719585091,
+       "inner": 0.37745397942069037,
+       "volume": 0.42231678500401654,
+       "nucleus": 0.39568570396570224
+      }
+     ],
+     "cap_radius_m": 2.5499999999999997e-06,
+     "core_fraction": 0.35,
+     "min_scale": 0.62,
+     "gap_m": 1.5e-07,
+     "junctions": {
+      "port_radius": 0.19,
+      "local_jitter_scale": 0.4,
+      "branch_bend": 0.1,
+      "ring_bend": 0.046
+     }
+    }
+   },
+   {
+    "name": "acinus",
+    "kind": "scatter",
+    "levels": [],
+    "d_m": [
+     0.0,
+     0.05
+    ],
+    "pitch_m": 6e-05,
+    "size_m": [
+     4.5e-05,
+     4.5e-05,
+     4.5e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.7,
+     0.4,
+     0.55
+    ],
+    "cell_type": "acinus",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.05,
+    "lattice": "acinus",
+    "jitter": 0.05,
+    "duct_radius_m": 3e-06,
+    "avoid": {
+     "motifs": [
+      "islet"
+     ],
+     "margin_m": 2.9e-05
+    }
+   },
+   {
+    "name": "acinar_cell",
+    "kind": "cover",
+    "levels": [
+     4
+    ],
+    "parent": "acinus",
+    "cell_m": [
+     1.8e-05,
+     1.8e-05,
+     1.4e-05
+    ],
+    "template": "wedge",
+    "rgb": [
+     0.39,
+     0.26,
+     0.52
+    ],
+    "cell_type": "acinar_cell",
+    "shape": "ball",
+    "facing": "in"
+   },
+   {
+    "name": "capillary",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.05
+    ],
+    "pitch_m": 7e-05,
+    "radius_m": 3.5e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.000339,
+      "male": 0.0003684
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "exocrine_gland"
+    }
+   },
+   {
+    "name": "arteriole",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.05
+    ],
+    "pitch_m": 0.00056,
+    "size_m": [
+     0.0016,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.8,
+     0.12,
+     0.14
+    ],
+    "cell_type": "arteriole",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "venule",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.05
+    ],
+    "pitch_m": 0.00056,
+    "size_m": [
+     0.0016,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.42,
+     0.22,
+     0.52
+    ],
+    "cell_type": "venule",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   }
+  ]
+ },
+ "children": [],
+ "source_ids": [
+  "data/routes/cells records: acinar cell diameter 18 um, islet composition",
+  "https://doi.org/10.1371/journal.pone.0183780.g001 mean estimated isolated human islet cell volume, 1166.5 um3.",
+  "https://doi.org/10.1210/en.2016-1184 Fig 1 adult human islet vessels, mean diameter 5.1 um.",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC8433206/ human islet size heterogeneity. The existing 160 um nominal L3 parent is illustrative."
+ ],
+ "parameters": {
+  "acinar_cell_diameter_um": {
+   "value": 18
+  },
+  "islet_diameter_um": {
+   "value": 160
+  }
+ },
+ "notes": "Illustrative intermingled beta (INS), alpha (GCG) and delta (SST) phenotypes. HPA RNA is pooled. Fenestrated bed shown at vessel scale, pores unresolved. Short intercalated ducts join neighbouring acini. Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

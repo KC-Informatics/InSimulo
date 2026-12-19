@@ -1,0 +1,20 @@
+study,endpoint,citation,label,unit,target,v1,signed_magnitude_error_pct,printed_pct,method,field,prediction_key,female_delta,male_delta,archived_prediction
+Metformin,auc_dw_ng_h_kg_ml_mg,16,Total exposure,ng h kg / (mL mg),966.4,1155.0917578770445,19.5252232902571,+19.5,weighted_metformin,auc,met/*/auc,,,
+Metformin,cmax_dw_ng_kg_ml_mg,16,Peak concentration,ng kg / (mL mg),110.3,109.66741135513752,-0.5735164504646284,-0.6,weighted_metformin,peak,met/*/peak,,,
+Metformin,tmax_h,16,Time to peak,h,4.3,3.287841916767913,-23.538560075164817,-23.5,weighted_metformin,tmax,met/*/tmax,,,
+Metformin,t_half_h,16,Half-life,h,4.2,4.312987847217202,2.6901868385047933,+2.7,weighted_metformin,half,met/*/half,,,
+Hypoxia,spo2_pct,17,Oxygen saturation,%,89.83,88.554,-1.4204608705332245,-1.4,male_matched,spo2,male/matched/spo2,,,88.554
+Hypoxia,ve_l_min,17,Minute ventilation,L/min,7.61,6.9413,-8.787122207621556,-8.8,male_matched,ve,male/matched/ve,,,6.9413
+Hypoxia,paco2_vs_petco2_mmhg,17,Arterial vs end-tidal CO₂,mmHg,33.38,35.5521,6.507189934092272,+6.5,male_matched,co2,male/matched/co2,,,35.5521
+Hypoxia,hr_bpm,17,Heart rate,beats/min,61.81,66.13171,6.9919268726743145,+7.0,male_matched,hr,male/matched/hr,,,66.13171
+Furosemide,delta_ecw_120min_l,18,Extracellular water change,L,-1.2,-1.0649563155244204,-11.253640372964968,-11.3,paired_furosemide,ecw,delta/ecw,-1.08106975938386,-1.0488428716649807,
+Furosemide,delta_urine_0_120_ml,18,Additional urine,mL,1281.0,1033.4433381601543,-19.325266341908332,-19.3,paired_furosemide,urine,delta/urine,1070.166988382079,996.7196879382295,
+Furosemide,peak_delta_fena_pct,18,Peak fractional sodium excretion change,percentage points,12.15,11.007453332846156,-9.403676272871142,-9.4,paired_furosemide,fena,delta/fena,11.383479568383592,10.63142709730872,
+Furosemide,mean_delta_gfr_0_120_ml_min,18,Mean filtration change,mL/min,-10.25,-10.332298852492002,0.802915634068313,+0.8,paired_furosemide,gfr,delta/gfr,-12.582887852532334,-8.08170985245167,
+Dexamethasone,auc_0_inf_ng_h_ml,19,Total exposure,ng h/mL,415.1066666666667,272.84000452341553,-34.27231445971746,-34.3,reported_pk,auc_0_inf_ng_h_ml,drug/primary/auc_0_inf_ng_h_ml,,,272.84000452341553
+Dexamethasone,cmax_ng_ml,19,Peak concentration,ng/mL,70.5,37.31655205904623,-47.06872048362237,-47.1,reported_pk,cmax_ng_ml,drug/primary/cmax_ng_ml,,,37.31655205904623
+Dexamethasone,tmax_h,19,Time to peak,h,1.6333333333333333,1.782359614560884,9.124058034339843,+9.1,reported_pk,tmax_h,drug/primary/tmax_h,,,1.782359614560884
+Dexamethasone,t_half_h,19,Half-life,h,4.175,3.5935610967715705,-13.926680316848605,-13.9,reported_pk,t_half_h,drug/primary/t_half_h,,,3.5935610967715705
+Dexamethasone,auc_0_48_ng_h_ml,19,Exposure to 48 h vs last sample,ng h/mL,409.8516666666667,272.80918817284623,-33.43709191386001,-33.4,reported_pk,auc_0_48_ng_h_ml,drug/secondary/auc_0_48_ng_h_ml,,,272.80918817284623
+Dexamethasone,cl_f_l_h,19,Apparent clearance (derived),L/h,19.272154994057743,29.32121341213887,52.142889164079435,+52.1,derived_pk,cl_f_l_h,drug/secondary/cl_f_l_h,,,29.32121341213887
+Dexamethasone,vd_f_l,19,Apparent volume (derived),L,115.95761127591904,152.01327334676586,31.093829610764434,+31.1,derived_pk,vd_f_l,drug/secondary/vd_f_l,,,152.01327334676586

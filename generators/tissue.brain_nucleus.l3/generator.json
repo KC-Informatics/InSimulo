@@ -1,0 +1,521 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.brain_nucleus.l3",
+ "version": 2,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "label": "Deep grey matter",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.brain_nucleus",
+   "UBERON:0000959",
+   "UBERON:0001898",
+   "UBERON:0001905",
+   "UBERON:0001945",
+   "UBERON:0001946",
+   "UBERON:0001947",
+   "UBERON:0002038",
+   "UBERON:0002151",
+   "UBERON:0002264",
+   "UBERON:0002266",
+   "UBERON:0003023",
+   "UBERON:0008884",
+   "UBERON:0008885"
+  ],
+  "structure_ids": [
+   "allen_amygdalohippocampal_area_l",
+   "allen_amygdalohippocampal_area_r",
+   "allen_amygdaloid_complex_l",
+   "allen_amygdaloid_complex_r",
+   "allen_anterior_amygdaloid_area_l",
+   "allen_anterior_amygdaloid_area_r",
+   "allen_anterior_cortical_nucleus_l",
+   "allen_anterior_cortical_nucleus_r",
+   "allen_anterior_nuclear_complex_of_thalamus_l",
+   "allen_anterior_nuclear_complex_of_thalamus_r",
+   "allen_anterior_olfactory_nucleus_l",
+   "allen_anterior_olfactory_nucleus_r",
+   "allen_basal_forebrain_l",
+   "allen_basal_forebrain_r",
+   "allen_basilar_part_of_pons_l",
+   "allen_basilar_part_of_pons_r",
+   "allen_basolateral_nucleus_basal_nucleus_l",
+   "allen_basolateral_nucleus_basal_nucleus_r",
+   "allen_basomedial_nucleus_accessory_basal_nucleus_l",
+   "allen_basomedial_nucleus_accessory_basal_nucleus_r",
+   "allen_bed_nucleus_of_stria_terminalis_l",
+   "allen_bed_nucleus_of_stria_terminalis_r",
+   "allen_body_of_caudate_l",
+   "allen_body_of_caudate_r",
+   "allen_central_nuclear_group_l",
+   "allen_central_nuclear_group_r",
+   "allen_centromedian_nucleus_of_thalamus_l",
+   "allen_centromedian_nucleus_of_thalamus_r",
+   "allen_cerebellar_deep_nuclei_l",
+   "allen_cerebellar_deep_nuclei_r",
+   "allen_claustrum_l",
+   "allen_claustrum_r",
+   "allen_dorsal_lateral_geniculate_nucleus_l",
+   "allen_dorsal_lateral_geniculate_nucleus_r",
+   "allen_external_segment_of_globus_pallidus_l",
+   "allen_external_segment_of_globus_pallidus_r",
+   "allen_habenular_nuclei_l",
+   "allen_habenular_nuclei_r",
+   "allen_head_of_caudate_l",
+   "allen_head_of_caudate_r",
+   "allen_hypothalamus_l",
+   "allen_hypothalamus_r",
+   "allen_inferior_colliculus_l",
+   "allen_inferior_colliculus_r",
+   "allen_inferior_olive_l",
+   "allen_inferior_olive_r",
+   "allen_internal_segment_of_globus_pallidus_l",
+   "allen_internal_segment_of_globus_pallidus_r",
+   "allen_lateral_dorsal_nucleus_of_thalamus_l",
+   "allen_lateral_dorsal_nucleus_of_thalamus_r",
+   "allen_lateral_nucleus_l",
+   "allen_lateral_nucleus_r",
+   "allen_lateral_posterior_nucleus_of_thalamus_l",
+   "allen_lateral_posterior_nucleus_of_thalamus_r",
+   "allen_mammillary_region_of_hth_l",
+   "allen_mammillary_region_of_hth_r",
+   "allen_medial_geniculate_nuclei_l",
+   "allen_medial_geniculate_nuclei_r",
+   "allen_medial_nucleus_l",
+   "allen_medial_nucleus_r",
+   "allen_mediodorsal_nucleus_of_thalamus_l",
+   "allen_mediodorsal_nucleus_of_thalamus_r",
+   "allen_midbrain_tegmentum_l",
+   "allen_midbrain_tegmentum_r",
+   "allen_midline_nuclear_complex_l",
+   "allen_midline_nuclear_complex_r",
+   "allen_nucleus_accumbens_l",
+   "allen_nucleus_accumbens_r",
+   "allen_olfactory_bulb_l",
+   "allen_olfactory_bulb_r",
+   "allen_parafascicular_nucleus_of_thalamus_l",
+   "allen_parafascicular_nucleus_of_thalamus_r",
+   "allen_pineal_body_l",
+   "allen_pineal_body_r",
+   "allen_pontine_tegmentum_l",
+   "allen_pontine_tegmentum_r",
+   "allen_posterior_cortical_nucleus_l",
+   "allen_posterior_cortical_nucleus_r",
+   "allen_posteroventral_putamen_l",
+   "allen_posteroventral_putamen_r",
+   "allen_preoptic_region_of_hth_l",
+   "allen_preoptic_region_of_hth_r",
+   "allen_pretectal_region_l",
+   "allen_pretectal_region_r",
+   "allen_pulvinar_of_thalamus_l",
+   "allen_pulvinar_of_thalamus_r",
+   "allen_putamen_l",
+   "allen_putamen_r",
+   "allen_pyramidal_part_of_medulla_oblongata_l",
+   "allen_pyramidal_part_of_medulla_oblongata_r",
+   "allen_red_nucleus_l",
+   "allen_red_nucleus_r",
+   "allen_reuniens_nucleus_medioventral_nucleus_of_thalamus_l",
+   "allen_reuniens_nucleus_medioventral_nucleus_of_thalamus_r",
+   "allen_septal_nuclei_l",
+   "allen_septal_nuclei_r",
+   "allen_substantia_nigra_l",
+   "allen_substantia_nigra_r",
+   "allen_subthalamic_nucleus_l",
+   "allen_subthalamic_nucleus_r",
+   "allen_superior_colliculus_l",
+   "allen_superior_colliculus_r",
+   "allen_supraoptic_region_of_hth_l",
+   "allen_supraoptic_region_of_hth_r",
+   "allen_tail_of_caudate_l",
+   "allen_tail_of_caudate_r",
+   "allen_tegmentum_of_medulla_oblongata_l",
+   "allen_tegmentum_of_medulla_oblongata_r",
+   "allen_thalamus_l",
+   "allen_thalamus_r",
+   "allen_tuberal_region_of_hth_l",
+   "allen_tuberal_region_of_hth_r",
+   "allen_ventral_anterior_nucleus_of_thalamus_l",
+   "allen_ventral_anterior_nucleus_of_thalamus_r",
+   "allen_ventral_lateral_nucleus_of_thalamus_l",
+   "allen_ventral_lateral_nucleus_of_thalamus_r",
+   "allen_ventral_posterior_lateral_nucleus_l",
+   "allen_ventral_posterior_lateral_nucleus_r",
+   "allen_ventral_posterior_medial_nucleus_l",
+   "allen_ventral_posterior_medial_nucleus_r",
+   "allen_zona_incerta_l",
+   "allen_zona_incerta_r",
+   "amygdalohippocampal_area_l",
+   "amygdalohippocampal_area_r",
+   "amygdaloid_complex_l",
+   "amygdaloid_complex_r",
+   "anterior_amygdaloid_area_l",
+   "anterior_amygdaloid_area_r",
+   "anterior_cortical_nucleus_l",
+   "anterior_cortical_nucleus_r",
+   "anterior_nuclear_complex_of_thalamus_l",
+   "anterior_nuclear_complex_of_thalamus_r",
+   "anterior_olfactory_nucleus_l",
+   "anterior_olfactory_nucleus_r",
+   "basal_forebrain_l",
+   "basal_forebrain_r",
+   "basilar_part_of_pons_l",
+   "basilar_part_of_pons_r",
+   "basolateral_nucleus_basal_nucleus_l",
+   "basolateral_nucleus_basal_nucleus_r",
+   "basomedial_nucleus_accessory_basal_nucleus_l",
+   "basomedial_nucleus_accessory_basal_nucleus_r",
+   "bed_nucleus_of_stria_terminalis_l",
+   "bed_nucleus_of_stria_terminalis_r",
+   "body_of_caudate_l",
+   "body_of_caudate_r",
+   "central_nuclear_group_l",
+   "central_nuclear_group_r",
+   "centromedian_nucleus_of_thalamus_l",
+   "centromedian_nucleus_of_thalamus_r",
+   "cerebellar_deep_nuclei_l",
+   "cerebellar_deep_nuclei_r",
+   "claustrum_l",
+   "claustrum_r",
+   "dorsal_lateral_geniculate_nucleus_l",
+   "dorsal_lateral_geniculate_nucleus_r",
+   "external_segment_of_globus_pallidus_l",
+   "external_segment_of_globus_pallidus_r",
+   "habenular_nuclei_l",
+   "habenular_nuclei_r",
+   "head_of_caudate_l",
+   "head_of_caudate_r",
+   "hypothalamus_l",
+   "hypothalamus_r",
+   "inferior_colliculus_l",
+   "inferior_colliculus_r",
+   "inferior_olive_l",
+   "inferior_olive_r",
+   "internal_segment_of_globus_pallidus_l",
+   "internal_segment_of_globus_pallidus_r",
+   "lateral_dorsal_nucleus_of_thalamus_l",
+   "lateral_dorsal_nucleus_of_thalamus_r",
+   "lateral_nucleus_l",
+   "lateral_nucleus_r",
+   "lateral_posterior_nucleus_of_thalamus_l",
+   "lateral_posterior_nucleus_of_thalamus_r",
+   "mammillary_region_of_hth_l",
+   "mammillary_region_of_hth_r",
+   "medial_geniculate_nuclei_l",
+   "medial_geniculate_nuclei_r",
+   "medial_nucleus_l",
+   "medial_nucleus_r",
+   "mediodorsal_nucleus_of_thalamus_l",
+   "mediodorsal_nucleus_of_thalamus_r",
+   "midbrain_tegmentum_l",
+   "midbrain_tegmentum_r",
+   "midline_nuclear_complex_l",
+   "midline_nuclear_complex_r",
+   "nucleus_accumbens_l",
+   "nucleus_accumbens_r",
+   "olfactory_bulb_l",
+   "olfactory_bulb_r",
+   "optic_chiasm",
+   "parafascicular_nucleus_of_thalamus_l",
+   "parafascicular_nucleus_of_thalamus_r",
+   "pineal_body_l",
+   "pineal_body_r",
+   "pontine_tegmentum_l",
+   "pontine_tegmentum_r",
+   "posterior_cortical_nucleus_l",
+   "posterior_cortical_nucleus_r",
+   "posteroventral_putamen_l",
+   "posteroventral_putamen_r",
+   "preoptic_region_of_hth_l",
+   "preoptic_region_of_hth_r",
+   "pretectal_region_l",
+   "pretectal_region_r",
+   "pulvinar_of_thalamus_l",
+   "pulvinar_of_thalamus_r",
+   "putamen_l",
+   "putamen_r",
+   "pyramidal_part_of_medulla_oblongata_l",
+   "pyramidal_part_of_medulla_oblongata_r",
+   "red_nucleus_l",
+   "red_nucleus_r",
+   "reuniens_nucleus_medioventral_nucleus_of_thalamus_l",
+   "reuniens_nucleus_medioventral_nucleus_of_thalamus_r",
+   "septal_nuclei_l",
+   "septal_nuclei_r",
+   "substantia_nigra_l",
+   "substantia_nigra_r",
+   "subthalamic_nucleus_l",
+   "subthalamic_nucleus_r",
+   "superior_colliculus_l",
+   "superior_colliculus_r",
+   "supraoptic_region_of_hth_l",
+   "supraoptic_region_of_hth_r",
+   "tail_of_caudate_l",
+   "tail_of_caudate_r",
+   "tegmentum_of_medulla_oblongata_l",
+   "tegmentum_of_medulla_oblongata_r",
+   "thalamus_l",
+   "thalamus_r",
+   "tuberal_region_of_hth_l",
+   "tuberal_region_of_hth_r",
+   "ventral_anterior_nucleus_of_thalamus_l",
+   "ventral_anterior_nucleus_of_thalamus_r",
+   "ventral_lateral_nucleus_of_thalamus_l",
+   "ventral_lateral_nucleus_of_thalamus_r",
+   "ventral_posterior_lateral_nucleus_l",
+   "ventral_posterior_lateral_nucleus_r",
+   "ventral_posterior_medial_nucleus_l",
+   "ventral_posterior_medial_nucleus_r",
+   "zona_incerta_l",
+   "zona_incerta_r"
+  ]
+ },
+ "band": {
+  "w_show_m": 0.00012,
+  "w_hide_m": 0.012
+ },
+ "interior": {
+  "fill_rgb": [
+   0.75,
+   0.62,
+   0.66
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)"
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 4000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "astrocyte": {
+   "file": "templates/astrocyte.glb",
+   "tier": "illustrative"
+  },
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "multipolar": {
+   "file": "templates/multipolar.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.brain_nucleus",
+  "motifs": [
+   {
+    "name": "neuron_cluster",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0002,
+     0.03
+    ],
+    "pitch_m": 0.0006,
+    "size_m": [
+     0.00025,
+     0.00025,
+     0.00025
+    ],
+    "template": "ball",
+    "rgb": [
+     0.82,
+     0.72,
+     0.95
+    ],
+    "cell_type": "neuron_cluster",
+    "orient": "random",
+    "prob": 0.4,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "neuron",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.03
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     2.5e-05,
+     2.5e-05,
+     2.5e-05
+    ],
+    "template": "multipolar",
+    "rgb": [
+     0.82,
+     0.72,
+     0.95
+    ],
+    "cell_type": "neuron",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "astrocyte",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.03
+    ],
+    "pitch_m": 5.5e-05,
+    "size_m": [
+     4.5e-05,
+     4.5e-05,
+     4.5e-05
+    ],
+    "template": "astrocyte",
+    "rgb": [
+     0.55,
+     0.8,
+     0.7
+    ],
+    "cell_type": "astrocyte",
+    "orient": "random",
+    "prob": 0.8,
+    "tilt": 0.15,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "capillary",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.03
+    ],
+    "pitch_m": 4.5e-05,
+    "radius_m": 3.5e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.0006077,
+      "male": 0.0006996
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "brain_grey_matter"
+    }
+   },
+   {
+    "name": "arteriole",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.03
+    ],
+    "pitch_m": 0.0004,
+    "size_m": [
+     0.0016,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.8,
+     0.12,
+     0.14
+    ],
+    "cell_type": "arteriole",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "venule",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.03
+    ],
+    "pitch_m": 0.0004,
+    "size_m": [
+     0.0016,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.42,
+     0.22,
+     0.52
+    ],
+    "cell_type": "venule",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   }
+  ]
+ },
+ "children": [
+  "tissue.brain_nucleus.l4"
+ ],
+ "source_ids": [],
+ "parameters": {},
+ "notes": "Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

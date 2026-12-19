@@ -1,0 +1,191 @@
+{
+ "contract": "0.3.2",
+ "id": "heart.l3.myocardial_architecture",
+ "version": 3,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "applies_to": {
+  "ontology": [
+   "UBERON:0002084"
+  ],
+  "structure_ids": [
+   "ventricle_l",
+   "heart_ventricle_l"
+  ]
+ },
+ "band": {
+  "w_show_m": 0.00012,
+  "w_hide_m": 0.012
+ },
+ "interior": {
+  "fill_rgb": [0.22, 0.09, 0.10],
+  "fog_frac": 0.75,
+  "note": "deep myocardial interstitium (linear RGB), slightly darker than cardiomyocytes"
+ },
+ "lattices": [
+  {
+   "id": 0,
+   "spacing_m": 0.002,
+   "margin_cells": 0,
+   "note": "tile grid"
+  },
+  {
+   "id": 1,
+   "spacing_m": 0.00192,
+   "margin_cells": 0,
+   "seed_generator_id": "heart.l4.cardiomyocyte_and_capillary",
+   "note": "SHARED tissue-block lattice (edge = block_edge_m of the L4 generator): vertex occupancy and capillary lines, seeded with the L4 generator id so the chains are L4 lines"
+  },
+  {
+   "id": 2,
+   "spacing_m": 0.00192,
+   "margin_cells": 0,
+   "seed_generator_id": "heart.l4.cardiomyocyte_and_capillary",
+   "note": "SHARED, not drawn by this generator (cell columns of L4); listed because the block grid is one construction"
+  },
+  {
+   "id": 3,
+   "spacing_m": 0.00192,
+   "margin_cells": 0,
+   "seed_generator_id": "heart.l4.cardiomyocyte_and_capillary",
+   "note": "SHARED tissue-block lattice: the rows and cleavage planes of a block; one lamina = the rows between two cleavage planes"
+  }
+ ],
+ "needs": {
+  "fields": [
+   "wall_depth",
+   "fibre_dir",
+   "signed_distance"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 2500,
+  "max_bytes": 600000,
+  "max_generate_ms": 4,
+  "note": "max_generate_ms is the target of the production (Rust/WASM) port; the Python reference is checked against reference_generate_ms",
+  "reference_generate_ms": 1500
+ },
+ "parameters": {
+  "sheetlet_thickness_um": {
+   "value": 48.4,
+   "range": [
+    28.0,
+    68.8
+   ],
+   "unit": "um",
+   "record": "data/routes/heart/records.json#l3.myocardium.sheetlet_thickness",
+   "note": "DOG measurement: batch species is dog and its tier illustrative; the generated lamina thickness (rows x pitch - gap) is tested against it"
+  },
+  "sheetlet_angle_deg": {
+   "value": 18,
+   "range": null,
+   "unit": "deg",
+   "record": "data/routes/heart/records.json#l3.myocardium.sheetlet_angle_e2a_diastole"
+  },
+  "helix_angle_epi_deg": {
+   "value": -41,
+   "range": [
+    -54,
+    79
+   ],
+   "unit": "deg",
+   "record": "data/routes/heart/records.json#l3.myocardium.fibre_helix_angle_epi_to_endo",
+   "note": "used to build fields/fibre_dir.bin (epi end of the linear profile)"
+  },
+  "helix_angle_endo_deg": {
+   "value": 66,
+   "range": [
+    -54,
+    79
+   ],
+   "unit": "deg",
+   "record": "data/routes/heart/records.json#l3.myocardium.fibre_helix_angle_epi_to_endo",
+   "note": "used to build fields/fibre_dir.bin (endo end of the linear profile)"
+  },
+  "capillary_density_per_mm2": {
+   "value": 2388,
+   "range": [
+    2313,
+    2463
+   ],
+   "unit": "capillaries/mm2",
+   "record": "data/routes/heart/records.json#l3.capillary.density_human_lv_rakusan",
+   "note": "the shared L4 construction is calibrated to it (L4 generator.json occupancy_*); the L3 generator reads the L4 parameters"
+  },
+  "capillary_lumen_diameter_um": {
+   "value": 7.0,
+   "range": [
+    5.0,
+    10.0
+   ],
+   "unit": "um",
+   "record": "data/routes/heart/records.json#l4.capillary.lumen_diameter",
+   "note": "tube radius"
+  },
+  "capillary_to_fibre_ratio": {
+   "value": 1.0,
+   "range": [
+    0.9,
+    1.2
+   ],
+   "unit": "capillaries per fibre",
+   "record": "data/routes/heart/records.json#l3.capillary.to_fibre_ratio",
+   "note": "record unverified; reported by the tests, not used"
+  }
+ },
+ "structural": {
+  "chain_fraction": {
+   "value": 0.01,
+   "unit": "share of capillary lines",
+   "reason": "documented thinning: about 1 % of the capillary lines of the L4 construction are drawn at L3 (the picture would be a solid mass otherwise); illustrative. Suppress terminal slivers below two L4 link intervals. Length density after undoing sampling is a lower estimate of the uncropped lattice"
+  },
+  "lamina_min_radius_fraction": {
+   "value": 0.25,
+   "unit": "of block half-edge",
+   "reason": "laminae whose inscribed disc is smaller than this share of the block half-edge are not drawn (a block face cuts them to slivers); artist's choice"
+  },
+  "cleavage_probability": {
+   "value": 0.4,
+   "unit": "probability",
+   "calibrated_to": "data/routes/heart/records.json#l3.myocardium.sheetlet_thickness",
+   "reason": "owned by the L4 generator (same value read from its generator.json): the probability that a row boundary is a cleavage plane sets the mean number of rows per lamina (about 2.5 rows x 19.3 um = 48 um)"
+  }
+ },
+ "templates": {
+  "lamina_slab": {
+   "file": "templates/lamina_slab.glb",
+   "made_by": "templates/make_templates.py (curved branching fascicles within each laminar envelope)",
+   "tier": "illustrative"
+  }
+ },
+ "source_ids": [
+  "l3.myocardium.sheetlet_thickness",
+  "l3.myocardium.sheetlet_angle_e2a_diastole",
+  "l3.myocardium.fibre_helix_angle_epi_to_endo",
+  "l3.capillary.density_human_lv_rakusan",
+  "l4.capillary.lumen_diameter",
+  "l3.interstitium.ecm_volume_fraction",
+  "l3.capillary.to_fibre_ratio"
+ ],
+ "uses_state": [],
+ "reference_generate_ms": 1500,
+ "batches": [
+  {
+   "name": "lamina_slab",
+   "primitive": "mesh",
+   "child": "heart.l4.cardiomyocyte_and_capillary",
+   "note": "a lamina is a tissue structure, not a cell type: no cell_types.json entry"
+  },
+  {
+   "name": "capillary_chain",
+   "primitive": "tube",
+   "kind": "data/routes/cells/cell_types.json#cardiac_endothelial_cell",
+   "child": "heart.l4.cardiomyocyte_and_capillary"
+  }
+ ],
+ "children": [
+  "heart.l4.cardiomyocyte_and_capillary"
+ ]
+}

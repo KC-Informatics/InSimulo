@@ -1,0 +1,267 @@
+{
+  "schema_version": "1.0.1",
+  "role": "assumed_two_hit_threshold_evolution_model",
+  "parameter_provenance": "All normalized tropism weights, base growth rates, mutation rates, fitness costs, and kill constants are illustrative model assumptions; cited PMIDs provide broader clinical/biological context rather than direct parameter derivations.",
+  "scope": "Assumed two-hit threshold clonal evolution (S/R1/R2) and illustrative relative organ-tropism weights. Cited cohort and clinical-trial PMIDs provide broader disease/treatment context only — never patient-specific prognosis, staging, or clinical dosing.",
+  "core_references": [
+    {
+      "pmid": "23805382",
+      "citation": "Bozic I, Reiter JG, Allen B, et al. eLife 2013;2:e00747 — Evolutionary dynamics of cancer in response to targeted combination therapy."
+    },
+    {
+      "pmid": "22722843",
+      "citation": "Diaz LA Jr, Williams RT, Wu J, et al. Nature 2012;486:537-540 — The molecular evolution of acquired resistance to targeted EGFR blockade in colorectal cancers."
+    },
+    {
+      "pmid": "526911",
+      "citation": "Goldie JH, Coldman AJ. Cancer Treat Rep 1979;63:1727-1733 — A mathematic model for relating the drug sensitivity of tumors to their spontaneous mutation rate."
+    },
+    {
+      "pmid": "25554788",
+      "citation": "Tomasetti C, Vogelstein B. Science 2015;347:78-81 — Variation in cancer risk among tissues can be explained by the number of stem cell divisions."
+    },
+    {
+      "pmid": "18517275",
+      "citation": "Disibio G, French SW. Arch Pathol Lab Med 2008;132:931-939 — Metastatic patterns of cancers: results from a large autopsy study (3,827 autopsies)."
+    },
+    {
+      "pmid": "16518827",
+      "citation": "Hess KR, Varadhachary GR, Taylor SH, et al. Cancer 2006;106:1624-1633 — Metastatic patterns in adenocarcinoma (4,399 patients)."
+    },
+    {
+      "pmid": "25402435",
+      "citation": "Budczies J, von Winterfeld M, Klauschen F, et al. Oncotarget 2015;6:570-583 — The landscape of metastatic progression patterns across major human cancers."
+    },
+    {
+      "pmid": "26791720",
+      "citation": "Massague J, Obenauf AC. Nature 2016;529:298-306 — Metastatic colonization by circulating tumour cells."
+    },
+    {
+      "pmid": "28741564",
+      "citation": "Obenauf AC, Massague J. Trends Cancer 2015;1:76-91 — Surviving at a Distance: Organ-Specific Metastasis."
+    }
+  ],
+  "cancers": {
+    "cancer_luad": {
+      "primary_organ": "lungs",
+      "solid": true,
+      "extracranial_seeding_scale": 1.0,
+      "local_recurrence_note": "",
+      "clonal_kinetics": {
+        "base_growth_per_day": 0.0085,
+        "base_mutation_rate": 3.0e-6,
+        "resistance_fitness_cost": 0.08,
+        "resistance_mechanism": "EGFR C797S / MET amplification / acquired RET fusion bypass",
+        "resistance_pmids": ["30257958", "29151359", "23805382"]
+      },
+      "organ_tropism": [
+        { "organ_id": "brain", "organ_label": "Brain (CNS)", "tropism_weight": 0.85, "pmid": "16518827" },
+        { "organ_id": "bone", "organ_label": "Skeleton / Bone", "tropism_weight": 0.80, "pmid": "16518827" },
+        { "organ_id": "liver", "organ_label": "Liver", "tropism_weight": 0.72, "pmid": "25402435" },
+        { "organ_id": "adrenal", "organ_label": "Adrenal gland", "tropism_weight": 0.68, "pmid": "16518827" }
+      ]
+    },
+    "cancer_luminal": {
+      "primary_organ": "breast",
+      "solid": true,
+      "extracranial_seeding_scale": 0.85,
+      "local_recurrence_note": "",
+      "clonal_kinetics": {
+        "base_growth_per_day": 0.0062,
+        "base_mutation_rate": 1.8e-6,
+        "resistance_fitness_cost": 0.10,
+        "resistance_mechanism": "RB1 loss / ESR1 ligand-independent mutation / CCNE1 amplification",
+        "resistance_pmids": ["37475004", "27959613", "23805382"]
+      },
+      "organ_tropism": [
+        { "organ_id": "bone", "organ_label": "Skeleton / Bone", "tropism_weight": 0.90, "pmid": "16518827" },
+        { "organ_id": "liver", "organ_label": "Liver", "tropism_weight": 0.68, "pmid": "18517275" },
+        { "organ_id": "lungs", "organ_label": "Lungs", "tropism_weight": 0.58, "pmid": "18517275" },
+        { "organ_id": "brain", "organ_label": "Brain (CNS)", "tropism_weight": 0.30, "pmid": "25402435" }
+      ]
+    },
+    "cancer_her2": {
+      "primary_organ": "breast",
+      "solid": true,
+      "extracranial_seeding_scale": 1.0,
+      "local_recurrence_note": "",
+      "clonal_kinetics": {
+        "base_growth_per_day": 0.0080,
+        "base_mutation_rate": 2.4e-6,
+        "resistance_fitness_cost": 0.08,
+        "resistance_mechanism": "PIK3CA/AKT1 constitutive activation / PTEN loss / p95HER2 truncation (broader clinical & review context PMIDs)",
+        "resistance_pmids": ["11248153", "28741564", "23805382"]
+      },
+      "organ_tropism": [
+        { "organ_id": "liver", "organ_label": "Liver", "tropism_weight": 0.80, "pmid": "18517275" },
+        { "organ_id": "bone", "organ_label": "Skeleton / Bone", "tropism_weight": 0.78, "pmid": "18517275" },
+        { "organ_id": "brain", "organ_label": "Brain (CNS)", "tropism_weight": 0.72, "pmid": "25402435" },
+        { "organ_id": "lungs", "organ_label": "Lungs", "tropism_weight": 0.68, "pmid": "18517275" }
+      ]
+    },
+    "cancer_tnbc": {
+      "primary_organ": "breast",
+      "solid": true,
+      "extracranial_seeding_scale": 1.15,
+      "local_recurrence_note": "",
+      "clonal_kinetics": {
+        "base_growth_per_day": 0.0102,
+        "base_mutation_rate": 4.2e-6,
+        "resistance_fitness_cost": 0.06,
+        "resistance_mechanism": "BRCA1 reading-frame reversion / HR restoration / replication fork protection",
+        "resistance_pmids": ["43091953", "28578601", "23805382"]
+      },
+      "organ_tropism": [
+        { "organ_id": "lungs", "organ_label": "Lungs", "tropism_weight": 0.85, "pmid": "18517275" },
+        { "organ_id": "brain", "organ_label": "Brain (CNS)", "tropism_weight": 0.78, "pmid": "26791720" },
+        { "organ_id": "liver", "organ_label": "Liver", "tropism_weight": 0.72, "pmid": "18517275" },
+        { "organ_id": "bone", "organ_label": "Skeleton / Bone", "tropism_weight": 0.60, "pmid": "25402435" }
+      ]
+    },
+    "cancer_crc": {
+      "primary_organ": "colon",
+      "solid": true,
+      "extracranial_seeding_scale": 1.0,
+      "local_recurrence_note": "",
+      "clonal_kinetics": {
+        "base_growth_per_day": 0.0082,
+        "base_mutation_rate": 3.4e-6,
+        "resistance_fitness_cost": 0.07,
+        "resistance_mechanism": "Pre-existing/acquired KRAS or NRAS codon 12/13/61 clones escaping EGFR blockade",
+        "resistance_pmids": ["22722843", "19339720", "23805382"]
+      },
+      "organ_tropism": [
+        { "organ_id": "liver", "organ_label": "Liver", "tropism_weight": 0.95, "pmid": "16518827" },
+        { "organ_id": "lungs", "organ_label": "Lungs", "tropism_weight": 0.65, "pmid": "27416752" },
+        { "organ_id": "brain", "organ_label": "Brain (CNS)", "tropism_weight": 0.18, "pmid": "27416752" },
+        { "organ_id": "bone", "organ_label": "Skeleton / Bone", "tropism_weight": 0.15, "pmid": "18517275" }
+      ]
+    },
+    "cancer_ccrcc": {
+      "primary_organ": "kidney",
+      "solid": true,
+      "extracranial_seeding_scale": 0.95,
+      "local_recurrence_note": "",
+      "clonal_kinetics": {
+        "base_growth_per_day": 0.0074,
+        "base_mutation_rate": 2.2e-6,
+        "resistance_fitness_cost": 0.09,
+        "resistance_mechanism": "Alternative angiogenic (MET/AXL/FGF) bypass and HIF-2a persistence (broader clinical & review context PMIDs)",
+        "resistance_pmids": ["17215529", "26791720", "23805382"]
+      },
+      "organ_tropism": [
+        { "organ_id": "lungs", "organ_label": "Lungs", "tropism_weight": 0.88, "pmid": "18517275" },
+        { "organ_id": "bone", "organ_label": "Skeleton / Bone", "tropism_weight": 0.72, "pmid": "25402435" },
+        { "organ_id": "liver", "organ_label": "Liver", "tropism_weight": 0.58, "pmid": "18517275" },
+        { "organ_id": "brain", "organ_label": "Brain (CNS)", "tropism_weight": 0.38, "pmid": "25402435" },
+        { "organ_id": "adrenal", "organ_label": "Adrenal gland", "tropism_weight": 0.35, "pmid": "18517275" }
+      ]
+    },
+    "cancer_pdac": {
+      "primary_organ": "pancreas",
+      "solid": true,
+      "extracranial_seeding_scale": 1.15,
+      "local_recurrence_note": "",
+      "clonal_kinetics": {
+        "base_growth_per_day": 0.0108,
+        "base_mutation_rate": 3.5e-6,
+        "resistance_fitness_cost": 0.06,
+        "resistance_mechanism": "KRAS allele amplification / RTK-MAPK reactivation and desmoplastic exclusion",
+        "resistance_pmids": ["23805382", "28810144", "16518827"]
+      },
+      "organ_tropism": [
+        { "organ_id": "liver", "organ_label": "Liver", "tropism_weight": 0.95, "pmid": "16518827" },
+        { "organ_id": "lungs", "organ_label": "Lungs", "tropism_weight": 0.58, "pmid": "18517275" },
+        { "organ_id": "bone", "organ_label": "Skeleton / Bone", "tropism_weight": 0.22, "pmid": "25402435" }
+      ]
+    },
+    "cancer_gbm": {
+      "primary_organ": "brain",
+      "solid": true,
+      "extracranial_seeding_scale": 0.0,
+      "local_recurrence_note": "Glioblastoma recurs predominantly within CNS parenchyma; extracranial systemic metastasis is reported in ~0.4-2% of cases (Burns 2026 PMID 42872786). Zero extracranial seeding here is an illustrative negative-control scenario.",
+      "clonal_kinetics": {
+        "base_growth_per_day": 0.0115,
+        "base_mutation_rate": 4.0e-6,
+        "resistance_fitness_cost": 0.05,
+        "resistance_mechanism": "MGMT promoter unmethylation / MMR-deficiency hypermutator escape in CNS",
+        "resistance_pmids": ["42872786", "24120142", "23805382"]
+      },
+      "organ_tropism": []
+    },
+    "cancer_melanoma": {
+      "primary_organ": "skin",
+      "solid": true,
+      "extracranial_seeding_scale": 1.10,
+      "local_recurrence_note": "",
+      "clonal_kinetics": {
+        "base_growth_per_day": 0.0105,
+        "base_mutation_rate": 5.0e-6,
+        "resistance_fitness_cost": 0.06,
+        "resistance_mechanism": "RTK/NRAS upregulation / MEK1 / BRAF splice-variant MAPK reactivation",
+        "resistance_pmids": ["21107323", "21639808", "23805382"]
+      },
+      "organ_tropism": [
+        { "organ_id": "lungs", "organ_label": "Lungs", "tropism_weight": 0.82, "pmid": "18517275" },
+        { "organ_id": "brain", "organ_label": "Brain (CNS)", "tropism_weight": 0.78, "pmid": "25402435" },
+        { "organ_id": "liver", "organ_label": "Liver", "tropism_weight": 0.74, "pmid": "18517275" },
+        { "organ_id": "bone", "organ_label": "Skeleton / Bone", "tropism_weight": 0.52, "pmid": "18517275" },
+        { "organ_id": "adrenal", "organ_label": "Adrenal gland", "tropism_weight": 0.45, "pmid": "18517275" }
+      ]
+    },
+    "cancer_hcc": {
+      "primary_organ": "liver",
+      "solid": true,
+      "extracranial_seeding_scale": 0.90,
+      "local_recurrence_note": "",
+      "clonal_kinetics": {
+        "base_growth_per_day": 0.0088,
+        "base_mutation_rate": 2.8e-6,
+        "resistance_fitness_cost": 0.08,
+        "resistance_mechanism": "EGFR/MET RTK bypass and CTNNB1/Wnt stemness escape (broader clinical & review context PMIDs)",
+        "resistance_pmids": ["18650514", "28622513", "23805382"]
+      },
+      "organ_tropism": [
+        { "organ_id": "lungs", "organ_label": "Lungs", "tropism_weight": 0.82, "pmid": "18517275" },
+        { "organ_id": "bone", "organ_label": "Skeleton / Bone", "tropism_weight": 0.58, "pmid": "25402435" },
+        { "organ_id": "adrenal", "organ_label": "Adrenal gland", "tropism_weight": 0.42, "pmid": "18517275" }
+      ]
+    },
+    "cancer_prostate": {
+      "primary_organ": "prostate",
+      "solid": true,
+      "extracranial_seeding_scale": 0.90,
+      "local_recurrence_note": "",
+      "clonal_kinetics": {
+        "base_growth_per_day": 0.0068,
+        "base_mutation_rate": 2.4e-6,
+        "resistance_fitness_cost": 0.09,
+        "resistance_mechanism": "AR-V7 ligand-independent splice variant / AR amplification",
+        "resistance_pmids": ["25184630", "22894553", "23805382"]
+      },
+      "organ_tropism": [
+        { "organ_id": "bone", "organ_label": "Skeleton / Bone", "tropism_weight": 0.95, "pmid": "16518827" },
+        { "organ_id": "liver", "organ_label": "Liver", "tropism_weight": 0.35, "pmid": "18517275" },
+        { "organ_id": "lungs", "organ_label": "Lungs", "tropism_weight": 0.30, "pmid": "18517275" }
+      ]
+    },
+    "cancer_aml": {
+      "primary_organ": "bone_marrow",
+      "solid": false,
+      "extracranial_seeding_scale": 1.0,
+      "local_recurrence_note": "Systemic haematologic malignancy with illustrative extramedullary infiltration context (spleen, liver, CNS sanctuary; clinical reviews Bakst et al. 2011 Blood PMID 21795742, Solh et al. 2016 Blood Rev PMID 27094614 — normalized weights are illustrative model assumptions, not incidence coefficients).",
+      "clonal_kinetics": {
+        "base_growth_per_day": 0.0112,
+        "base_mutation_rate": 3.8e-6,
+        "resistance_fitness_cost": 0.06,
+        "resistance_mechanism": "MCL1/BCL-XL anti-apoptotic bypass and TP53/FLT3 clonal escape (clinical/review context PMIDs)",
+        "resistance_pmids": ["43077257", "43138828", "32786187"]
+      },
+      "organ_tropism": [
+        { "organ_id": "spleen", "organ_label": "Spleen (illustrative extramedullary context)", "tropism_weight": 0.82, "pmid": "21795742" },
+        { "organ_id": "liver", "organ_label": "Liver (illustrative extramedullary context)", "tropism_weight": 0.68, "pmid": "27094614" },
+        { "organ_id": "brain", "organ_label": "Brain / CNS sanctuary (illustrative context)", "tropism_weight": 0.32, "pmid": "21795742" }
+      ]
+    }
+  }
+}

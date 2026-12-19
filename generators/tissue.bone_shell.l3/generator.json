@@ -1,0 +1,586 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.bone_shell.l3",
+ "version": 1,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "label": "Bone: compact shell",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.bone_shell",
+   "UBERON:0001439"
+  ],
+  "structure_ids": [
+   "ilium_compact_bone_l",
+   "ilium_compact_bone_r",
+   "ischium_compact_bone_l",
+   "ischium_compact_bone_r",
+   "pubis_compact_bone_l",
+   "pubis_compact_bone_r"
+  ]
+ },
+ "band": {
+  "w_show_m": 0.00012,
+  "w_hide_m": 0.012
+ },
+ "interior": {
+  "fill_rgb": [
+   0.9,
+   0.86,
+   0.76
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)"
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 4000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "fibro": {
+   "file": "templates/fibro.glb",
+   "tier": "illustrative"
+  },
+  "osteocyte": {
+   "file": "templates/osteocyte.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.bone_shell",
+  "motifs": [
+   {
+    "name": "osteon",
+    "kind": "fibre",
+    "levels": [
+     3,
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 0.00047,
+    "radius_m": 0.000102,
+    "seg_m": 0.003,
+    "rgb": [
+     0.93,
+     0.9,
+     0.8
+    ],
+    "cell_type": "osteon",
+    "prob": 1.0,
+    "lattice": "osteon"
+   },
+   {
+    "name": "osteon_lamella_outer",
+    "kind": "fibre",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 0.00047,
+    "radius_m": 7.4e-05,
+    "seg_m": 0.003,
+    "rgb": [
+     0.85,
+     0.8,
+     0.68
+    ],
+    "cell_type": "osteon_lamella",
+    "prob": 1.0,
+    "lattice": "osteon"
+   },
+   {
+    "name": "osteon_lamella_inner",
+    "kind": "fibre",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 0.00047,
+    "radius_m": 4.6e-05,
+    "seg_m": 0.003,
+    "rgb": [
+     0.92,
+     0.88,
+     0.77
+    ],
+    "cell_type": "osteon_lamella",
+    "prob": 1.0,
+    "lattice": "osteon"
+   },
+   {
+    "name": "haversian_canal_l3",
+    "kind": "fibre",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 0.00047,
+    "radius_m": 2.25e-05,
+    "seg_m": 0.003,
+    "rgb": [
+     0.46,
+     0.27,
+     0.27
+    ],
+    "cell_type": "haversian_canal",
+    "prob": 1.0,
+    "lattice": "osteon"
+   },
+   {
+    "name": "haversian_canal",
+    "kind": "fibre",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 0.00047,
+    "radius_m": 2.25e-05,
+    "seg_m": 0.003,
+    "rgb": [
+     0.8,
+     0.6,
+     0.54
+    ],
+    "cell_type": "haversian_canal",
+    "prob": 1.0,
+    "lattice": "osteon"
+   },
+   {
+    "name": "canal_capillary",
+    "kind": "fibre",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 0.00047,
+    "radius_m": 4e-06,
+    "seg_m": 0.003,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "capillary",
+    "prob": 1.0,
+    "lattice": "osteon"
+   },
+   {
+    "name": "osteocyte",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 3.2e-05,
+    "size_m": [
+     2.5e-05,
+     1.67e-05,
+     9.999999999999999e-06
+    ],
+    "template": "osteocyte",
+    "rgb": [
+     0.66,
+     0.5,
+     0.42
+    ],
+    "cell_type": "osteocyte",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.2,
+    "size_jitter": 0.1,
+    "lattice": "osteocyte",
+    "around": {
+     "lattice": "osteon",
+     "pitch_m": 0.00047,
+     "r0_m": 3.2e-05,
+     "r1_m": 0.000102,
+     "ring_m": 1.8e-05
+    }
+   },
+   {
+    "name": "osteocyte_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 3.2e-05,
+    "size_m": [
+     8e-06,
+     5.4e-06,
+     4.9999999999999996e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "osteocyte_nucleus",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.2,
+    "size_jitter": 0.1,
+    "lattice": "osteocyte",
+    "around": {
+     "lattice": "osteon",
+     "pitch_m": 0.00047,
+     "r0_m": 3.2e-05,
+     "r1_m": 0.000102,
+     "ring_m": 1.8e-05
+    }
+   },
+   {
+    "name": "canal_lining",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 1.5e-05,
+    "size_m": [
+     2.4e-05,
+     1.4e-05,
+     1.5e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.9,
+     0.78,
+     0.7
+    ],
+    "cell_type": "bone_lining_cell",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.05,
+    "size_jitter": 0.15,
+    "lattice": "canal_lining",
+    "around": {
+     "lattice": "osteon",
+     "pitch_m": 0.00047,
+     "r0_m": 2e-05,
+     "r1_m": 3e-05,
+     "ring_m": 0.001,
+     "only": true
+    }
+   },
+   {
+    "name": "canal_lining_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 1.5e-05,
+    "size_m": [
+     9e-06,
+     4.9999999999999996e-06,
+     2.2e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "bone_lining_cell_nucleus",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.05,
+    "size_jitter": 0.15,
+    "lattice": "canal_lining",
+    "around": {
+     "lattice": "osteon",
+     "pitch_m": 0.00047,
+     "r0_m": 2e-05,
+     "r1_m": 3e-05,
+     "ring_m": 0.001,
+     "only": true
+    }
+   },
+   {
+    "name": "osteoblast",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 2.2e-05,
+    "size_m": [
+     1.4e-05,
+     1.1e-05,
+     6e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.6,
+     0.56,
+     0.82
+    ],
+    "cell_type": "osteoblast",
+    "orient": "axis",
+    "prob": 0.25,
+    "tilt": 0.1,
+    "size_jitter": 0.15,
+    "lattice": "osteoblast",
+    "around": {
+     "lattice": "osteon",
+     "pitch_m": 0.00047,
+     "r0_m": 1.75e-05,
+     "r1_m": 3e-05,
+     "ring_m": 0.001,
+     "only": true
+    },
+    "inside": true
+   },
+   {
+    "name": "osteoblast_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 2.2e-05,
+    "size_m": [
+     6e-06,
+     4.9999999999999996e-06,
+     4e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "osteoblast_nucleus",
+    "orient": "axis",
+    "prob": 0.25,
+    "tilt": 0.1,
+    "size_jitter": 0.15,
+    "lattice": "osteoblast",
+    "around": {
+     "lattice": "osteon",
+     "pitch_m": 0.00047,
+     "r0_m": 1.75e-05,
+     "r1_m": 3e-05,
+     "ring_m": 0.001,
+     "only": true
+    }
+   },
+   {
+    "name": "osteoclast",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 6e-05,
+    "size_m": [
+     3.9999999999999996e-05,
+     1.8e-05,
+     1.2e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.86,
+     0.34,
+     0.44
+    ],
+    "cell_type": "osteoclast",
+    "orient": "axis",
+    "prob": 0.1,
+    "tilt": 0.05,
+    "size_jitter": 0.1,
+    "lattice": "osteoclast",
+    "around": {
+     "lattice": "osteon",
+     "pitch_m": 0.00047,
+     "r0_m": 1.6e-05,
+     "r1_m": 3e-05,
+     "ring_m": 0.001,
+     "only": true
+    },
+    "inside": true
+   },
+   {
+    "name": "osteoclast_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.00015,
+     0.0025
+    ],
+    "pitch_m": 6e-05,
+    "size_m": [
+     4.9999999999999996e-06,
+     4e-06,
+     3e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "osteoclast_nucleus",
+    "orient": "axis",
+    "prob": 0.1,
+    "tilt": 0.05,
+    "size_jitter": 0.1,
+    "lattice": "osteoclast",
+    "group": {
+     "n": [
+      3,
+      8
+     ],
+     "step_m": 4.5e-06
+    },
+    "around": {
+     "lattice": "osteon",
+     "pitch_m": 0.00047,
+     "r0_m": 1.6e-05,
+     "r1_m": 3e-05,
+     "ring_m": 0.001,
+     "only": true
+    }
+   },
+   {
+    "name": "outer_coat_fibroblast",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.00015
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     5e-05,
+     1e-05,
+     2.4999999999999998e-06
+    ],
+    "template": "fibro",
+    "rgb": [
+     0.92,
+     0.88,
+     0.8
+    ],
+    "cell_type": "fibroblast",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.3,
+    "lattice": "outer_coat_fibroblast_fb"
+   },
+   {
+    "name": "outer_coat_fibroblast_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.00015
+    ],
+    "pitch_m": 4e-05,
+    "size_m": [
+     1.2e-05,
+     4e-06,
+     3.3999999999999996e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "fibroblast_nucleus",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.45,
+    "size_jitter": 0.1,
+    "lattice": "outer_coat_fibroblast_fb"
+   }
+  ]
+ },
+ "children": [
+  "tissue.bone_shell.l4"
+ ],
+ "source_ids": [
+  "data/routes/bone records: osteon 205 um, canal 45.1 um, 4.46 osteons/mm2, 29 800 lacunae/mm3, cortex 5.86 mm"
+ ],
+ "parameters": {
+  "osteon_diameter_um": {
+   "value": 205
+  },
+  "haversian_canal_um": {
+   "value": 45.1
+  },
+  "osteons_per_mm2": {
+   "value": 4.46
+  },
+  "lacunae_per_mm3": {
+   "value": 29800
+  },
+  "cortical_thickness_mm": {
+   "value": "2.5 drawn (femoral shaft 5.86)"
+  }
+ },
+ "notes": "osteon pitch from 4.46 /mm2 (1/sqrt = 0.47 mm); osteons run along the bone's global long axis Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

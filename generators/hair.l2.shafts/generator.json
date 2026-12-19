@@ -1,0 +1,228 @@
+{
+ "contract": "0.3.2",
+ "id": "hair.l2.shafts",
+ "version": 1,
+ "level": 2,
+ "tile_edge_m": 0.02,
+ "applies_to": {
+  "structure_ids": [
+   "skin"
+  ],
+  "uberon": [
+   "UBERON:0002097"
+  ],
+  "note": "External hair shafts across the entire body skin surface, driven by skin_site, sex, age_years, melanin_level, follicle_density_scale, hair_diameter_um, hair_length_scale, and hair_curl. Glabrous sites (palm, sole, lip) emit 0 shafts."
+ },
+ "uses_fields": [
+  {
+   "name": "signed_distance",
+   "of": "skin",
+   "role": "outer skin surface (signed_distance = 0), outward normal via central difference, and outside-skin shaft clamp"
+  },
+  {
+   "name": "skin_site",
+   "of": "skin",
+   "role": "anatomical body-site class (1..20, nearest-node lookup) governing density, terminal share, diameter, length, tilt, and curl"
+  }
+ ],
+ "uses_state": [
+  "skin"
+ ],
+ "lattices": [
+  {
+   "id": 1,
+   "spacing_m": 0.001,
+   "seed_generator_id": "skin.l3.layers_and_appendages",
+   "role": "SHARED follicle surface lattice (3 candidates per 1 mm^3 surface-straddling cell -> 300/cm^2 capacity). Identical seed, position, tilt, diameter, and growth phase as skin.l3.layers_and_appendages."
+  }
+ ],
+ "parameters": {
+  "scalp_density_cm2": {
+   "value": 190.0,
+   "unit": "hairs/cm2",
+   "record": "data/routes/skin/records.json#l2.hair.density_scalp",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Birnbaum et al. (2018), Skin Appendage Disord 4(2):93-98 (PMID:30410902, PMC6219221, doi:10.1159/000485522)"
+  },
+  "face_density_cm2": {
+   "value": 292.0,
+   "unit": "follicles/cm2",
+   "record": "data/routes/skin/records.json#l2.hair.density_forehead_face",
+   "tier": "illustrative",
+   "verified": false,
+   "source_note": "Otberg et al. (2004), J Invest Dermatol 122(1):14-19 (PMID:14962084, doi:10.1046/j.0022-202X.2003.22110.x); unverified secondary/textbook value"
+  },
+  "forearm_density_cm2": {
+   "value": 18.0,
+   "unit": "follicles/cm2",
+   "record": "data/routes/skin/records.json#l2.hair.density_forearm",
+   "tier": "illustrative",
+   "verified": false,
+   "source_note": "Otberg et al. (2004), J Invest Dermatol 122(1):14-19 (PMID:14962084); unverified secondary/textbook value"
+  },
+  "trunk_density_cm2": {
+   "value": 25.0,
+   "unit": "follicles/cm2",
+   "record": "data/routes/skin/records.json#l2.hair.density_trunk",
+   "tier": "illustrative",
+   "verified": false,
+   "source_note": "Otberg et al. (2004), J Invest Dermatol 122(1):14-19 (PMID:14962084); unverified secondary/textbook value"
+  },
+  "leg_density_cm2": {
+   "value": 14.0,
+   "unit": "follicles/cm2",
+   "record": "data/routes/skin/records.json#l2.hair.density_leg",
+   "tier": "illustrative",
+   "verified": false,
+   "source_note": "Otberg et al. (2004), J Invest Dermatol 122(1):14-19 (PMID:14962084); unverified secondary/textbook value"
+  },
+  "glabrous_density_cm2": {
+   "value": 0.0,
+   "unit": "follicles/cm2",
+   "record": "data/routes/skin/records.json#l2.hair.density_glabrous",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Taylor & Machado-Moreira (2013), PMC3710196; standard human anatomy"
+  },
+  "scalp_shaft_diameter_um": {
+   "value": 70.0,
+   "unit": "um",
+   "record": "data/routes/skin/records.json#l2.hair.shaft_diameter_scalp",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "PMC13310965 (PMID:43046987); Loussouarn et al. (2016, PMID:27019510)"
+  },
+  "vellus_shaft_diameter_um": {
+   "value": 20.0,
+   "unit": "um",
+   "record": "data/routes/skin/records.json#l2.hair.shaft_diameter_vellus",
+   "tier": "illustrative",
+   "verified": false,
+   "source_note": "Vogt et al. (2007) / Paus & Cotsarelis (1999, PMID:10451465); unverified secondary/textbook value"
+  },
+  "scalp_terminal_share": {
+   "value": 0.85,
+   "unit": "fraction",
+   "record": "data/routes/skin/records.json#l2.hair.terminal_share_scalp",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "PMC13310965 (PMID:43046987, doi:10.1111/jocd.71016)"
+  },
+  "scalp_anagen_fraction": {
+   "value": 0.85,
+   "unit": "anagen_fraction",
+   "record": "data/routes/skin/records.json#l2.hair.anagen_telogen_scalp",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "PMC13310965 (PMID:43046987); Paus & Cotsarelis (1999, PMID:10451465)"
+  },
+  "follicle_emergence_angle_deg": {
+   "value": 35.0,
+   "unit": "deg",
+   "record": "data/routes/skin/records.json#l3.hair.follicle_emergence_angle",
+   "tier": "illustrative",
+   "verified": false,
+   "source_note": "Standard follicular surgical anatomy (scalp 20-50 deg, forearm/body 15-35 deg, eyebrow 10-25 deg); unverified secondary/textbook value"
+  },
+  "eyebrow_eyelash_length_mm": {
+   "value": 9.0,
+   "unit": "mm",
+   "record": "data/routes/skin/records.json#l2.hair.eyebrow_eyelash_params",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "PMC13830898 (PMID:43134715); PMC5826207 (PMID:29503529)"
+  },
+  "curl_class_default": {
+   "value": 3,
+   "unit": "curl_class_1_to_8",
+   "record": "data/routes/skin/records.json#l2.hair.curl_classes",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Loussouarn et al. (2016), Eur J Dermatol 26(2):144-154 (PMID:27019510, doi:10.1684/ejd.2015.2726)"
+  },
+  "melanin_level_default": {
+   "value": 0.5,
+   "unit": "melanin_level_0_to_1",
+   "record": "data/routes/skin/records.json#l4.pigmentation.melanin_and_packaging",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Alaluf et al. (2002), Pigment Cell Res 15(2):112-118 (PMID:11936269); Del Bino et al. (2018, PMC6163216)"
+  },
+  "follicle_density_scale_default": {
+   "value": 1.0,
+   "unit": "ratio",
+   "record": "data/routes/skin/records.json#l2.variation.follicle_density_scale",
+   "tier": "illustrative",
+   "verified": false,
+   "source_note": "Birnbaum et al. (2018, PMC6219221) healthy ethnic range 148-230/cm2 + PMC13649107 AGA alopecia range; unverified secondary/textbook value"
+  },
+  "age_years_default": {
+   "value": 35.0,
+   "unit": "years",
+   "record": "data/routes/skin/records.json#l3.variation.age_years",
+   "tier": "measured",
+   "verified": true,
+   "source_note": "Laurent et al. (2007, PMID:17640778: 18-70 yr); Gibney et al. (2010, PMID:20429833: 18-85 yr); PMC7894538 aging study"
+  }
+ },
+ "structural": {
+  "candidates_per_cell": {
+   "value": 3,
+   "reason": "3 jittered candidates per 1 mm^3 surface-straddling cell yields 300/cm^2 capacity, comfortably covering scalp (190/cm^2) and dense facial vellus without saturation",
+   "calibrated_to": "data/routes/skin/records.json#l2.hair.density_scalp"
+  },
+  "terminal_polyline_points": {
+   "value": 8,
+   "reason": "8 points per terminal shaft resolve gravity droop and Loussouarn helical curl smoothly while keeping a 2 cm scalp tile under 120 KB"
+  },
+  "vellus_polyline_points": {
+   "value": 4,
+   "reason": "short ~1.8 mm vellus hairs need only 4 polyline samples"
+  },
+  "surface_clearance_m": {
+   "value": 0.0004,
+   "reason": "minimum outward clearance (0.4 mm) for drooping shaft vertices beyond the root so long scalp hairs never clip back into the head mesh"
+  },
+  "tip_radius_ratio": {
+   "value": 0.45,
+   "reason": "natural gentle taper of terminal hair radius from root (1.0x) to tip (0.45x)"
+  }
+ },
+ "batches": [
+  {
+   "name": "terminal_hair_shaft",
+   "primitive": "tube",
+   "template": null,
+   "kind": "data/routes/cells/cell_types.json#epidermal_keratinocyte",
+   "tier": "measured",
+   "params": [
+    "site_id (1..20)",
+    "hair_melanin (0.04 grey .. 0.98 dark eumelanin)",
+    "curl_index (0..1)",
+    "is_grey (0 or 1)"
+   ],
+   "note": "Keratinized terminal hair shafts emerging from exact skin.l3 follicle surface exit points."
+  },
+  {
+   "name": "vellus_hair_shaft",
+   "primitive": "tube",
+   "template": null,
+   "kind": "data/routes/cells/cell_types.json#epidermal_keratinocyte",
+   "tier": "illustrative",
+   "params": [
+    "site_id (1..20)",
+    "hair_melanin (lightly pigmented vellus)",
+    "curl_index (0..1)",
+    "is_grey (0 or 1)"
+   ],
+   "note": "Fine short vellus hairs (~20 um diameter, ~1.8 mm long); thinned first if budget exceeded."
+  }
+ ],
+ "budget": {
+  "max_instances": 2500,
+  "max_bytes": 524288,
+  "reference_generate_ms": 18.0,
+  "thinning_rule": "kcgen.enforce_budget drops highest-rank instances from last batch (vellus_hair_shaft) to first (terminal_hair_shaft) until instance and byte budgets are met."
+ }
+}

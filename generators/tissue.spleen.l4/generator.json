@@ -1,0 +1,389 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.spleen.l4",
+ "version": 2,
+ "level": 4,
+ "mode": "tile",
+ "tile_edge_m": 0.00016,
+ "label": "Splenic cords, sinusoidal vessels and white pulp lymphocytes",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.spleen",
+   "UBERON:0001248"
+  ],
+  "structure_ids": [
+   "colic_surface_of_spleen",
+   "diaphragmatic_surface_of_spleen",
+   "gastric_surface_of_spleen",
+   "hilum_of_spleen",
+   "renal_surface_of_spleen"
+  ]
+ },
+ "band": {
+  "w_show_m": 1.2e-05,
+  "w_hide_m": 0.0006
+ },
+ "interior": {
+  "fill_rgb": [
+   0.58,
+   0.28,
+   0.35
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)"
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 6000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.spleen",
+  "motifs": [
+   {
+    "name": "white_pulp",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.05
+    ],
+    "pitch_m": 0.0012,
+    "size_m": [
+     0.00084,
+     0.00084,
+     0.00084
+    ],
+    "template": "ball",
+    "rgb": [
+     0.48,
+     0.43,
+     0.76
+    ],
+    "cell_type": "white_pulp",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.1,
+    "jitter": 0.1
+   },
+   {
+    "name": "splenic_cord",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.05
+    ],
+    "pitch_m": 0.00014199999999999998,
+    "size_m": [
+     0.000187,
+     8.3e-05,
+     6.8e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.72,
+     0.23,
+     0.26
+    ],
+    "cell_type": "red_pulp_cord",
+    "orient": "axis",
+    "prob": 1.0,
+    "tilt": 0.8,
+    "size_jitter": 0.15,
+    "avoid": {
+     "motifs": [
+      "white_pulp"
+     ],
+     "margin_m": 0.0
+    }
+   },
+   {
+    "name": "red_pulp",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.05
+    ],
+    "pitch_m": 1.2e-05,
+    "size_m": [
+     8e-06,
+     8e-06,
+     3e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.78,
+     0.13,
+     0.13
+    ],
+    "cell_type": "erythrocyte",
+    "orient": "random",
+    "prob": 0.65,
+    "tilt": 0.15,
+    "size_jitter": 0.15,
+    "jitter": 0.14,
+    "avoid": {
+     "motifs": [
+      "white_pulp"
+     ],
+     "margin_m": 0.0
+    }
+   },
+   {
+    "name": "macrophage",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.05
+    ],
+    "pitch_m": 3.2e-05,
+    "size_m": [
+     1.6e-05,
+     1.6e-05,
+     1.6e-05
+    ],
+    "template": "ball",
+    "rgb": [
+     0.81,
+     0.58,
+     0.44
+    ],
+    "cell_type": "macrophage",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.15,
+    "avoid": {
+     "motifs": [
+      "white_pulp"
+     ],
+     "margin_m": 0.0
+    }
+   },
+   {
+    "name": "sinusoid",
+    "kind": "network",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.05
+    ],
+    "pitch_m": 7e-05,
+    "radius_m": 6e-06,
+    "rgb": [
+     0.75,
+     0.1,
+     0.12
+    ],
+    "cell_type": "sinusoid",
+    "orient": "random",
+    "along": 1.0,
+    "cross": 1.0,
+    "bend": 0.18,
+    "jitter": 0.35,
+    "size_jitter": 0.15,
+    "rbc": {
+     "template": "rbc",
+     "d_m": 7.5e-06,
+     "t_m": 2.4e-06,
+     "volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "speed_m_s": {
+      "female": 0.0002236,
+      "male": 0.0002455
+     },
+     "rgb": [
+      0.75,
+      0.1,
+      0.12
+     ],
+     "wbc_frac": 0.0015,
+     "platelet_frac": 0.03,
+     "wbc_rgb": [
+      0.88,
+      0.86,
+      0.96
+     ],
+     "platelet_rgb": [
+      0.78,
+      0.6,
+      0.86
+     ],
+     "speed_class": "lymphoid_spleen"
+    },
+    "avoid": {
+     "motifs": [
+      "white_pulp"
+     ],
+     "margin_m": 0.0
+    }
+   },
+   {
+    "name": "white_pulp_lymphocytes",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.05
+    ],
+    "pitch_m": 1.2e-05,
+    "size_m": [
+     7e-06,
+     7e-06,
+     7e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.35,
+     0.4,
+     0.8
+    ],
+    "cell_type": "lymphocyte",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.08,
+    "lattice": "white_pulp_lymphocytes",
+    "inside": true,
+    "jitter": 0.13,
+    "inside_of": {
+     "motifs": [
+      "white_pulp"
+     ],
+     "inset_m": 0.0
+    }
+   },
+   {
+    "name": "white_pulp_lymphocytes_nucleus",
+    "kind": "scatter",
+    "levels": [
+     4
+    ],
+    "d_m": [
+     0.0,
+     0.05
+    ],
+    "pitch_m": 1.2e-05,
+    "size_m": [
+     5.4e-06,
+     5.4e-06,
+     5.4e-06
+    ],
+    "template": "ball",
+    "rgb": [
+     0.36,
+     0.26,
+     0.58
+    ],
+    "cell_type": "lymphocyte_nucleus",
+    "orient": "random",
+    "prob": 1.0,
+    "tilt": 0.15,
+    "size_jitter": 0.08,
+    "lattice": "white_pulp_lymphocytes",
+    "inside": false,
+    "jitter": 0.13,
+    "inside_of": {
+     "motifs": [
+      "white_pulp"
+     ],
+     "inset_m": 0.0
+    }
+   },
+   {
+    "name": "arteriole",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.05
+    ],
+    "pitch_m": 0.00056,
+    "size_m": [
+     0.0016,
+     4e-05,
+     4e-05
+    ],
+    "rgb": [
+     0.8,
+     0.12,
+     0.14
+    ],
+    "cell_type": "arteriole",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   },
+   {
+    "name": "venule",
+    "kind": "scatter",
+    "levels": [
+     3
+    ],
+    "d_m": [
+     0.0,
+     0.05
+    ],
+    "pitch_m": 0.00056,
+    "size_m": [
+     0.0016,
+     6e-05,
+     6e-05
+    ],
+    "rgb": [
+     0.42,
+     0.22,
+     0.52
+    ],
+    "cell_type": "venule",
+    "orient": "random",
+    "prob": 0.6,
+    "tilt": 0.0,
+    "size_jitter": 0.15
+   }
+  ]
+ },
+ "children": [],
+ "source_ids": [
+  "Histology Guide EM 310, human spleen"
+ ],
+ "parameters": {},
+ "notes": "Schematic. Cord erythrocytes are static, sinusoid transport illustrative, no explicit open circulation. Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

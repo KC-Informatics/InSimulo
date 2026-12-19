@@ -1,0 +1,339 @@
+{
+ "contract": "0.3.2",
+ "id": "tissue.liver.l3",
+ "version": 1,
+ "level": 3,
+ "mode": "tile",
+ "tile_edge_m": 0.002,
+ "label": "Liver: lobules and portal triads",
+ "applies_to": {
+  "ontology": [
+   "KC:tissue.liver",
+   "UBERON:0016479"
+  ],
+  "structure_ids": [
+   "capsule_of_the_liver",
+   "liver_capsule"
+  ]
+ },
+ "band": {
+  "w_show_m": 0.00012,
+  "w_hide_m": 0.012
+ },
+ "interior": {
+  "fill_rgb": [
+   0.55,
+   0.24,
+   0.2
+  ],
+  "fog_frac": 0.55,
+  "note": "cut face colour of the organ (linear RGB)"
+ },
+ "needs": {
+  "fields": [
+   "signed_distance",
+   "tissue_axis",
+   "tissue_axis0"
+  ],
+  "tissue": true
+ },
+ "budget": {
+  "max_instances": 4000,
+  "max_bytes": 900000,
+  "max_generate_ms": 12
+ },
+ "templates": {
+  "astrocyte": {
+   "file": "templates/astrocyte.glb",
+   "tier": "illustrative"
+  },
+  "ball": {
+   "file": "templates/ball.glb",
+   "tier": "illustrative"
+  },
+  "rbc": {
+   "file": "templates/rbc.glb",
+   "tier": "illustrative"
+  },
+  "squame": {
+   "file": "templates/squame.glb",
+   "tier": "illustrative"
+  }
+ },
+ "recipe": {
+  "family": "tissue.liver",
+  "motifs": [
+   {
+    "name": "hepatic_lobule",
+    "kind": "lobule",
+    "levels": [
+     3,
+     4
+    ],
+    "d_m": [
+     6e-05,
+     0.08
+    ],
+    "pitch_m": 0.0011,
+    "jitter": 0.25,
+    "lattice": "lobule",
+    "rgb": [
+     0.72,
+     0.38,
+     0.3
+    ],
+    "cell_type": "hepatocyte",
+    "template": null,
+    "nucleus": {
+     "template": "ball"
+    },
+    "mix": [
+     {
+      "frac": 0.0,
+      "template": "astrocyte",
+      "rgb": [
+       0.95,
+       0.8,
+       0.4
+      ],
+      "cell_type": "kupffer_cell",
+      "size_mul": [
+       1,
+       1,
+       1
+      ]
+     },
+     {
+      "frac": 0.0,
+      "template": "rbc",
+      "rgb": [
+       0.75,
+       0.1,
+       0.12
+      ],
+      "cell_type": "erythrocyte",
+      "size_mul": [
+       1,
+       1,
+       1
+      ]
+     }
+    ],
+    "lobule": {
+     "cell_m": 2.05e-05,
+     "plate_min_m": 2e-05,
+     "lines": 256,
+     "sinusoid_r_m": 4.5e-06,
+     "cv_r_m": 3.5e-05,
+     "cv_jitter": 0.15,
+     "triad_prob": 0.75,
+     "tract_r_m": 7e-05,
+     "pv_r_m": 2.5e-05,
+     "ha_r_m": 8e-06,
+     "bd_r_m": 9e-06,
+     "kupffer_prob": 0.12,
+     "binucleate": 0.25,
+     "nucleus_d_m": 8.5e-06,
+     "gap_m": 1e-06,
+     "rbc_d_m": 7.5e-06,
+     "rbc_t_m": 2.4e-06,
+     "rbc_volume_um3": 90.0,
+     "tube_hct": 0.25,
+     "rbc_speed_m_s": {
+      "female": 0.00027,
+      "male": 0.00022
+     },
+     "flow": {
+      "u": [
+       0.0625,
+       0.1875,
+       0.3125,
+       0.4375,
+       0.5625,
+       0.6875,
+       0.8125,
+       0.9375
+      ],
+      "female": {
+       "v_m_s": [
+        0.0004503,
+        0.0004673,
+        0.0003001,
+        0.0002538,
+        0.0002073,
+        0.0001772,
+        0.0002213,
+        0.000252
+       ],
+       "po2_mmHg": [
+        39.43,
+        40.23,
+        41.51,
+        43.59,
+        46.55,
+        51.14,
+        56.05,
+        60.05
+       ]
+      },
+      "male": {
+       "v_m_s": [
+        0.0003621,
+        0.0003783,
+        0.0002426,
+        0.0002057,
+        0.0001683,
+        0.0001439,
+        0.0001793,
+        0.0002048
+       ],
+       "po2_mmHg": [
+        40.12,
+        41.06,
+        42.4,
+        44.61,
+        47.73,
+        52.5,
+        57.99,
+        62.57
+       ]
+      },
+      "p50_mmHg": 26.8,
+      "hill_n": 2.7,
+      "rgb_oxy": [
+       0.82,
+       0.08,
+       0.1
+      ],
+      "rgb_deoxy": [
+       0.36,
+       0.05,
+       0.16
+      ]
+     },
+     "rgb": {
+      "nucleus": [
+       0.36,
+       0.26,
+       0.58
+      ],
+      "sinusoid": [
+       0.7,
+       0.12,
+       0.14
+      ],
+      "central_vein": [
+       0.42,
+       0.22,
+       0.52
+      ],
+      "portal_venule": [
+       0.42,
+       0.22,
+       0.52
+      ],
+      "arteriole": [
+       0.8,
+       0.12,
+       0.14
+      ],
+      "bile_duct": [
+       0.45,
+       0.7,
+       0.3
+      ],
+      "kupffer": [
+       0.95,
+       0.8,
+       0.4
+      ],
+      "rbc": [
+       0.75,
+       0.1,
+       0.12
+      ],
+      "lobule": [
+       0.68,
+       0.36,
+       0.28
+      ]
+     },
+     "septum_m": 1.5e-05,
+     "piece3_m": 0.0004
+    }
+   },
+   {
+    "name": "glisson_capsule",
+    "kind": "sheet",
+    "levels": [
+     4
+    ],
+    "at_m": 0.0,
+    "facing": "out",
+    "protrude": false,
+    "pitch_m": 2.5e-05,
+    "size_m": [
+     2.5e-05,
+     2.5e-05,
+     4e-06
+    ],
+    "template": "squame",
+    "rgb": [
+     0.92,
+     0.88,
+     0.82
+    ],
+    "cell_type": "mesothelial_cell",
+    "orient": "random",
+    "tilt": 0.0,
+    "jitter": 0.45,
+    "pack": true,
+    "nucleus": {
+     "template": "ball",
+     "size_m": [
+      7e-06,
+      7e-06,
+      2e-06
+     ],
+     "pos": 0.5,
+     "rgb": [
+      0.36,
+      0.26,
+      0.58
+     ]
+    },
+    "dome": 0.15
+   }
+  ]
+ },
+ "children": [
+  "tissue.liver.l4"
+ ],
+ "source_ids": [
+  "Gray's Anatomy 42nd ed. (hepatic lobule ~1 mm, hepatocyte 20-30 um)",
+  "Moudi, Heidari & Mahmoudzadeh-Sagheb 2018 Eur J Histochem 62:2950 PMID 30223640 (human hepatocyte mean volume 5266 um3)",
+  "Wisse et al. 1985 Hepatology 5:683 (sinusoid diameter, fenestrae)",
+  "Gentric & Desdouets 2014 Am J Pathol 184:322 (binucleate hepatocytes ~20-30 %)"
+ ],
+ "parameters": {
+  "lobule_diameter_mm": {
+   "value": 1.1
+  },
+  "hepatocyte_diameter_um": {
+   "value": 20.5
+  },
+  "hepatocyte_volume_um3": {
+   "value": 5266
+  },
+  "sinusoid_diameter_um": {
+   "value": 9
+  },
+  "central_vein_diameter_um": {
+   "value": 70
+  },
+  "binucleate_hepatocytes_pct": {
+   "value": 25
+  }
+ },
+ "notes": "illustrative: polygonal lobules (Voronoi cells of the lobule lattice), one-cell-thick hepatocyte plates between radial sinusoids that converge on the central vein, portal tracts at the lobule corners; L3 draws the same lobules as polygonal prisms with their central veins Generated by tools/make_recipes.py from data/routes/tissue/recipes.json; tier illustrative."
+}

@@ -1,0 +1,5676 @@
+{
+  "meta": {
+    "generated_by": "sim/microbiome/engine.py",
+    "tolerance_max_abs_err": 1e-06
+  },
+  "baselines": {
+    "male_ref": {
+      "subject": "male_ref",
+      "sex": "male",
+      "has_vaginal_niche": false,
+      "inputs": {
+        "diet_fiber_g_day": 20.0,
+        "mouthwash": false,
+        "gene_scales": {
+          "FUT2": 1.0,
+          "LCT": 1.0,
+          "MUC2": 1.0,
+          "NOD2": 1.0,
+          "ATG16L1": 1.0,
+          "DEFA5": 1.0,
+          "TLR4": 1.0,
+          "NOS2": 1.0,
+          "SLC16A1": 1.0,
+          "NR1H4": 1.0,
+          "CYP3A4": 1.0,
+          "UGT1A1": 1.0
+        },
+        "guild_scales": {
+          "bacteroides": 1.0,
+          "butyrate_producers": 1.0,
+          "bile_clostridia": 1.0,
+          "bifidobacterium": 1.0,
+          "akkermansia": 1.0,
+          "enterobacteriaceae": 1.0,
+          "oral_nitrate_reducers": 1.0,
+          "skin_commensals": 1.0,
+          "vaginal_lactobacillus": 1.0
+        }
+      },
+      "totals": {
+        "colon_bacteria_cells": 38000000000000.0,
+        "colon_biomass_ratio": 1.0,
+        "total_bacteria_cells": 38120000000000.0
+      },
+      "guilds": {
+        "bacteroides": {
+          "niche": "colon",
+          "relative_abundance": 1.0,
+          "cells": 14440000000000.0,
+          "colon_fraction": 0.38
+        },
+        "butyrate_producers": {
+          "niche": "colon",
+          "relative_abundance": 1.0,
+          "cells": 9880000000000.0,
+          "colon_fraction": 0.26
+        },
+        "bile_clostridia": {
+          "niche": "colon",
+          "relative_abundance": 1.0,
+          "cells": 6080000000000.0,
+          "colon_fraction": 0.16
+        },
+        "bifidobacterium": {
+          "niche": "colon",
+          "relative_abundance": 1.0,
+          "cells": 4180000000000.0,
+          "colon_fraction": 0.11
+        },
+        "akkermansia": {
+          "niche": "colon",
+          "relative_abundance": 1.0,
+          "cells": 2280000000000.0,
+          "colon_fraction": 0.06
+        },
+        "enterobacteriaceae": {
+          "niche": "colon",
+          "relative_abundance": 1.0,
+          "cells": 1140000000000.0,
+          "colon_fraction": 0.03
+        },
+        "oral_nitrate_reducers": {
+          "niche": "oral",
+          "relative_abundance": 1.0,
+          "cells": 20000000000.0
+        },
+        "skin_commensals": {
+          "niche": "skin",
+          "relative_abundance": 1.0,
+          "cells": 100000000000.0
+        },
+        "vaginal_lactobacillus": {
+          "niche": "vaginal",
+          "relative_abundance": 0.0,
+          "cells": 0.0
+        }
+      },
+      "host": {
+        "colonocyte_and_barrier": {
+          "acetate_mmol_day": 240.0,
+          "propionate_mmol_day": 80.0,
+          "butyrate_mmol_day": 80.0,
+          "total_scfa_mmol_day": 400.0,
+          "colonocyte_atp_from_butyrate_pct": 65.0,
+          "luminal_po2_mmhg": 3.0,
+          "mucus_thickness_ratio": 1.0,
+          "barrier_integrity": 1.0,
+          "mucosal_il6_tnf_fold": 1.0,
+          "crypt_turnover_multiplier": 1.0,
+          "colonic_secretory_motility_risk": 0.0
+        },
+        "metabolic_and_hepatic": {
+          "portal_propionate_mmol_day": 72.0,
+          "portal_acetate_mmol_day": 168.0,
+          "secondary_bile_acid_fraction": 0.35,
+          "fxr_fgf19_tone": 1.0,
+          "hepatic_cyp7a1_fold": 1.0,
+          "glp1_insulin_sens_delta_pct": 0.0
+        },
+        "cardiovascular": {
+          "oral_nitrite_flux_umol_day": 600.0,
+          "resting_sbp_delta_mmhg": -0.0
+        },
+        "skin_and_vaginal": {
+          "skin_surface_ph": 4.9,
+          "skin_barrier_score": 1.0,
+          "vaginal_ph": null
+        },
+        "pharmacomicrobiomics": {
+          "gus_reactivation_index": 1.0,
+          "digoxin_inactivation_fraction": 0.1,
+          "cyp3a4_oral_bioavailability_shift_pct": 0.0
+        }
+      }
+    },
+    "female_ref": {
+      "subject": "female_ref",
+      "sex": "female",
+      "has_vaginal_niche": true,
+      "inputs": {
+        "diet_fiber_g_day": 20.0,
+        "mouthwash": false,
+        "gene_scales": {
+          "FUT2": 1.0,
+          "LCT": 1.0,
+          "MUC2": 1.0,
+          "NOD2": 1.0,
+          "ATG16L1": 1.0,
+          "DEFA5": 1.0,
+          "TLR4": 1.0,
+          "NOS2": 1.0,
+          "SLC16A1": 1.0,
+          "NR1H4": 1.0,
+          "CYP3A4": 1.0,
+          "UGT1A1": 1.0
+        },
+        "guild_scales": {
+          "bacteroides": 1.0,
+          "butyrate_producers": 1.0,
+          "bile_clostridia": 1.0,
+          "bifidobacterium": 1.0,
+          "akkermansia": 1.0,
+          "enterobacteriaceae": 1.0,
+          "oral_nitrate_reducers": 1.0,
+          "skin_commensals": 1.0,
+          "vaginal_lactobacillus": 1.0
+        }
+      },
+      "totals": {
+        "colon_bacteria_cells": 40533333333333.336,
+        "colon_biomass_ratio": 1.0,
+        "total_bacteria_cells": 40647172342621.266
+      },
+      "guilds": {
+        "bacteroides": {
+          "niche": "colon",
+          "relative_abundance": 1.0,
+          "cells": 15402666666666.668,
+          "colon_fraction": 0.38
+        },
+        "butyrate_producers": {
+          "niche": "colon",
+          "relative_abundance": 1.0,
+          "cells": 10538666666666.668,
+          "colon_fraction": 0.26
+        },
+        "bile_clostridia": {
+          "niche": "colon",
+          "relative_abundance": 1.0,
+          "cells": 6485333333333.334,
+          "colon_fraction": 0.16
+        },
+        "bifidobacterium": {
+          "niche": "colon",
+          "relative_abundance": 1.0,
+          "cells": 4458666666666.667,
+          "colon_fraction": 0.11
+        },
+        "akkermansia": {
+          "niche": "colon",
+          "relative_abundance": 1.0,
+          "cells": 2432000000000.0,
+          "colon_fraction": 0.06
+        },
+        "enterobacteriaceae": {
+          "niche": "colon",
+          "relative_abundance": 1.0,
+          "cells": 1216000000000.0,
+          "colon_fraction": 0.03
+        },
+        "oral_nitrate_reducers": {
+          "niche": "oral",
+          "relative_abundance": 1.0,
+          "cells": 16470588235.294119
+        },
+        "skin_commensals": {
+          "niche": "skin",
+          "relative_abundance": 1.0,
+          "cells": 87368421052.63158
+        },
+        "vaginal_lactobacillus": {
+          "niche": "vaginal",
+          "relative_abundance": 1.0,
+          "cells": 10000000000.0
+        }
+      },
+      "host": {
+        "colonocyte_and_barrier": {
+          "acetate_mmol_day": 256.0,
+          "propionate_mmol_day": 85.33333333333333,
+          "butyrate_mmol_day": 85.33333333333333,
+          "total_scfa_mmol_day": 426.66666666666663,
+          "colonocyte_atp_from_butyrate_pct": 65.0,
+          "luminal_po2_mmhg": 3.0,
+          "mucus_thickness_ratio": 1.0,
+          "barrier_integrity": 1.0,
+          "mucosal_il6_tnf_fold": 1.0,
+          "crypt_turnover_multiplier": 1.0,
+          "colonic_secretory_motility_risk": 0.0
+        },
+        "metabolic_and_hepatic": {
+          "portal_propionate_mmol_day": 76.8,
+          "portal_acetate_mmol_day": 179.2,
+          "secondary_bile_acid_fraction": 0.35,
+          "fxr_fgf19_tone": 1.0,
+          "hepatic_cyp7a1_fold": 1.0,
+          "glp1_insulin_sens_delta_pct": 0.0
+        },
+        "cardiovascular": {
+          "oral_nitrite_flux_umol_day": 494.1176470588235,
+          "resting_sbp_delta_mmhg": -0.0
+        },
+        "skin_and_vaginal": {
+          "skin_surface_ph": 4.9,
+          "skin_barrier_score": 1.0,
+          "vaginal_ph": 4.1
+        },
+        "pharmacomicrobiomics": {
+          "gus_reactivation_index": 1.0,
+          "digoxin_inactivation_fraction": 0.1,
+          "cyp3a4_oral_bioavailability_shift_pct": 0.0
+        }
+      }
+    }
+  },
+  "perturbations": [
+    {
+      "case": "male_ref_baseline",
+      "request": {
+        "subject": "male_ref"
+      },
+      "expected": {
+        "subject": "male_ref",
+        "sex": "male",
+        "has_vaginal_niche": false,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 38000000000000.0,
+          "colon_biomass_ratio": 1.0,
+          "total_bacteria_cells": 38120000000000.0
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 14440000000000.0,
+            "colon_fraction": 0.38
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 9880000000000.0,
+            "colon_fraction": 0.26
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 6080000000000.0,
+            "colon_fraction": 0.16
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 4180000000000.0,
+            "colon_fraction": 0.11
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 2280000000000.0,
+            "colon_fraction": 0.06
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 1140000000000.0,
+            "colon_fraction": 0.03
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0,
+            "cells": 20000000000.0
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 100000000000.0
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.0,
+            "cells": 0.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 240.0,
+            "propionate_mmol_day": 80.0,
+            "butyrate_mmol_day": 80.0,
+            "total_scfa_mmol_day": 400.0,
+            "colonocyte_atp_from_butyrate_pct": 65.0,
+            "luminal_po2_mmhg": 3.0,
+            "mucus_thickness_ratio": 1.0,
+            "barrier_integrity": 1.0,
+            "mucosal_il6_tnf_fold": 1.0,
+            "crypt_turnover_multiplier": 1.0,
+            "colonic_secretory_motility_risk": 0.0
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 72.0,
+            "portal_acetate_mmol_day": 168.0,
+            "secondary_bile_acid_fraction": 0.35,
+            "fxr_fgf19_tone": 1.0,
+            "hepatic_cyp7a1_fold": 1.0,
+            "glp1_insulin_sens_delta_pct": 0.0
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 600.0,
+            "resting_sbp_delta_mmhg": -0.0
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 1.0,
+            "vaginal_ph": null
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 1.0,
+            "digoxin_inactivation_fraction": 0.1,
+            "cyp3a4_oral_bioavailability_shift_pct": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": "male_ref_fut2_lof",
+      "request": {
+        "subject": "male_ref",
+        "gene_scales": {
+          "FUT2": 0.0
+        }
+      },
+      "expected": {
+        "subject": "male_ref",
+        "sex": "male",
+        "has_vaginal_niche": false,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 0.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 28862697964443.887,
+          "colon_biomass_ratio": 0.7595446832748391,
+          "total_bacteria_cells": 28982697964443.887
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 0.6297595735628216,
+            "cells": 9093728242247.145,
+            "colon_fraction": 0.3150685446471344
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 0.654680917330827,
+            "cells": 6468247463228.571,
+            "colon_fraction": 0.22410404845717613
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 0.8836420985297679,
+            "cells": 5372543959060.989,
+            "colon_fraction": 0.18614143299006403
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 0.4500000000000006,
+            "cells": 1881000000000.0027,
+            "colon_fraction": 0.06517062272962898
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 0.8566756324421214,
+            "cells": 1953220441968.0369,
+            "colon_fraction": 0.06767282962854754
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 3.5911911034553885,
+            "cells": 4093957857939.143,
+            "colon_fraction": 0.14184252154744895
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0,
+            "cells": 20000000000.0
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 100000000000.0
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.0,
+            "cells": 0.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 144.86849358296,
+            "propionate_mmol_day": 56.05366735700823,
+            "butyrate_mmol_day": 50.737026047819555,
+            "total_scfa_mmol_day": 251.6591869877878,
+            "colonocyte_atp_from_butyrate_pct": 55.131757715218605,
+            "luminal_po2_mmhg": 9.5841691392406,
+            "mucus_thickness_ratio": 0.9713351264884243,
+            "barrier_integrity": 0.8246774476651106,
+            "mucosal_il6_tnf_fold": 3.788519095511883,
+            "crypt_turnover_multiplier": 1.5586061248522758,
+            "colonic_secretory_motility_risk": 0.5948777336976052
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 50.44830062130741,
+            "portal_acetate_mmol_day": 101.407945508072,
+            "secondary_bile_acid_fraction": 0.33730946404415174,
+            "fxr_fgf19_tone": 0.9836835966281952,
+            "hepatic_cyp7a1_fold": 1.0107193479752132,
+            "glp1_insulin_sens_delta_pct": -16.460054530549634
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 600.0,
+            "resting_sbp_delta_mmhg": -0.0
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 0.8605740452244058,
+            "vaginal_ph": null
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 1.5181890325305916,
+            "digoxin_inactivation_fraction": 0.09382271708829122,
+            "cyp3a4_oral_bioavailability_shift_pct": 11.154076382047531
+          }
+        }
+      }
+    },
+    {
+      "case": "male_ref_nod2_lof",
+      "request": {
+        "subject": "male_ref",
+        "gene_scales": {
+          "NOD2": 0.0
+        }
+      },
+      "expected": {
+        "subject": "male_ref",
+        "sex": "male",
+        "has_vaginal_niche": false,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 0.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 39193586522960.59,
+          "colon_biomass_ratio": 1.0314101716568578,
+          "total_bacteria_cells": 39313586522960.59
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 0.85571164710309,
+            "cells": 12356476184168.62,
+            "colon_fraction": 0.31526780987317615
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 0.7157349856232972,
+            "cells": 7071461657958.176,
+            "colon_fraction": 0.18042394905134632
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 0.9156697268393648,
+            "cells": 5567271939183.338,
+            "colon_fraction": 0.14204548328134986
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 4180000000000.0,
+            "colon_fraction": 0.10665010198929487
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 0.7981311337911112,
+            "cells": 1819738985043.7336,
+            "colon_fraction": 0.04642950917435649
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 7.191787505795377,
+            "cells": 8198637756606.7295,
+            "colon_fraction": 0.2091831466304764
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0,
+            "cells": 20000000000.0
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 100000000000.0
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.0,
+            "cells": 0.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 208.69874482500842,
+            "propionate_mmol_day": 67.01741893544772,
+            "butyrate_mmol_day": 59.532918964877396,
+            "total_scfa_mmol_day": 335.24908272533355,
+            "colonocyte_atp_from_butyrate_pct": 58.73344678709719,
+            "luminal_po2_mmhg": 7.605093232902586,
+            "mucus_thickness_ratio": 0.9596262267582223,
+            "barrier_integrity": 0.8438397946224053,
+            "mucosal_il6_tnf_fold": 5.215625197895621,
+            "crypt_turnover_multiplier": 1.8890617665961817,
+            "colonic_secretory_motility_risk": 0.6961651129632165
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 60.31567704190295,
+            "portal_acetate_mmol_day": 146.08912137750588,
+            "secondary_bile_acid_fraction": 0.34102644227373746,
+            "fxr_fgf19_tone": 0.9884625686376625,
+            "hepatic_cyp7a1_fold": 1.007555995290595,
+            "glp1_insulin_sens_delta_pct": -20.70513430671635
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 600.0,
+            "resting_sbp_delta_mmhg": -0.0
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 0.789218740105219,
+            "vaginal_ph": null
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 2.756534404710776,
+            "digoxin_inactivation_fraction": 0.09559786992616048,
+            "cyp3a4_oral_bioavailability_shift_pct": 16.862500791582484
+          }
+        }
+      }
+    },
+    {
+      "case": "male_ref_muc2_kd",
+      "request": {
+        "subject": "male_ref",
+        "gene_scales": {
+          "MUC2": 0.2
+        }
+      },
+      "expected": {
+        "subject": "male_ref",
+        "sex": "male",
+        "has_vaginal_niche": false,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 0.2,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 32867591262903.01,
+          "colon_biomass_ratio": 0.8649366121816582,
+          "total_bacteria_cells": 32987591262903.01
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 0.7560332124852596,
+            "cells": 10917119588287.148,
+            "colon_fraction": 0.33215453791434607
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 0.7211566096218724,
+            "cells": 7125027303064.1,
+            "colon_fraction": 0.21677972219114136
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 0.9171414182667537,
+            "cells": 5576219823061.862,
+            "colon_fraction": 0.1696570879946298
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 4180000000000.0,
+            "colon_fraction": 0.12717694967558762
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 0.3210388707471659,
+            "cells": 731968625303.5383,
+            "colon_fraction": 0.02227022416850171
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 3.8046104589354037,
+            "cells": 4337255923186.3604,
+            "colon_fraction": 0.13196147805579334
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0,
+            "cells": 20000000000.0
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 100000000000.0
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.0,
+            "cells": 0.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 187.38524424994,
+            "propionate_mmol_day": 49.607798455368425,
+            "butyrate_mmol_day": 59.92327589277482,
+            "total_scfa_mmol_day": 296.91631859808325,
+            "colonocyte_atp_from_butyrate_pct": 58.87798034761895,
+            "luminal_po2_mmhg": 7.517262924125667,
+            "mucus_thickness_ratio": 0.17284155482988664,
+            "barrier_integrity": 0.4115606716496359,
+            "mucosal_il6_tnf_fold": 5.099277270405234,
+            "crypt_turnover_multiplier": 1.8641971417881043,
+            "colonic_secretory_motility_risk": 0.7810607749729194
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 44.64701860983158,
+            "portal_acetate_mmol_day": 131.169670974958,
+            "secondary_bile_acid_fraction": 0.3411928960081451,
+            "fxr_fgf19_tone": 0.9886765805819009,
+            "hepatic_cyp7a1_fold": 1.0074147971797023,
+            "glp1_insulin_sens_delta_pct": -24.336889190390153
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 600.0,
+            "resting_sbp_delta_mmhg": -0.0
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 0.7950361364797383,
+            "vaginal_ph": null
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 1.6706063864203027,
+            "digoxin_inactivation_fraction": 0.09567801410246736,
+            "cyp3a4_oral_bioavailability_shift_pct": 16.397109081620936
+          }
+        }
+      }
+    },
+    {
+      "case": "male_ref_lct_nonpersist",
+      "request": {
+        "subject": "male_ref",
+        "gene_scales": {
+          "LCT": 0.0
+        }
+      },
+      "expected": {
+        "subject": "male_ref",
+        "sex": "male",
+        "has_vaginal_niche": false,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 0.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 41973215477641.75,
+          "colon_biomass_ratio": 1.104558302043204,
+          "total_bacteria_cells": 42093215477641.75
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 14440000000000.0,
+            "colon_fraction": 0.34402892024538567
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 1.129999999999994,
+            "cells": 11164399999999.94,
+            "colon_fraction": 0.2659886757055099
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 6080000000000.0,
+            "colon_fraction": 0.14485428220858343
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.6499999999999992,
+            "cells": 6896999999999.997,
+            "colon_fraction": 0.16431907638036175
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 2280000000000.0,
+            "colon_fraction": 0.054320355828218786
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 0.9752767347735168,
+            "cells": 1111815477641.809,
+            "colon_fraction": 0.026488689631940395
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0,
+            "cells": 20000000000.0
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 100000000000.0
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.0,
+            "cells": 0.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 286.7999999999997,
+            "propionate_mmol_day": 80.0,
+            "butyrate_mmol_day": 94.55999999999955,
+            "total_scfa_mmol_day": 461.3599999999993,
+            "colonocyte_atp_from_butyrate_pct": 68.26194852941167,
+            "luminal_po2_mmhg": 3.0,
+            "mucus_thickness_ratio": 1.0,
+            "barrier_integrity": 1.0,
+            "mucosal_il6_tnf_fold": 1.0,
+            "crypt_turnover_multiplier": 1.0,
+            "colonic_secretory_motility_risk": 0.0
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 72.0,
+            "portal_acetate_mmol_day": 200.7599999999998,
+            "secondary_bile_acid_fraction": 0.35,
+            "fxr_fgf19_tone": 1.0,
+            "hepatic_cyp7a1_fold": 1.0,
+            "glp1_insulin_sens_delta_pct": 1.0919999999999663
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 600.0,
+            "resting_sbp_delta_mmhg": -0.0
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 1.0,
+            "vaginal_ph": null
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 0.9925830204320549,
+            "digoxin_inactivation_fraction": 0.1,
+            "cyp3a4_oral_bioavailability_shift_pct": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": "male_ref_high_fiber",
+      "request": {
+        "subject": "male_ref",
+        "diet_fiber_g_day": 40.0
+      },
+      "expected": {
+        "subject": "male_ref",
+        "sex": "male",
+        "has_vaginal_niche": false,
+        "inputs": {
+          "diet_fiber_g_day": 40.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 51138133658906.4,
+          "colon_biomass_ratio": 1.3457403594449053,
+          "total_bacteria_cells": 51258827092146.43
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 1.3195079107728938,
+            "cells": 19053694231560.586,
+            "colon_fraction": 0.37259267924499484
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 1.5712685567564948,
+            "cells": 15524133340754.168,
+            "colon_fraction": 0.3035725442054812
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 1.1892071150027208,
+            "cells": 7230379259216.543,
+            "colon_fraction": 0.14138918927787805
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.366040256754395,
+            "cells": 5710048273233.371,
+            "colon_fraction": 0.11165930128228074
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 1.1486983549970349,
+            "cells": 2619032249393.2397,
+            "colon_fraction": 0.05121485791527513
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 0.8779353550425272,
+            "cells": 1000846304748.481,
+            "colon_fraction": 0.01957142807408987
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0346716620017369,
+            "cells": 20693433240.034737
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 100000000000.0
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.0,
+            "cells": 0.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 414.3621231168307,
+            "propionate_mmol_day": 129.1007480765492,
+            "butyrate_mmol_day": 158.12155570457244,
+            "total_scfa_mmol_day": 701.5844268979523,
+            "colonocyte_atp_from_butyrate_pct": 76.77126103314512,
+            "luminal_po2_mmhg": 3.0,
+            "mucus_thickness_ratio": 1.029739670999407,
+            "barrier_integrity": 1.0,
+            "mucosal_il6_tnf_fold": 1.0,
+            "crypt_turnover_multiplier": 1.0,
+            "colonic_secretory_motility_risk": 0.0
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 116.19067326889427,
+            "portal_acetate_mmol_day": 290.05348618178147,
+            "secondary_bile_acid_fraction": 0.3666680578323081,
+            "fxr_fgf19_tone": 1.0214303600701105,
+            "hepatic_cyp7a1_fold": 0.9862616376876606,
+            "glp1_insulin_sens_delta_pct": 11.512683260483026
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 620.8029972010421,
+            "resting_sbp_delta_mmhg": -0.21851715825712728
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 1.0,
+            "vaginal_ph": null
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 1.1870361440537838,
+            "digoxin_inactivation_fraction": 0.10864272337258897,
+            "cyp3a4_oral_bioavailability_shift_pct": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": "male_ref_mouthwash",
+      "request": {
+        "subject": "male_ref",
+        "mouthwash": true
+      },
+      "expected": {
+        "subject": "male_ref",
+        "sex": "male",
+        "has_vaginal_niche": false,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": true,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 38000000000000.0,
+          "colon_biomass_ratio": 1.0,
+          "total_bacteria_cells": 38101600000000.0
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 14440000000000.0,
+            "colon_fraction": 0.38
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 9880000000000.0,
+            "colon_fraction": 0.26
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 6080000000000.0,
+            "colon_fraction": 0.16
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 4180000000000.0,
+            "colon_fraction": 0.11
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 2280000000000.0,
+            "colon_fraction": 0.06
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 1140000000000.0,
+            "colon_fraction": 0.03
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 0.08000000000000099,
+            "cells": 1600000000.0000198
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 100000000000.0
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.0,
+            "cells": 0.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 240.0,
+            "propionate_mmol_day": 80.0,
+            "butyrate_mmol_day": 80.0,
+            "total_scfa_mmol_day": 400.0,
+            "colonocyte_atp_from_butyrate_pct": 65.0,
+            "luminal_po2_mmhg": 3.0,
+            "mucus_thickness_ratio": 1.0,
+            "barrier_integrity": 1.0,
+            "mucosal_il6_tnf_fold": 1.0,
+            "crypt_turnover_multiplier": 1.0,
+            "colonic_secretory_motility_risk": 0.0
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 72.0,
+            "portal_acetate_mmol_day": 168.0,
+            "secondary_bile_acid_fraction": 0.35,
+            "fxr_fgf19_tone": 1.0,
+            "hepatic_cyp7a1_fold": 1.0,
+            "glp1_insulin_sens_delta_pct": 0.0
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 48.00000000000059,
+            "resting_sbp_delta_mmhg": 2.805999999999997
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 1.0,
+            "vaginal_ph": null
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 1.0,
+            "digoxin_inactivation_fraction": 0.1,
+            "cyp3a4_oral_bioavailability_shift_pct": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": "male_ref_faecalibacterium_ablation",
+      "request": {
+        "subject": "male_ref",
+        "guild_scales": {
+          "butyrate_producers": 0.05
+        }
+      },
+      "expected": {
+        "subject": "male_ref",
+        "sex": "male",
+        "has_vaginal_niche": false,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 0.05,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 30870446717999.152,
+          "colon_biomass_ratio": 0.8123801767894514,
+          "total_bacteria_cells": 30990446717999.152
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 0.8173680720956857,
+            "cells": 11802794961061.701,
+            "colon_fraction": 0.3823331443461111
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 0.02686189937846881,
+            "cells": 265395565859.27185,
+            "colon_fraction": 0.008597075652440486
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 0.7602847069339833,
+            "cells": 4622531018158.618,
+            "colon_fraction": 0.1497396866454618
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 4180000000000.0,
+            "colon_fraction": 0.13540458413783926
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 0.7489747232649473,
+            "cells": 1707662369044.0798,
+            "colon_fraction": 0.05531706050915096
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 7.273739301645162,
+            "cells": 8292062803875.484,
+            "colon_fraction": 0.2686084487089965
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0,
+            "cells": 20000000000.0
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 100000000000.0
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.0,
+            "cells": 0.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 179.00382959502764,
+            "propionate_mmol_day": 63.679612046886405,
+            "butyrate_mmol_day": 9.934056755249754,
+            "total_scfa_mmol_day": 252.61749839716379,
+            "colonocyte_atp_from_butyrate_pct": 20.383238828024535,
+            "luminal_po2_mmhg": 18.764837230068807,
+            "mucus_thickness_ratio": 0.9497949446529895,
+            "barrier_integrity": 0.6106231569816504,
+            "mucosal_il6_tnf_fold": 6.585975711258571,
+            "crypt_turnover_multiplier": 2.0975410128929792,
+            "colonic_secretory_motility_risk": 0.8742463535263229
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 57.311650842197764,
+            "portal_acetate_mmol_day": 125.30268071651933,
+            "secondary_bile_acid_fraction": 0.32107594297444114,
+            "fxr_fgf19_tone": 0.9628119266814243,
+            "hepatic_cyp7a1_fold": 1.0247710188596681,
+            "glp1_insulin_sens_delta_pct": -30.486013767377173
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 600.0,
+            "resting_sbp_delta_mmhg": -0.0
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 0.7207012144370715,
+            "vaginal_ph": null
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 2.7542794409605285,
+            "digoxin_inactivation_fraction": 0.08638201581132031,
+            "cyp3a4_oral_bioavailability_shift_pct": 22.343902845034282
+          }
+        }
+      }
+    },
+    {
+      "case": "male_ref_lactobacillus_ablation",
+      "request": {
+        "subject": "male_ref",
+        "guild_scales": {
+          "vaginal_lactobacillus": 0.05
+        }
+      },
+      "expected": {
+        "subject": "male_ref",
+        "sex": "male",
+        "has_vaginal_niche": false,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 0.05
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 38000000000000.0,
+          "colon_biomass_ratio": 1.0,
+          "total_bacteria_cells": 38120000000000.0
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 14440000000000.0,
+            "colon_fraction": 0.38
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 9880000000000.0,
+            "colon_fraction": 0.26
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 6080000000000.0,
+            "colon_fraction": 0.16
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 4180000000000.0,
+            "colon_fraction": 0.11
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 2280000000000.0,
+            "colon_fraction": 0.06
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 1140000000000.0,
+            "colon_fraction": 0.03
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0,
+            "cells": 20000000000.0
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 100000000000.0
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.0,
+            "cells": 0.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 240.0,
+            "propionate_mmol_day": 80.0,
+            "butyrate_mmol_day": 80.0,
+            "total_scfa_mmol_day": 400.0,
+            "colonocyte_atp_from_butyrate_pct": 65.0,
+            "luminal_po2_mmhg": 3.0,
+            "mucus_thickness_ratio": 1.0,
+            "barrier_integrity": 1.0,
+            "mucosal_il6_tnf_fold": 1.0,
+            "crypt_turnover_multiplier": 1.0,
+            "colonic_secretory_motility_risk": 0.0
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 72.0,
+            "portal_acetate_mmol_day": 168.0,
+            "secondary_bile_acid_fraction": 0.35,
+            "fxr_fgf19_tone": 1.0,
+            "hepatic_cyp7a1_fold": 1.0,
+            "glp1_insulin_sens_delta_pct": 0.0
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 600.0,
+            "resting_sbp_delta_mmhg": -0.0
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 1.0,
+            "vaginal_ph": null
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 1.0,
+            "digoxin_inactivation_fraction": 0.1,
+            "cyp3a4_oral_bioavailability_shift_pct": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": "female_ref_baseline",
+      "request": {
+        "subject": "female_ref"
+      },
+      "expected": {
+        "subject": "female_ref",
+        "sex": "female",
+        "has_vaginal_niche": true,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 40533333333333.336,
+          "colon_biomass_ratio": 1.0,
+          "total_bacteria_cells": 40647172342621.266
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 15402666666666.668,
+            "colon_fraction": 0.38
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 10538666666666.668,
+            "colon_fraction": 0.26
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 6485333333333.334,
+            "colon_fraction": 0.16
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 4458666666666.667,
+            "colon_fraction": 0.11
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 2432000000000.0,
+            "colon_fraction": 0.06
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 1216000000000.0,
+            "colon_fraction": 0.03
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0,
+            "cells": 16470588235.294119
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 87368421052.63158
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 1.0,
+            "cells": 10000000000.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 256.0,
+            "propionate_mmol_day": 85.33333333333333,
+            "butyrate_mmol_day": 85.33333333333333,
+            "total_scfa_mmol_day": 426.66666666666663,
+            "colonocyte_atp_from_butyrate_pct": 65.0,
+            "luminal_po2_mmhg": 3.0,
+            "mucus_thickness_ratio": 1.0,
+            "barrier_integrity": 1.0,
+            "mucosal_il6_tnf_fold": 1.0,
+            "crypt_turnover_multiplier": 1.0,
+            "colonic_secretory_motility_risk": 0.0
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 76.8,
+            "portal_acetate_mmol_day": 179.2,
+            "secondary_bile_acid_fraction": 0.35,
+            "fxr_fgf19_tone": 1.0,
+            "hepatic_cyp7a1_fold": 1.0,
+            "glp1_insulin_sens_delta_pct": 0.0
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 494.1176470588235,
+            "resting_sbp_delta_mmhg": -0.0
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 1.0,
+            "vaginal_ph": 4.1
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 1.0,
+            "digoxin_inactivation_fraction": 0.1,
+            "cyp3a4_oral_bioavailability_shift_pct": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": "female_ref_fut2_lof",
+      "request": {
+        "subject": "female_ref",
+        "gene_scales": {
+          "FUT2": 0.0
+        }
+      },
+      "expected": {
+        "subject": "female_ref",
+        "sex": "female",
+        "has_vaginal_niche": true,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 0.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 30786877828740.15,
+          "colon_biomass_ratio": 0.7595446832748391,
+          "total_bacteria_cells": 30897767744325.508
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 0.6297595735628216,
+            "cells": 9699976791730.29,
+            "colon_fraction": 0.31506854464713446
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 0.654680917330827,
+            "cells": 6899463960777.143,
+            "colon_fraction": 0.2241040484571761
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 0.8836420985297679,
+            "cells": 5730713556331.723,
+            "colon_fraction": 0.18614143299006405
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 0.4500000000000006,
+            "cells": 2006400000000.003,
+            "colon_fraction": 0.06517062272962897
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 0.8566756324421214,
+            "cells": 2083435138099.2393,
+            "colon_fraction": 0.06767282962854752
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 3.591191103455388,
+            "cells": 4366888381801.752,
+            "colon_fraction": 0.14184252154744892
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0,
+            "cells": 16470588235.294119
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 87368421052.63158
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.7050906297434951,
+            "cells": 7050906297.434951
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 154.52639315515734,
+            "propionate_mmol_day": 59.79057851414211,
+            "butyrate_mmol_day": 54.119494451007526,
+            "total_scfa_mmol_day": 268.436466120307,
+            "colonocyte_atp_from_butyrate_pct": 55.131757715218605,
+            "luminal_po2_mmhg": 9.584169139240599,
+            "mucus_thickness_ratio": 0.9713351264884243,
+            "barrier_integrity": 0.8246774476651108,
+            "mucosal_il6_tnf_fold": 3.7885190955118815,
+            "crypt_turnover_multiplier": 1.5586061248522756,
+            "colonic_secretory_motility_risk": 0.5948777336976049
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 53.8115206627279,
+            "portal_acetate_mmol_day": 108.16847520861013,
+            "secondary_bile_acid_fraction": 0.33730946404415174,
+            "fxr_fgf19_tone": 0.9836835966281952,
+            "hepatic_cyp7a1_fold": 1.0107193479752132,
+            "glp1_insulin_sens_delta_pct": -16.460054530549627
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 494.1176470588235,
+            "resting_sbp_delta_mmhg": -0.0
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 0.860574045224406,
+            "vaginal_ph": 4.586600460923233
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 1.5181890325305916,
+            "digoxin_inactivation_fraction": 0.09382271708829122,
+            "cyp3a4_oral_bioavailability_shift_pct": 11.154076382047526
+          }
+        }
+      }
+    },
+    {
+      "case": "female_ref_nod2_lof",
+      "request": {
+        "subject": "female_ref",
+        "gene_scales": {
+          "NOD2": 0.0
+        }
+      },
+      "expected": {
+        "subject": "female_ref",
+        "sex": "female",
+        "has_vaginal_niche": true,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 0.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 41806492291157.98,
+          "colon_biomass_ratio": 1.031410171656858,
+          "total_bacteria_cells": 41916457560138.4
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 0.85571164710309,
+            "cells": 13180241263113.195,
+            "colon_fraction": 0.3152678098731761
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 0.7157349856232972,
+            "cells": 7542892435155.389,
+            "colon_fraction": 0.1804239490513463
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 0.9156697268393648,
+            "cells": 5938423401795.561,
+            "colon_fraction": 0.14204548328134983
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 4458666666666.667,
+            "colon_fraction": 0.10665010198929485
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 0.7981311337911112,
+            "cells": 1941054917379.9824,
+            "colon_fraction": 0.046429509174356474
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 7.191787505795377,
+            "cells": 8745213607047.179,
+            "colon_fraction": 0.20918314663047635
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0,
+            "cells": 16470588235.294119
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 87368421052.63158
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.6126259692492074,
+            "cells": 6126259692.492074
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 222.61199448000897,
+            "propionate_mmol_day": 71.48524686447757,
+            "butyrate_mmol_day": 63.50178022920255,
+            "total_scfa_mmol_day": 357.5990215736891,
+            "colonocyte_atp_from_butyrate_pct": 58.73344678709719,
+            "luminal_po2_mmhg": 7.605093232902586,
+            "mucus_thickness_ratio": 0.9596262267582223,
+            "barrier_integrity": 0.8438397946224053,
+            "mucosal_il6_tnf_fold": 5.215625197895621,
+            "crypt_turnover_multiplier": 1.8890617665961817,
+            "colonic_secretory_motility_risk": 0.6961651129632165
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 64.33672217802982,
+            "portal_acetate_mmol_day": 155.82839613600626,
+            "secondary_bile_acid_fraction": 0.34102644227373746,
+            "fxr_fgf19_tone": 0.9884625686376625,
+            "hepatic_cyp7a1_fold": 1.007555995290595,
+            "glp1_insulin_sens_delta_pct": -20.70513430671635
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 494.1176470588235,
+            "resting_sbp_delta_mmhg": -0.0
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 0.789218740105219,
+            "vaginal_ph": 4.739167150738807
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 2.756534404710776,
+            "digoxin_inactivation_fraction": 0.09559786992616048,
+            "cyp3a4_oral_bioavailability_shift_pct": 16.862500791582484
+          }
+        }
+      }
+    },
+    {
+      "case": "female_ref_muc2_kd",
+      "request": {
+        "subject": "female_ref",
+        "gene_scales": {
+          "MUC2": 0.2
+        }
+      },
+      "expected": {
+        "subject": "female_ref",
+        "sex": "female",
+        "has_vaginal_niche": true,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 0.2,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 35058764013763.215,
+          "colon_biomass_ratio": 0.8649366121816582,
+          "total_bacteria_cells": 35168795404461.426
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 0.7560332124852596,
+            "cells": 11644927560839.625,
+            "colon_fraction": 0.33215453791434607
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 0.7211566096218724,
+            "cells": 7600029123268.374,
+            "colon_fraction": 0.21677972219114136
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 0.9171414182667537,
+            "cells": 5947967811265.987,
+            "colon_fraction": 0.16965708799462983
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 4458666666666.667,
+            "colon_fraction": 0.12717694967558762
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 0.3210388707471659,
+            "cells": 780766533657.1075,
+            "colon_fraction": 0.02227022416850171
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 3.804610458935403,
+            "cells": 4626406318065.45,
+            "colon_fraction": 0.1319614780557933
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0,
+            "cells": 16470588235.294119
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 87368421052.63158
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.6192381410285,
+            "cells": 6192381410.285001
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 199.87759386660267,
+            "propionate_mmol_day": 52.91498501905965,
+            "butyrate_mmol_day": 63.918160952293135,
+            "total_scfa_mmol_day": 316.71073983795543,
+            "colonocyte_atp_from_butyrate_pct": 58.87798034761895,
+            "luminal_po2_mmhg": 7.517262924125667,
+            "mucus_thickness_ratio": 0.17284155482988664,
+            "barrier_integrity": 0.4115606716496359,
+            "mucosal_il6_tnf_fold": 5.099277270405233,
+            "crypt_turnover_multiplier": 1.8641971417881043,
+            "colonic_secretory_motility_risk": 0.7810607749729193
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 47.62348651715369,
+            "portal_acetate_mmol_day": 139.91431570662186,
+            "secondary_bile_acid_fraction": 0.3411928960081451,
+            "fxr_fgf19_tone": 0.9886765805819009,
+            "hepatic_cyp7a1_fold": 1.0074147971797023,
+            "glp1_insulin_sens_delta_pct": -24.33688919039015
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 494.1176470588235,
+            "resting_sbp_delta_mmhg": -0.0
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 0.7950361364797384,
+            "vaginal_ph": 4.728257067302975
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 1.6706063864203022,
+            "digoxin_inactivation_fraction": 0.09567801410246736,
+            "cyp3a4_oral_bioavailability_shift_pct": 16.397109081620933
+          }
+        }
+      }
+    },
+    {
+      "case": "female_ref_lct_nonpersist",
+      "request": {
+        "subject": "female_ref",
+        "gene_scales": {
+          "LCT": 0.0
+        }
+      },
+      "expected": {
+        "subject": "female_ref",
+        "sex": "female",
+        "has_vaginal_niche": true,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 0.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 44771429842817.87,
+          "colon_biomass_ratio": 1.104558302043204,
+          "total_bacteria_cells": 44885268852105.8
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 15402666666666.668,
+            "colon_fraction": 0.34402892024538567
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 1.129999999999994,
+            "cells": 11908693333333.27,
+            "colon_fraction": 0.2659886757055099
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 6485333333333.334,
+            "colon_fraction": 0.14485428220858343
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.6499999999999992,
+            "cells": 7356799999999.997,
+            "colon_fraction": 0.16431907638036175
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 2432000000000.0,
+            "colon_fraction": 0.054320355828218786
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 0.9752767347735168,
+            "cells": 1185936509484.5964,
+            "colon_fraction": 0.026488689631940395
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0,
+            "cells": 16470588235.294119
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 87368421052.63158
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 1.0,
+            "cells": 10000000000.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 305.91999999999973,
+            "propionate_mmol_day": 85.33333333333333,
+            "butyrate_mmol_day": 100.86399999999952,
+            "total_scfa_mmol_day": 492.11733333333257,
+            "colonocyte_atp_from_butyrate_pct": 68.26194852941167,
+            "luminal_po2_mmhg": 3.0,
+            "mucus_thickness_ratio": 1.0,
+            "barrier_integrity": 1.0,
+            "mucosal_il6_tnf_fold": 1.0,
+            "crypt_turnover_multiplier": 1.0,
+            "colonic_secretory_motility_risk": 0.0
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 76.8,
+            "portal_acetate_mmol_day": 214.1439999999998,
+            "secondary_bile_acid_fraction": 0.35,
+            "fxr_fgf19_tone": 1.0,
+            "hepatic_cyp7a1_fold": 1.0,
+            "glp1_insulin_sens_delta_pct": 1.0919999999999663
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 494.1176470588235,
+            "resting_sbp_delta_mmhg": -0.0
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 1.0,
+            "vaginal_ph": 4.1
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 0.9925830204320549,
+            "digoxin_inactivation_fraction": 0.1,
+            "cyp3a4_oral_bioavailability_shift_pct": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": "female_ref_high_fiber",
+      "request": {
+        "subject": "female_ref",
+        "diet_fiber_g_day": 40.0
+      },
+      "expected": {
+        "subject": "female_ref",
+        "sex": "female",
+        "has_vaginal_niche": true,
+        "inputs": {
+          "diet_fiber_g_day": 40.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 54547342569500.15,
+          "colon_biomass_ratio": 1.3457403594449049,
+          "total_bacteria_cells": 54661752641456.336
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 1.3195079107728938,
+            "cells": 20323940513664.625,
+            "colon_fraction": 0.3725926792449949
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 1.5712685567564948,
+            "cells": 16559075563471.115,
+            "colon_fraction": 0.3035725442054813
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 1.1892071150027208,
+            "cells": 7712404543164.3125,
+            "colon_fraction": 0.14138918927787808
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.366040256754395,
+            "cells": 6090718158115.597,
+            "colon_fraction": 0.11165930128228077
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 1.1486983549970349,
+            "cells": 2793634399352.789,
+            "colon_fraction": 0.051214857915275136
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 0.8779353550425272,
+            "cells": 1067569391731.713,
+            "colon_fraction": 0.019571428074089875
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0346716620017369,
+            "cells": 17041650903.55802
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 87368421052.63158
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 1.0,
+            "cells": 10000000000.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 441.9862646579527,
+            "propionate_mmol_day": 137.7074646149858,
+            "butyrate_mmol_day": 168.66299275154395,
+            "total_scfa_mmol_day": 748.3567220244825,
+            "colonocyte_atp_from_butyrate_pct": 76.77126103314512,
+            "luminal_po2_mmhg": 3.0,
+            "mucus_thickness_ratio": 1.029739670999407,
+            "barrier_integrity": 1.0,
+            "mucosal_il6_tnf_fold": 1.0,
+            "crypt_turnover_multiplier": 1.0,
+            "colonic_secretory_motility_risk": 0.0
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 123.93671815348723,
+            "portal_acetate_mmol_day": 309.39038526056686,
+            "secondary_bile_acid_fraction": 0.3666680578323081,
+            "fxr_fgf19_tone": 1.0214303600701105,
+            "hepatic_cyp7a1_fold": 0.9862616376876606,
+            "glp1_insulin_sens_delta_pct": 11.51268326048303
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 511.2495271067405,
+            "resting_sbp_delta_mmhg": -0.21851715825712728
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 1.0,
+            "vaginal_ph": 4.1
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 1.1870361440537838,
+            "digoxin_inactivation_fraction": 0.10864272337258897,
+            "cyp3a4_oral_bioavailability_shift_pct": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": "female_ref_mouthwash",
+      "request": {
+        "subject": "female_ref",
+        "mouthwash": true
+      },
+      "expected": {
+        "subject": "female_ref",
+        "sex": "female",
+        "has_vaginal_niche": true,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": true,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 40533333333333.336,
+          "colon_biomass_ratio": 1.0,
+          "total_bacteria_cells": 40632019401444.79
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 15402666666666.668,
+            "colon_fraction": 0.38
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 10538666666666.668,
+            "colon_fraction": 0.26
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 6485333333333.334,
+            "colon_fraction": 0.16
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 4458666666666.667,
+            "colon_fraction": 0.11
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 2432000000000.0,
+            "colon_fraction": 0.06
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 1216000000000.0,
+            "colon_fraction": 0.03
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 0.08000000000000099,
+            "cells": 1317647058.8235457
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 87368421052.63158
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 1.0,
+            "cells": 10000000000.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 256.0,
+            "propionate_mmol_day": 85.33333333333333,
+            "butyrate_mmol_day": 85.33333333333333,
+            "total_scfa_mmol_day": 426.66666666666663,
+            "colonocyte_atp_from_butyrate_pct": 65.0,
+            "luminal_po2_mmhg": 3.0,
+            "mucus_thickness_ratio": 1.0,
+            "barrier_integrity": 1.0,
+            "mucosal_il6_tnf_fold": 1.0,
+            "crypt_turnover_multiplier": 1.0,
+            "colonic_secretory_motility_risk": 0.0
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 76.8,
+            "portal_acetate_mmol_day": 179.2,
+            "secondary_bile_acid_fraction": 0.35,
+            "fxr_fgf19_tone": 1.0,
+            "hepatic_cyp7a1_fold": 1.0,
+            "glp1_insulin_sens_delta_pct": 0.0
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 39.52941176470637,
+            "resting_sbp_delta_mmhg": 2.805999999999997
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 1.0,
+            "vaginal_ph": 4.1
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 1.0,
+            "digoxin_inactivation_fraction": 0.1,
+            "cyp3a4_oral_bioavailability_shift_pct": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": "female_ref_faecalibacterium_ablation",
+      "request": {
+        "subject": "female_ref",
+        "guild_scales": {
+          "butyrate_producers": 0.05
+        }
+      },
+      "expected": {
+        "subject": "female_ref",
+        "sex": "female",
+        "has_vaginal_niche": true,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 0.05,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 32928476499199.1,
+          "colon_biomass_ratio": 0.8123801767894515,
+          "total_bacteria_cells": 33037756511710.023
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 0.8173680720956857,
+            "cells": 12589647958465.816,
+            "colon_fraction": 0.3823331443461111
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 0.026861899378468813,
+            "cells": 283088603583.2234,
+            "colon_fraction": 0.008597075652440488
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 0.7602847069339833,
+            "cells": 4930699752702.527,
+            "colon_fraction": 0.14973968664546183
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 4458666666666.667,
+            "colon_fraction": 0.13540458413783923
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 0.7489747232649473,
+            "cells": 1821506526980.3518,
+            "colon_fraction": 0.05531706050915095
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 7.273739301645162,
+            "cells": 8844866990800.518,
+            "colon_fraction": 0.2686084487089965
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0,
+            "cells": 16470588235.294119
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 87368421052.63158
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.5441003222996114,
+            "cells": 5441003222.996114
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 190.93741823469614,
+            "propionate_mmol_day": 67.92491951667883,
+            "butyrate_mmol_day": 10.596327205599739,
+            "total_scfa_mmol_day": 269.4586649569747,
+            "colonocyte_atp_from_butyrate_pct": 20.383238828024535,
+            "luminal_po2_mmhg": 18.764837230068807,
+            "mucus_thickness_ratio": 0.9497949446529895,
+            "barrier_integrity": 0.6106231569816504,
+            "mucosal_il6_tnf_fold": 6.585975711258571,
+            "crypt_turnover_multiplier": 2.0975410128929792,
+            "colonic_secretory_motility_risk": 0.8742463535263229
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 61.13242756501094,
+            "portal_acetate_mmol_day": 133.65619276428728,
+            "secondary_bile_acid_fraction": 0.32107594297444114,
+            "fxr_fgf19_tone": 0.9628119266814243,
+            "hepatic_cyp7a1_fold": 1.0247710188596681,
+            "glp1_insulin_sens_delta_pct": -30.486013767377173
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 494.1176470588235,
+            "resting_sbp_delta_mmhg": -0.0
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 0.7207012144370715,
+            "vaginal_ph": 4.852234468205641
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 2.7542794409605285,
+            "digoxin_inactivation_fraction": 0.08638201581132031,
+            "cyp3a4_oral_bioavailability_shift_pct": 22.343902845034282
+          }
+        }
+      }
+    },
+    {
+      "case": "female_ref_lactobacillus_ablation",
+      "request": {
+        "subject": "female_ref",
+        "guild_scales": {
+          "vaginal_lactobacillus": 0.05
+        }
+      },
+      "expected": {
+        "subject": "female_ref",
+        "sex": "female",
+        "has_vaginal_niche": true,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 0.05
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 40533333333333.336,
+          "colon_biomass_ratio": 1.0,
+          "total_bacteria_cells": 40637672342621.266
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 15402666666666.668,
+            "colon_fraction": 0.38
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 10538666666666.668,
+            "colon_fraction": 0.26
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 6485333333333.334,
+            "colon_fraction": 0.16
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 4458666666666.667,
+            "colon_fraction": 0.11
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 2432000000000.0,
+            "colon_fraction": 0.06
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 1216000000000.0,
+            "colon_fraction": 0.03
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0,
+            "cells": 16470588235.294119
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 87368421052.63158
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.050000000000001016,
+            "cells": 500000000.00001013
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 256.0,
+            "propionate_mmol_day": 85.33333333333333,
+            "butyrate_mmol_day": 85.33333333333333,
+            "total_scfa_mmol_day": 426.66666666666663,
+            "colonocyte_atp_from_butyrate_pct": 65.0,
+            "luminal_po2_mmhg": 3.0,
+            "mucus_thickness_ratio": 1.0,
+            "barrier_integrity": 1.0,
+            "mucosal_il6_tnf_fold": 1.0,
+            "crypt_turnover_multiplier": 1.0,
+            "colonic_secretory_motility_risk": 0.0
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 76.8,
+            "portal_acetate_mmol_day": 179.2,
+            "secondary_bile_acid_fraction": 0.35,
+            "fxr_fgf19_tone": 1.0,
+            "hepatic_cyp7a1_fold": 1.0,
+            "glp1_insulin_sens_delta_pct": 0.0
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 494.1176470588235,
+            "resting_sbp_delta_mmhg": -0.0
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 1.0,
+            "vaginal_ph": 5.667499999999998
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 1.0,
+            "digoxin_inactivation_fraction": 0.1,
+            "cyp3a4_oral_bioavailability_shift_pct": 0.0
+          }
+        }
+      }
+    }
+  ],
+  "presets": [
+    {
+      "case": "male_ref_preset_healthy",
+      "preset": "healthy",
+      "subject": "male_ref",
+      "expected": {
+        "subject": "male_ref",
+        "sex": "male",
+        "has_vaginal_niche": false,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 38000000000000.0,
+          "colon_biomass_ratio": 1.0,
+          "total_bacteria_cells": 38120000000000.0
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 14440000000000.0,
+            "colon_fraction": 0.38
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 9880000000000.0,
+            "colon_fraction": 0.26
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 6080000000000.0,
+            "colon_fraction": 0.16
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 4180000000000.0,
+            "colon_fraction": 0.11
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 2280000000000.0,
+            "colon_fraction": 0.06
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 1140000000000.0,
+            "colon_fraction": 0.03
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0,
+            "cells": 20000000000.0
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 100000000000.0
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.0,
+            "cells": 0.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 240.0,
+            "propionate_mmol_day": 80.0,
+            "butyrate_mmol_day": 80.0,
+            "total_scfa_mmol_day": 400.0,
+            "colonocyte_atp_from_butyrate_pct": 65.0,
+            "luminal_po2_mmhg": 3.0,
+            "mucus_thickness_ratio": 1.0,
+            "barrier_integrity": 1.0,
+            "mucosal_il6_tnf_fold": 1.0,
+            "crypt_turnover_multiplier": 1.0,
+            "colonic_secretory_motility_risk": 0.0
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 72.0,
+            "portal_acetate_mmol_day": 168.0,
+            "secondary_bile_acid_fraction": 0.35,
+            "fxr_fgf19_tone": 1.0,
+            "hepatic_cyp7a1_fold": 1.0,
+            "glp1_insulin_sens_delta_pct": 0.0
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 600.0,
+            "resting_sbp_delta_mmhg": -0.0
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 1.0,
+            "vaginal_ph": null
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 1.0,
+            "digoxin_inactivation_fraction": 0.1,
+            "cyp3a4_oral_bioavailability_shift_pct": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": "male_ref_preset_ibs_d",
+      "preset": "ibs_d",
+      "subject": "male_ref",
+      "expected": {
+        "subject": "male_ref",
+        "sex": "male",
+        "has_vaginal_niche": false,
+        "inputs": {
+          "diet_fiber_g_day": 16.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 0.72,
+            "NOD2": 0.75,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 0.45,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 0.45,
+            "bile_clostridia": 1.45,
+            "bifidobacterium": 0.5,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 2.4,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 49258455090727.78,
+          "colon_biomass_ratio": 1.2962751339665206,
+          "total_bacteria_cells": 49378260836071.25
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 0.6765270828644017,
+            "cells": 9769051076561.96,
+            "colon_fraction": 0.19832231966204822
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 0.18014492350090672,
+            "cells": 1779831844188.9583,
+            "colon_fraction": 0.036132514527926936
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 1.3219132084186223,
+            "cells": 8037232307185.224,
+            "colon_fraction": 0.16316452256534777
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 0.4522311759628201,
+            "cells": 1890326315524.588,
+            "colon_fraction": 0.038375671994642306
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 0.5236807198906916,
+            "cells": 1193992041350.7769,
+            "colon_fraction": 0.024239331890364733
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 23.322825882382688,
+            "cells": 26588021505916.266,
+            "colon_fraction": 0.5397656393596698
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 0.9902872671733932,
+            "cells": 19805745343.467865
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 100000000000.0
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.0,
+            "cells": 0.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 117.78885224662055,
+            "propionate_mmol_day": 46.521978872881085,
+            "butyrate_mmol_day": 15.34203449665428,
+            "total_scfa_mmol_day": 179.65286561615594,
+            "colonocyte_atp_from_butyrate_pct": 28.163799223887278,
+            "luminal_po2_mmhg": 17.548042238252787,
+            "mucus_thickness_ratio": 0.6514100236642596,
+            "barrier_integrity": 0.4586055903612392,
+            "mucosal_il6_tnf_fold": 8.37847019306685,
+            "crypt_turnover_multiplier": 2.5,
+            "colonic_secretory_motility_risk": 0.9909447227300847
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 41.869780985592975,
+            "portal_acetate_mmol_day": 82.45219657263438,
+            "secondary_bile_acid_fraction": 0.37617312473025083,
+            "fxr_fgf19_tone": 0.46514302216535947,
+            "hepatic_cyp7a1_fold": 1.5329359777924327,
+            "glp1_insulin_sens_delta_pct": -35.0
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 594.1723603040359,
+            "resting_sbp_delta_mmhg": 0.02962383512115069
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 0.6310764903466575,
+            "vaginal_ph": null
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 7.470416722719887,
+            "digoxin_inactivation_fraction": 0.11386413614649561,
+            "cyp3a4_oral_bioavailability_shift_pct": 29.5138807722674
+          }
+        }
+      }
+    },
+    {
+      "case": "male_ref_preset_high_fiber",
+      "preset": "high_fiber",
+      "subject": "male_ref",
+      "expected": {
+        "subject": "male_ref",
+        "sex": "male",
+        "has_vaginal_niche": false,
+        "inputs": {
+          "diet_fiber_g_day": 40.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 51138133658906.4,
+          "colon_biomass_ratio": 1.3457403594449053,
+          "total_bacteria_cells": 51258827092146.43
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 1.3195079107728938,
+            "cells": 19053694231560.586,
+            "colon_fraction": 0.37259267924499484
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 1.5712685567564948,
+            "cells": 15524133340754.168,
+            "colon_fraction": 0.3035725442054812
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 1.1892071150027208,
+            "cells": 7230379259216.543,
+            "colon_fraction": 0.14138918927787805
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.366040256754395,
+            "cells": 5710048273233.371,
+            "colon_fraction": 0.11165930128228074
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 1.1486983549970349,
+            "cells": 2619032249393.2397,
+            "colon_fraction": 0.05121485791527513
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 0.8779353550425272,
+            "cells": 1000846304748.481,
+            "colon_fraction": 0.01957142807408987
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0346716620017369,
+            "cells": 20693433240.034737
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 100000000000.0
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.0,
+            "cells": 0.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 414.3621231168307,
+            "propionate_mmol_day": 129.1007480765492,
+            "butyrate_mmol_day": 158.12155570457244,
+            "total_scfa_mmol_day": 701.5844268979523,
+            "colonocyte_atp_from_butyrate_pct": 76.77126103314512,
+            "luminal_po2_mmhg": 3.0,
+            "mucus_thickness_ratio": 1.029739670999407,
+            "barrier_integrity": 1.0,
+            "mucosal_il6_tnf_fold": 1.0,
+            "crypt_turnover_multiplier": 1.0,
+            "colonic_secretory_motility_risk": 0.0
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 116.19067326889427,
+            "portal_acetate_mmol_day": 290.05348618178147,
+            "secondary_bile_acid_fraction": 0.3666680578323081,
+            "fxr_fgf19_tone": 1.0214303600701105,
+            "hepatic_cyp7a1_fold": 0.9862616376876606,
+            "glp1_insulin_sens_delta_pct": 11.512683260483026
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 620.8029972010421,
+            "resting_sbp_delta_mmhg": -0.21851715825712728
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 1.0,
+            "vaginal_ph": null
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 1.1870361440537838,
+            "digoxin_inactivation_fraction": 0.10864272337258897,
+            "cyp3a4_oral_bioavailability_shift_pct": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": "male_ref_preset_mouthwash",
+      "preset": "mouthwash",
+      "subject": "male_ref",
+      "expected": {
+        "subject": "male_ref",
+        "sex": "male",
+        "has_vaginal_niche": false,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": true,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 38000000000000.0,
+          "colon_biomass_ratio": 1.0,
+          "total_bacteria_cells": 38101600000000.0
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 14440000000000.0,
+            "colon_fraction": 0.38
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 9880000000000.0,
+            "colon_fraction": 0.26
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 6080000000000.0,
+            "colon_fraction": 0.16
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 4180000000000.0,
+            "colon_fraction": 0.11
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 2280000000000.0,
+            "colon_fraction": 0.06
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 1140000000000.0,
+            "colon_fraction": 0.03
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 0.08000000000000099,
+            "cells": 1600000000.0000198
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 100000000000.0
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.0,
+            "cells": 0.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 240.0,
+            "propionate_mmol_day": 80.0,
+            "butyrate_mmol_day": 80.0,
+            "total_scfa_mmol_day": 400.0,
+            "colonocyte_atp_from_butyrate_pct": 65.0,
+            "luminal_po2_mmhg": 3.0,
+            "mucus_thickness_ratio": 1.0,
+            "barrier_integrity": 1.0,
+            "mucosal_il6_tnf_fold": 1.0,
+            "crypt_turnover_multiplier": 1.0,
+            "colonic_secretory_motility_risk": 0.0
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 72.0,
+            "portal_acetate_mmol_day": 168.0,
+            "secondary_bile_acid_fraction": 0.35,
+            "fxr_fgf19_tone": 1.0,
+            "hepatic_cyp7a1_fold": 1.0,
+            "glp1_insulin_sens_delta_pct": 0.0
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 48.00000000000059,
+            "resting_sbp_delta_mmhg": 2.805999999999997
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 1.0,
+            "vaginal_ph": null
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 1.0,
+            "digoxin_inactivation_fraction": 0.1,
+            "cyp3a4_oral_bioavailability_shift_pct": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": "male_ref_preset_fut2_nonsecretor",
+      "preset": "fut2_nonsecretor",
+      "subject": "male_ref",
+      "expected": {
+        "subject": "male_ref",
+        "sex": "male",
+        "has_vaginal_niche": false,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 0.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 28862697964443.887,
+          "colon_biomass_ratio": 0.7595446832748391,
+          "total_bacteria_cells": 28982697964443.887
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 0.6297595735628216,
+            "cells": 9093728242247.145,
+            "colon_fraction": 0.3150685446471344
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 0.654680917330827,
+            "cells": 6468247463228.571,
+            "colon_fraction": 0.22410404845717613
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 0.8836420985297679,
+            "cells": 5372543959060.989,
+            "colon_fraction": 0.18614143299006403
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 0.4500000000000006,
+            "cells": 1881000000000.0027,
+            "colon_fraction": 0.06517062272962898
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 0.8566756324421214,
+            "cells": 1953220441968.0369,
+            "colon_fraction": 0.06767282962854754
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 3.5911911034553885,
+            "cells": 4093957857939.143,
+            "colon_fraction": 0.14184252154744895
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0,
+            "cells": 20000000000.0
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 100000000000.0
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.0,
+            "cells": 0.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 144.86849358296,
+            "propionate_mmol_day": 56.05366735700823,
+            "butyrate_mmol_day": 50.737026047819555,
+            "total_scfa_mmol_day": 251.6591869877878,
+            "colonocyte_atp_from_butyrate_pct": 55.131757715218605,
+            "luminal_po2_mmhg": 9.5841691392406,
+            "mucus_thickness_ratio": 0.9713351264884243,
+            "barrier_integrity": 0.8246774476651106,
+            "mucosal_il6_tnf_fold": 3.788519095511883,
+            "crypt_turnover_multiplier": 1.5586061248522758,
+            "colonic_secretory_motility_risk": 0.5948777336976052
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 50.44830062130741,
+            "portal_acetate_mmol_day": 101.407945508072,
+            "secondary_bile_acid_fraction": 0.33730946404415174,
+            "fxr_fgf19_tone": 0.9836835966281952,
+            "hepatic_cyp7a1_fold": 1.0107193479752132,
+            "glp1_insulin_sens_delta_pct": -16.460054530549634
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 600.0,
+            "resting_sbp_delta_mmhg": -0.0
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 0.8605740452244058,
+            "vaginal_ph": null
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 1.5181890325305916,
+            "digoxin_inactivation_fraction": 0.09382271708829122,
+            "cyp3a4_oral_bioavailability_shift_pct": 11.154076382047531
+          }
+        }
+      }
+    },
+    {
+      "case": "male_ref_preset_nod2_risk",
+      "preset": "nod2_risk",
+      "subject": "male_ref",
+      "expected": {
+        "subject": "male_ref",
+        "sex": "male",
+        "has_vaginal_niche": false,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 0.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 39193586522960.59,
+          "colon_biomass_ratio": 1.0314101716568578,
+          "total_bacteria_cells": 39313586522960.59
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 0.85571164710309,
+            "cells": 12356476184168.62,
+            "colon_fraction": 0.31526780987317615
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 0.7157349856232972,
+            "cells": 7071461657958.176,
+            "colon_fraction": 0.18042394905134632
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 0.9156697268393648,
+            "cells": 5567271939183.338,
+            "colon_fraction": 0.14204548328134986
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 4180000000000.0,
+            "colon_fraction": 0.10665010198929487
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 0.7981311337911112,
+            "cells": 1819738985043.7336,
+            "colon_fraction": 0.04642950917435649
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 7.191787505795377,
+            "cells": 8198637756606.7295,
+            "colon_fraction": 0.2091831466304764
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0,
+            "cells": 20000000000.0
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 100000000000.0
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.0,
+            "cells": 0.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 208.69874482500842,
+            "propionate_mmol_day": 67.01741893544772,
+            "butyrate_mmol_day": 59.532918964877396,
+            "total_scfa_mmol_day": 335.24908272533355,
+            "colonocyte_atp_from_butyrate_pct": 58.73344678709719,
+            "luminal_po2_mmhg": 7.605093232902586,
+            "mucus_thickness_ratio": 0.9596262267582223,
+            "barrier_integrity": 0.8438397946224053,
+            "mucosal_il6_tnf_fold": 5.215625197895621,
+            "crypt_turnover_multiplier": 1.8890617665961817,
+            "colonic_secretory_motility_risk": 0.6961651129632165
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 60.31567704190295,
+            "portal_acetate_mmol_day": 146.08912137750588,
+            "secondary_bile_acid_fraction": 0.34102644227373746,
+            "fxr_fgf19_tone": 0.9884625686376625,
+            "hepatic_cyp7a1_fold": 1.007555995290595,
+            "glp1_insulin_sens_delta_pct": -20.70513430671635
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 600.0,
+            "resting_sbp_delta_mmhg": -0.0
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 0.789218740105219,
+            "vaginal_ph": null
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 2.756534404710776,
+            "digoxin_inactivation_fraction": 0.09559786992616048,
+            "cyp3a4_oral_bioavailability_shift_pct": 16.862500791582484
+          }
+        }
+      }
+    },
+    {
+      "case": "female_ref_preset_healthy",
+      "preset": "healthy",
+      "subject": "female_ref",
+      "expected": {
+        "subject": "female_ref",
+        "sex": "female",
+        "has_vaginal_niche": true,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 40533333333333.336,
+          "colon_biomass_ratio": 1.0,
+          "total_bacteria_cells": 40647172342621.266
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 15402666666666.668,
+            "colon_fraction": 0.38
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 10538666666666.668,
+            "colon_fraction": 0.26
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 6485333333333.334,
+            "colon_fraction": 0.16
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 4458666666666.667,
+            "colon_fraction": 0.11
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 2432000000000.0,
+            "colon_fraction": 0.06
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 1216000000000.0,
+            "colon_fraction": 0.03
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0,
+            "cells": 16470588235.294119
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 87368421052.63158
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 1.0,
+            "cells": 10000000000.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 256.0,
+            "propionate_mmol_day": 85.33333333333333,
+            "butyrate_mmol_day": 85.33333333333333,
+            "total_scfa_mmol_day": 426.66666666666663,
+            "colonocyte_atp_from_butyrate_pct": 65.0,
+            "luminal_po2_mmhg": 3.0,
+            "mucus_thickness_ratio": 1.0,
+            "barrier_integrity": 1.0,
+            "mucosal_il6_tnf_fold": 1.0,
+            "crypt_turnover_multiplier": 1.0,
+            "colonic_secretory_motility_risk": 0.0
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 76.8,
+            "portal_acetate_mmol_day": 179.2,
+            "secondary_bile_acid_fraction": 0.35,
+            "fxr_fgf19_tone": 1.0,
+            "hepatic_cyp7a1_fold": 1.0,
+            "glp1_insulin_sens_delta_pct": 0.0
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 494.1176470588235,
+            "resting_sbp_delta_mmhg": -0.0
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 1.0,
+            "vaginal_ph": 4.1
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 1.0,
+            "digoxin_inactivation_fraction": 0.1,
+            "cyp3a4_oral_bioavailability_shift_pct": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": "female_ref_preset_ibs_d",
+      "preset": "ibs_d",
+      "subject": "female_ref",
+      "expected": {
+        "subject": "female_ref",
+        "sex": "female",
+        "has_vaginal_niche": true,
+        "inputs": {
+          "diet_fiber_g_day": 16.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 0.72,
+            "NOD2": 0.75,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 0.45,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 0.45,
+            "bile_clostridia": 1.45,
+            "bifidobacterium": 0.5,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 2.4,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 52542352096776.3,
+          "colon_biomass_ratio": 1.2962751339665204,
+          "total_bacteria_cells": 52650777733068.62
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 0.6765270828644017,
+            "cells": 10420321148332.758,
+            "colon_fraction": 0.19832231966204822
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 0.18014492350090672,
+            "cells": 1898487300468.2224,
+            "colon_fraction": 0.03613251452792695
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 1.3219132084186223,
+            "cells": 8573047794330.905,
+            "colon_fraction": 0.1631645225653478
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 0.4522311759628201,
+            "cells": 2016348069892.894,
+            "colon_fraction": 0.03837567199464231
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 0.5236807198906916,
+            "cells": 1273591510774.162,
+            "colon_fraction": 0.024239331890364736
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 23.322825882382688,
+            "cells": 28360556272977.348,
+            "colon_fraction": 0.5397656393596698
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 0.9902872671733932,
+            "cells": 16310613812.267654
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 87368421052.63158
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.4746601427420457,
+            "cells": 4746601427.420457
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 125.64144239639526,
+            "propionate_mmol_day": 49.62344413107316,
+            "butyrate_mmol_day": 16.364836796431234,
+            "total_scfa_mmol_day": 191.62972332389967,
+            "colonocyte_atp_from_butyrate_pct": 28.163799223887285,
+            "luminal_po2_mmhg": 17.548042238252787,
+            "mucus_thickness_ratio": 0.6514100236642596,
+            "barrier_integrity": 0.45860559036123927,
+            "mucosal_il6_tnf_fold": 8.37847019306685,
+            "crypt_turnover_multiplier": 2.5,
+            "colonic_secretory_motility_risk": 0.9909447227300847
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 44.66109971796584,
+            "portal_acetate_mmol_day": 87.94900967747668,
+            "secondary_bile_acid_fraction": 0.37617312473025083,
+            "fxr_fgf19_tone": 0.46514302216535947,
+            "hepatic_cyp7a1_fold": 1.5329359777924327,
+            "glp1_insulin_sens_delta_pct": -35.0
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 489.31841436802955,
+            "resting_sbp_delta_mmhg": 0.02962383512115069
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 0.6310764903466575,
+            "vaginal_ph": 4.966810764475624
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 7.470416722719887,
+            "digoxin_inactivation_fraction": 0.11386413614649561,
+            "cyp3a4_oral_bioavailability_shift_pct": 29.5138807722674
+          }
+        }
+      }
+    },
+    {
+      "case": "female_ref_preset_high_fiber",
+      "preset": "high_fiber",
+      "subject": "female_ref",
+      "expected": {
+        "subject": "female_ref",
+        "sex": "female",
+        "has_vaginal_niche": true,
+        "inputs": {
+          "diet_fiber_g_day": 40.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 54547342569500.15,
+          "colon_biomass_ratio": 1.3457403594449049,
+          "total_bacteria_cells": 54661752641456.336
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 1.3195079107728938,
+            "cells": 20323940513664.625,
+            "colon_fraction": 0.3725926792449949
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 1.5712685567564948,
+            "cells": 16559075563471.115,
+            "colon_fraction": 0.3035725442054813
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 1.1892071150027208,
+            "cells": 7712404543164.3125,
+            "colon_fraction": 0.14138918927787808
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.366040256754395,
+            "cells": 6090718158115.597,
+            "colon_fraction": 0.11165930128228077
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 1.1486983549970349,
+            "cells": 2793634399352.789,
+            "colon_fraction": 0.051214857915275136
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 0.8779353550425272,
+            "cells": 1067569391731.713,
+            "colon_fraction": 0.019571428074089875
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0346716620017369,
+            "cells": 17041650903.55802
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 87368421052.63158
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 1.0,
+            "cells": 10000000000.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 441.9862646579527,
+            "propionate_mmol_day": 137.7074646149858,
+            "butyrate_mmol_day": 168.66299275154395,
+            "total_scfa_mmol_day": 748.3567220244825,
+            "colonocyte_atp_from_butyrate_pct": 76.77126103314512,
+            "luminal_po2_mmhg": 3.0,
+            "mucus_thickness_ratio": 1.029739670999407,
+            "barrier_integrity": 1.0,
+            "mucosal_il6_tnf_fold": 1.0,
+            "crypt_turnover_multiplier": 1.0,
+            "colonic_secretory_motility_risk": 0.0
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 123.93671815348723,
+            "portal_acetate_mmol_day": 309.39038526056686,
+            "secondary_bile_acid_fraction": 0.3666680578323081,
+            "fxr_fgf19_tone": 1.0214303600701105,
+            "hepatic_cyp7a1_fold": 0.9862616376876606,
+            "glp1_insulin_sens_delta_pct": 11.51268326048303
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 511.2495271067405,
+            "resting_sbp_delta_mmhg": -0.21851715825712728
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 1.0,
+            "vaginal_ph": 4.1
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 1.1870361440537838,
+            "digoxin_inactivation_fraction": 0.10864272337258897,
+            "cyp3a4_oral_bioavailability_shift_pct": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": "female_ref_preset_mouthwash",
+      "preset": "mouthwash",
+      "subject": "female_ref",
+      "expected": {
+        "subject": "female_ref",
+        "sex": "female",
+        "has_vaginal_niche": true,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": true,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 40533333333333.336,
+          "colon_biomass_ratio": 1.0,
+          "total_bacteria_cells": 40632019401444.79
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 15402666666666.668,
+            "colon_fraction": 0.38
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 10538666666666.668,
+            "colon_fraction": 0.26
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 6485333333333.334,
+            "colon_fraction": 0.16
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 4458666666666.667,
+            "colon_fraction": 0.11
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 2432000000000.0,
+            "colon_fraction": 0.06
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 1216000000000.0,
+            "colon_fraction": 0.03
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 0.08000000000000099,
+            "cells": 1317647058.8235457
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 87368421052.63158
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 1.0,
+            "cells": 10000000000.0
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 256.0,
+            "propionate_mmol_day": 85.33333333333333,
+            "butyrate_mmol_day": 85.33333333333333,
+            "total_scfa_mmol_day": 426.66666666666663,
+            "colonocyte_atp_from_butyrate_pct": 65.0,
+            "luminal_po2_mmhg": 3.0,
+            "mucus_thickness_ratio": 1.0,
+            "barrier_integrity": 1.0,
+            "mucosal_il6_tnf_fold": 1.0,
+            "crypt_turnover_multiplier": 1.0,
+            "colonic_secretory_motility_risk": 0.0
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 76.8,
+            "portal_acetate_mmol_day": 179.2,
+            "secondary_bile_acid_fraction": 0.35,
+            "fxr_fgf19_tone": 1.0,
+            "hepatic_cyp7a1_fold": 1.0,
+            "glp1_insulin_sens_delta_pct": 0.0
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 39.52941176470637,
+            "resting_sbp_delta_mmhg": 2.805999999999997
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 1.0,
+            "vaginal_ph": 4.1
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 1.0,
+            "digoxin_inactivation_fraction": 0.1,
+            "cyp3a4_oral_bioavailability_shift_pct": 0.0
+          }
+        }
+      }
+    },
+    {
+      "case": "female_ref_preset_fut2_nonsecretor",
+      "preset": "fut2_nonsecretor",
+      "subject": "female_ref",
+      "expected": {
+        "subject": "female_ref",
+        "sex": "female",
+        "has_vaginal_niche": true,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 0.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 1.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 30786877828740.15,
+          "colon_biomass_ratio": 0.7595446832748391,
+          "total_bacteria_cells": 30897767744325.508
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 0.6297595735628216,
+            "cells": 9699976791730.29,
+            "colon_fraction": 0.31506854464713446
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 0.654680917330827,
+            "cells": 6899463960777.143,
+            "colon_fraction": 0.2241040484571761
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 0.8836420985297679,
+            "cells": 5730713556331.723,
+            "colon_fraction": 0.18614143299006405
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 0.4500000000000006,
+            "cells": 2006400000000.003,
+            "colon_fraction": 0.06517062272962897
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 0.8566756324421214,
+            "cells": 2083435138099.2393,
+            "colon_fraction": 0.06767282962854752
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 3.591191103455388,
+            "cells": 4366888381801.752,
+            "colon_fraction": 0.14184252154744892
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0,
+            "cells": 16470588235.294119
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 87368421052.63158
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.7050906297434951,
+            "cells": 7050906297.434951
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 154.52639315515734,
+            "propionate_mmol_day": 59.79057851414211,
+            "butyrate_mmol_day": 54.119494451007526,
+            "total_scfa_mmol_day": 268.436466120307,
+            "colonocyte_atp_from_butyrate_pct": 55.131757715218605,
+            "luminal_po2_mmhg": 9.584169139240599,
+            "mucus_thickness_ratio": 0.9713351264884243,
+            "barrier_integrity": 0.8246774476651108,
+            "mucosal_il6_tnf_fold": 3.7885190955118815,
+            "crypt_turnover_multiplier": 1.5586061248522756,
+            "colonic_secretory_motility_risk": 0.5948777336976049
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 53.8115206627279,
+            "portal_acetate_mmol_day": 108.16847520861013,
+            "secondary_bile_acid_fraction": 0.33730946404415174,
+            "fxr_fgf19_tone": 0.9836835966281952,
+            "hepatic_cyp7a1_fold": 1.0107193479752132,
+            "glp1_insulin_sens_delta_pct": -16.460054530549627
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 494.1176470588235,
+            "resting_sbp_delta_mmhg": -0.0
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 0.860574045224406,
+            "vaginal_ph": 4.586600460923233
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 1.5181890325305916,
+            "digoxin_inactivation_fraction": 0.09382271708829122,
+            "cyp3a4_oral_bioavailability_shift_pct": 11.154076382047526
+          }
+        }
+      }
+    },
+    {
+      "case": "female_ref_preset_nod2_risk",
+      "preset": "nod2_risk",
+      "subject": "female_ref",
+      "expected": {
+        "subject": "female_ref",
+        "sex": "female",
+        "has_vaginal_niche": true,
+        "inputs": {
+          "diet_fiber_g_day": 20.0,
+          "mouthwash": false,
+          "gene_scales": {
+            "FUT2": 1.0,
+            "LCT": 1.0,
+            "MUC2": 1.0,
+            "NOD2": 0.0,
+            "ATG16L1": 1.0,
+            "DEFA5": 1.0,
+            "TLR4": 1.0,
+            "NOS2": 1.0,
+            "SLC16A1": 1.0,
+            "NR1H4": 1.0,
+            "CYP3A4": 1.0,
+            "UGT1A1": 1.0
+          },
+          "guild_scales": {
+            "bacteroides": 1.0,
+            "butyrate_producers": 1.0,
+            "bile_clostridia": 1.0,
+            "bifidobacterium": 1.0,
+            "akkermansia": 1.0,
+            "enterobacteriaceae": 1.0,
+            "oral_nitrate_reducers": 1.0,
+            "skin_commensals": 1.0,
+            "vaginal_lactobacillus": 1.0
+          }
+        },
+        "totals": {
+          "colon_bacteria_cells": 41806492291157.98,
+          "colon_biomass_ratio": 1.031410171656858,
+          "total_bacteria_cells": 41916457560138.4
+        },
+        "guilds": {
+          "bacteroides": {
+            "niche": "colon",
+            "relative_abundance": 0.85571164710309,
+            "cells": 13180241263113.195,
+            "colon_fraction": 0.3152678098731761
+          },
+          "butyrate_producers": {
+            "niche": "colon",
+            "relative_abundance": 0.7157349856232972,
+            "cells": 7542892435155.389,
+            "colon_fraction": 0.1804239490513463
+          },
+          "bile_clostridia": {
+            "niche": "colon",
+            "relative_abundance": 0.9156697268393648,
+            "cells": 5938423401795.561,
+            "colon_fraction": 0.14204548328134983
+          },
+          "bifidobacterium": {
+            "niche": "colon",
+            "relative_abundance": 1.0,
+            "cells": 4458666666666.667,
+            "colon_fraction": 0.10665010198929485
+          },
+          "akkermansia": {
+            "niche": "colon",
+            "relative_abundance": 0.7981311337911112,
+            "cells": 1941054917379.9824,
+            "colon_fraction": 0.046429509174356474
+          },
+          "enterobacteriaceae": {
+            "niche": "colon",
+            "relative_abundance": 7.191787505795377,
+            "cells": 8745213607047.179,
+            "colon_fraction": 0.20918314663047635
+          },
+          "oral_nitrate_reducers": {
+            "niche": "oral",
+            "relative_abundance": 1.0,
+            "cells": 16470588235.294119
+          },
+          "skin_commensals": {
+            "niche": "skin",
+            "relative_abundance": 1.0,
+            "cells": 87368421052.63158
+          },
+          "vaginal_lactobacillus": {
+            "niche": "vaginal",
+            "relative_abundance": 0.6126259692492074,
+            "cells": 6126259692.492074
+          }
+        },
+        "host": {
+          "colonocyte_and_barrier": {
+            "acetate_mmol_day": 222.61199448000897,
+            "propionate_mmol_day": 71.48524686447757,
+            "butyrate_mmol_day": 63.50178022920255,
+            "total_scfa_mmol_day": 357.5990215736891,
+            "colonocyte_atp_from_butyrate_pct": 58.73344678709719,
+            "luminal_po2_mmhg": 7.605093232902586,
+            "mucus_thickness_ratio": 0.9596262267582223,
+            "barrier_integrity": 0.8438397946224053,
+            "mucosal_il6_tnf_fold": 5.215625197895621,
+            "crypt_turnover_multiplier": 1.8890617665961817,
+            "colonic_secretory_motility_risk": 0.6961651129632165
+          },
+          "metabolic_and_hepatic": {
+            "portal_propionate_mmol_day": 64.33672217802982,
+            "portal_acetate_mmol_day": 155.82839613600626,
+            "secondary_bile_acid_fraction": 0.34102644227373746,
+            "fxr_fgf19_tone": 0.9884625686376625,
+            "hepatic_cyp7a1_fold": 1.007555995290595,
+            "glp1_insulin_sens_delta_pct": -20.70513430671635
+          },
+          "cardiovascular": {
+            "oral_nitrite_flux_umol_day": 494.1176470588235,
+            "resting_sbp_delta_mmhg": -0.0
+          },
+          "skin_and_vaginal": {
+            "skin_surface_ph": 4.9,
+            "skin_barrier_score": 0.789218740105219,
+            "vaginal_ph": 4.739167150738807
+          },
+          "pharmacomicrobiomics": {
+            "gus_reactivation_index": 2.756534404710776,
+            "digoxin_inactivation_fraction": 0.09559786992616048,
+            "cyp3a4_oral_bioavailability_shift_pct": 16.862500791582484
+          }
+        }
+      }
+    }
+  ],
+  "antibiotic_courses": [
+    {
+      "case": "male_ref_abx_60d",
+      "subject": "male_ref",
+      "days": 60,
+      "fiber_g_day": 20.0,
+      "expected_milestones": {
+        "nadir_colon_biomass_ratio": 0.13303572290234628,
+        "nadir_day": 4,
+        "peak_enterobacteriaceae_fold": 7.241384569551618,
+        "peak_enterobacteriaceae_day": 11,
+        "day4_colon_biomass_ratio": 0.13303572290234628,
+        "day14_enterobacteriaceae_fold": 6.745131064185054,
+        "day42_colon_biomass_ratio": 0.9556605546680279,
+        "final_colon_biomass_ratio": 0.9818223189655726
+      },
+      "expected_days": {
+        "0": {
+          "subject": "male_ref",
+          "sex": "male",
+          "has_vaginal_niche": false,
+          "inputs": {
+            "diet_fiber_g_day": 20.0,
+            "mouthwash": false,
+            "gene_scales": {
+              "FUT2": 1.0,
+              "LCT": 1.0,
+              "MUC2": 1.0,
+              "NOD2": 1.0,
+              "ATG16L1": 1.0,
+              "DEFA5": 1.0,
+              "TLR4": 1.0,
+              "NOS2": 1.0,
+              "SLC16A1": 1.0,
+              "NR1H4": 1.0,
+              "CYP3A4": 1.0,
+              "UGT1A1": 1.0
+            },
+            "guild_scales": {
+              "bacteroides": 1.0,
+              "butyrate_producers": 1.0,
+              "bile_clostridia": 1.0,
+              "bifidobacterium": 1.0,
+              "akkermansia": 1.0,
+              "enterobacteriaceae": 1.0,
+              "oral_nitrate_reducers": 1.0,
+              "skin_commensals": 1.0,
+              "vaginal_lactobacillus": 1.0
+            }
+          },
+          "totals": {
+            "colon_bacteria_cells": 38000000000000.0,
+            "colon_biomass_ratio": 1.0,
+            "total_bacteria_cells": 38120000000000.0
+          },
+          "guilds": {
+            "bacteroides": {
+              "niche": "colon",
+              "relative_abundance": 1.0,
+              "cells": 14440000000000.0,
+              "colon_fraction": 0.38
+            },
+            "butyrate_producers": {
+              "niche": "colon",
+              "relative_abundance": 1.0,
+              "cells": 9880000000000.0,
+              "colon_fraction": 0.26
+            },
+            "bile_clostridia": {
+              "niche": "colon",
+              "relative_abundance": 1.0,
+              "cells": 6080000000000.0,
+              "colon_fraction": 0.16
+            },
+            "bifidobacterium": {
+              "niche": "colon",
+              "relative_abundance": 1.0,
+              "cells": 4180000000000.0,
+              "colon_fraction": 0.11
+            },
+            "akkermansia": {
+              "niche": "colon",
+              "relative_abundance": 1.0,
+              "cells": 2280000000000.0,
+              "colon_fraction": 0.06
+            },
+            "enterobacteriaceae": {
+              "niche": "colon",
+              "relative_abundance": 1.0,
+              "cells": 1140000000000.0,
+              "colon_fraction": 0.03
+            },
+            "oral_nitrate_reducers": {
+              "niche": "oral",
+              "relative_abundance": 1.0,
+              "cells": 20000000000.0
+            },
+            "skin_commensals": {
+              "niche": "skin",
+              "relative_abundance": 1.0,
+              "cells": 100000000000.0
+            },
+            "vaginal_lactobacillus": {
+              "niche": "vaginal",
+              "relative_abundance": 0.0,
+              "cells": 0.0
+            }
+          },
+          "host": {
+            "colonocyte_and_barrier": {
+              "acetate_mmol_day": 240.0,
+              "propionate_mmol_day": 80.0,
+              "butyrate_mmol_day": 80.0,
+              "total_scfa_mmol_day": 400.0,
+              "colonocyte_atp_from_butyrate_pct": 65.0,
+              "luminal_po2_mmhg": 3.0,
+              "mucus_thickness_ratio": 1.0,
+              "barrier_integrity": 1.0,
+              "mucosal_il6_tnf_fold": 1.0,
+              "crypt_turnover_multiplier": 1.0,
+              "colonic_secretory_motility_risk": 0.0
+            },
+            "metabolic_and_hepatic": {
+              "portal_propionate_mmol_day": 72.0,
+              "portal_acetate_mmol_day": 168.0,
+              "secondary_bile_acid_fraction": 0.35,
+              "fxr_fgf19_tone": 1.0,
+              "hepatic_cyp7a1_fold": 1.0,
+              "glp1_insulin_sens_delta_pct": 0.0
+            },
+            "cardiovascular": {
+              "oral_nitrite_flux_umol_day": 600.0,
+              "resting_sbp_delta_mmhg": -0.0
+            },
+            "skin_and_vaginal": {
+              "skin_surface_ph": 4.9,
+              "skin_barrier_score": 1.0,
+              "vaginal_ph": null
+            },
+            "pharmacomicrobiomics": {
+              "gus_reactivation_index": 1.0,
+              "digoxin_inactivation_fraction": 0.1,
+              "cyp3a4_oral_bioavailability_shift_pct": 0.0
+            }
+          }
+        },
+        "4": {
+          "subject": "male_ref",
+          "sex": "male",
+          "has_vaginal_niche": false,
+          "inputs": {
+            "diet_fiber_g_day": 20.0,
+            "mouthwash": false,
+            "gene_scales": {
+              "FUT2": 1.0,
+              "LCT": 1.0,
+              "MUC2": 1.0,
+              "NOD2": 1.0,
+              "ATG16L1": 1.0,
+              "DEFA5": 1.0,
+              "TLR4": 1.0,
+              "NOS2": 1.0,
+              "SLC16A1": 1.0,
+              "NR1H4": 1.0,
+              "CYP3A4": 1.0,
+              "UGT1A1": 1.0
+            },
+            "guild_scales": {
+              "bacteroides": 1.0,
+              "butyrate_producers": 1.0,
+              "bile_clostridia": 1.0,
+              "bifidobacterium": 1.0,
+              "akkermansia": 1.0,
+              "enterobacteriaceae": 1.0,
+              "oral_nitrate_reducers": 1.0,
+              "skin_commensals": 1.0,
+              "vaginal_lactobacillus": 1.0
+            }
+          },
+          "totals": {
+            "colon_bacteria_cells": 5055357470289.158,
+            "colon_biomass_ratio": 0.13303572290234628,
+            "total_bacteria_cells": 5105692312505.128
+          },
+          "guilds": {
+            "bacteroides": {
+              "niche": "colon",
+              "relative_abundance": 0.07697436198965676,
+              "cells": 1111509787130.6438,
+              "colon_fraction": 0.21986769356333316
+            },
+            "butyrate_producers": {
+              "niche": "colon",
+              "relative_abundance": 0.04952407128186573,
+              "cells": 489297824264.8334,
+              "colon_fraction": 0.09678797733701042
+            },
+            "bile_clostridia": {
+              "niche": "colon",
+              "relative_abundance": 0.06062814920545644,
+              "cells": 368619147169.1752,
+              "colon_fraction": 0.07291653445588898
+            },
+            "bifidobacterium": {
+              "niche": "colon",
+              "relative_abundance": 0.07039866077063146,
+              "cells": 294266402021.2395,
+              "colon_fraction": 0.05820882177979947
+            },
+            "akkermansia": {
+              "niche": "colon",
+              "relative_abundance": 0.06785003818770828,
+              "cells": 154698087067.97488,
+              "colon_fraction": 0.03060082061004608
+            },
+            "enterobacteriaceae": {
+              "niche": "colon",
+              "relative_abundance": 2.3131282654695537,
+              "cells": 2636966222635.2915,
+              "colon_fraction": 0.5216181522539218
+            },
+            "oral_nitrate_reducers": {
+              "niche": "oral",
+              "relative_abundance": 0.3810576647389317,
+              "cells": 7621153294.778634
+            },
+            "skin_commensals": {
+              "niche": "skin",
+              "relative_abundance": 0.4271368892119183,
+              "cells": 42713688921.191826
+            },
+            "vaginal_lactobacillus": {
+              "niche": "vaginal",
+              "relative_abundance": 0.0,
+              "cells": 0.0
+            }
+          },
+          "host": {
+            "colonocyte_and_barrier": {
+              "acetate_mmol_day": 16.903179647469322,
+              "propionate_mmol_day": 5.929840864123829,
+              "butyrate_mmol_day": 4.128922418459385,
+              "total_scfa_mmol_day": 26.961942930052537,
+              "colonocyte_atp_from_butyrate_pct": 9.697517762420322,
+              "luminal_po2_mmhg": 20.07099245584664,
+              "mucus_thickness_ratio": 0.8135700076375417,
+              "barrier_integrity": 0.3604545481827036,
+              "mucosal_il6_tnf_fold": 4.711987105990312,
+              "crypt_turnover_multiplier": 1.6743788928524799,
+              "colonic_secretory_motility_risk": 0.8507489833197962
+            },
+            "metabolic_and_hepatic": {
+              "portal_propionate_mmol_day": 5.336856777711446,
+              "portal_acetate_mmol_day": 11.832225753228524,
+              "secondary_bile_acid_fraction": 0.06449408956425484,
+              "fxr_fgf19_tone": 0.6329209722968991,
+              "hepatic_cyp7a1_fold": 1.3133724674320324,
+              "glp1_insulin_sens_delta_pct": -32.60604496522587
+            },
+            "cardiovascular": {
+              "oral_nitrite_flux_umol_day": 228.63459884335902,
+              "resting_sbp_delta_mmhg": 1.8877741225462583
+            },
+            "skin_and_vaginal": {
+              "skin_surface_ph": 5.5301494218668905,
+              "skin_barrier_score": 0.6711848670034639,
+              "vaginal_ph": null
+            },
+            "pharmacomicrobiomics": {
+              "gus_reactivation_index": 0.7478205330336258,
+              "digoxin_inactivation_fraction": 0.011432498609597443,
+              "cyp3a4_oral_bioavailability_shift_pct": 14.847948423961249
+            }
+          }
+        },
+        "14": {
+          "subject": "male_ref",
+          "sex": "male",
+          "has_vaginal_niche": false,
+          "inputs": {
+            "diet_fiber_g_day": 20.0,
+            "mouthwash": false,
+            "gene_scales": {
+              "FUT2": 1.0,
+              "LCT": 1.0,
+              "MUC2": 1.0,
+              "NOD2": 1.0,
+              "ATG16L1": 1.0,
+              "DEFA5": 1.0,
+              "TLR4": 1.0,
+              "NOS2": 1.0,
+              "SLC16A1": 1.0,
+              "NR1H4": 1.0,
+              "CYP3A4": 1.0,
+              "UGT1A1": 1.0
+            },
+            "guild_scales": {
+              "bacteroides": 1.0,
+              "butyrate_producers": 1.0,
+              "bile_clostridia": 1.0,
+              "bifidobacterium": 1.0,
+              "akkermansia": 1.0,
+              "enterobacteriaceae": 1.0,
+              "oral_nitrate_reducers": 1.0,
+              "skin_commensals": 1.0,
+              "vaginal_lactobacillus": 1.0
+            }
+          },
+          "totals": {
+            "colon_bacteria_cells": 24358045569647.574,
+            "colon_biomass_ratio": 0.641001199201252,
+            "total_bacteria_cells": 24464309877245.42
+          },
+          "guilds": {
+            "bacteroides": {
+              "niche": "colon",
+              "relative_abundance": 0.5389645825700968,
+              "cells": 7782648572312.198,
+              "colon_fraction": 0.31951038723772296
+            },
+            "butyrate_producers": {
+              "niche": "colon",
+              "relative_abundance": 0.3063187958749829,
+              "cells": 3026429703244.831,
+              "colon_fraction": 0.1242476410757704
+            },
+            "bile_clostridia": {
+              "niche": "colon",
+              "relative_abundance": 0.4133808269190181,
+              "cells": 2513355427667.6304,
+              "colon_fraction": 0.10318378871905505
+            },
+            "bifidobacterium": {
+              "niche": "colon",
+              "relative_abundance": 0.5794121036307349,
+              "cells": 2421942593176.472,
+              "colon_fraction": 0.09943090820859787
+            },
+            "akkermansia": {
+              "niche": "colon",
+              "relative_abundance": 0.40535958775240327,
+              "cells": 924219860075.4795,
+              "colon_fraction": 0.03794310415557908
+            },
+            "enterobacteriaceae": {
+              "niche": "colon",
+              "relative_abundance": 6.745131064185054,
+              "cells": 7689449413170.962,
+              "colon_fraction": 0.3156841706032746
+            },
+            "oral_nitrate_reducers": {
+              "niche": "oral",
+              "relative_abundance": 0.8947717024234086,
+              "cells": 17895434048.468174
+            },
+            "skin_commensals": {
+              "niche": "skin",
+              "relative_abundance": 0.8836887354937949,
+              "cells": 88368873549.37949
+            },
+            "vaginal_lactobacillus": {
+              "niche": "vaginal",
+              "relative_abundance": 0.0,
+              "cells": 0.0
+            }
+          },
+          "host": {
+            "colonocyte_and_barrier": {
+              "acetate_mmol_day": 121.16588625508186,
+              "propionate_mmol_day": 39.777041735165405,
+              "butyrate_mmol_day": 26.690250132044646,
+              "total_scfa_mmol_day": 187.6331781222919,
+              "colonocyte_atp_from_butyrate_pct": 40.12675128344017,
+              "luminal_po2_mmhg": 14.994693720289956,
+              "mucus_thickness_ratio": 0.8810719175504806,
+              "barrier_integrity": 0.5705385082859884,
+              "mucosal_il6_tnf_fold": 6.321510752403101,
+              "crypt_turnover_multiplier": 2.070776584526266,
+              "colonic_secretory_motility_risk": 0.8591763619215256
+            },
+            "metabolic_and_hepatic": {
+              "portal_propionate_mmol_day": 35.79933756164886,
+              "portal_acetate_mmol_day": 84.8161203785573,
+              "secondary_bile_acid_fraction": 0.24903046455812983,
+              "fxr_fgf19_tone": 0.8701820258604527,
+              "hepatic_cyp7a1_fold": 1.0921581423630267,
+              "glp1_insulin_sens_delta_pct": -32.2797721374305
+            },
+            "cardiovascular": {
+              "oral_nitrite_flux_umol_day": 536.8630214540452,
+              "resting_sbp_delta_mmhg": 0.3209463076086036
+            },
+            "skin_and_vaginal": {
+              "skin_surface_ph": 5.027942390956826,
+              "skin_barrier_score": 0.7048466462532936,
+              "vaginal_ph": null
+            },
+            "pharmacomicrobiomics": {
+              "gus_reactivation_index": 2.400814527054584,
+              "digoxin_inactivation_fraction": 0.058495321154190726,
+              "cyp3a4_oral_bioavailability_shift_pct": 21.286043009612403
+            }
+          }
+        },
+        "42": {
+          "subject": "male_ref",
+          "sex": "male",
+          "has_vaginal_niche": false,
+          "inputs": {
+            "diet_fiber_g_day": 20.0,
+            "mouthwash": false,
+            "gene_scales": {
+              "FUT2": 1.0,
+              "LCT": 1.0,
+              "MUC2": 1.0,
+              "NOD2": 1.0,
+              "ATG16L1": 1.0,
+              "DEFA5": 1.0,
+              "TLR4": 1.0,
+              "NOS2": 1.0,
+              "SLC16A1": 1.0,
+              "NR1H4": 1.0,
+              "CYP3A4": 1.0,
+              "UGT1A1": 1.0
+            },
+            "guild_scales": {
+              "bacteroides": 1.0,
+              "butyrate_producers": 1.0,
+              "bile_clostridia": 1.0,
+              "bifidobacterium": 1.0,
+              "akkermansia": 1.0,
+              "enterobacteriaceae": 1.0,
+              "oral_nitrate_reducers": 1.0,
+              "skin_commensals": 1.0,
+              "vaginal_lactobacillus": 1.0
+            }
+          },
+          "totals": {
+            "colon_bacteria_cells": 36315101077385.06,
+            "colon_biomass_ratio": 0.9556605546680279,
+            "total_bacteria_cells": 36435077254067.26
+          },
+          "guilds": {
+            "bacteroides": {
+              "niche": "colon",
+              "relative_abundance": 0.9446822498270504,
+              "cells": 13641211687502.607,
+              "colon_fraction": 0.37563468867769617
+            },
+            "butyrate_producers": {
+              "niche": "colon",
+              "relative_abundance": 0.8501163310803119,
+              "cells": 8399149351073.481,
+              "colon_fraction": 0.23128530836732228
+            },
+            "bile_clostridia": {
+              "niche": "colon",
+              "relative_abundance": 0.9387980781517847,
+              "cells": 5707892315162.852,
+              "colon_fraction": 0.15717682577833703
+            },
+            "bifidobacterium": {
+              "niche": "colon",
+              "relative_abundance": 0.9994828199523896,
+              "cells": 4177838187400.989,
+              "colon_fraction": 0.11504410185994784
+            },
+            "akkermansia": {
+              "niche": "colon",
+              "relative_abundance": 0.9129301344209442,
+              "cells": 2081480706479.7527,
+              "colon_fraction": 0.05731722189191367
+            },
+            "enterobacteriaceae": {
+              "niche": "colon",
+              "relative_abundance": 2.0241480962854226,
+              "cells": 2307528829765.382,
+              "colon_fraction": 0.06354185342478302
+            },
+            "oral_nitrate_reducers": {
+              "niche": "oral",
+              "relative_abundance": 0.9999145994546494,
+              "cells": 19998291989.092987
+            },
+            "skin_commensals": {
+              "niche": "skin",
+              "relative_abundance": 0.9997788469310289,
+              "cells": 99977884693.10289
+            },
+            "vaginal_lactobacillus": {
+              "niche": "vaginal",
+              "relative_abundance": 0.0,
+              "cells": 0.0
+            }
+          },
+          "host": {
+            "colonocyte_and_barrier": {
+              "acetate_mmol_day": 226.34092755238117,
+              "propionate_mmol_day": 74.78077710101138,
+              "butyrate_mmol_day": 69.20423839740157,
+              "total_scfa_mmol_day": 370.32594305079414,
+              "colonocyte_atp_from_butyrate_pct": 61.99844767011018,
+              "luminal_po2_mmhg": 5.429046360584647,
+              "mucus_thickness_ratio": 0.9825860268841888,
+              "barrier_integrity": 0.9240354873475434,
+              "mucosal_il6_tnf_fold": 2.143773436330938,
+              "crypt_turnover_multiplier": 1.231388102987934,
+              "colonic_secretory_motility_risk": 0.3150651618895774
+            },
+            "metabolic_and_hepatic": {
+              "portal_propionate_mmol_day": 67.30269939091025,
+              "portal_acetate_mmol_day": 158.43864928666682,
+              "secondary_bile_acid_fraction": 0.34360002886277013,
+              "fxr_fgf19_tone": 0.9917714656807046,
+              "hepatic_cyp7a1_fold": 1.0053773080942714,
+              "glp1_insulin_sens_delta_pct": -6.342047483312776
+            },
+            "cardiovascular": {
+              "oral_nitrite_flux_umol_day": 599.9487596727897,
+              "resting_sbp_delta_mmhg": 0.000260471663319195
+            },
+            "skin_and_vaginal": {
+              "skin_surface_ph": 4.900243268375869,
+              "skin_barrier_score": 0.9427560399162104,
+              "vaginal_ph": null
+            },
+            "pharmacomicrobiomics": {
+              "gus_reactivation_index": 1.268522003764562,
+              "digoxin_inactivation_fraction": 0.09684330603904055,
+              "cyp3a4_oral_bioavailability_shift_pct": 4.575093745323752
+            }
+          }
+        },
+        "60": {
+          "subject": "male_ref",
+          "sex": "male",
+          "has_vaginal_niche": false,
+          "inputs": {
+            "diet_fiber_g_day": 20.0,
+            "mouthwash": false,
+            "gene_scales": {
+              "FUT2": 1.0,
+              "LCT": 1.0,
+              "MUC2": 1.0,
+              "NOD2": 1.0,
+              "ATG16L1": 1.0,
+              "DEFA5": 1.0,
+              "TLR4": 1.0,
+              "NOS2": 1.0,
+              "SLC16A1": 1.0,
+              "NR1H4": 1.0,
+              "CYP3A4": 1.0,
+              "UGT1A1": 1.0
+            },
+            "guild_scales": {
+              "bacteroides": 1.0,
+              "butyrate_producers": 1.0,
+              "bile_clostridia": 1.0,
+              "bifidobacterium": 1.0,
+              "akkermansia": 1.0,
+              "enterobacteriaceae": 1.0,
+              "oral_nitrate_reducers": 1.0,
+              "skin_commensals": 1.0,
+              "vaginal_lactobacillus": 1.0
+            }
+          },
+          "totals": {
+            "colon_bacteria_cells": 37309248120691.76,
+            "colon_biomass_ratio": 0.9818223189655726,
+            "total_bacteria_cells": 37429247739137.336
+          },
+          "guilds": {
+            "bacteroides": {
+              "niche": "colon",
+              "relative_abundance": 0.9789611346037445,
+              "cells": 14136198783678.07,
+              "colon_fraction": 0.3788926203484148
+            },
+            "butyrate_producers": {
+              "niche": "colon",
+              "relative_abundance": 0.9390429244371995,
+              "cells": 9277744093439.531,
+              "colon_fraction": 0.2486714302959668
+            },
+            "bile_clostridia": {
+              "niche": "colon",
+              "relative_abundance": 0.9753219515801109,
+              "cells": 5929957465607.074,
+              "colon_fraction": 0.15894068533421643
+            },
+            "bifidobacterium": {
+              "niche": "colon",
+              "relative_abundance": 0.9999950226967865,
+              "cells": 4179979194872.568,
+              "colon_fraction": 0.1120360073017485
+            },
+            "akkermansia": {
+              "niche": "colon",
+              "relative_abundance": 0.9668505781676808,
+              "cells": 2204419318222.3125,
+              "colon_fraction": 0.05908506413989455
+            },
+            "enterobacteriaceae": {
+              "niche": "colon",
+              "relative_abundance": 1.3867976007650908,
+              "cells": 1580949264872.2036,
+              "colon_fraction": 0.04237419257975899
+            },
+            "oral_nitrate_reducers": {
+              "niche": "oral",
+              "relative_abundance": 0.9999991784519453,
+              "cells": 19999983569.038906
+            },
+            "skin_commensals": {
+              "niche": "skin",
+              "relative_abundance": 0.9999963487654145,
+              "cells": 99999634876.54146
+            },
+            "vaginal_lactobacillus": {
+              "niche": "vaginal",
+              "relative_abundance": 0.0,
+              "cells": 0.0
+            }
+          },
+          "host": {
+            "colonocyte_and_barrier": {
+              "acetate_mmol_day": 234.67852654639606,
+              "propionate_mmol_day": 78.01412685739797,
+              "butyrate_mmol_day": 75.61105074105267,
+              "total_scfa_mmol_day": 388.3037041448467,
+              "colonocyte_atp_from_butyrate_pct": 63.8497844525982,
+              "luminal_po2_mmhg": 3.9875135832631505,
+              "mucus_thickness_ratio": 0.9933701156335362,
+              "barrier_integrity": 0.9698590377874401,
+              "mucosal_il6_tnf_fold": 1.4300214094260473,
+              "crypt_turnover_multiplier": 1.086375430213204,
+              "colonic_secretory_motility_risk": 0.13808700086654505
+            },
+            "metabolic_and_hepatic": {
+              "portal_propionate_mmol_day": 70.21271417165818,
+              "portal_acetate_mmol_day": 164.27496858247724,
+              "secondary_bile_acid_fraction": 0.34748791417542985,
+              "fxr_fgf19_tone": 0.99677017536841,
+              "hepatic_cyp7a1_fold": 1.0021038027045002,
+              "glp1_insulin_sens_delta_pct": -2.413591255547039
+            },
+            "cardiovascular": {
+              "oral_nitrite_flux_umol_day": 599.9995070711672,
+              "resting_sbp_delta_mmhg": 2.5057215668256027e-06
+            },
+            "skin_and_vaginal": {
+              "skin_surface_ph": 4.900004016358045,
+              "skin_barrier_score": 0.9784980167200513,
+              "vaginal_ph": null
+            },
+            "pharmacomicrobiomics": {
+              "gus_reactivation_index": 1.1013120744521483,
+              "digoxin_inactivation_fraction": 0.09875068221663064,
+              "cyp3a4_oral_bioavailability_shift_pct": 1.720085637704189
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "female_ref_abx_60d",
+      "subject": "female_ref",
+      "days": 60,
+      "fiber_g_day": 20.0,
+      "expected_milestones": {
+        "nadir_colon_biomass_ratio": 0.13303572290234625,
+        "nadir_day": 4,
+        "peak_enterobacteriaceae_fold": 7.241384569551618,
+        "peak_enterobacteriaceae_day": 11,
+        "day4_colon_biomass_ratio": 0.13303572290234625,
+        "day14_enterobacteriaceae_fold": 6.745131064185054,
+        "day42_colon_biomass_ratio": 0.955660554668028,
+        "final_colon_biomass_ratio": 0.9818223189655727
+      },
+      "expected_days": {
+        "0": {
+          "subject": "female_ref",
+          "sex": "female",
+          "has_vaginal_niche": true,
+          "inputs": {
+            "diet_fiber_g_day": 20.0,
+            "mouthwash": false,
+            "gene_scales": {
+              "FUT2": 1.0,
+              "LCT": 1.0,
+              "MUC2": 1.0,
+              "NOD2": 1.0,
+              "ATG16L1": 1.0,
+              "DEFA5": 1.0,
+              "TLR4": 1.0,
+              "NOS2": 1.0,
+              "SLC16A1": 1.0,
+              "NR1H4": 1.0,
+              "CYP3A4": 1.0,
+              "UGT1A1": 1.0
+            },
+            "guild_scales": {
+              "bacteroides": 1.0,
+              "butyrate_producers": 1.0,
+              "bile_clostridia": 1.0,
+              "bifidobacterium": 1.0,
+              "akkermansia": 1.0,
+              "enterobacteriaceae": 1.0,
+              "oral_nitrate_reducers": 1.0,
+              "skin_commensals": 1.0,
+              "vaginal_lactobacillus": 1.0
+            }
+          },
+          "totals": {
+            "colon_bacteria_cells": 40533333333333.336,
+            "colon_biomass_ratio": 1.0,
+            "total_bacteria_cells": 40647172342621.266
+          },
+          "guilds": {
+            "bacteroides": {
+              "niche": "colon",
+              "relative_abundance": 1.0,
+              "cells": 15402666666666.668,
+              "colon_fraction": 0.38
+            },
+            "butyrate_producers": {
+              "niche": "colon",
+              "relative_abundance": 1.0,
+              "cells": 10538666666666.668,
+              "colon_fraction": 0.26
+            },
+            "bile_clostridia": {
+              "niche": "colon",
+              "relative_abundance": 1.0,
+              "cells": 6485333333333.334,
+              "colon_fraction": 0.16
+            },
+            "bifidobacterium": {
+              "niche": "colon",
+              "relative_abundance": 1.0,
+              "cells": 4458666666666.667,
+              "colon_fraction": 0.11
+            },
+            "akkermansia": {
+              "niche": "colon",
+              "relative_abundance": 1.0,
+              "cells": 2432000000000.0,
+              "colon_fraction": 0.06
+            },
+            "enterobacteriaceae": {
+              "niche": "colon",
+              "relative_abundance": 1.0,
+              "cells": 1216000000000.0,
+              "colon_fraction": 0.03
+            },
+            "oral_nitrate_reducers": {
+              "niche": "oral",
+              "relative_abundance": 1.0,
+              "cells": 16470588235.294119
+            },
+            "skin_commensals": {
+              "niche": "skin",
+              "relative_abundance": 1.0,
+              "cells": 87368421052.63158
+            },
+            "vaginal_lactobacillus": {
+              "niche": "vaginal",
+              "relative_abundance": 1.0,
+              "cells": 10000000000.0
+            }
+          },
+          "host": {
+            "colonocyte_and_barrier": {
+              "acetate_mmol_day": 256.0,
+              "propionate_mmol_day": 85.33333333333333,
+              "butyrate_mmol_day": 85.33333333333333,
+              "total_scfa_mmol_day": 426.66666666666663,
+              "colonocyte_atp_from_butyrate_pct": 65.0,
+              "luminal_po2_mmhg": 3.0,
+              "mucus_thickness_ratio": 1.0,
+              "barrier_integrity": 1.0,
+              "mucosal_il6_tnf_fold": 1.0,
+              "crypt_turnover_multiplier": 1.0,
+              "colonic_secretory_motility_risk": 0.0
+            },
+            "metabolic_and_hepatic": {
+              "portal_propionate_mmol_day": 76.8,
+              "portal_acetate_mmol_day": 179.2,
+              "secondary_bile_acid_fraction": 0.35,
+              "fxr_fgf19_tone": 1.0,
+              "hepatic_cyp7a1_fold": 1.0,
+              "glp1_insulin_sens_delta_pct": 0.0
+            },
+            "cardiovascular": {
+              "oral_nitrite_flux_umol_day": 494.1176470588235,
+              "resting_sbp_delta_mmhg": -0.0
+            },
+            "skin_and_vaginal": {
+              "skin_surface_ph": 4.9,
+              "skin_barrier_score": 1.0,
+              "vaginal_ph": 4.1
+            },
+            "pharmacomicrobiomics": {
+              "gus_reactivation_index": 1.0,
+              "digoxin_inactivation_fraction": 0.1,
+              "cyp3a4_oral_bioavailability_shift_pct": 0.0
+            }
+          }
+        },
+        "4": {
+          "subject": "female_ref",
+          "sex": "female",
+          "has_vaginal_niche": true,
+          "inputs": {
+            "diet_fiber_g_day": 20.0,
+            "mouthwash": false,
+            "gene_scales": {
+              "FUT2": 1.0,
+              "LCT": 1.0,
+              "MUC2": 1.0,
+              "NOD2": 1.0,
+              "ATG16L1": 1.0,
+              "DEFA5": 1.0,
+              "TLR4": 1.0,
+              "NOS2": 1.0,
+              "SLC16A1": 1.0,
+              "NR1H4": 1.0,
+              "CYP3A4": 1.0,
+              "UGT1A1": 1.0
+            },
+            "guild_scales": {
+              "bacteroides": 1.0,
+              "butyrate_producers": 1.0,
+              "bile_clostridia": 1.0,
+              "bifidobacterium": 1.0,
+              "akkermansia": 1.0,
+              "enterobacteriaceae": 1.0,
+              "oral_nitrate_reducers": 1.0,
+              "skin_commensals": 1.0,
+              "vaginal_lactobacillus": 1.0
+            }
+          },
+          "totals": {
+            "colon_bacteria_cells": 5392381301641.769,
+            "colon_biomass_ratio": 0.13303572290234625,
+            "total_bacteria_cells": 5438304442114.95
+          },
+          "guilds": {
+            "bacteroides": {
+              "niche": "colon",
+              "relative_abundance": 0.07697436198965676,
+              "cells": 1185610439606.02,
+              "colon_fraction": 0.21986769356333316
+            },
+            "butyrate_producers": {
+              "niche": "colon",
+              "relative_abundance": 0.04952407128186573,
+              "cells": 521917679215.8223,
+              "colon_fraction": 0.09678797733701043
+            },
+            "bile_clostridia": {
+              "niche": "colon",
+              "relative_abundance": 0.06062814920545644,
+              "cells": 393193756980.45355,
+              "colon_fraction": 0.072916534455889
+            },
+            "bifidobacterium": {
+              "niche": "colon",
+              "relative_abundance": 0.07039866077063146,
+              "cells": 313884162155.98883,
+              "colon_fraction": 0.058208821779799476
+            },
+            "akkermansia": {
+              "niche": "colon",
+              "relative_abundance": 0.06785003818770828,
+              "cells": 165011292872.50653,
+              "colon_fraction": 0.030600820610046077
+            },
+            "enterobacteriaceae": {
+              "niche": "colon",
+              "relative_abundance": 2.3131282654695537,
+              "cells": 2812763970810.9775,
+              "colon_fraction": 0.5216181522539219
+            },
+            "oral_nitrate_reducers": {
+              "niche": "oral",
+              "relative_abundance": 0.3810576647389317,
+              "cells": 6276243889.817699
+            },
+            "skin_commensals": {
+              "niche": "skin",
+              "relative_abundance": 0.4271368892119183,
+              "cells": 37318275583.77812
+            },
+            "vaginal_lactobacillus": {
+              "niche": "vaginal",
+              "relative_abundance": 0.23286209995859533,
+              "cells": 2328620999.585953
+            }
+          },
+          "host": {
+            "colonocyte_and_barrier": {
+              "acetate_mmol_day": 18.030058290633942,
+              "propionate_mmol_day": 6.325163588398751,
+              "butyrate_mmol_day": 4.404183913023344,
+              "total_scfa_mmol_day": 28.759405792056036,
+              "colonocyte_atp_from_butyrate_pct": 9.697517762420322,
+              "luminal_po2_mmhg": 20.07099245584664,
+              "mucus_thickness_ratio": 0.8135700076375417,
+              "barrier_integrity": 0.3604545481827036,
+              "mucosal_il6_tnf_fold": 4.711987105990312,
+              "crypt_turnover_multiplier": 1.6743788928524799,
+              "colonic_secretory_motility_risk": 0.8507489833197962
+            },
+            "metabolic_and_hepatic": {
+              "portal_propionate_mmol_day": 5.692647229558876,
+              "portal_acetate_mmol_day": 12.621040803443758,
+              "secondary_bile_acid_fraction": 0.06449408956425484,
+              "fxr_fgf19_tone": 0.6329209722968991,
+              "hepatic_cyp7a1_fold": 1.3133724674320324,
+              "glp1_insulin_sens_delta_pct": -32.60604496522587
+            },
+            "cardiovascular": {
+              "oral_nitrite_flux_umol_day": 188.28731669453094,
+              "resting_sbp_delta_mmhg": 1.8877741225462583
+            },
+            "skin_and_vaginal": {
+              "skin_surface_ph": 5.5301494218668905,
+              "skin_barrier_score": 0.6711848670034639,
+              "vaginal_ph": 5.365777535068317
+            },
+            "pharmacomicrobiomics": {
+              "gus_reactivation_index": 0.7478205330336258,
+              "digoxin_inactivation_fraction": 0.011432498609597443,
+              "cyp3a4_oral_bioavailability_shift_pct": 14.847948423961249
+            }
+          }
+        },
+        "14": {
+          "subject": "female_ref",
+          "sex": "female",
+          "has_vaginal_niche": true,
+          "inputs": {
+            "diet_fiber_g_day": 20.0,
+            "mouthwash": false,
+            "gene_scales": {
+              "FUT2": 1.0,
+              "LCT": 1.0,
+              "MUC2": 1.0,
+              "NOD2": 1.0,
+              "ATG16L1": 1.0,
+              "DEFA5": 1.0,
+              "TLR4": 1.0,
+              "NOS2": 1.0,
+              "SLC16A1": 1.0,
+              "NR1H4": 1.0,
+              "CYP3A4": 1.0,
+              "UGT1A1": 1.0
+            },
+            "guild_scales": {
+              "bacteroides": 1.0,
+              "butyrate_producers": 1.0,
+              "bile_clostridia": 1.0,
+              "bifidobacterium": 1.0,
+              "akkermansia": 1.0,
+              "enterobacteriaceae": 1.0,
+              "oral_nitrate_reducers": 1.0,
+              "skin_commensals": 1.0,
+              "vaginal_lactobacillus": 1.0
+            }
+          },
+          "totals": {
+            "colon_bacteria_cells": 25981915274290.746,
+            "colon_biomass_ratio": 0.6410011992012519,
+            "total_bacteria_cells": 26078573733871.754
+          },
+          "guilds": {
+            "bacteroides": {
+              "niche": "colon",
+              "relative_abundance": 0.5389645825700968,
+              "cells": 8301491810466.346,
+              "colon_fraction": 0.31951038723772296
+            },
+            "butyrate_producers": {
+              "niche": "colon",
+              "relative_abundance": 0.3063187958749829,
+              "cells": 3228191683461.1533,
+              "colon_fraction": 0.1242476410757704
+            },
+            "bile_clostridia": {
+              "niche": "colon",
+              "relative_abundance": 0.4133808269190181,
+              "cells": 2680912456178.8057,
+              "colon_fraction": 0.10318378871905505
+            },
+            "bifidobacterium": {
+              "niche": "colon",
+              "relative_abundance": 0.5794121036307349,
+              "cells": 2583405432721.5703,
+              "colon_fraction": 0.09943090820859787
+            },
+            "akkermansia": {
+              "niche": "colon",
+              "relative_abundance": 0.40535958775240327,
+              "cells": 985834517413.8447,
+              "colon_fraction": 0.037943104155579076
+            },
+            "enterobacteriaceae": {
+              "niche": "colon",
+              "relative_abundance": 6.745131064185054,
+              "cells": 8202079374049.026,
+              "colon_fraction": 0.31568417060327464
+            },
+            "oral_nitrate_reducers": {
+              "niche": "oral",
+              "relative_abundance": 0.8947717024234086,
+              "cells": 14737416275.209085
+            },
+            "skin_commensals": {
+              "niche": "skin",
+              "relative_abundance": 0.8836887354937949,
+              "cells": 77206489522.08945
+            },
+            "vaginal_lactobacillus": {
+              "niche": "vaginal",
+              "relative_abundance": 0.4714553783707303,
+              "cells": 4714553783.707303
+            }
+          },
+          "host": {
+            "colonocyte_and_barrier": {
+              "acetate_mmol_day": 129.24361200542066,
+              "propionate_mmol_day": 42.428844517509766,
+              "butyrate_mmol_day": 28.46960014084762,
+              "total_scfa_mmol_day": 200.14205666377805,
+              "colonocyte_atp_from_butyrate_pct": 40.12675128344017,
+              "luminal_po2_mmhg": 14.994693720289956,
+              "mucus_thickness_ratio": 0.8810719175504806,
+              "barrier_integrity": 0.5705385082859884,
+              "mucosal_il6_tnf_fold": 6.321510752403101,
+              "crypt_turnover_multiplier": 2.070776584526266,
+              "colonic_secretory_motility_risk": 0.8591763619215256
+            },
+            "metabolic_and_hepatic": {
+              "portal_propionate_mmol_day": 38.18596006575879,
+              "portal_acetate_mmol_day": 90.47052840379446,
+              "secondary_bile_acid_fraction": 0.24903046455812983,
+              "fxr_fgf19_tone": 0.8701820258604527,
+              "hepatic_cyp7a1_fold": 1.0921581423630267,
+              "glp1_insulin_sens_delta_pct": -32.2797721374305
+            },
+            "cardiovascular": {
+              "oral_nitrite_flux_umol_day": 442.12248825627245,
+              "resting_sbp_delta_mmhg": 0.3209463076086036
+            },
+            "skin_and_vaginal": {
+              "skin_surface_ph": 5.027942390956826,
+              "skin_barrier_score": 0.7048466462532936,
+              "vaginal_ph": 4.972098625688295
+            },
+            "pharmacomicrobiomics": {
+              "gus_reactivation_index": 2.400814527054584,
+              "digoxin_inactivation_fraction": 0.058495321154190726,
+              "cyp3a4_oral_bioavailability_shift_pct": 21.286043009612403
+            }
+          }
+        },
+        "42": {
+          "subject": "female_ref",
+          "sex": "female",
+          "has_vaginal_niche": true,
+          "inputs": {
+            "diet_fiber_g_day": 20.0,
+            "mouthwash": false,
+            "gene_scales": {
+              "FUT2": 1.0,
+              "LCT": 1.0,
+              "MUC2": 1.0,
+              "NOD2": 1.0,
+              "ATG16L1": 1.0,
+              "DEFA5": 1.0,
+              "TLR4": 1.0,
+              "NOS2": 1.0,
+              "SLC16A1": 1.0,
+              "NR1H4": 1.0,
+              "CYP3A4": 1.0,
+              "UGT1A1": 1.0
+            },
+            "guild_scales": {
+              "bacteroides": 1.0,
+              "butyrate_producers": 1.0,
+              "bile_clostridia": 1.0,
+              "bifidobacterium": 1.0,
+              "akkermansia": 1.0,
+              "enterobacteriaceae": 1.0,
+              "oral_nitrate_reducers": 1.0,
+              "skin_commensals": 1.0,
+              "vaginal_lactobacillus": 1.0
+            }
+          },
+          "totals": {
+            "colon_bacteria_cells": 38736107815877.41,
+            "colon_biomass_ratio": 0.955660554668028,
+            "total_bacteria_cells": 38848010863502.65
+          },
+          "guilds": {
+            "bacteroides": {
+              "niche": "colon",
+              "relative_abundance": 0.9446822498270504,
+              "cells": 14550625800002.783,
+              "colon_fraction": 0.37563468867769617
+            },
+            "butyrate_producers": {
+              "niche": "colon",
+              "relative_abundance": 0.8501163310803118,
+              "cells": 8959092641145.047,
+              "colon_fraction": 0.23128530836732222
+            },
+            "bile_clostridia": {
+              "niche": "colon",
+              "relative_abundance": 0.9387980781517847,
+              "cells": 6088418469507.042,
+              "colon_fraction": 0.15717682577833703
+            },
+            "bifidobacterium": {
+              "niche": "colon",
+              "relative_abundance": 0.9994828199523896,
+              "cells": 4456360733227.722,
+              "colon_fraction": 0.11504410185994783
+            },
+            "akkermansia": {
+              "niche": "colon",
+              "relative_abundance": 0.9129301344209442,
+              "cells": 2220246086911.7363,
+              "colon_fraction": 0.05731722189191366
+            },
+            "enterobacteriaceae": {
+              "niche": "colon",
+              "relative_abundance": 2.024148096285423,
+              "cells": 2461364085083.074,
+              "colon_fraction": 0.06354185342478302
+            },
+            "oral_nitrate_reducers": {
+              "niche": "oral",
+              "relative_abundance": 0.9999145994546494,
+              "cells": 16469181638.07658
+            },
+            "skin_commensals": {
+              "niche": "skin",
+              "relative_abundance": 0.9997788469310289,
+              "cells": 87349099258.18463
+            },
+            "vaginal_lactobacillus": {
+              "niche": "vaginal",
+              "relative_abundance": 0.8084766728979026,
+              "cells": 8084766728.979026
+            }
+          },
+          "host": {
+            "colonocyte_and_barrier": {
+              "acetate_mmol_day": 241.43032272253993,
+              "propionate_mmol_day": 79.7661622410788,
+              "butyrate_mmol_day": 73.81785429056167,
+              "total_scfa_mmol_day": 395.0143392541804,
+              "colonocyte_atp_from_butyrate_pct": 61.99844767011018,
+              "luminal_po2_mmhg": 5.429046360584647,
+              "mucus_thickness_ratio": 0.9825860268841888,
+              "barrier_integrity": 0.9240354873475434,
+              "mucosal_il6_tnf_fold": 2.143773436330938,
+              "crypt_turnover_multiplier": 1.231388102987934,
+              "colonic_secretory_motility_risk": 0.3150651618895774
+            },
+            "metabolic_and_hepatic": {
+              "portal_propionate_mmol_day": 71.78954601697093,
+              "portal_acetate_mmol_day": 169.00122590577794,
+              "secondary_bile_acid_fraction": 0.34360002886277013,
+              "fxr_fgf19_tone": 0.9917714656807046,
+              "hepatic_cyp7a1_fold": 1.0053773080942714,
+              "glp1_insulin_sens_delta_pct": -6.342047483312776
+            },
+            "cardiovascular": {
+              "oral_nitrite_flux_umol_day": 494.0754491422973,
+              "resting_sbp_delta_mmhg": 0.000260471663319195
+            },
+            "skin_and_vaginal": {
+              "skin_surface_ph": 4.900243268375869,
+              "skin_barrier_score": 0.9427560399162104,
+              "vaginal_ph": 4.41601348971846
+            },
+            "pharmacomicrobiomics": {
+              "gus_reactivation_index": 1.2685220037645621,
+              "digoxin_inactivation_fraction": 0.09684330603904055,
+              "cyp3a4_oral_bioavailability_shift_pct": 4.575093745323752
+            }
+          }
+        },
+        "60": {
+          "subject": "female_ref",
+          "sex": "female",
+          "has_vaginal_niche": true,
+          "inputs": {
+            "diet_fiber_g_day": 20.0,
+            "mouthwash": false,
+            "gene_scales": {
+              "FUT2": 1.0,
+              "LCT": 1.0,
+              "MUC2": 1.0,
+              "NOD2": 1.0,
+              "ATG16L1": 1.0,
+              "DEFA5": 1.0,
+              "TLR4": 1.0,
+              "NOS2": 1.0,
+              "SLC16A1": 1.0,
+              "NR1H4": 1.0,
+              "CYP3A4": 1.0,
+              "UGT1A1": 1.0
+            },
+            "guild_scales": {
+              "bacteroides": 1.0,
+              "butyrate_producers": 1.0,
+              "bile_clostridia": 1.0,
+              "bifidobacterium": 1.0,
+              "akkermansia": 1.0,
+              "enterobacteriaceae": 1.0,
+              "oral_nitrate_reducers": 1.0,
+              "skin_commensals": 1.0,
+              "vaginal_lactobacillus": 1.0
+            }
+          },
+          "totals": {
+            "colon_bacteria_cells": 39796531328737.88,
+            "colon_biomass_ratio": 0.9818223189655727,
+            "total_bacteria_cells": 39909569684817.766
+          },
+          "guilds": {
+            "bacteroides": {
+              "niche": "colon",
+              "relative_abundance": 0.9789611346037445,
+              "cells": 15078612035923.275,
+              "colon_fraction": 0.37889262034841475
+            },
+            "butyrate_producers": {
+              "niche": "colon",
+              "relative_abundance": 0.9390429244371995,
+              "cells": 9896260366335.502,
+              "colon_fraction": 0.2486714302959668
+            },
+            "bile_clostridia": {
+              "niche": "colon",
+              "relative_abundance": 0.9753219515801109,
+              "cells": 6325287963314.213,
+              "colon_fraction": 0.1589406853342164
+            },
+            "bifidobacterium": {
+              "niche": "colon",
+              "relative_abundance": 0.9999950226967865,
+              "cells": 4458644474530.739,
+              "colon_fraction": 0.11203600730174847
+            },
+            "akkermansia": {
+              "niche": "colon",
+              "relative_abundance": 0.9668505781676808,
+              "cells": 2351380606103.8,
+              "colon_fraction": 0.059085064139894526
+            },
+            "enterobacteriaceae": {
+              "niche": "colon",
+              "relative_abundance": 1.3867976007650908,
+              "cells": 1686345882530.3506,
+              "colon_fraction": 0.04237419257975898
+            },
+            "oral_nitrate_reducers": {
+              "niche": "oral",
+              "relative_abundance": 0.9999991784519453,
+              "cells": 16470574703.914394
+            },
+            "skin_commensals": {
+              "niche": "skin",
+              "relative_abundance": 0.9999963487654145,
+              "cells": 87368102050.03096
+            },
+            "vaginal_lactobacillus": {
+              "niche": "vaginal",
+              "relative_abundance": 0.9199679325935374,
+              "cells": 9199679325.935373
+            }
+          },
+          "host": {
+            "colonocyte_and_barrier": {
+              "acetate_mmol_day": 250.32376164948911,
+              "propionate_mmol_day": 83.21506864789117,
+              "butyrate_mmol_day": 80.65178745712284,
+              "total_scfa_mmol_day": 414.19061775450314,
+              "colonocyte_atp_from_butyrate_pct": 63.8497844525982,
+              "luminal_po2_mmhg": 3.9875135832631505,
+              "mucus_thickness_ratio": 0.9933701156335362,
+              "barrier_integrity": 0.9698590377874401,
+              "mucosal_il6_tnf_fold": 1.4300214094260473,
+              "crypt_turnover_multiplier": 1.086375430213204,
+              "colonic_secretory_motility_risk": 0.13808700086654505
+            },
+            "metabolic_and_hepatic": {
+              "portal_propionate_mmol_day": 74.89356178310206,
+              "portal_acetate_mmol_day": 175.22663315464237,
+              "secondary_bile_acid_fraction": 0.34748791417542985,
+              "fxr_fgf19_tone": 0.99677017536841,
+              "hepatic_cyp7a1_fold": 1.0021038027045002,
+              "glp1_insulin_sens_delta_pct": -2.413591255547038
+            },
+            "cardiovascular": {
+              "oral_nitrite_flux_umol_day": 494.1172411174318,
+              "resting_sbp_delta_mmhg": 2.5057215668256027e-06
+            },
+            "skin_and_vaginal": {
+              "skin_surface_ph": 4.900004016358045,
+              "skin_barrier_score": 0.9784980167200513,
+              "vaginal_ph": 4.232052911220663
+            },
+            "pharmacomicrobiomics": {
+              "gus_reactivation_index": 1.1013120744521483,
+              "digoxin_inactivation_fraction": 0.09875068221663064,
+              "cyp3a4_oral_bioavailability_shift_pct": 1.720085637704189
+            }
+          }
+        }
+      }
+    }
+  ]
+}

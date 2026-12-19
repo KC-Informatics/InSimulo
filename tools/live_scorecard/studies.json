@@ -1,0 +1,1226 @@
+[
+  {
+    "id": "taboni",
+    "title": "Taboni 2022 · Table 1",
+    "url": "https://doi.org/10.1007/s00421-022-05011-4",
+    "n": 10,
+    "male": 9,
+    "condition": "Two separate seated sessions at 24 °C. Pressure-derived stroke volume and calculated flow are dependent. Rest is separate. Pressure is exploratory.",
+    "protocol": {
+      "type": "work",
+      "sessions": {
+        "A": [
+          [
+            0.0,
+            5.0,
+            0
+          ],
+          [
+            5.0,
+            10.0,
+            50
+          ],
+          [
+            15.0,
+            6.0,
+            0
+          ],
+          [
+            21.0,
+            5.0,
+            50
+          ],
+          [
+            26.0,
+            6.0,
+            0
+          ],
+          [
+            32.0,
+            5.0,
+            50
+          ],
+          [
+            37.0,
+            5.0,
+            0
+          ]
+        ],
+        "B": [
+          [
+            0.0,
+            5.0,
+            0
+          ],
+          [
+            5.0,
+            10.0,
+            50
+          ],
+          [
+            15.0,
+            10.0,
+            100
+          ],
+          [
+            25.0,
+            6.0,
+            50
+          ],
+          [
+            31.0,
+            5.0,
+            100
+          ],
+          [
+            36.0,
+            6.0,
+            50
+          ],
+          [
+            42.0,
+            5.0,
+            100
+          ],
+          [
+            47.0,
+            5.0,
+            0
+          ]
+        ]
+      },
+      "temp": 24
+    },
+    "windows": [
+      {
+        "session": "A",
+        "label": "A0",
+        "window": [
+          0,
+          300
+        ],
+        "step": 10,
+        "rest": true
+      },
+      {
+        "session": "A",
+        "label": "A1",
+        "window": [
+          600,
+          900
+        ],
+        "step": 10,
+        "rest": false
+      },
+      {
+        "session": "B",
+        "label": "B1",
+        "window": [
+          600,
+          900
+        ],
+        "step": 10,
+        "rest": false
+      },
+      {
+        "session": "B",
+        "label": "B2",
+        "window": [
+          1200,
+          1500
+        ],
+        "step": 10,
+        "rest": false
+      }
+    ],
+    "metrics": {
+      "cardiac_output": [
+        {
+          "value": 5.9,
+          "sd": 1.9
+        },
+        {
+          "value": 9.7,
+          "sd": 2.4
+        },
+        {
+          "value": 9,
+          "sd": 2.2
+        },
+        {
+          "value": 11.6,
+          "sd": 2
+        }
+      ],
+      "heart_rate": [
+        {
+          "value": 78,
+          "sd": 9
+        },
+        {
+          "value": 96,
+          "sd": 9
+        },
+        {
+          "value": 96,
+          "sd": 10
+        },
+        {
+          "value": 122,
+          "sd": 20
+        }
+      ],
+      "stroke_volume": [
+        {
+          "value": 75,
+          "sd": 20
+        },
+        {
+          "value": 102,
+          "sd": 24
+        },
+        {
+          "value": 94,
+          "sd": 25
+        },
+        {
+          "value": 97,
+          "sd": 21
+        }
+      ],
+      "map": [
+        {
+          "value": 83
+        },
+        {
+          "value": 91
+        },
+        {
+          "value": 95
+        },
+        {
+          "value": 100
+        }
+      ]
+    },
+    "history": "Forecasts on 95 and 96 before opening, excluding pressure.",
+    "receipt": "92f878761c2c1e2de33f316be7561940a5a61a529580d52f4f21b388274ccb0b"
+  },
+  {
+    "id": "zamparo",
+    "title": "Zamparo & Swaine 2012 · cycling appendix, Table 4",
+    "url": "https://doi.org/10.1152/japplphysiol.00324.2012",
+    "n": 8,
+    "male": 8,
+    "condition": "Douglas bag measurements only. One sequence, seated and ambient air assumed. STPD for oxygen and carbon, BTPS for ventilation are unconfirmed.",
+    "protocol": {
+      "type": "work",
+      "sessions": {
+        "A": [
+          [
+            0.0,
+            6.0,
+            50
+          ],
+          [
+            6.0,
+            6.0,
+            100
+          ],
+          [
+            12.0,
+            6.0,
+            150
+          ],
+          [
+            18.0,
+            6.0,
+            200
+          ],
+          [
+            24.0,
+            6.0,
+            250
+          ]
+        ]
+      }
+    },
+    "windows": [
+      {
+        "label": "A1",
+        "window": [
+          300,
+          360
+        ],
+        "step": 5
+      },
+      {
+        "label": "A2",
+        "window": [
+          660,
+          720
+        ],
+        "step": 5
+      },
+      {
+        "label": "A3",
+        "window": [
+          1020,
+          1080
+        ],
+        "step": 5
+      },
+      {
+        "label": "A4",
+        "window": [
+          1380,
+          1440
+        ],
+        "step": 5
+      },
+      {
+        "label": "A5",
+        "window": [
+          1740,
+          1800
+        ],
+        "step": 5
+      }
+    ],
+    "metrics": {
+      "vo2": [
+        {
+          "value": 0.96,
+          "sd": 0.02
+        },
+        {
+          "value": 1.56,
+          "sd": 0.02
+        },
+        {
+          "value": 2.13,
+          "sd": 0.05
+        },
+        {
+          "value": 2.8,
+          "sd": 0.07
+        },
+        {
+          "value": 3.53,
+          "sd": 0.05
+        }
+      ],
+      "vco2": [
+        {
+          "value": 0.83,
+          "sd": 0.02
+        },
+        {
+          "value": 1.41,
+          "sd": 0.02
+        },
+        {
+          "value": 2,
+          "sd": 0.04
+        },
+        {
+          "value": 2.83,
+          "sd": 0.03
+        },
+        {
+          "value": 3.7,
+          "sd": 0.04
+        }
+      ],
+      "ve": [
+        {
+          "value": 26.61,
+          "sd": 3.03
+        },
+        {
+          "value": 38.2,
+          "sd": 1.26
+        },
+        {
+          "value": 48.93,
+          "sd": 2.44
+        },
+        {
+          "value": 72.38,
+          "sd": 3.02
+        },
+        {
+          "value": 109.16,
+          "sd": 2.36
+        }
+      ],
+      "heart_rate": [
+        {
+          "value": 108,
+          "sd": 7.9
+        },
+        {
+          "value": 122,
+          "sd": 3
+        },
+        {
+          "value": 135,
+          "sd": 2
+        },
+        {
+          "value": 148,
+          "sd": 2
+        },
+        {
+          "value": 166,
+          "sd": 2.6
+        }
+      ]
+    },
+    "history": "Forecasts on 95–97 before opening. The dead-space correction was subsequent development.",
+    "receipt": "3c08a7faa5253500e8eb382ea9f51d37e96500bc6c14c3d86585539dc460ed17"
+  },
+  {
+    "id": "elliott",
+    "title": "Elliott 2014 · Table 2",
+    "url": "https://doi.org/10.1113/expphysiol.2014.081562",
+    "n": 9,
+    "male": 6,
+    "condition": "Room air baseline. Stage endpoints proxy the collection window. Flow and stroke volume were added after unsealing.",
+    "protocol": {
+      "type": "work",
+      "sessions": {
+        "A": [
+          [
+            0,
+            3,
+            50
+          ],
+          [
+            3,
+            3,
+            100
+          ],
+          [
+            6,
+            3,
+            150
+          ]
+        ]
+      }
+    },
+    "windows": [
+      {
+        "label": "50 W",
+        "t": 180
+      },
+      {
+        "label": "100 W",
+        "t": 360
+      },
+      {
+        "label": "150 W",
+        "t": 540
+      }
+    ],
+    "metrics": {
+      "vo2": [
+        {
+          "value": 1.3,
+          "sd": 0.2
+        },
+        {
+          "value": 1.7,
+          "sd": 0.2
+        },
+        {
+          "value": 2.3,
+          "sd": 0.3
+        }
+      ],
+      "ve": [
+        {
+          "value": 25.7,
+          "sd": 4.4
+        },
+        {
+          "value": 35.9,
+          "sd": 5.2
+        },
+        {
+          "value": 49.8,
+          "sd": 5.2
+        }
+      ],
+      "heart_rate": [
+        {
+          "value": 99,
+          "sd": 15
+        },
+        {
+          "value": 117,
+          "sd": 15
+        },
+        {
+          "value": 137,
+          "sd": 19
+        }
+      ],
+      "cardiac_output": [
+        {
+          "value": 7.3
+        },
+        {
+          "value": 9.8
+        },
+        {
+          "value": 10.8
+        }
+      ],
+      "stroke_volume": [
+        {
+          "value": 76.0
+        },
+        {
+          "value": 85.0
+        },
+        {
+          "value": 82.0
+        }
+      ]
+    },
+    "history": "The original exercise comparison locked ventilation, oxygen and pulse only.",
+    "receipt": "dc7b6ab9dbd1d2dde7535ddbc343d59b767ec59650353350f7b334e558683248"
+  },
+  {
+    "id": "hilsted",
+    "title": "Hilsted 1982 · Table 3",
+    "url": "https://doi.org/10.1007/BF00253574",
+    "n": 7,
+    "male": 7,
+    "condition": "Conditional. The oxygen-enriched diagnostic maneuver and posture changes were not modeled. Seated thermal pose throughout.",
+    "protocol": {
+      "type": "work",
+      "sessions": {
+        "A": [
+          [
+            0,
+            85,
+            0
+          ],
+          [
+            85,
+            15,
+            0
+          ],
+          [
+            100,
+            20,
+            50
+          ],
+          [
+            120,
+            15,
+            0
+          ],
+          [
+            135,
+            15,
+            0
+          ],
+          [
+            150,
+            20,
+            100
+          ]
+        ]
+      }
+    },
+    "windows": [
+      {
+        "label": "c1",
+        "t": 6900
+      },
+      {
+        "label": "c2",
+        "t": 9900
+      }
+    ],
+    "metrics": {
+      "vo2": [
+        {
+          "value": 1.066,
+          "sem": 0.038
+        },
+        {
+          "value": 1.631,
+          "sem": 0.032
+        }
+      ],
+      "cardiac_output": [
+        {
+          "value": 9.4,
+          "sem": 0.7
+        },
+        {
+          "value": 12.4,
+          "sem": 0.8
+        }
+      ]
+    },
+    "history": "Build 94 forecast before opening. Conditional protocol.",
+    "conditional": true,
+    "receipt": "cd2b994fca572a1b2912bc1f586fad5839f470bf902c7eb9eafafcd6a51a1dd0"
+  },
+  {
+    "id": "seo",
+    "title": "Seo 2017 · Table 1 NN21",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10542912/#T1",
+    "n": 9,
+    "male": 9,
+    "condition": "Ordinary host with the original heat history. Normalize oxygen by reference mass. The cohort weighed 92.5 kg on average. The rest clock and stage-end proxy are assumptions.",
+    "protocol": {
+      "type": "work",
+      "sessions": {
+        "A": [
+          [
+            0,
+            10,
+            0
+          ],
+          [
+            10,
+            30,
+            0
+          ],
+          [
+            40,
+            10,
+            50
+          ],
+          [
+            50,
+            10,
+            100
+          ],
+          [
+            60,
+            10,
+            150
+          ]
+        ]
+      },
+      "ordinary": true
+    },
+    "windows": [
+      {
+        "label": "baseline",
+        "t": 600,
+        "rest": true
+      },
+      {
+        "label": "rest",
+        "t": 2400,
+        "rest": true
+      },
+      {
+        "label": "stage1",
+        "t": 3000,
+        "rest": false
+      },
+      {
+        "label": "stage2",
+        "t": 3600,
+        "rest": false
+      },
+      {
+        "label": "stage3",
+        "t": 4200,
+        "rest": false
+      }
+    ],
+    "metrics": {
+      "vo2_mass": [
+        {
+          "value": 3.5,
+          "sd": 0.4
+        },
+        {
+          "value": 4.0,
+          "sd": 0.7
+        },
+        {
+          "value": 12.7,
+          "sd": 1.5
+        },
+        {
+          "value": 19.0,
+          "sd": 2.7
+        },
+        {
+          "value": 28.9,
+          "sd": 4.9
+        }
+      ],
+      "heart_rate": [
+        {
+          "value": 69.7,
+          "sd": 10.0
+        },
+        {
+          "value": 67.7,
+          "sd": 5.9
+        },
+        {
+          "value": 91.7,
+          "sd": 7.5
+        },
+        {
+          "value": 112.7,
+          "sd": 10.2
+        },
+        {
+          "value": 144.8,
+          "sd": 13.6
+        }
+      ]
+    },
+    "history": null,
+    "conditional": true
+  },
+  {
+    "id": "water500",
+    "title": "Chrononutrition pilot 2022 · Table 3A",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9159230/",
+    "n": 21,
+    "male": 21,
+    "condition": "Two distinct 120-minute medians derived from rounded rates. Do not sum. Original legacy host activation retained. No pre-void delay.",
+    "protocol": {
+      "type": "water",
+      "drinks": [
+        [
+          0,
+          15,
+          500
+        ]
+      ],
+      "legacy": true
+    },
+    "windows": [
+      {
+        "label": "w1",
+        "begin": 0,
+        "t": 7200
+      },
+      {
+        "label": "w2",
+        "begin": 7200,
+        "t": 14400
+      }
+    ],
+    "metrics": {
+      "urine": [
+        {
+          "value": 420.0,
+          "iqr": [
+            168.0,
+            516.0
+          ],
+          "statistic": "median"
+        },
+        {
+          "value": 156.0,
+          "iqr": [
+            96.0,
+            240.0
+          ],
+          "statistic": "median"
+        }
+      ]
+    },
+    "history": "Builds 85 and 86 forecast the original windows.",
+    "receipt": "06e0feda19a5cbbdc40367678eb9d762c0f90989a6f9eeaddbd89e6c800b8acc"
+  },
+  {
+    "id": "water60",
+    "title": "Young adult group 2023 · Table 3",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10492686/#Tab3",
+    "n": 12,
+    "male": 12,
+    "condition": "Cumulative after the end-of-drink void. One gram approximates one mL. Uniform ingestion with no preload is the retained primary. Separate from a pre-arrival load sensitivity.",
+    "protocol": {
+      "type": "water",
+      "drinks": [
+        [
+          0,
+          60,
+          1000
+        ]
+      ]
+    },
+    "windows": [
+      {
+        "label": "60 min after",
+        "begin": 3600,
+        "t": 7200
+      },
+      {
+        "label": "120 min after",
+        "begin": 3600,
+        "t": 10800
+      },
+      {
+        "label": "180 min after",
+        "begin": 3600,
+        "t": 14400
+      }
+    ],
+    "metrics": {
+      "urine": [
+        {
+          "value": 825.0,
+          "observed_sd": 158.0
+        },
+        {
+          "value": 1082.0,
+          "observed_sd": 261.0
+        },
+        {
+          "value": 1177.0,
+          "observed_sd": 288.0
+        }
+      ]
+    },
+    "history": null
+  },
+  {
+    "id": "water240",
+    "title": "Boyd-Shiwarski 2025 · Tables 3 and 5",
+    "url": "https://www.mdpi.com/2072-6643/17/3/585",
+    "n": 30,
+    "male": 14,
+    "condition": "Water arm. Sixteen one-minute servings every 15 minutes. Unequal collection intervals. Reported mEq equal mmol for monovalent ions. No assumed urea or osmolality.",
+    "protocol": {
+      "type": "water",
+      "drinks": [
+        [
+          0,
+          1,
+          62.5
+        ],
+        [
+          15,
+          1,
+          62.5
+        ],
+        [
+          30,
+          1,
+          62.5
+        ],
+        [
+          45,
+          1,
+          62.5
+        ],
+        [
+          60,
+          1,
+          62.5
+        ],
+        [
+          75,
+          1,
+          62.5
+        ],
+        [
+          90,
+          1,
+          62.5
+        ],
+        [
+          105,
+          1,
+          62.5
+        ],
+        [
+          120,
+          1,
+          62.5
+        ],
+        [
+          135,
+          1,
+          62.5
+        ],
+        [
+          150,
+          1,
+          62.5
+        ],
+        [
+          165,
+          1,
+          62.5
+        ],
+        [
+          180,
+          1,
+          62.5
+        ],
+        [
+          195,
+          1,
+          62.5
+        ],
+        [
+          210,
+          1,
+          62.5
+        ],
+        [
+          225,
+          1,
+          62.5
+        ]
+      ]
+    },
+    "windows": [
+      {
+        "label": "0–60 min",
+        "begin": 0,
+        "t": 3600
+      },
+      {
+        "label": "60–120 min",
+        "begin": 3600,
+        "t": 7200
+      },
+      {
+        "label": "120–240 min",
+        "begin": 7200,
+        "t": 14400
+      },
+      {
+        "label": "240–360 min",
+        "begin": 14400,
+        "t": 21600
+      }
+    ],
+    "metrics": {
+      "urine": [
+        {
+          "value": 156
+        },
+        {
+          "value": 270
+        },
+        {
+          "value": 365
+        },
+        {
+          "value": 262
+        }
+      ],
+      "sodium": [
+        {
+          "value": 15.2
+        },
+        {
+          "value": 13.2
+        },
+        {
+          "value": 15.4
+        },
+        {
+          "value": 13.7
+        }
+      ],
+      "potassium": [
+        {
+          "value": 9.5
+        },
+        {
+          "value": 9.7
+        },
+        {
+          "value": 12.9
+        },
+        {
+          "value": 9.8
+        }
+      ],
+      "chloride": [
+        {
+          "value": 22.4
+        },
+        {
+          "value": 18.5
+        },
+        {
+          "value": 23.4
+        },
+        {
+          "value": 17.2
+        }
+      ]
+    },
+    "history": null
+  },
+  {
+    "id": "takahashi",
+    "title": "Takahashi 2018 · Table 2, first three response groups",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1155/2018/5742497",
+    "n": 57,
+    "male": 0,
+    "condition": "One selected subset of 57 women aged 19–23. Pool means by participants (39, 11, 7). Exclude the mixed last stratum of five, which removes some late responses. A 12 h fast, 20:00 origin and instantaneous liquid dose are assumptions. No added water. Use circulating concentrations as venous proxies. Insulin conversion uses 6 pmol/L per μU/mL without assay correction.",
+    "protocol": {
+      "type": "oral",
+      "fastHours": 12,
+      "startHour": 20,
+      "grams": 75
+    },
+    "windows": [
+      {
+        "label": "pre-dose",
+        "t": 0,
+        "rest": true
+      },
+      {
+        "label": "30 min",
+        "t": 1800,
+        "rest": false
+      },
+      {
+        "label": "60 min",
+        "t": 3600,
+        "rest": false
+      },
+      {
+        "label": "120 min",
+        "t": 7200,
+        "rest": false
+      }
+    ],
+    "metrics": {
+      "glucose": [
+        {
+          "value": 83.3701754385965,
+          "sd": 5.689274524183977
+        },
+        {
+          "value": 122.10350877192982,
+          "sd": 20.700551794856306
+        },
+        {
+          "value": 100.10350877192982,
+          "sd": 26.991215270053807
+        },
+        {
+          "value": 89.53508771929825,
+          "sd": 13.840165296650055
+        }
+      ],
+      "insulin": [
+        {
+          "value": 34.41052631578947,
+          "sd": 15.430740240212144
+        },
+        {
+          "value": 386.9263157894736,
+          "sd": 193.68559438864884
+        },
+        {
+          "value": 289.378947368421,
+          "sd": 150.67651577473856
+        },
+        {
+          "value": 221.44210526315788,
+          "sd": 124.46291321882713
+        }
+      ]
+    },
+    "history": "Compiled 101 predictions and rules locked before this comparison was opened. The standardized simulation protocol had already been explored. All subsequent comparisons are development.",
+    "receipt": "1e5bc117e59180cea762cf9f05706e476fb1b70771ac5190cc8ab7ee79f10490"
+  },
+  {
+    "id": "horie_female",
+    "cohort": "horie",
+    "title": "Horie 2018 · Table 1, women",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1111/jdi.12829",
+    "n": 25,
+    "male": 0,
+    "condition": "One sex stratum of the same 63-person cohort, ages 22–30. Model plasma insulin compared to serum immunoreactivity using 6 pmol/L per μU/mL. No vehicle, assay or posture adjustment. Twelve hours fasted from 20:00 assumed.",
+    "protocol": {
+      "type": "oral",
+      "fastHours": 12,
+      "startHour": 20,
+      "grams": 75
+    },
+    "windows": [
+      {
+        "label": "pre-dose",
+        "t": 0,
+        "rest": true
+      },
+      {
+        "label": "30 min",
+        "t": 1800,
+        "rest": false
+      },
+      {
+        "label": "60 min",
+        "t": 3600,
+        "rest": false
+      },
+      {
+        "label": "90 min",
+        "t": 5400,
+        "rest": false
+      },
+      {
+        "label": "120 min",
+        "t": 7200,
+        "rest": false
+      }
+    ],
+    "metrics": {
+      "glucose": [
+        {
+          "value": 82.2,
+          "sd": 6.2
+        },
+        {
+          "value": 123.7,
+          "sd": 23.5
+        },
+        {
+          "value": 110.7,
+          "sd": 25.3
+        },
+        {
+          "value": 106,
+          "sd": 17.9
+        },
+        {
+          "value": 102.7,
+          "sd": 17.3
+        }
+      ],
+      "insulin": [
+        {
+          "value": 33.599999999999994,
+          "sd": 13.799999999999999
+        },
+        {
+          "value": 357,
+          "sd": 238.79999999999998
+        },
+        {
+          "value": 265.79999999999995,
+          "sd": 187.2
+        },
+        {
+          "value": 247.20000000000002,
+          "sd": 158.39999999999998
+        },
+        {
+          "value": 207.60000000000002,
+          "sd": 104.39999999999999
+        }
+      ]
+    },
+    "history": "Build 101 and the selected two_pool model on build 103 were locked before the first outcome comparison. Each subsequent run is development only.",
+    "receipt": "07efca3e8cb5c45d1b928070ed3cc9603ea2f172811c8f8a99c462d24c321260"
+  },
+  {
+    "id": "horie_male",
+    "cohort": "horie",
+    "title": "Horie 2018 · Table 1, men",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1111/jdi.12829",
+    "n": 38,
+    "male": 38,
+    "condition": "One sex stratum of the same 63-person cohort, ages 22–30. Model plasma insulin compared to serum immunoreactivity using 6 pmol/L per μU/mL. No vehicle, assay or posture adjustment. Twelve hours fasted from 20:00 assumed.",
+    "protocol": {
+      "type": "oral",
+      "fastHours": 12,
+      "startHour": 20,
+      "grams": 75
+    },
+    "windows": [
+      {
+        "label": "pre-dose",
+        "t": 0,
+        "rest": true
+      },
+      {
+        "label": "30 min",
+        "t": 1800,
+        "rest": false
+      },
+      {
+        "label": "60 min",
+        "t": 3600,
+        "rest": false
+      },
+      {
+        "label": "90 min",
+        "t": 5400,
+        "rest": false
+      },
+      {
+        "label": "120 min",
+        "t": 7200,
+        "rest": false
+      }
+    ],
+    "metrics": {
+      "glucose": [
+        {
+          "value": 84.4,
+          "sd": 6.3
+        },
+        {
+          "value": 130.4,
+          "sd": 21.3
+        },
+        {
+          "value": 106.4,
+          "sd": 23.3
+        },
+        {
+          "value": 101.1,
+          "sd": 15.6
+        },
+        {
+          "value": 92.8,
+          "sd": 14.9
+        }
+      ],
+      "insulin": [
+        {
+          "value": 31.799999999999997,
+          "sd": 13.799999999999999
+        },
+        {
+          "value": 286.79999999999995,
+          "sd": 141.60000000000002
+        },
+        {
+          "value": 206.39999999999998,
+          "sd": 128.39999999999998
+        },
+        {
+          "value": 176.39999999999998,
+          "sd": 86.4
+        },
+        {
+          "value": 142.2,
+          "sd": 85.19999999999999
+        }
+      ]
+    },
+    "history": "Build 101 and the selected two_pool model on build 103 were locked before the first outcome comparison. Each subsequent run is development only.",
+    "receipt": "07efca3e8cb5c45d1b928070ed3cc9603ea2f172811c8f8a99c462d24c321260"
+  }
+]

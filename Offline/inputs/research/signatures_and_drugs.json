@@ -1,0 +1,1197 @@
+{
+  "schema": "kc-body.research.signatures_and_drugs.v1",
+  "about": "Illustrative inputs. PMIDs provide background only. Gene folds, target multipliers, intervention scales and state modifiers are assumptions, not measured patient profiles, doses or validated treatment effects.",
+  "signatures": [
+    {
+      "id": "gh_igf1_excess",
+      "name": "GH / IGF-1 Anabolic Excess (Acromegaly-like)",
+      "category": "growth",
+      "organ": "liver",
+      "genes": {
+        "GH1": 4.0,
+        "IGF1": 3.2,
+        "IGF1R": 1.6,
+        "MTOR": 1.5
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "10551877",
+        "11287679",
+        "28283069"
+      ],
+      "summary": "Illustrative growth pattern for liver. Inputs are assumed, not measured."
+    },
+    {
+      "id": "gh_igf1_deficiency",
+      "name": "GH / IGF-1 Deficiency (Laron-like)",
+      "category": "growth",
+      "organ": "liver",
+      "genes": {
+        "GHR": 0.15,
+        "IGF1": 0.2,
+        "MTOR": 0.65
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "10551877",
+        "11287679"
+      ],
+      "summary": "Illustrative growth pattern for liver. Inputs are assumed, not measured."
+    },
+    {
+      "id": "myostatin_ko_anabolic",
+      "name": "Myostatin Blockade (MSTN Loss-of-Function)",
+      "category": "growth",
+      "organ": "skeletal_muscle",
+      "genes": {
+        "MSTN": 0.1,
+        "ACVR2B": 0.4,
+        "FST": 2.5,
+        "IGF1": 1.4
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "exercise",
+      "pmids": [
+        "11459935",
+        "28283069"
+      ],
+      "summary": "Illustrative growth pattern for skeletal muscle. Inputs are assumed, not measured."
+    },
+    {
+      "id": "sarcopenia_catabolic",
+      "name": "Age-Related Sarcopenia & Anabolic Resistance",
+      "category": "growth",
+      "organ": "skeletal_muscle",
+      "genes": {
+        "IGF1": 0.45,
+        "MTOR": 0.55,
+        "MSTN": 2.2,
+        "IL6": 2.4,
+        "TNF": 2.0
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "11459935",
+        "11897709",
+        "18358926"
+      ],
+      "summary": "Illustrative growth pattern for skeletal muscle. Inputs are assumed, not measured."
+    },
+    {
+      "id": "t2d_insulin_resistance",
+      "name": "Type 2 Diabetes (Insulin Resistance + Hepatic EGP)",
+      "category": "metabolism",
+      "organ": "skeletal_muscle",
+      "genes": {
+        "INSR": 0.4,
+        "IRS1": 0.45,
+        "SLC2A4": 0.4,
+        "G6PC1": 2.2,
+        "PCK1": 2.0,
+        "TNF": 1.8
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "postprandial",
+      "pmids": [
+        "17926672",
+        "11897709"
+      ],
+      "summary": "Illustrative metabolism pattern for skeletal muscle. Inputs are assumed, not measured."
+    },
+    {
+      "id": "nafld_mash_steatosis",
+      "name": "MASLD / MASH Hepatic Lipogenesis & Fibrosis",
+      "category": "metabolism",
+      "organ": "liver",
+      "genes": {
+        "SREBF1": 3.0,
+        "FASN": 3.2,
+        "CPT1A": 0.4,
+        "NR1H4": 0.45,
+        "TGFB1": 2.4,
+        "COL1A1": 2.6
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "postprandial",
+      "pmids": [
+        "12554753",
+        "10022869"
+      ],
+      "summary": "Illustrative metabolism pattern for liver. Inputs are assumed, not measured."
+    },
+    {
+      "id": "ccrcc_vhl_loss",
+      "name": "Clear-Cell RCC (VHL Loss -> HIF/EPO/Warburg)",
+      "category": "oncology",
+      "organ": "kidney",
+      "genes": {
+        "VHL": 0.05,
+        "HIF1A": 3.5,
+        "EPAS1": 3.5,
+        "VEGFA": 3.2,
+        "LDHA": 2.8
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "10353251",
+        "13130303",
+        "12415268"
+      ],
+      "summary": "Illustrative oncology pattern for kidney. Inputs are assumed, not measured."
+    },
+    {
+      "id": "kras_tp53_adenocarcinoma",
+      "name": "KRAS + MYC + TP53-Loss Proliferative Oncology",
+      "category": "oncology",
+      "organ": "lungs",
+      "genes": {
+        "KRAS": 3.5,
+        "MYC": 3.2,
+        "TP53": 0.1,
+        "PTEN": 0.25,
+        "SLC2A1": 2.6
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "10029407",
+        "22898717",
+        "16166955"
+      ],
+      "summary": "Illustrative oncology pattern for lungs. Inputs are assumed, not measured."
+    },
+    {
+      "id": "ibs_d_bile_dysbiosis",
+      "name": "IBS-D (Bile-Acid Malabsorption + Dysbiosis)",
+      "category": "microbiome",
+      "organ": "colon",
+      "genes": {
+        "SLC10A2": 0.35,
+        "NR1H4": 0.5,
+        "MUC2": 0.65,
+        "TPH1": 2.2,
+        "FUT2": 0.4
+      },
+      "microbiome_preset": "ibs_d",
+      "phys_state": "postprandial",
+      "pmids": [
+        "15239098",
+        "12554753",
+        "21625510"
+      ],
+      "summary": "Illustrative microbiome pattern for colon. Inputs are assumed, not measured."
+    },
+    {
+      "id": "ibd_barrier_inflammation",
+      "name": "IBD Mucosal Barrier Loss (NOD2 + TNF + IL6)",
+      "category": "microbiome",
+      "organ": "gut",
+      "genes": {
+        "NOD2": 0.2,
+        "DEFA5": 0.35,
+        "MUC2": 0.45,
+        "TNF": 3.0,
+        "IL6": 2.8,
+        "CLDN1": 0.45
+      },
+      "microbiome_preset": "nod2_risk",
+      "phys_state": "rest",
+      "pmids": [
+        "15479689",
+        "25114233",
+        "11897709"
+      ],
+      "summary": "Illustrative microbiome pattern for gut. Inputs are assumed, not measured."
+    },
+    {
+      "id": "chronic_hypoxia_epo",
+      "name": "High-Altitude / Chronic Hypoxia Adaptation",
+      "category": "cardiorenal",
+      "organ": "lungs",
+      "genes": {
+        "HIF1A": 2.4,
+        "EPAS1": 2.8,
+        "EPO": 3.0,
+        "VEGFA": 2.0,
+        "HAMP": 0.35
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "hypoxia",
+      "pmids": [
+        "12415268",
+        "15514116",
+        "13130303"
+      ],
+      "summary": "Illustrative cardiorenal pattern for lungs. Inputs are assumed, not measured."
+    },
+    {
+      "id": "systemic_inflammation_il6_tnf",
+      "name": "Acute Systemic Inflammation (IL-6 / TNF / Hepcidin)",
+      "category": "immune",
+      "organ": "spleen",
+      "genes": {
+        "IL6": 4.0,
+        "TNF": 3.5,
+        "IL1B": 3.0,
+        "HAMP": 3.2,
+        "NR3C1": 1.8
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "18358926",
+        "11897709",
+        "15514116"
+      ],
+      "summary": "Illustrative immune pattern for spleen. Inputs are assumed, not measured."
+    },
+    {
+      "id": "tcga_luad_kras_egfr",
+      "name": "Illustrative Lung Adenocarcinoma (EGFR / KRAS / STK11)",
+      "category": "oncology",
+      "organ": "lungs",
+      "genes": {
+        "EGFR": 3.2,
+        "KRAS": 2.6,
+        "STK11": 0.25,
+        "TP53": 0.2,
+        "VEGFA": 2.2
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "25079552",
+        "10029407",
+        "26047463"
+      ],
+      "summary": "Legacy mixed input. EGFR and KRAS alterations are often mutually exclusive. Use the separate LUAD scenario to explore an EGFR context."
+    },
+    {
+      "id": "tcga_brca_luminal",
+      "name": "Illustrative Luminal Breast Carcinoma (ESR1 / PIK3CA / CCND1)",
+      "category": "oncology",
+      "organ": "breast",
+      "genes": {
+        "ESR1": 3.4,
+        "PGR": 2.2,
+        "PIK3CA": 2.6,
+        "CCND1": 2.8,
+        "CDK4": 2.2,
+        "ERBB2": 1.6
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "23000897",
+        "27959613"
+      ],
+      "summary": "Synthetic combination inspired by TCGA pathways. No patient or cohort expression values."
+    },
+    {
+      "id": "tcga_crc_apc_kras",
+      "name": "Illustrative Colorectal Adenocarcinoma (APC / CTNNB1 / KRAS)",
+      "category": "oncology",
+      "organ": "colon",
+      "genes": {
+        "APC": 0.1,
+        "CTNNB1": 3.4,
+        "KRAS": 2.8,
+        "SMAD4": 0.25,
+        "MYC": 2.6
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "22810696",
+        "10029407"
+      ],
+      "summary": "Synthetic combination inspired by TCGA pathways. No patient or cohort expression values."
+    },
+    {
+      "id": "heart_failure_hfref",
+      "name": "Heart Failure with Reduced EF (HFrEF: NPPA / RAAS / SERCA2a)",
+      "category": "cardiorenal",
+      "organ": "heart",
+      "genes": {
+        "NPPA": 3.8,
+        "NPPB": 4.2,
+        "REN": 2.4,
+        "AGTR1": 2.0,
+        "ATP2A2": 0.45
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "25176015",
+        "2136864"
+      ],
+      "summary": "Illustrative activity multipliers. Chronic neurohormonal RAAS activation and natriuretic peptide elevation paired with failing ventricular SERCA2a (ATP2A2) calcium-handling loss."
+    },
+    {
+      "id": "type2_diabetes_beta_fail",
+      "name": "Advanced T2D Beta-Cell Failure (INS / GCK / HNF4A / GLP1R)",
+      "category": "metabolism",
+      "organ": "pancreas",
+      "genes": {
+        "INS": 0.3,
+        "GCK": 0.45,
+        "HNF4A": 0.5,
+        "GLP1R": 0.55,
+        "PCK1": 2.4,
+        "G6PC1": 2.4
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "postprandial",
+      "pmids": [
+        "23349537",
+        "17926672"
+      ],
+      "summary": "Illustrative activity multipliers. Decompensated islet beta-cell secretory failure with impaired glucokinase/incretin signaling and unrestrained hepatic gluconeogenesis."
+    },
+    {
+      "id": "autoimmune_ra_tnf_il6",
+      "name": "Rheumatoid Arthritis Cytokine Axis (TNF / IL6 / IL1B / MMP9)",
+      "category": "immune",
+      "organ": "spleen",
+      "genes": {
+        "TNF": 3.4,
+        "IL6": 3.2,
+        "IL1B": 2.8,
+        "NFKB1": 2.4,
+        "MMP9": 2.8,
+        "IL10": 0.5
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "17525752",
+        "12528101"
+      ],
+      "summary": "Illustrative activity multipliers. Chronic autoimmune synovitis driven by TNF-alpha, IL-6, IL-1beta, and NF-kB-mediated matrix metalloproteinase degradation."
+    },
+    {
+      "id": "sepsis_cytokine_storm",
+      "name": "Sepsis Hyper-Inflammatory Cascade (TLR4 / TNF / IL6 / CRP)",
+      "category": "immune",
+      "organ": "lungs",
+      "genes": {
+        "TLR4": 3.2,
+        "TNF": 4.5,
+        "IL6": 4.5,
+        "IL1B": 3.8,
+        "CRP": 4.0,
+        "HAMP": 3.4,
+        "CLDN1": 0.4,
+        "NOS2": 2.0
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "12519925",
+        "15373964",
+        "15514116",
+        "12097137"
+      ],
+      "summary": "Illustrative inflammatory inputs including inducible NOS2. The HAMP curve is a separate blood-loss challenge, not a sepsis prognosis."
+    },
+    {
+      "id": "hyperthyroidism_graves",
+      "name": "Thyrotoxicosis scenario (TSHR / THRA)",
+      "category": "endocrine",
+      "organ": "thyroid",
+      "genes": {
+        "TSHR": 3.5,
+        "THRA": 2.6,
+        "THRB": 2.4,
+        "PPARGC1A": 2.0,
+        "LDLR": 1.8
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "18550875",
+        "24692351"
+      ],
+      "summary": "Illustrative activity multipliers. Thyroid-stimulating receptor overdrive elevating nuclear T3/THRA thermogenesis, basal metabolic heat production, and hepatic LDL clearance."
+    },
+    {
+      "id": "cancer_luad",
+      "name": "Lung adenocarcinoma",
+      "category": "cancer",
+      "organ": "lungs",
+      "genes": {
+        "EGFR": 3,
+        "TP53": 0.35,
+        "STK11": 0.6
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "25079552"
+      ],
+      "summary": "TCGA context only. Assumed activity inputs, no patient measurements. EGFR-dominant example. KRAS is an alternative driver, not an assumed co-mutation.",
+      "matched_drug": "osimertinib"
+    },
+    {
+      "id": "cancer_luminal",
+      "name": "Breast · luminal ER+",
+      "category": "cancer",
+      "organ": "breast",
+      "genes": {
+        "ESR1": 3,
+        "PGR": 2,
+        "PIK3CA": 2,
+        "CCND1": 2,
+        "CDK4": 1.5
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "23000897"
+      ],
+      "summary": "TCGA context only. Assumed activity inputs, no patient measurements. ER-positive context with preserved RB function.",
+      "matched_drug": "palbociclib"
+    },
+    {
+      "id": "cancer_her2",
+      "name": "Breast · HER2+",
+      "category": "cancer",
+      "organ": "breast",
+      "genes": {
+        "ERBB2": 4,
+        "PIK3CA": 1.8,
+        "AKT1": 1.5
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "23000897"
+      ],
+      "summary": "TCGA context only. Assumed activity inputs, no patient measurements. HER2 pathway activation.",
+      "matched_drug": "trastuzumab"
+    },
+    {
+      "id": "cancer_tnbc",
+      "name": "Breast · triple negative",
+      "category": "cancer",
+      "organ": "breast",
+      "genes": {
+        "ESR1": 0.1,
+        "PGR": 0.1,
+        "ERBB2": 0.5,
+        "BRCA1": 0.2,
+        "TP53": 0.2,
+        "MYC": 2.5
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "23000897"
+      ],
+      "summary": "TCGA context only. Assumed activity inputs, no patient measurements. One BRCA-deficient example. Triple negativity alone does not establish DNA repair deficiency.",
+      "matched_drug": "olaparib"
+    },
+    {
+      "id": "cancer_crc",
+      "name": "Colorectal carcinoma",
+      "category": "cancer",
+      "organ": "colon",
+      "genes": {
+        "APC": 0.2,
+        "KRAS": 2.5,
+        "TP53": 0.2,
+        "SMAD4": 0.3
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "22810696"
+      ],
+      "summary": "TCGA context only. Assumed activity inputs, no patient measurements. Chromosomal instability example. Cetuximab scenario assumes RAS wild-type. KRAS activity input does not encode genotype. No resistance gate. Pairing is illustrative.",
+      "matched_drug": "cetuximab",
+      "matched_drug_pmid": "19339720"
+    },
+    {
+      "id": "cancer_ccrcc",
+      "name": "Clear-cell renal carcinoma",
+      "category": "cancer",
+      "organ": "kidney",
+      "genes": {
+        "VHL": 0.1,
+        "PBRM1": 0.35,
+        "SETD2": 0.45,
+        "EPAS1": 2
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "23792563"
+      ],
+      "summary": "TCGA context only. Assumed activity inputs, no patient measurements. VHL and chromatin regulator losses. Metastatic RCC comparator. Belzutifan has separate VHL disease evidence (PMID 34818478). Pairing is illustrative.",
+      "matched_drug": "sunitinib",
+      "matched_drug_pmid": "17215529"
+    },
+    {
+      "id": "cancer_pdac",
+      "name": "Pancreatic ductal adenocarcinoma",
+      "category": "cancer",
+      "organ": "pancreas",
+      "genes": {
+        "KRAS": 3,
+        "TP53": 0.25,
+        "CDKN2A": 0.2,
+        "SMAD4": 0.25
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "28810144"
+      ],
+      "summary": "TCGA context only. Assumed activity inputs, no patient measurements. KRAS activity does not identify a G12C allele.",
+      "matched_drug": null
+    },
+    {
+      "id": "cancer_gbm",
+      "name": "Glioblastoma",
+      "category": "cancer",
+      "organ": "brain",
+      "genes": {
+        "EGFR": 3,
+        "PTEN": 0.25,
+        "IDH1": 1,
+        "TERT": 2.2,
+        "CDKN2A": 0.3
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "24120142"
+      ],
+      "summary": "TCGA context only. Assumed activity inputs, no patient measurements. IDH-wildtype context. Neutral IDH1 does not simulate mutant enzyme activity. DNA damage response proxies with CNS penetration (PMID 15173079). BBB kinetics and MGMT status are unmodelled. Pairing is illustrative.",
+      "matched_drug": "temozolomide",
+      "matched_drug_pmid": "15758009"
+    },
+    {
+      "id": "cancer_melanoma",
+      "name": "Cutaneous melanoma",
+      "category": "cancer",
+      "organ": "skin",
+      "genes": {
+        "BRAF": 3,
+        "CDKN2A": 0.3,
+        "TERT": 2
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "26091043"
+      ],
+      "summary": "TCGA context only. Assumed activity inputs, no patient measurements. Assumed BRAF V600E context.",
+      "matched_drug": "vemurafenib"
+    },
+    {
+      "id": "cancer_hcc",
+      "name": "Hepatocellular carcinoma",
+      "category": "cancer",
+      "organ": "liver",
+      "genes": {
+        "CTNNB1": 2.5,
+        "TERT": 2.2,
+        "TP53": 0.4
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "28622513"
+      ],
+      "summary": "TCGA context only. Assumed activity inputs, no patient measurements. Combined illustrative inputs across heterogeneous subtypes. Historical advanced HCC trial comparator. Pairing is illustrative.",
+      "matched_drug": "sorafenib",
+      "matched_drug_pmid": "18650514"
+    },
+    {
+      "id": "cancer_prostate",
+      "name": "Prostate adenocarcinoma",
+      "category": "cancer",
+      "organ": "prostate",
+      "genes": {
+        "AR": 3,
+        "PTEN": 0.2,
+        "TP53": 0.35
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "26544944"
+      ],
+      "summary": "TCGA context only. Assumed activity inputs, no patient measurements. Requires a prostate. The female reference has no primary site.",
+      "matched_drug": "enzalutamide"
+    },
+    {
+      "id": "cancer_aml",
+      "name": "Acute myeloid leukaemia",
+      "category": "cancer",
+      "organ": "bone_marrow",
+      "genes": {
+        "FLT3": 2.8,
+        "NPM1": 0.5,
+        "DNMT3A": 0.5,
+        "IDH2": 1,
+        "BCL2": 2
+      },
+      "microbiome_preset": "healthy",
+      "phys_state": "rest",
+      "pmids": [
+        "23634996"
+      ],
+      "summary": "TCGA context only. Assumed activity inputs, no patient measurements. Marrow burden only. Neutral IDH2 does not model a neomorphic allele. Assumed BCL2 dependence.",
+      "matched_drug": "venetoclax"
+    }
+  ],
+  "drugs": [
+    {
+      "id": "metformin",
+      "name": "Metformin (AMPK / Complex I)",
+      "class": "metabolic",
+      "organ": "liver",
+      "targets": {
+        "PRKAA1": 2.4,
+        "NDUFS1": 0.55,
+        "G6PC1": 0.55
+      },
+      "microbiome_shift": null,
+      "pmid": "25456737"
+    },
+    {
+      "id": "empagliflozin",
+      "name": "Empagliflozin (SGLT2 Inhibitor)",
+      "class": "metabolic",
+      "organ": "kidney",
+      "targets": {
+        "SLC5A2": 0.15
+      },
+      "microbiome_shift": null,
+      "pmid": "28325783"
+    },
+    {
+      "id": "semaglutide",
+      "name": "Semaglutide (GLP-1R Agonist)",
+      "class": "metabolic",
+      "organ": "pancreas",
+      "targets": {
+        "GLP1R": 3.5,
+        "INS": 1.6,
+        "GCG": 0.55
+      },
+      "microbiome_shift": null,
+      "pmid": "27633186"
+    },
+    {
+      "id": "atorvastatin",
+      "name": "Atorvastatin (HMGCR Inhibitor)",
+      "class": "cardiovascular",
+      "organ": "liver",
+      "targets": {
+        "HMGCR": 0.2,
+        "LDLR": 2.0
+      },
+      "microbiome_shift": null,
+      "pmid": "12686036"
+    },
+    {
+      "id": "lisinopril",
+      "name": "Lisinopril (ACE Inhibitor)",
+      "class": "cardiovascular",
+      "organ": "vessels",
+      "targets": {
+        "ACE": 0.15,
+        "AGTR1": 0.5,
+        "NOS3": 1.35
+      },
+      "microbiome_shift": null,
+      "pmid": "9791144"
+    },
+    {
+      "id": "losartan",
+      "name": "Losartan (ARB / AGTR1 Blocker)",
+      "class": "cardiovascular",
+      "organ": "vessels",
+      "targets": {
+        "AGTR1": 0.15
+      },
+      "microbiome_shift": null,
+      "pmid": "28556624"
+    },
+    {
+      "id": "rapamycin",
+      "name": "Rapamycin / Sirolimus (mTORC1 Inhibitor)",
+      "class": "growth_longevity",
+      "organ": "skeletal_muscle",
+      "targets": {
+        "MTOR": 0.2,
+        "RPS6KB1": 0.25
+      },
+      "microbiome_shift": null,
+      "pmid": "28283069"
+    },
+    {
+      "id": "tocilizumab",
+      "name": "Tocilizumab (IL-6R Blockade)",
+      "class": "immunology",
+      "organ": "spleen",
+      "targets": {
+        "IL6R": 0.15,
+        "STAT3": 0.45,
+        "HAMP": 0.5
+      },
+      "microbiome_shift": null,
+      "pmid": "18358926"
+    },
+    {
+      "id": "bevacizumab",
+      "name": "Bevacizumab (Anti-VEGFA)",
+      "class": "oncology",
+      "organ": "vessels",
+      "targets": {
+        "VEGFA": 0.15,
+        "KDR": 0.35
+      },
+      "microbiome_shift": null,
+      "pmid": "15479481"
+    },
+    {
+      "id": "erlotinib",
+      "name": "Erlotinib (EGFR Tyrosine Kinase Inhibitor)",
+      "class": "oncology",
+      "organ": "lungs",
+      "targets": {
+        "EGFR": 0.15,
+        "MAPK1": 0.45
+      },
+      "microbiome_shift": null,
+      "pmid": "16221047"
+    },
+    {
+      "id": "doxorubicin",
+      "name": "Doxorubicin (Topoisomerase II / DNA Damage)",
+      "class": "oncology",
+      "organ": "heart",
+      "targets": {
+        "TP53": 2.4,
+        "CASP3": 2.6,
+        "MYH7": 0.75
+      },
+      "microbiome_shift": null,
+      "pmid": "25208656"
+    },
+    {
+      "id": "methotrexate",
+      "name": "Methotrexate (DHFR Inhibitor)",
+      "class": "oncology",
+      "organ": "liver",
+      "targets": {
+        "DHFR": 0.15,
+        "TYMS": 0.45
+      },
+      "microbiome_shift": null,
+      "pmid": "34761170"
+    },
+    {
+      "id": "5-FU",
+      "name": "5-Fluorouracil (TYMS Inhibitor)",
+      "class": "oncology",
+      "organ": "colon",
+      "targets": {
+        "TYMS": 0.15,
+        "TP53": 1.8
+      },
+      "microbiome_shift": null,
+      "pmid": "39351862"
+    },
+    {
+      "id": "cholestyramine",
+      "name": "Cholestyramine (Bile Acid Sequestrant)",
+      "class": "microbiome",
+      "organ": "colon",
+      "targets": {
+        "SLC10A2": 1.6,
+        "NR1H4": 1.4,
+        "TPH1": 0.65
+      },
+      "microbiome_shift": null,
+      "pmid": "39428959"
+    },
+    {
+      "id": "broad_spectrum_antibiotic",
+      "name": "Broad-Spectrum Antibiotic (4-Day Palleja)",
+      "class": "microbiome",
+      "organ": "colon",
+      "targets": {
+        "MUC2": 0.75,
+        "FFAR2": 0.45
+      },
+      "microbiome_shift": "antibiotic_day4",
+      "pmid": "30349083"
+    },
+    {
+      "id": "high_fermentable_fibre",
+      "name": "High Fermentable Fibre (SCFA / Butyrate Boost)",
+      "class": "microbiome",
+      "organ": "colon",
+      "targets": {
+        "FFAR2": 1.9,
+        "FFAR3": 1.8,
+        "MUC2": 1.35
+      },
+      "microbiome_shift": "high_fiber",
+      "pmid": "29757343"
+    },
+    {
+      "id": "sildenafil",
+      "name": "Sildenafil (downstream vascular proxy, no PDE5A)",
+      "class": "cardiovascular",
+      "organ": "vessels",
+      "targets": {
+        "NOS3": 1.8,
+        "EDN1": 0.65
+      },
+      "microbiome_shift": null,
+      "pmid": "9580646"
+    },
+    {
+      "id": "osimertinib",
+      "name": "Osimertinib (3rd-Gen Mutant EGFR TKI)",
+      "class": "oncology",
+      "organ": "lungs",
+      "targets": {
+        "EGFR": 0.1,
+        "MAP2K1": 0.4,
+        "AKT1": 0.55
+      },
+      "microbiome_shift": null,
+      "pmid": "29151359"
+    },
+    {
+      "id": "dexamethasone",
+      "name": "Dexamethasone (Potent NR3C1 Glucocorticoid Agonist)",
+      "class": "immunology",
+      "organ": "adrenal",
+      "targets": {
+        "NR3C1": 3.5,
+        "NFKB1": 0.35,
+        "IL6": 0.35,
+        "TNF": 0.4,
+        "PCK1": 1.8
+      },
+      "microbiome_shift": null,
+      "pmid": "32678530"
+    },
+    {
+      "id": "levothyroxine",
+      "name": "Levothyroxine (thyroid signalling proxy)",
+      "class": "endocrine",
+      "organ": "thyroid",
+      "targets": {
+        "THRA": 2.2,
+        "THRB": 2.2,
+        "LDLR": 1.5
+      },
+      "microbiome_shift": null,
+      "pmid": "25266247"
+    },
+    {
+      "id": "erythropoietin_alfa",
+      "name": "Epoetin Alfa (Recombinant Human EPO Agonist)",
+      "class": "hematology",
+      "organ": "bone_marrow",
+      "targets": {
+        "EPO": 3.5,
+        "EPOR": 1.8,
+        "HAMP": 0.4
+      },
+      "microbiome_shift": null,
+      "pmid": "3537801"
+    },
+    {
+      "id": "pembrolizumab",
+      "name": "Pembrolizumab (indirect immune proxy)",
+      "class": "oncology",
+      "organ": "spleen",
+      "targets": {
+        "IFNG": 2.8,
+        "STAT1": 2.2,
+        "TNF": 1.6,
+        "CASP3": 1.7
+      },
+      "microbiome_shift": null,
+      "pmid": "27718847"
+    },
+    {
+      "id": "adalimumab",
+      "name": "Adalimumab (Anti-TNF-alpha Monoclonal Antibody)",
+      "class": "immunology",
+      "organ": "spleen",
+      "targets": {
+        "TNF": 0.15,
+        "TNFRSF1A": 0.35,
+        "NFKB1": 0.55,
+        "IL6": 0.6
+      },
+      "microbiome_shift": null,
+      "pmid": "12528101"
+    },
+    {
+      "id": "trastuzumab",
+      "name": "Trastuzumab (Anti-HER2 / ERBB2 Monoclonal Antibody)",
+      "class": "oncology",
+      "organ": "heart",
+      "targets": {
+        "ERBB2": 0.15,
+        "PIK3CA": 0.5,
+        "AKT1": 0.55
+      },
+      "microbiome_shift": null,
+      "pmid": "11248153"
+    },
+    {
+      "id": "palbociclib",
+      "name": "Palbociclib (CDK4 / RB activity proxy)",
+      "class": "oncology",
+      "organ": "liver",
+      "targets": {
+        "CDK4": 0.15,
+        "RB1": 2.0,
+        "E2F1": 0.35
+      },
+      "microbiome_shift": null,
+      "pmid": "27959613"
+    },
+    {
+      "id": "spironolactone",
+      "name": "Spironolactone (downstream proxy, no NR3C2)",
+      "class": "cardiovascular",
+      "organ": "kidney",
+      "targets": {
+        "SCNN1A": 0.4,
+        "AR": 0.45,
+        "COL1A1": 0.65
+      },
+      "microbiome_shift": null,
+      "pmid": "10471456"
+    },
+    {
+      "id": "vemurafenib",
+      "name": "Vemurafenib · BRAF V600E",
+      "organ": "skin",
+      "targets": {
+        "BRAF": 0.3
+      },
+      "microbiome_shift": null,
+      "pmid": "21639808",
+      "class": "oncology"
+    },
+    {
+      "id": "olaparib",
+      "name": "Olaparib · PARP / HR deficiency",
+      "organ": "breast",
+      "targets": {
+        "PARP1": 0.3
+      },
+      "microbiome_shift": null,
+      "pmid": "28578601",
+      "class": "oncology"
+    },
+    {
+      "id": "sotorasib",
+      "name": "Sotorasib · KRAS G12C only",
+      "organ": "lungs",
+      "targets": {
+        "KRAS": 0.3
+      },
+      "microbiome_shift": null,
+      "pmid": "34096690",
+      "class": "oncology"
+    },
+    {
+      "id": "enzalutamide",
+      "name": "Enzalutamide · AR",
+      "organ": "prostate",
+      "targets": {
+        "AR": 0.3
+      },
+      "microbiome_shift": null,
+      "pmid": "22894553",
+      "class": "oncology"
+    },
+    {
+      "id": "imatinib",
+      "name": "Imatinib · BCR–ABL context",
+      "organ": "bone_marrow",
+      "targets": {
+        "ABL1": 0.3
+      },
+      "microbiome_shift": null,
+      "pmid": "11287972",
+      "class": "oncology"
+    },
+    {
+      "id": "venetoclax",
+      "name": "Venetoclax · BCL2",
+      "organ": "bone_marrow",
+      "targets": {
+        "BCL2": 0.3
+      },
+      "microbiome_shift": null,
+      "pmid": "32786187",
+      "class": "oncology"
+    },
+    {
+      "id": "sorafenib",
+      "name": "Sorafenib · multikinase",
+      "organ": "liver",
+      "targets": {
+        "BRAF": 0.5,
+        "KDR": 0.5,
+        "FLT1": 0.5,
+        "PDGFRB": 0.5,
+        "KIT": 0.5,
+        "RET": 0.5
+      },
+      "microbiome_shift": null,
+      "pmid": "18650514",
+      "class": "oncology",
+      "assumption": "Advanced HCC trial. Selected kinase inhibition proxies. Activity folds are illustrative inputs, not trial estimates.",
+      "supporting_pmid": "15466206"
+    },
+    {
+      "id": "sunitinib",
+      "name": "Sunitinib · VEGFR / PDGFR",
+      "organ": "kidney",
+      "targets": {
+        "KDR": 0.5,
+        "FLT1": 0.5,
+        "PDGFRB": 0.5,
+        "PDGFRA": 0.5,
+        "KIT": 0.5,
+        "FLT3": 0.5
+      },
+      "microbiome_shift": null,
+      "pmid": "17215529",
+      "class": "oncology",
+      "assumption": "Metastatic renal cell carcinoma trial. Selected kinase inhibition proxies. Activity folds are illustrative inputs, not trial estimates.",
+      "supporting_pmid": "12748309"
+    },
+    {
+      "id": "cetuximab",
+      "name": "Cetuximab · EGFR (RAS WT only)",
+      "organ": "colon",
+      "targets": {
+        "EGFR": 0.5
+      },
+      "microbiome_shift": null,
+      "pmid": "19339720",
+      "class": "oncology",
+      "assumption": "KRAS wild-type subgroup with chemotherapy. Assume RAS wild-type. No genotype gate. Activity folds are illustrative inputs, not trial estimates.",
+      "supporting_pmid": "20525277"
+    },
+    {
+      "id": "belzutifan",
+      "name": "Belzutifan · HIF-2α",
+      "organ": "kidney",
+      "targets": {
+        "EPAS1": 0.3,
+        "VEGFA": 0.3
+      },
+      "microbiome_shift": null,
+      "pmid": "34818478",
+      "class": "oncology",
+      "assumption": "VHL disease-associated RCC trial. EPAS1 encodes HIF-2α. VEGFA is a downstream proxy. Activity folds are illustrative inputs, not trial estimates."
+    },
+    {
+      "id": "temozolomide",
+      "name": "Temozolomide · DNA damage response",
+      "organ": "brain",
+      "targets": {
+        "TP53": 1.3,
+        "CDKN1A": 1.3,
+        "ATM": 1.3,
+        "CHEK2": 1.3
+      },
+      "microbiome_shift": null,
+      "pmid": "15758009",
+      "class": "oncology",
+      "assumption": "GBM chemoradiation trial. CNS exposure (PMID 15173079), no BBB kinetics or MGMT stratification. DNA alkylation triggers response proxies. These genes are not binding targets. Activity folds are illustrative inputs, not trial estimates."
+    }
+  ],
+  "phys_states": {
+    "rest": {
+      "label": "Basal Rest",
+      "genes": {},
+      "metabolic_scale": 1.0,
+      "o2_scale": 1.0
+    },
+    "fasting": {
+      "label": "24h Fasting",
+      "genes": {
+        "INS": 0.35,
+        "GCG": 2.2,
+        "PRKAA1": 1.7,
+        "FGF21": 2.4,
+        "CPT1A": 1.8,
+        "MTOR": 0.6
+      },
+      "metabolic_scale": 0.92,
+      "o2_scale": 1.0
+    },
+    "postprandial": {
+      "label": "Post-Meal (75g Mixed Meal)",
+      "genes": {
+        "INS": 2.8,
+        "GLP1R": 1.8,
+        "MTOR": 1.45,
+        "SLC2A4": 1.6,
+        "G6PC1": 0.45
+      },
+      "metabolic_scale": 1.15,
+      "o2_scale": 1.0
+    },
+    "exercise": {
+      "label": "Endurance Exercise (150 W)",
+      "genes": {
+        "PRKAA1": 2.2,
+        "PPARGC1A": 2.4,
+        "SLC2A4": 2.1,
+        "VEGFA": 1.6,
+        "IL6": 1.6,
+        "MSTN": 0.65
+      },
+      "metabolic_scale": 2.4,
+      "o2_scale": 0.94
+    },
+    "hypoxia": {
+      "label": "High Altitude (3,500 m Hypoxia)",
+      "genes": {
+        "HIF1A": 2.2,
+        "EPAS1": 2.5,
+        "EPO": 2.6,
+        "VEGFA": 1.7,
+        "HAMP": 0.45
+      },
+      "metabolic_scale": 1.08,
+      "o2_scale": 0.68
+    },
+    "heat": {
+      "label": "Passive Heat Stress (40 C)",
+      "genes": {
+        "NOS3": 1.5,
+        "AQP2": 1.7,
+        "REN": 1.45
+      },
+      "metabolic_scale": 1.12,
+      "o2_scale": 0.98
+    }
+  }
+}

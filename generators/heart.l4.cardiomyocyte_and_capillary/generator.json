@@ -1,0 +1,425 @@
+{
+ "contract": "0.3.2",
+ "id": "heart.l4.cardiomyocyte_and_capillary",
+ "version": 3,
+ "level": 4,
+ "mode": "tile",
+ "tile_edge_m": 0.00016,
+ "applies_to": {
+  "ontology": [
+   "UBERON:0002084"
+  ],
+  "structure_ids": [
+   "ventricle_l",
+   "heart_ventricle_l"
+  ]
+ },
+ "band": {
+  "w_show_m": 1.2e-05,
+  "w_hide_m": 0.0006
+ },
+ "interior": {
+  "fill_rgb": [0.22, 0.09, 0.10],
+  "fog_frac": 0.60,
+  "note": "deep myocardial interstitium (linear RGB), slightly darker than cardiomyocytes"
+ },
+ "lattices": [
+  {
+   "id": 0,
+   "spacing_m": 0.00016,
+   "margin_cells": 0,
+   "note": "tile grid"
+  },
+  {
+   "id": 1,
+   "spacing_m": 0.00192,
+   "margin_cells": 0,
+   "note": "tissue blocks (cubes of block_edge_m): vertex occupancy, capillary lines, links. One local frame per block, taken at the block centre. The SAME lattice and seeds (generator id of THIS generator) are used by heart.l3.myocardial_architecture, which names it through seed_generator_id."
+  },
+  {
+   "id": 2,
+   "spacing_m": 0.00192,
+   "margin_cells": 0,
+   "note": "tissue blocks: cell columns (start phase, cell lengths). Same block grid as lattice 1."
+  },
+  {
+   "id": 3,
+   "spacing_m": 0.00192,
+   "margin_cells": 0,
+   "note": "tissue blocks: rows and cleavage planes. Same block grid as lattice 1; shared with heart.l3 (laminae)."
+  }
+ ],
+ "needs": {
+  "fields": [
+   "wall_depth",
+   "fibre_dir",
+   "signed_distance"
+  ],
+  "tissue": true
+ },
+ "uses_state": [],
+ "budget": {
+  "max_instances": 2500,
+  "max_bytes": 400000,
+  "max_generate_ms": 4,
+  "note": "max_generate_ms is the target of the production (Rust/WASM) port; the Python reference is checked against reference_generate_ms",
+  "reference_generate_ms": 2500
+ },
+ "reference_generate_ms": 2500,
+ "parameters": {
+  "cell_length_um": {
+   "value": 141,
+   "range": [
+    123,
+    159
+   ],
+   "unit": "um",
+   "record": "data/routes/heart/records.json#l4.cardiomyocyte.length"
+  },
+  "cell_length_min_um": {
+   "value": 123,
+   "range": null,
+   "unit": "um",
+   "record": "data/routes/heart/records.json#l4.cardiomyocyte.length",
+   "note": "lower end of the record range"
+  },
+  "cell_length_max_um": {
+   "value": 159,
+   "range": null,
+   "unit": "um",
+   "record": "data/routes/heart/records.json#l4.cardiomyocyte.length",
+   "note": "upper end of the record range"
+  },
+  "cell_length_to_width": {
+   "value": 7.5,
+   "range": [
+    6.3,
+    8.7
+   ],
+   "unit": "ratio",
+   "record": "data/routes/heart/records.json#l4.cardiomyocyte.length_to_width_ratio"
+  },
+  "cell_csa_endo_um2": {
+   "value": 617,
+   "range": [
+    403,
+    617
+   ],
+   "unit": "um2",
+   "record": "data/routes/heart/records.json#l4.cardiomyocyte.cross_sectional_area_endo"
+  },
+  "cell_csa_epi_um2": {
+   "value": 403,
+   "range": [
+    403,
+    617
+   ],
+   "unit": "um2",
+   "record": "data/routes/heart/records.json#l4.cardiomyocyte.cross_sectional_area_epi"
+  },
+  "ecm_volume_fraction_pct": {
+   "value": 20.0,
+   "range": [
+    15.0,
+    25.0
+   ],
+   "unit": "%",
+   "record": "data/routes/heart/records.json#l3.interstitium.ecm_volume_fraction"
+  },
+  "capillary_density_per_mm2": {
+   "value": 2388,
+   "range": [
+    2313,
+    2463
+   ],
+   "unit": "capillaries/mm2",
+   "record": "data/routes/heart/records.json#l3.capillary.density_human_lv_rakusan"
+  },
+  "capillary_lumen_diameter_um": {
+   "value": 7.0,
+   "range": [
+    5.0,
+    10.0
+   ],
+   "unit": "um",
+   "record": "data/routes/heart/records.json#l4.capillary.lumen_diameter"
+  },
+  "capillary_wall_um": {
+   "value": 0.3,
+   "range": [
+    0.15,
+    0.5
+   ],
+   "unit": "um",
+   "record": "data/routes/heart/records.json#l4.capillary.endothelial_wall_thickness",
+   "note": "record unverified; sets the clearance a cell must keep from the lumen axis"
+  },
+  "capillary_to_fibre_ratio": {
+   "value": 1.0,
+   "range": [
+    0.9,
+    1.2
+   ],
+   "unit": "ratio",
+   "record": "data/routes/heart/records.json#l3.capillary.to_fibre_ratio",
+   "note": "record unverified; test 3 reports 'info'. The notes cross-check is about 1.2 (epicardium) to 1.5 (endocardium)"
+  },
+  "sheetlet_angle_deg": {
+   "value": 18,
+   "range": null,
+   "unit": "deg",
+   "record": "data/routes/heart/records.json#l3.myocardium.sheetlet_angle_e2a_diastole"
+  },
+  "sheetlet_thickness_um": {
+   "value": 48.4,
+   "range": [
+    28,
+    68.8
+   ],
+   "unit": "um",
+   "record": "data/routes/heart/records.json#l3.myocardium.sheetlet_thickness",
+   "note": "dog data (species of this record is dog): sets the cleavage probability only"
+  },
+  "rbc_volume_um3": {
+   "value": 94,
+   "range": [
+    80,
+    100
+   ],
+   "unit": "um3",
+   "record": "data/routes/heart/records.json#l4.rbc.volume"
+  },
+  "rbc_speed_m_s": {
+   "value": [
+    0.001227,
+    0.001062
+   ],
+   "range": [
+    0.0005,
+    0.004
+   ],
+   "unit": "m/s",
+   "record": "data/routes/tissue/capillary_speeds.json#heart_muscle",
+   "note": "[female_ref, male_ref] time-averaged myocardial capillary RBC speed scaled from L1 coronary flow / ICRP 89 heart mass (Tillmanns 1974; Steinhausen 1978; Ashikawa 1986)"
+  },
+  "capillary_tube_haematocrit_pct": {
+   "value": 20,
+   "range": [
+    15,
+    25
+   ],
+   "unit": "%",
+   "record": "data/routes/heart/records.json#l5.blood.capillary_tube_haematocrit",
+   "note": "record unverified (numeric ratio not read at source); sets only the number of red cells per capillary length"
+  },
+  "nucleus_volume_fraction_pct": {
+   "value": 1.5,
+   "range": [
+    1.0,
+    2.5
+   ],
+   "unit": "%",
+   "record": "data/routes/heart/records.json#l5.cardiomyocyte.vol_frac_nucleus"
+  },
+  "mononucleated_pct": {
+   "value": 74.0,
+   "range": null,
+   "unit": "%",
+   "record": "data/routes/heart/records.json#l5.cardiomyocyte.nuclearity_mononucleated",
+   "note": "the rest (26 %) get 2 nuclei; the record's 0.5 % with 3 or more is folded into 2"
+  }
+ },
+ "structural": {
+  "block_edge_m": {
+   "value": 0.00192,
+   "unit": "m",
+   "reason": "tissue blocks: one frame per block (12 x tile edge); the edge trades the steps of the frame between blocks against the share of cells lost at block borders (measured, docs/research/heart-generators.md)"
+  },
+  "bin_M0_um": {
+   "value": [
+    27.695,
+    29.118,
+    30.541,
+    31.964,
+    33.387,
+    34.81,
+    36.233,
+    37.655
+   ],
+   "unit": "um",
+   "calibrated_to": "data/routes/heart/records.json#l4.cardiomyocyte.cross_sectional_area_epi / _endo",
+   "reason": "width (along the sheet direction) of the notched cell box in each of 8 depth bins; solved by templates/make_templates.py so that the cross-section area of the notched cell at the bin centre equals the linear interpolation of the two CSA records"
+  },
+  "cell_box_n_um": {
+   "value": 18.8,
+   "unit": "um",
+   "calibrated_to": "data/routes/heart/records.json#l4.cardiomyocyte.length_to_width_ratio",
+   "reason": "thickness of the cell box along the sheet normal = record length / record ratio (141 / 7.5)"
+  },
+  "cell_gap_um": {
+   "value": 0.3,
+   "unit": "um",
+   "calibrated_to": "data/routes/heart/records.json#l3.interstitium.ecm_volume_fraction",
+   "reason": "gap between neighbouring cell faces (ECM and cell membranes); tuned with hole_radius_um so that the non-myocyte volume fraction lies in the record range"
+  },
+  "cell_end_gap_um": {
+   "value": 0.3,
+   "unit": "um",
+   "reason": "gap between the end of a cell and the next cell of the same column (intercalated disc region); artist's choice"
+  },
+  "hole_radius_um": {
+   "value": 4.2,
+   "unit": "um",
+   "reason": "radius of the notch cut into a cell at each lattice vertex; capillary lumen radius + endothelial wall (3.8 um) + 0.4 um clearance"
+  },
+  "cleavage_probability": {
+   "value": 0.4,
+   "unit": "probability",
+   "calibrated_to": "data/routes/heart/records.json#l3.myocardium.sheetlet_thickness",
+   "reason": "probability that a boundary between two rows is a cleavage plane; mean lamina = 1 / p rows x (cell box thickness + gap) = about 48 um"
+  },
+  "cleavage_gap_um": {
+   "value": 0.6,
+   "unit": "um",
+   "reason": "extra gap at a cleavage plane. It is small because capillaries run on the cleavage planes too and the hole radius must still clear them; a real cleavage plane is wider (not modelled)"
+  },
+  "node_length_um": {
+   "value": 24.0,
+   "unit": "um",
+   "reason": "capillary lines are cut into pieces at multiples of this length of the line parameter (about one piece per 1 / 6 of a cell)"
+  },
+  "occupancy_epi": {
+   "value": 0.725,
+   "unit": "probability",
+   "calibrated_to": "data/routes/heart/records.json#l3.capillary.density_human_lv_rakusan",
+   "reason": "probability that a lattice vertex carries a capillary at wall depth 0; capillaries per cell = 2 x occupancy. Both occupancies were 0.74 / 0.84; scaled by 0.98 so that the L4 output (after pieces lost to cells) and the L3 chain sample (which loses none) both lie inside the record range"
+  },
+  "occupancy_endo": {
+   "value": 0.822,
+   "unit": "probability",
+   "calibrated_to": "data/routes/heart/records.json#l3.capillary.density_human_lv_rakusan",
+   "reason": "same at wall depth 1; linear in between"
+  },
+  "link_spacing_um": {
+   "value": 240.0,
+   "unit": "um",
+   "reason": "one candidate cross-connection per segment of boundary per this length; artist's choice (shares of cross-connections are not in the records)"
+  },
+  "link_probability": {
+   "value": 0.05,
+   "unit": "probability",
+   "reason": "share of candidates that exist, if both vertices carry a capillary"
+  },
+  "link_margin_um": {
+   "value": 0.4,
+   "unit": "um",
+   "reason": "clearance between a link tube and the cut ends of the cells beside it"
+  },
+  "conflict_pad_um": {
+   "value": 0.0,
+   "unit": "um",
+   "reason": "additional margin of the conflict test of a capillary piece against cells of another block"
+  },
+  "rbc_jitter_fraction": {
+   "value": 0.8,
+   "unit": "fraction",
+   "reason": "red cell position jitter as a fraction of the free space (spacing minus length) / 2; below 1 so that consecutive centres stay a cell length apart"
+  },
+  "size_zmax": {
+   "value": 1.5,
+   "unit": "sd",
+   "reason": "cell length is a truncated normal: the record range spans +-1.5 sd"
+  },
+  "cell_stub_min_um": {
+   "value": 60.0,
+   "unit": "um",
+   "reason": "shortest cell that a capillary cross-connection may leave: a cell that would run into a link is cut to end at it when at least this long, otherwise the column continues behind the link; artist's choice (it lowers the mean cell length slightly, measured in docs/research/heart-generators.md)"
+  },
+  "bin_unit_volume": {
+   "value": [
+    0.786221,
+    0.795845,
+    0.804573,
+    0.812524,
+    0.819797,
+    0.826475,
+    0.832629,
+    0.838314
+   ],
+   "unit": "template units (x unit length, y / M0, z / W0)",
+   "reason": "mesh volume of each notched cell template; written by templates/make_templates.py. Cell volume = this x L x M0 x W0, the base of the nuclear volume"
+  },
+  "nucleus_aspect": {
+   "value": 3.0,
+   "unit": "length / diameter",
+   "reason": "cardiomyocyte nuclei are elongated along the fibre; the ratio is an illustrative choice, no record yet (research gap: human ventricular nucleus length and width)"
+  },
+  "nucleus_gap_um": {
+   "value": 1.0,
+   "unit": "um",
+   "reason": "space between the two nuclei of a binucleated cell, on the cell axis; illustrative"
+  }
+ },
+ "templates": {
+  "cardiomyocyte_notched": {
+   "file": "templates/cardiomyocyte_notched_b0.glb ... _b7.glb",
+   "made_by": "templates/make_templates.py (code: prism of the cell box with 6 circular notches, rounded ends; one per depth bin)",
+   "tier": "illustrative"
+  },
+  "rbc_bullet": {
+   "file": "templates/rbc_bullet.glb",
+   "made_by": "templates/make_templates.py (code, bullet shape, volume conserved to rbc_volume_um3 by scaling)",
+   "tier": "illustrative"
+  },
+  "nucleus_spheroid": {
+   "file": "templates/nucleus_spheroid.glb",
+   "made_by": "templates/make_templates.py (code: ellipsoid of unit axes, scaled per cell so that its mesh volume is the nuclear volume share)",
+   "tier": "illustrative"
+  }
+ },
+ "batches": [
+  {
+   "name": "cardiomyocyte_notched_b0..b7",
+   "primitive": "mesh",
+   "kind": "data/routes/cells/cell_types.json#ventricular_cardiomyocyte",
+   "child": "heart.l5.organelles_and_capillary_lumen"
+  },
+  {
+   "name": "nucleus_spheroid",
+   "primitive": "mesh",
+   "kind": "data/routes/cells/cell_types.json#ventricular_cardiomyocyte",
+   "child": null,
+   "note": "the nucleus (1 or 2) of each cardiomyocyte of the tile, same order as the cells"
+  },
+  {
+   "name": "capillary",
+   "primitive": "tube",
+   "kind": "data/routes/cells/cell_types.json#cardiac_endothelial_cell",
+   "child": "heart.l5.organelles_and_capillary_lumen"
+  },
+  {
+   "name": "rbc_bullet",
+   "primitive": "mesh",
+   "kind": "data/routes/cells/cell_types.json#erythrocyte",
+   "child": null
+  }
+ ],
+ "children": [
+  "heart.l5.organelles_and_capillary_lumen"
+ ],
+ "source_ids": [
+  "l3.capillary.density_human_lv_rakusan",
+  "l4.capillary.lumen_diameter",
+  "l4.capillary.endothelial_wall_thickness",
+  "l4.cardiomyocyte.length",
+  "l4.cardiomyocyte.length_to_width_ratio",
+  "l4.cardiomyocyte.cross_sectional_area_endo",
+  "l4.cardiomyocyte.cross_sectional_area_epi",
+  "l3.interstitium.ecm_volume_fraction",
+  "l3.myocardium.sheetlet_angle_e2a_diastole",
+  "l3.myocardium.sheetlet_thickness",
+  "l3.capillary.to_fibre_ratio",
+  "l4.rbc.volume",
+  "l5.blood.capillary_tube_haematocrit"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "format": "kc-body-field",
+ "format_version": 1,
+ "name": "wall_depth",
+ "structure_id": "ventricle_l",
+ "subject": "synthetic",
+ "dtype": "float32",
+ "endianness": "little",
+ "shape": [
+  13,
+  11,
+  12
+ ],
+ "components": 1,
+ "origin_m": [
+  -0.0123,
+  1.0456,
+  0.0789
+ ],
+ "spacing_m": 0.001,
+ "file": "wall_depth.bin",
+ "bytes": 6864,
+ "sha256": "fixture",
+ "tier": "illustrative"
+}
